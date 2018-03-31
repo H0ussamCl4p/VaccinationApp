@@ -33,7 +33,7 @@ class GoogleMapReactDoc extends Component {
                     <div className="p-24 max-w-2xl mx-auto">
 
                         <Typography className="mb-16" component="p">
-                            <code className="language-bash">google-map-react</code> is a component written over a small set of the Google Maps API. .
+                            <code className="language-bash">google-map-react</code> is a component written over a small set of the Google Maps API.
                         </Typography>
 
                         <hr/>
