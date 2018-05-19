@@ -42,6 +42,11 @@ class Login extends Component {
         this.props.submitLogin(model);
     };
 
+    loginWithFireBase = () => {
+        const model = this.form.getModel();
+        this.props.loginWithFireBase(model);
+    };
+
     componentDidUpdate(prevProps, prevState)
     {
         if ( this.props.login.error && (this.props.login.error.username || this.props.login.error.password) )
@@ -54,7 +59,7 @@ class Login extends Component {
             this.disableButton();
         }
 
-        if ( this.props.user.data )
+        if ( this.props.user.role !== 'guest' )
         {
             const pathname = this.props.location.state && this.props.location.state.redirectUrl ? this.props.location.state.redirectUrl : '/';
             this.props.history.push({
@@ -113,7 +118,7 @@ class Login extends Component {
                                     className="mb-16"
                                     type="text"
                                     name="username"
-                                    label="Username"
+                                    label="Username/Email"
                                     validations={{
                                         minLength: 4
                                     }}
@@ -125,7 +130,7 @@ class Login extends Component {
 
                                 <TextFieldFormsy
                                     className="mb-16"
-                                    type="text"
+                                    type="password"
                                     name="password"
                                     label="Password"
                                     validations={{
@@ -141,24 +146,40 @@ class Login extends Component {
                                     type="submit"
                                     variant="raised"
                                     color="primary"
-                                    className="w-full mx-auto mt-16"
+                                    className="w-full mx-auto mt-16 normal-case"
                                     aria-label="LOG IN"
                                     disabled={!canSubmit}
+                                    value="legacy"
                                 >
-                                    LOGIN
+                                    Login
+                                </Button>
+
+                                <Button
+                                    type="button"
+                                    variant="raised"
+                                    color="secondary"
+                                    className="w-full mx-auto normal-case mt-16"
+                                    aria-label="LOG IN"
+                                    disabled={!canSubmit}
+                                    value="firebase"
+                                    onClick={this.loginWithFireBase}
+                                >
+                                    Log in with Firebase
                                 </Button>
                             </Formsy>
 
-                            <div className="flex flex-col items-center justify-center pt-32 pb-24">
-                                <Link className="font-medium" to="/">Back to Dashboard</Link>
+                            <div className="flex flex-col items-center justify-center pt-32">
+                                <span className="font-medium">Don't have an account?</span>
+                                <Link className="font-medium" to="/register">Create an account with Firebase</Link>
+                                <Link className="font-medium mt-8" to="/">Back to Dashboard</Link>
                             </div>
 
-                            <div className="flex flex-col items-center">
-                                <Typography className="text-16 uppercase font-600 py-8">
-                                    Authorization
+                            <div className="flex flex-col items-center pt-48">
+                                <Typography className="text-16 font-600 py-8">
+                                    Credentials for Regular Login
                                 </Typography>
 
-                                <Divider className="mb-16 w-160"/>
+                                <Divider className="mb-16 w-256"/>
 
                                 <div className="text-center">
                                     <Typography className="font-500 mb-8">Admin Role Permission</Typography>
@@ -197,7 +218,8 @@ class Login extends Component {
 function mapDispatchToProps(dispatch)
 {
     return bindActionCreators({
-        submitLogin: Actions.submitLogin
+        submitLogin      : Actions.submitLogin,
+        loginWithFireBase: Actions.loginWithFireBase
     }, dispatch);
 }
 
