@@ -8,7 +8,7 @@ const chat = function (state = initialState, action) {
         case Actions.GET_CHAT:
         {
             return {
-                ...action.payload
+                ...action.chat
             };
         }
         case Actions.REMOVE_CHAT:
@@ -21,7 +21,7 @@ const chat = function (state = initialState, action) {
                 ...state,
                 dialog: [
                     ...state.dialog,
-                    action.payload
+                    action.message
                 ]
             };
         }
