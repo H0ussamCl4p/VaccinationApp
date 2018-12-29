@@ -28,11 +28,14 @@ const ToolbarPartial = ({classes, settings}) => {
                     {layoutConfig.navbar.display && layoutConfig.navbar.position === 'left' && (
                         <Hidden lgUp>
                             <NavbarMobileToggleButton/>
+                            <div className={classes.separator}/>
                         </Hidden>
                     )}
 
                     <div className="flex flex-1">
-                        <FuseShortcuts/>
+                        <Hidden mdDown>
+                            <FuseShortcuts className="px-16"/>
+                        </Hidden>
                     </div>
 
                     <div className="flex">

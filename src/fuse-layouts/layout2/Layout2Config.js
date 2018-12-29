@@ -13,6 +13,12 @@ const config = {
         footer : {
             display: true,
             style  : 'fixed'
+        },
+        leftSidePanel : {
+            display: true
+        },
+        rightSidePanel: {
+            display: true
         }
     },
     form    : {
@@ -27,6 +33,10 @@ const config = {
                 {
                     name : 'Full Width',
                     value: 'fullwidth'
+                },
+                {
+                    name : 'Container',
+                    value: 'container'
                 }
             ]
         },

@@ -27,6 +27,14 @@ const styles = theme => ({
             maxWidth : 1280,
             margin   : '0 auto',
             boxShadow: theme.shadows[3]
+        },
+        '&.container': {
+            '& .container' : {
+                maxWidth: 1120,
+                width   : '100%',
+                margin  : '0 auto'
+            },
+            '& .navigation': {}
         }
     },
     content       : {
