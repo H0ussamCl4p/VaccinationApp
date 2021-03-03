@@ -44,16 +44,6 @@ function FormsyDoc() {
 				component={require('./examples/SimpleFormExample.js').default}
 				raw={require('!raw-loader!./examples/SimpleFormExample.js')}
 			/>
-
-			<Typography className="text-32 mt-32 mb-8" component="h2">
-				Demos
-			</Typography>
-
-			<ul>
-				<li className="mb-8">
-					<Link to="/login">Login page</Link>
-				</li>
-			</ul>
 		</>
 	);
 }
