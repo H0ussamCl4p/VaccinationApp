@@ -4,7 +4,7 @@ import axios from 'axios';
 export const getTags = createAsyncThunk(
   'contactsApp/tags/getTags',
   async (params, { getState }) => {
-    const response = await axios.get('/api/apps/contacts/tags');
+    const response = await axios.get('/api/contacts/tags');
 
     const data = await response.data;
 
