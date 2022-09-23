@@ -1,22 +1,21 @@
-import { useSelector } from 'react-redux';
 import FuseScrollbars from '@fuse/core/FuseScrollbars';
-import { ThemeProvider, useTheme } from '@mui/material/styles';
-import { selectContrastMainTheme } from 'app/store/fuse/settingsSlice';
-import clsx from 'clsx';
+import { ReactNode } from 'react';
 
-function FusePageSimpleSidebarContent(props: any) {
-	const theme = useTheme();
-	const contrastTheme = useSelector(selectContrastMainTheme(theme.palette.primary.main));
+interface Props {
+	innerScroll?: boolean;
+	children?: ReactNode;
+}
+
+function FusePageSimpleSidebarContent(props: Props) {
+	const { innerScroll, children } = props;
+
+	if (!children) {
+		return null;
+	}
 
 	return (
-		<FuseScrollbars enable={props.innerScroll}>
-			{props.header && (
-				<ThemeProvider theme={contrastTheme}>
-					<div className={clsx('FusePageSimple-sidebarHeader', props.variant)}>{props.header}</div>
-				</ThemeProvider>
-			)}
-
-			{props.content && <div className="FusePageSimple-sidebarContent">{props.content}</div>}
+		<FuseScrollbars enable={innerScroll}>
+			<div className="FusePageSimple-sidebarContent">{children}</div>
 		</FuseScrollbars>
 	);
 }
