@@ -1,7 +1,14 @@
 import FuseUtils from '@fuse/utils';
 import _ from '@lodash';
+import { PartialDeep } from 'type-fest';
 
-function ChecklistItemModel(data) {
+export type CheckListItemType = {
+	id: number;
+	name: string;
+	checked: boolean;
+};
+
+function ChecklistItemModel(data: PartialDeep<CheckListItemType>) {
 	data = data || {};
 
 	return _.defaults(data, {
