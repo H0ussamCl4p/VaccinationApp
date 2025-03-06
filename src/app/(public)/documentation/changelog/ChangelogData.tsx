@@ -26,7 +26,8 @@ const changelogData: ChangelogItemType[] = [
 		date: '2025-03-06',
 		fixedChanges: [
 			'Tailwindcss media query breakpoints.',
-			'Contacts App: Contact Form, on CountryCodeSelector change not updates the form.'
+			'Contacts App: Contact Form, on CountryCodeSelector change not updates the form.',
+			'CountryCodeSelector aria-labelledby attribute update.'
 		]
 	},
 	{
