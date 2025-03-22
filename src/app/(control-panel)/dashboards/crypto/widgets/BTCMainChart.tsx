@@ -12,21 +12,18 @@ import { useGetCryptoDashboardWidgetsQuery } from '../CryptoDashboardApi';
  * The BTC main chart.
  */
 function BtcMainChart() {
-	const theme = useTheme();
-
 	const { data: widgets, isLoading } = useGetCryptoDashboardWidgetsQuery();
+	const btc = widgets?.btc as BTCWidgetType;
+	const series = _.cloneDeep(btc?.price?.series) || [];
+	const theme = useTheme();
 
 	if (isLoading) {
 		return <FuseLoading />;
 	}
 
-	const btc = widgets?.btc as BTCWidgetType;
-
 	if (!btc) {
 		return null;
 	}
-
-	const series = _.cloneDeep(btc?.price?.series) || [];
 
 	const chartOptions: ApexOptions = {
 		chart: {

@@ -16,7 +16,9 @@ import ReactApexChart from 'react-apexcharts';
 function WeeklyExpensesWidget() {
 	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
 	const widget = widgets?.weeklyExpenses as ExpensesDataType;
-	const { amount, series, labels } = widget;
+	const amount = widget?.amount;
+	const series = widget?.series;
+	const labels = widget?.labels;
 	const theme = useTheme();
 
 	const chartOptions: ApexOptions = {
