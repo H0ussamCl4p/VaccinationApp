@@ -15,7 +15,8 @@ import ReactApexChart from 'react-apexcharts';
 function BudgetDistributionWidget() {
 	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
 	const widget = widgets?.budgetDistribution as BudgetDistributionDataType;
-	const { categories, series } = widget;
+	const categories = widget?.categories;
+	const series = widget?.series;
 	const theme = useTheme();
 
 	const chartOptions: ApexOptions = {
