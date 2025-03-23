@@ -229,10 +229,10 @@ function FusePageSimple(props: FusePageSimpleProps) {
 				styles={() => ({
 					...(scroll !== 'page' && {
 						'#fuse-toolbar': {
-							position: 'static'
+							position: 'static!important'
 						},
 						'#fuse-footer': {
-							position: 'static'
+							position: 'static!important'
 						}
 					}),
 					...(scroll === 'page' && {

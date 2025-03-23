@@ -16,13 +16,6 @@ import DocumentationNavigation from '../DocumentationNavigation';
 import DocumentationSidebarHeader from './DocumentationSidebarHeader';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
-	'& .FusePageCarded-header': {},
-	'& .FusePageCarded-content': {
-		backgroundColor: theme.palette.background.default
-	},
-	'& .FusePageCarded-wrapper': {},
-	'& .FusePageCarded-leftSidebar': {},
-	'& .description': {},
 	'& [class^="language-"]': {
 		margin: 0
 	}
@@ -49,35 +42,33 @@ function DocumentationLayout() {
 	return (
 		<Root
 			header={
-				<div>
-					<div className="flex flex-col items-start sm:items-center sm:flex-row justify-center py-1 px-3 max-w-full h-full">
-						<div className="flex flex-1 items-center">
-							<IconButton
-								onClick={() => setLeftSidebarOpen(!leftSidebarOpen)}
-								aria-label="toggle left sidebar"
-							>
-								<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
-							</IconButton>
+				<div className="flex flex-col items-start sm:items-center sm:flex-row justify-center py-1 px-3 max-w-full h-full">
+					<div className="flex flex-1 items-center">
+						<IconButton
+							onClick={() => setLeftSidebarOpen(!leftSidebarOpen)}
+							aria-label="toggle left sidebar"
+						>
+							<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+						</IconButton>
 
-							<PageBreadcrumb
-								skipHome
-								maxItems={isMobile ? 2 : 5}
-							/>
-						</div>
-						<div className="flex shrink justify-end items-center space-x-1">
-							<PurchaseButton size="small">Purchase</PurchaseButton>
-							<Button
-								className="whitespace-nowrap"
-								component={Link}
-								to="/"
-								variant="contained"
-								startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
-								color="primary"
-								size="small"
-							>
-								Back to the Dashboard
-							</Button>
-						</div>
+						<PageBreadcrumb
+							skipHome
+							maxItems={isMobile ? 2 : 5}
+						/>
+					</div>
+					<div className="flex shrink justify-end items-center space-x-1">
+						<PurchaseButton size="small">Purchase</PurchaseButton>
+						<Button
+							className="whitespace-nowrap"
+							component={Link}
+							to="/"
+							variant="contained"
+							startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
+							color="primary"
+							size="small"
+						>
+							Back to the Dashboard
+						</Button>
 					</div>
 				</div>
 			}
