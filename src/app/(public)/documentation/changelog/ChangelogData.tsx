@@ -22,6 +22,11 @@ export type ChangelogItemType = {
  */
 const changelogData: ChangelogItemType[] = [
 	{
+		version: '14.0.4',
+		date: '2025-03-23',
+		fixedChanges: ['Page layout components and demos updated']
+	},
+	{
 		version: '14.0.3',
 		date: '2025-03-22',
 		newChanges: ["refactor: update Dashboard's widget data extraction to use optional chaining for safer access"],
