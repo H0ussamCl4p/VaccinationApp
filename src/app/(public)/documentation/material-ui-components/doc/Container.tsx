@@ -108,26 +108,6 @@ function ContainerDoc(props) {
 <Container fixed>
 `}
 			</FuseHighlight>
-			<Typography
-				className="text-3xl mt-6 mb-2.5 font-bold"
-				component="h2"
-			>
-				Toolpad (Beta)
-			</Typography>
-			<Typography
-				className="text-lg mt-5 mb-2.5 font-bold"
-				component="h3"
-			>
-				Page Container
-			</Typography>
-			<Typography
-				className="text-base mb-8"
-				component="div"
-			>
-				The <a href="https://mui.com/toolpad/core/react-page-container/">PageContainer</a> component in{' '}
-				<code>@toolpad/core</code> is the ideal wrapper for the content of your dashboard. It makes the
-				Material UI Container navigation-aware and extends it with page title, breadcrumbs, actions, and more.
-			</Typography>
 		</>
 	);
 }

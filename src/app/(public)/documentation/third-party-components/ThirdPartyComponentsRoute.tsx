@@ -8,6 +8,7 @@ import documentationAuth from '@/app/(public)/documentation/layout/documentation
 const ReactHookFormDoc = lazy(() => import('./react-hook-form/ReactHookFormDoc'));
 const ReactGoogleMapsApiDoc = lazy(() => import('./react-google-maps-api/ReactGoogleMapsApiDoc'));
 const ReactApexchartsDoc = lazy(() => import('./react-apexcharts/ReactApexchartsDoc'));
+import TiptapEditorDoc from './tiptap-editor/TiptapEditorDoc';
 
 /**
  * Third Party Components Doc Routes
@@ -33,6 +34,10 @@ const ThirdPartyComponentsRoute: FuseRouteItemType = {
 		{
 			path: 'react-apexcharts',
 			element: <ReactApexchartsDoc />
+		},
+		{
+			path: 'tiptap-editor',
+			element: <TiptapEditorDoc />
 		}
 	]
 };

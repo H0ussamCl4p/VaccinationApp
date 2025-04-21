@@ -15,7 +15,7 @@ import { Outlet } from 'react-router';
 import DocumentationNavigation from '../DocumentationNavigation';
 import DocumentationSidebarHeader from './DocumentationSidebarHeader';
 
-const Root = styled(FusePageSimple)(({ theme }) => ({
+const Root = styled(FusePageSimple)(() => ({
 	'& [class^="language-"]': {
 		margin: 0
 	}

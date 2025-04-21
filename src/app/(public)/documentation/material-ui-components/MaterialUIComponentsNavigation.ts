@@ -61,7 +61,12 @@ const MaterialUIComponentsNavigation = {
 			url: '/documentation/material-ui-components/floating-action-button'
 		},
 		{ id: 'grid', title: 'Grid', type: 'item', url: '/documentation/material-ui-components/grid' },
-		{ id: 'grid2', title: 'Grid 2', type: 'item', url: '/documentation/material-ui-components/grid2' },
+		{
+			id: 'gridLegacy',
+			title: 'Grid Legacy',
+			type: 'item',
+			url: '/documentation/material-ui-components/grid-legacy'
+		},
 		{ id: 'imageList', title: 'Image List', type: 'item', url: '/documentation/material-ui-components/image-list' },
 		{ id: 'links', title: 'Links', type: 'item', url: '/documentation/material-ui-components/links' },
 		{ id: 'lists', title: 'Lists', type: 'item', url: '/documentation/material-ui-components/lists' },

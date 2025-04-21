@@ -4,11 +4,7 @@ import { spawn } from 'child_process';
 import _ from 'lodash';
 import { marked } from 'marked';
 import Promise from 'promise';
-import { fileURLToPath } from 'url';
-import path, { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+import path from 'path';
 
 const demoDir = './src/app/(public)/documentation/material-ui-components/components';
 const rootDirectory = './src/app/(public)/documentation/material-ui-components';
@@ -59,16 +55,16 @@ renderer.heading = (text, level) => {
 	let className = '';
 	switch (level) {
 		case 1:
-			className = 'text-5xl my-16 font-bold';
+			className = 'text-5xl my-4 font-bold';
 			break;
 		case 2:
-			className = 'text-3xl mt-24 mb-10 font-bold';
+			className = 'text-3xl mt-6 mb-2.5 font-bold';
 			break;
 		case 3:
-			className = 'text-15 mt-20 mb-10 font-bold';
+			className = 'text-lg mt-5 mb-2.5 font-bold';
 			break;
 		default:
-			className = 'text-base mt-12 mb-10';
+			className = 'text-base mt-3 mb-2.5';
 	}
 
 	return `<Typography className="${className}" component="h${level}">${text}</Typography>\n`;

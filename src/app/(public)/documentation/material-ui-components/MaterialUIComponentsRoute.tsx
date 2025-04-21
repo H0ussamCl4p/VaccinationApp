@@ -25,7 +25,7 @@ const Dividers = lazy(() => import('./doc/Dividers'));
 const Drawers = lazy(() => import('./doc/Drawers'));
 const FloatingActionButton = lazy(() => import('./doc/FloatingActionButton'));
 const Grid = lazy(() => import('./doc/Grid'));
-const Grid2 = lazy(() => import('./doc/Grid2'));
+const GridLegacy = lazy(() => import('./doc/GridLegacy'));
 const ImageList = lazy(() => import('./doc/ImageList'));
 const Links = lazy(() => import('./doc/Links'));
 const Lists = lazy(() => import('./doc/Lists'));
@@ -88,7 +88,7 @@ const MaterialUIComponentsRoute = {
 		{ path: 'drawers', element: <Drawers /> },
 		{ path: 'floating-action-button', element: <FloatingActionButton /> },
 		{ path: 'grid', element: <Grid /> },
-		{ path: 'grid2', element: <Grid2 /> },
+		{ path: 'grid-legacy', element: <GridLegacy /> },
 		{ path: 'image-list', element: <ImageList /> },
 		{ path: 'links', element: <Links /> },
 		{ path: 'lists', element: <Lists /> },

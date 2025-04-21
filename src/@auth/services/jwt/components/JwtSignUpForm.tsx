@@ -10,7 +10,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { FetchApiError } from '@/utils/apiFetch';
 import useJwtAuth from '../useJwtAuth';
-import { JwtSignUpPayload } from '../JwtAuthProvider';
 
 /**
  * Form Validation Schema
@@ -31,10 +30,7 @@ const schema = z
 		path: ['passwordConfirm']
 	});
 
-type FormType = JwtSignUpPayload & {
-	passwordConfirm: string;
-	acceptTermsConditions: boolean;
-};
+type FormType = z.infer<typeof schema>;
 
 const defaultValues = {
 	displayName: '',

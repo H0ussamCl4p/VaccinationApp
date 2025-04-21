@@ -84,8 +84,7 @@ function ListsDoc(props) {
 			</Typography>
 			<ul className="space-y-4">
 				<li>
-					List: a wrapper for list items. Renders as a <code>{`<ul className="space-y-4">`}</code> by
-					default.
+					List: a wrapper for list items. Renders as a <code>{`<ul className="space-y-4">`}</code> by default.
 				</li>
 				<li>
 					List Item: a common list item. Renders as an <code>{`<li>`}</code> by default.

@@ -2,7 +2,8 @@ import { combineSlices } from '@reduxjs/toolkit';
 import apiService from './apiService';
 import { navigationSlice } from '@/components/theme-layouts/components/navigation/store/navigationSlice';
 
-// @ts-ignore-next-line
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 export interface LazyLoadedSlices {}
 
 // `combineSlices` automatically combines the reducers using
