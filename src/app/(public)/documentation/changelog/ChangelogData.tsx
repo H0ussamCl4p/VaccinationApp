@@ -23,7 +23,7 @@ export type ChangelogItemType = {
 const changelogData: ChangelogItemType[] = [
 	{
 		version: '15.0.0',
-		date: '2025-04-21',
+		date: '2025-04-25',
 		newChanges: [
 			'React updated to v19.1.0',
 			'MUI updated to v7.0.2',
