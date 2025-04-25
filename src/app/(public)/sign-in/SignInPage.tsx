@@ -89,7 +89,7 @@ function SignInPage() {
 						TabIndicatorProps={{
 							children: (
 								<Box
-									sx={{ borderColor: (theme) => theme.palette.secondary.main }}
+									sx={{ borderColor: (theme) => theme.vars.palette.secondary.main }}
 									className="border-1 border-solid w-full h-full rounded-lg"
 								/>
 							)

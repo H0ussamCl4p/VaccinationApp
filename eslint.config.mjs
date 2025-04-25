@@ -21,7 +21,8 @@ export default tseslint.config({
     ignores: [
         '**/app/(public)/documentation/material-ui-components/components/**',
         '**/app/(public)/documentation/material-ui-components/doc/**',
-        '**/utils/node-scripts/fuse-react-message.js'
+        '**/utils/node-scripts/fuse-react-message.js',
+        '**/components/tiptap/**'
     ],
     languageOptions: {
         parser: tseslint.parser,
@@ -120,10 +121,10 @@ export default tseslint.config({
         "max-classes-per-file": "off",
         "react/jsx-filename-extension": "off",
         "import/extensions": "off",
-        
+
         // Unused imports
         "unused-imports/no-unused-imports": "error",
-        
+
         // TypeScript
         "@typescript-eslint/no-unused-vars": ["warn", {
             "argsIgnorePattern": "^_",
@@ -157,7 +158,7 @@ export default tseslint.config({
         "react/no-array-index-key": "off",
         "react/jsx-pascal-case": "off",
         "react-refresh/only-export-components": "warn",
-        
+
         "no-useless-constructor": "off",
         "no-tabs": "off",
         "no-underscore-dangle": "off",

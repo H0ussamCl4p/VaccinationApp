@@ -21,11 +21,11 @@ const Root = styled('div')(({ theme }) => ({
 	},
 	'& .divider': {
 		width: 1,
-		backgroundColor: theme.palette.divider,
+		backgroundColor: theme.vars.palette.divider,
 		height: 144
 	},
 	'& .seller': {
-		backgroundColor: theme.palette.primary.dark,
+		backgroundColor: theme.vars.palette.primary.dark,
 		color: theme.palette.getContrastText(theme.palette.primary.dark),
 		marginRight: -88,
 		paddingRight: 66,
@@ -56,7 +56,7 @@ function InvoiceTab(props: InvoiceTabProps) {
 	return (
 		<Root className="w-full max-w-7xl grow shrink-0 p-0 border-1 rounded-lg">
 			{order && (
-				<Card className="w-xl mx-auto shadow-0">
+				<Card className="w-3xl mx-auto shadow-0">
 					<CardContent className="p-22 print:p-0">
 						<Typography
 							color="text.secondary"

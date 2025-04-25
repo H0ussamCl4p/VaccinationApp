@@ -9,7 +9,6 @@ import { useAppDispatch } from 'src/store/hooks';
 import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
 import firebase from 'firebase/compat/app';
 import useFirebaseAuth from '../useFirebaseAuth';
-import { FirebaseSignInPayload } from '../FirebaseAuthProvider';
 
 /**
  * Form Validation Schema
@@ -22,12 +21,11 @@ const schema = z.object({
 		.nonempty('Please enter your password.')
 });
 
-type FormType = FirebaseSignInPayload;
+type FormType = z.infer<typeof schema>;
 
-const defaultValues = {
+const defaultValues: FormType = {
 	email: '',
-	password: '',
-	remember: true
+	password: ''
 };
 
 function FirebaseSignInForm() {

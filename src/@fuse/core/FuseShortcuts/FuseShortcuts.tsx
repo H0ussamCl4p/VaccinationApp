@@ -161,8 +161,10 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 						onChange={search}
 						placeholder="Search for an app or page"
 						fullWidth
-						inputProps={{
-							'aria-label': 'Search'
+						slotProps={{
+							input: {
+								'aria-label': 'Search'
+							}
 						}}
 						disableUnderline
 					/>

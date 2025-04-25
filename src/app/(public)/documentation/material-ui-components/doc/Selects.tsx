@@ -129,6 +129,13 @@ function SelectsDoc(props) {
 				respective component&#39;s API page for details.
 			</Typography>
 			<Typography
+				className="text-base mb-8"
+				component="div"
+			>
+				:::warning Unlike input components, the <code>placeholder</code> prop is not available in Select. To add
+				a placeholder, refer to the <a href="#placeholder">placeholder</a> section below. :::
+			</Typography>
+			<Typography
 				className="text-lg mt-5 mb-2.5 font-bold"
 				component="h3"
 			>

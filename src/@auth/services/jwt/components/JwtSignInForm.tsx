@@ -11,7 +11,6 @@ import Link from '@fuse/core/Link';
 import Button from '@mui/material/Button';
 import useJwtAuth from '../useJwtAuth';
 import { FetchApiError } from '@/utils/apiFetch';
-import { JwtSignInPayload } from '../JwtAuthProvider';
 
 /**
  * Form Validation Schema
@@ -21,14 +20,13 @@ const schema = z.object({
 	password: z
 		.string()
 		.min(4, 'Password is too short - must be at least 4 chars.')
-		.nonempty('Please enter your password.')
+		.nonempty('Please enter your password.'),
+	remember: z.boolean().optional()
 });
 
-type FormType = JwtSignInPayload & {
-	remember?: boolean;
-};
+type FormType = z.infer<typeof schema>;
 
-const defaultValues = {
+const defaultValues: FormType = {
 	email: '',
 	password: '',
 	remember: true
