@@ -1,12 +1,12 @@
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
-import { useCreateScrumboardBoardMutation } from '../ScrumboardApi';
+import { useCreateScrumboardBoard } from '../api/hooks/boards/useCreateScrumboardBoard';
 
 /**
  * The new board item component.
  */
 function NewBoardItem() {
-	const [createNewBoard] = useCreateScrumboardBoardMutation();
+	const { mutate: createNewBoard } = useCreateScrumboardBoard();
 
 	function handleNewBoard() {
 		createNewBoard({});

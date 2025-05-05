@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { NotesNote } from '../NotesApi';
+import { NotesNote } from '../api/types';
 
 /**
  * The note model.

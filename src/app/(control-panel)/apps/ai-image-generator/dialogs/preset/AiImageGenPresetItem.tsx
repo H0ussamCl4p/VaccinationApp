@@ -2,7 +2,8 @@ import { Typography, IconButton, Chip, lighten, Box } from '@mui/material';
 import { format } from 'date-fns';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { MouseEventHandler, MouseEvent } from 'react';
-import { AiImageGenPreset, useDeleteAiImageGenPresetMutation } from '../../AiImageGenApi';
+import { AiImageGenPreset } from '../../api/types';
+import { useDeletePreset } from '../../api/hooks/presets/useDeletePreset';
 
 type AiImageGenPresetItemProps = {
 	preset: AiImageGenPreset;
@@ -11,7 +12,7 @@ type AiImageGenPresetItemProps = {
 
 function AiImageGenPresetItem(props: AiImageGenPresetItemProps) {
 	const { preset, onClick } = props;
-	const [removePreset] = useDeleteAiImageGenPresetMutation();
+	const { mutate: removePreset } = useDeletePreset();
 
 	function handleRemovePreset(ev: MouseEvent<HTMLButtonElement>) {
 		ev.stopPropagation();

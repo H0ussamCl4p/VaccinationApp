@@ -5,7 +5,7 @@ import FuseUtils from '@fuse/utils';
 import { Controller, useFormContext } from 'react-hook-form';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
-import { EcommerceProduct } from '../../../ECommerceApi';
+import { Product } from '../../../api/types';
 
 const Root = styled('div')(({ theme }) => ({
 	'& .productImageFeaturedStar': {
@@ -49,7 +49,7 @@ function ProductImagesTab() {
 	const methods = useFormContext();
 	const { control, watch } = methods;
 
-	const images = watch('images') as EcommerceProduct['images'];
+	const images = watch('images') as Product['images'];
 
 	return (
 		<Root>
@@ -97,7 +97,7 @@ function ProductImagesTab() {
 									}
 
 									const newImage = await readFileAsync();
-									onChange([newImage, ...(value as EcommerceProduct['images'])]);
+									onChange([newImage, ...(value as Product['images'])]);
 								}}
 							/>
 							<FuseSvgIcon
@@ -116,7 +116,7 @@ function ProductImagesTab() {
 					render={({ field: { onChange, value } }) => {
 						return (
 							<>
-								{images.map((media) => (
+								{images?.map((media) => (
 									<Box
 										sx={(theme) => ({
 											backgroundColor: lighten(theme.palette.background.default, 0.02),

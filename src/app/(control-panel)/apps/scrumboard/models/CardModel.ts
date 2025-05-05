@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { ScrumboardCard } from '../ScrumboardApi';
+import { ScrumboardCard } from '../api/types';
 
 /**
  * The card model.

@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { Chat } from '../MessengerApi';
+import { Chat } from '../api/types';
 
 /**
  * Chat list item model.

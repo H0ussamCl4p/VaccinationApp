@@ -7,8 +7,8 @@ import { MouseEvent } from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import ValueSectionSmall from './widgets/ValueSectionSmall';
-import BTCWidgetType from './types/BTCWidgetType';
-import { useGetCryptoDashboardWidgetsQuery } from './CryptoDashboardApi';
+import BTCWidgetType from './api/types/BTCWidgetType';
+import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
 import useThemeMediaQuery from '../../../../@fuse/hooks/useThemeMediaQuery';
 
 type CryptoDashboardAppHeaderProps = {
@@ -20,7 +20,7 @@ type CryptoDashboardAppHeaderProps = {
  */
 function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 	const { onToggleLeftSidebar } = props;
-	const { data: widgets, isLoading } = useGetCryptoDashboardWidgetsQuery();
+	const { data: widgets, isLoading } = useGetWidgets();
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	if (isLoading) {

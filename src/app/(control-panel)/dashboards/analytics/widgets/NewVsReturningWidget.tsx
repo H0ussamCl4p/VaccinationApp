@@ -5,9 +5,8 @@ import Chip from '@mui/material/Chip';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 import { ApexOptions } from 'apexcharts';
-import { useAppSelector } from 'src/store/hooks';
-import NewVsReturningWidgetType from './types/NewVsReturningWidgetType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
+import NewVsReturningWidgetType from '../api/types/NewVsReturningWidgetType';
 import ReactApexChart from 'react-apexcharts';
 
 /**
@@ -15,7 +14,8 @@ import ReactApexChart from 'react-apexcharts';
  */
 function NewVsReturningWidget() {
 	const theme = useTheme();
-	const widget = useAppSelector(selectWidget<NewVsReturningWidgetType>('newVsReturning'));
+	const { data: widget } = useGetWidget<NewVsReturningWidgetType>('newVsReturning');
+
 	const series = widget?.series;
 	const labels = widget?.labels;
 	const uniqueVisitors = widget?.uniqueVisitors;

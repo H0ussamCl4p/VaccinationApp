@@ -16,10 +16,12 @@ import Box from '@mui/material/Box';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import FuseLoading from '@fuse/core/FuseLoading';
 import Error404Page from 'src/app/(public)/404/Error404Page';
-import CourseInfo from '../CourseInfo';
-import CourseProgress from '../CourseProgress';
-import { useGetAcademyCourseQuery, useUpdateAcademyCourseMutation, useGetAcademyCourseStepsQuery } from '../AcademyApi';
+import CourseInfo from '../components/CourseInfo';
+import CourseProgress from '../components/CourseProgress';
 import CourseStepContent from './CourseStepContent';
+import { useAcademyCourse } from '../api/hooks/courses/useAcademyCourse';
+import { useCourseSteps } from '../api/hooks/steps/useCourseSteps';
+import { useUpdateCourse } from '../api/hooks/courses/useUpdateCourse';
 
 interface TabPanelProps {
 	children?: React.ReactNode;
@@ -57,19 +59,9 @@ function Course() {
 	const params = useParams();
 	const { courseId } = params;
 
-	const { data: course, isLoading } = useGetAcademyCourseQuery(
-		{ courseId },
-		{
-			skip: !courseId
-		}
-	);
-	const { data: courseSteps, isLoading: isCourseStepsLoading } = useGetAcademyCourseStepsQuery(
-		{ courseId },
-		{
-			skip: !courseId
-		}
-	);
-	const [updateCourse] = useUpdateAcademyCourseMutation();
+	const { data: course, isLoading } = useAcademyCourse(courseId);
+	const { data: courseSteps, isLoading: isCourseStepsLoading } = useCourseSteps(courseId);
+	const { mutate: updateCourse } = useUpdateCourse();
 
 	useEffect(() => {
 		/**

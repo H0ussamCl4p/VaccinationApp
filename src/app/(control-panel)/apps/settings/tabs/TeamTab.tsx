@@ -11,7 +11,8 @@ import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
-import { useGetTeamMembersSettingsQuery, useUpdateTeamMemberSettingsMutation } from '../SettingsApi';
+import { useTeamMembers } from '../api/hooks/team/useTeamMembers';
+import { useUpdateTeamMembers } from '../api/hooks/team/useUpdateTeamMembers';
 
 const roles = [
 	{
@@ -33,8 +34,8 @@ const roles = [
 ];
 
 function TeamTab() {
-	const { data: teamMembers } = useGetTeamMembersSettingsQuery();
-	const [updateTeamMembers] = useUpdateTeamMemberSettingsMutation();
+	const { data: teamMembers } = useTeamMembers();
+	const { mutate: updateTeamMembers } = useUpdateTeamMembers();
 
 	function handleRemoveMember(email: string) {
 		updateTeamMembers(teamMembers?.filter((member) => member.email !== email));

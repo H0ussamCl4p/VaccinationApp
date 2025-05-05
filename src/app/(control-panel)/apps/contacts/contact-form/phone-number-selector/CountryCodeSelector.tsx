@@ -6,7 +6,7 @@ import Box from '@mui/system/Box';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import clsx from 'clsx';
-import { useGetContactsCountriesQuery } from '../../ContactsApi';
+import { useCountries } from '../../api/hooks/countries/useCountries';
 
 type CountryCodeSelectorProps = {
 	value: string;
@@ -20,7 +20,7 @@ type CountryCodeSelectorProps = {
  */
 function CountryCodeSelector(props: CountryCodeSelectorProps) {
 	const { value, onChange, className, ref } = props;
-	const { data: countries } = useGetContactsCountriesQuery();
+	const { data: countries } = useCountries();
 	const country = _.find(countries, { iso: value });
 	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);

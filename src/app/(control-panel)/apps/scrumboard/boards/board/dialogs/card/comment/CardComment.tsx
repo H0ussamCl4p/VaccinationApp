@@ -6,8 +6,8 @@ import TextField from '@mui/material/TextField';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import CommentModel from '../../../../../models/CommentModel';
-import { ScrumboardComment } from '../../../../../ScrumboardApi';
-import useSelectMember from '../../../../../hooks/useSelectMember';
+import { ScrumboardComment } from '../../../../../api/types';
+import { useGetScrumboardMember } from '../../../../../api/hooks/members/useGetScrumboardMember';
 
 /**
  * Form Validation Schema
@@ -32,7 +32,7 @@ type CardCommentProps = {
  */
 function CardComment(props: CardCommentProps) {
 	const { onCommentAdd } = props;
-	const user = useSelectMember(defaultValues.idMember);
+	const { data: user } = useGetScrumboardMember(defaultValues.idMember);
 
 	const { control, formState, handleSubmit, reset } = useForm<FormType>({
 		mode: 'onChange',

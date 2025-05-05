@@ -4,8 +4,8 @@ import HelpCenterHome from './home/HelpCenterHome';
 import HelpCenterFaqs from './faqs/HelpCenterFaqs';
 import HelpCenterGuides from './guides/HelpCenterGuides';
 import HelpCenterSupport from './support/HelpCenterSupport';
-import GuideCategory from './guides/GuideCategory';
-import GuideCategories from './guides/GuideCategories';
+import GuideCategory from './guides/components/GuideCategory';
+import GuideCategories from './guides/components/GuideCategories';
 import HelpCenterGuide from './guides/guide/HelpCenterGuide';
 
 const HelpCenterApp = lazy(() => import('./HelpCenterApp'));

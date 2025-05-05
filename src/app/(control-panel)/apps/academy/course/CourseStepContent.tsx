@@ -2,7 +2,8 @@ import { useTheme } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import { Typography } from '@mui/material';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { CourseStep, useGetAcademyCourseStepContentQuery } from '../AcademyApi';
+import { useCourseStepContent } from '../api/hooks/steps/useCourseStepContent';
+import { CourseStep } from '../api/types';
 
 type CourseStepContentProps = {
 	step: CourseStep;
@@ -11,9 +12,7 @@ type CourseStepContentProps = {
 function CourseStepContent(props: CourseStepContentProps) {
 	const { step } = props;
 	const theme = useTheme();
-	const { data: stepContent, isLoading } = useGetAcademyCourseStepContentQuery(step?.id, {
-		skip: !step?.id
-	});
+	const { data: stepContent, isLoading } = useCourseStepContent(step?.id);
 
 	if (isLoading) {
 		return <FuseLoading />;

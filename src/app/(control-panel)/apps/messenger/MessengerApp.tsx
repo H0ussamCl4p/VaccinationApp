@@ -1,15 +1,12 @@
 import { styled } from '@mui/material/styles';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
-import { useEffect, useMemo, useState } from 'react';
 
 import FusePageSimple from '@fuse/core/FusePageSimple';
-import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
-import usePathname from '@fuse/hooks/usePathname';
 import { Outlet } from 'react-router';
 import MainSidebar from './sidebars/main/MainSidebar';
 import ContactSidebar from './sidebars/contact/ContactSidebar';
 import UserSidebar from './sidebars/user/UserSidebar';
-import MessengerAppContext from './contexts/MessengerAppContext';
+import { MessengerAppContextProvider, useMessengerAppContext } from './contexts/MessengerAppContext';
 
 const drawerWidth = 400;
 
@@ -40,41 +37,17 @@ const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
  * The chat app.
  */
 function MessengerApp() {
-	const pathname = usePathname();
-	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-
-	const [mainSidebarOpen, setMainSidebarOpen] = useState(!isMobile);
-	const [contactSidebarOpen, setContactSidebarOpen] = useState<string | null>(null);
-	const [userSidebarOpen, setUserSidebarOpen] = useState(false);
-
-	useEffect(() => {
-		setMainSidebarOpen(!isMobile);
-	}, [isMobile]);
-
-	useEffect(() => {
-		if (isMobile) {
-			setMainSidebarOpen(false);
-		}
-	}, [pathname, isMobile]);
-
-	useEffect(() => {
-		if (isMobile && userSidebarOpen) {
-			setMainSidebarOpen(false);
-		}
-	}, [isMobile, userSidebarOpen]);
-
-	const MessengerAppContextData = useMemo(
-		() => ({
-			setMainSidebarOpen,
-			setContactSidebarOpen,
-			setUserSidebarOpen,
-			contactSidebarOpen
-		}),
-		[setMainSidebarOpen, setContactSidebarOpen, setUserSidebarOpen, contactSidebarOpen]
-	);
+	const {
+		mainSidebarOpen,
+		setMainSidebarOpen,
+		contactSidebarOpen,
+		setContactSidebarOpen,
+		userSidebarOpen,
+		setUserSidebarOpen
+	} = useMessengerAppContext();
 
 	return (
-		<MessengerAppContext value={MessengerAppContextData}>
+		<>
 			<Root
 				content={<Outlet />}
 				leftSidebarContent={<MainSidebar />}
@@ -114,8 +87,16 @@ function MessengerApp() {
 			>
 				<UserSidebar />
 			</StyledSwipeableDrawer>
-		</MessengerAppContext>
+		</>
 	);
 }
 
-export default MessengerApp;
+const MessengerAppWrapper = () => {
+	return (
+		<MessengerAppContextProvider>
+			<MessengerApp />
+		</MessengerAppContextProvider>
+	);
+};
+
+export default MessengerAppWrapper;

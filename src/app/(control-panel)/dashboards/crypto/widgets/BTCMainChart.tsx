@@ -5,23 +5,23 @@ import { ApexOptions } from 'apexcharts';
 import FuseLoading from '@fuse/core/FuseLoading';
 import _ from 'lodash';
 import ReactApexChart from 'react-apexcharts';
-import BTCWidgetType from '../types/BTCWidgetType';
-import { useGetCryptoDashboardWidgetsQuery } from '../CryptoDashboardApi';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
+import BTCWidgetType from '../api/types/BTCWidgetType';
 
 /**
  * The BTC main chart.
  */
 function BtcMainChart() {
-	const { data: widgets, isLoading } = useGetCryptoDashboardWidgetsQuery();
-	const btc = widgets?.btc as BTCWidgetType;
-	const series = _.cloneDeep(btc?.price?.series) || [];
+	const { data: widget, isLoading } = useGetWidget<BTCWidgetType>('btc');
+
+	const series = _.cloneDeep(widget?.price?.series) || [];
 	const theme = useTheme();
 
 	if (isLoading) {
 		return <FuseLoading />;
 	}
 
-	if (!btc) {
+	if (!widget) {
 		return null;
 	}
 

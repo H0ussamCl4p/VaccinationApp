@@ -9,7 +9,8 @@ import Switch from '@mui/material/Switch';
 import FormHelperText from '@mui/material/FormHelperText';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useGetNotificationSettingsQuery, useUpdateNotificationSettingsMutation } from '../SettingsApi';
+import { useNotificationSettings } from '../api/hooks/notifications/useNotificationSettings';
+import { useUpdateNotificationSettings } from '../api/hooks/notifications/useUpdateNotificationSettings';
 
 const defaultValues: FormType = {
 	id: '',
@@ -39,8 +40,8 @@ const schema = z.object({
 type FormType = z.infer<typeof schema>;
 
 function NotificationsTab() {
-	const { data: notificationSettings } = useGetNotificationSettingsQuery();
-	const [updateNotificationSettings] = useUpdateNotificationSettingsMutation();
+	const { data: notificationSettings } = useNotificationSettings();
+	const { mutate: updateNotificationSettings } = useUpdateNotificationSettings();
 
 	const { control, reset, handleSubmit, formState } = useForm<FormType>({
 		defaultValues,

@@ -13,12 +13,11 @@ import { useDebounce, useDeepCompareEffect } from '@fuse/hooks';
 import { PartialDeep } from 'type-fest';
 import ListItemButton from '@mui/material/ListItemButton';
 import useNavigate from '@fuse/hooks/useNavigate';
-import {
-	ScrumboardBoard,
-	useDeleteScrumboardBoardMutation,
-	useUpdateScrumboardBoardMutation
-} from '../../../../ScrumboardApi';
-import useGetScrumboardBoard from '../../../../hooks/useGetScrumboardBoard';
+import { ScrumboardBoard } from '../../../../api/types';
+import { useParams } from 'react-router';
+import { useGetScrumboardBoard } from '../../../../api/hooks/boards/useGetScrumboardBoard';
+import { useUpdateScrumboardBoard } from '../../../../api/hooks/boards/useUpdateScrumboardBoard';
+import { useDeleteScrumboardBoard } from '../../../../api/hooks/boards/useDeleteScrumboardBoard';
 
 type BoardSettingsFormProps = {
 	onClose: () => void;
@@ -30,9 +29,12 @@ type BoardSettingsFormProps = {
 function BoardSettingsForm(props: BoardSettingsFormProps) {
 	const { onClose } = props;
 	const navigate = useNavigate();
-	const { data: board } = useGetScrumboardBoard();
-	const [updateBoard] = useUpdateScrumboardBoardMutation();
-	const [deleteBoard] = useDeleteScrumboardBoardMutation();
+	const routeParams = useParams<{ boardId: string }>();
+	const { boardId } = routeParams;
+
+	const { data: board } = useGetScrumboardBoard(boardId);
+	const { mutate: updateBoard } = useUpdateScrumboardBoard();
+	const { mutateAsync: deleteBoard } = useDeleteScrumboardBoard();
 
 	const { watch, control, reset } = useForm({
 		mode: 'onChange',
@@ -126,11 +128,9 @@ function BoardSettingsForm(props: BoardSettingsFormProps) {
 
 				<ListItemButton
 					onClick={() => {
-						deleteBoard(board?.id)
-							.unwrap()
-							.then(() => {
-								navigate(`/apps/scrumboard/boards`);
-							});
+						deleteBoard(board?.id).then(() => {
+							navigate(`/apps/scrumboard/boards`);
+						});
 					}}
 				>
 					<ListItemIcon className="min-w-9">

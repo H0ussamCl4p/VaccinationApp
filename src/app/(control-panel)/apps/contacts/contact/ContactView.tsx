@@ -10,30 +10,25 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/system/Box';
 import { format } from 'date-fns/format';
 import _ from 'lodash';
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
-import { useAppDispatch } from 'src/store/hooks';
 import useNavigate from '@fuse/hooks/useNavigate';
-import { useGetContactsItemQuery, useGetContactsCountriesQuery, useGetContactsTagsQuery } from '../ContactsApi';
+import { useContact } from '../api/hooks/contacts/useContact';
+import { useCountries } from '../api/hooks/countries/useCountries';
+import { useTags } from '../api/hooks/tags/useTags';
 import ContactForm from '@/app/(control-panel)/apps/contacts/contact-form/ContactForm';
+import { useSnackbar } from 'notistack';
 
 /**
  * The contact view.
  */
 function ContactView() {
-	const { data: countries } = useGetContactsCountriesQuery();
-	const { data: tags } = useGetContactsTagsQuery();
+	const { data: countries } = useCountries();
+	const { data: tags } = useTags();
 	const routeParams = useParams<{ contactId: string }>();
 	const isNew = routeParams.contactId === 'new';
 	const { contactId } = routeParams;
-	const {
-		data: contact,
-		isLoading,
-		isError
-	} = useGetContactsItemQuery(contactId, {
-		skip: !contactId || isNew
-	});
-	const dispatch = useAppDispatch();
+	const { data: contact, isLoading, isError } = useContact(contactId);
 	const navigate = useNavigate();
+	const { enqueueSnackbar } = useSnackbar();
 
 	function getCountryByIso(iso: string) {
 		return countries?.find((country) => country.iso === iso);
@@ -50,7 +45,9 @@ function ContactView() {
 	if (isError) {
 		setTimeout(() => {
 			navigate('/apps/contacts');
-			dispatch(showMessage({ message: 'NOT FOUND' }));
+			enqueueSnackbar('NOT FOUND', {
+				variant: 'error'
+			});
 		}, 0);
 
 		return null;

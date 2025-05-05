@@ -5,16 +5,16 @@ import { memo } from 'react';
 import { ApexOptions } from 'apexcharts';
 import FuseLoading from '@fuse/core/FuseLoading';
 import _ from 'lodash';
-import BudgetDistributionDataType from './types/BudgetDistributionDataType';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
+import BudgetDistributionDataType from '../../../api/types/budget/BudgetDistributionDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
 
 /**
  * The BudgetDistributionWidget widget.
  */
 function BudgetDistributionWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.budgetDistribution as BudgetDistributionDataType;
+	const { data: widget, isLoading } = useGetWidget<BudgetDistributionDataType>('budgetDistribution');
+
 	const categories = widget?.categories;
 	const series = widget?.series;
 	const theme = useTheme();

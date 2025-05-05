@@ -3,7 +3,7 @@ import { useState } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import PresetsDialog from '../dialogs/preset/AiImageGenPresetsDialog';
 import SavePresetDialog from '../dialogs/save-preset/AiImageGenSavePresetDialog';
-import { AiImageGenPreset } from '../AiImageGenApi';
+import { AiImageGenPreset } from '../api/types';
 
 type AiImageGenPresetsMenuProps = {
 	onLoadPreset: (preset: AiImageGenPreset) => void;

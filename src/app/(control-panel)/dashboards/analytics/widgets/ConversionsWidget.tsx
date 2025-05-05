@@ -4,10 +4,9 @@ import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { ApexOptions } from 'apexcharts';
-import { useAppSelector } from 'src/store/hooks';
 import _ from 'lodash';
-import ConversionsWidgetType from './types/ConversionsWidgetType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import ConversionsWidgetType from '../api/types/ConversionsWidgetType';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
 
 /**
@@ -15,7 +14,8 @@ import ReactApexChart from 'react-apexcharts';
  */
 function ConversionsWidget() {
 	const theme = useTheme();
-	const widget = useAppSelector(selectWidget<ConversionsWidgetType>('conversions'));
+	const { data: widget } = useGetWidget<ConversionsWidgetType>('conversions');
+
 	const series = widget?.series;
 	const amount = widget?.amount;
 	const labels = widget?.labels;

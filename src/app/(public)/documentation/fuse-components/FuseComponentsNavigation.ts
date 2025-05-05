@@ -56,12 +56,6 @@ const FuseComponentsNavigation = {
 			url: '/documentation/fuse-components/fuse-countdown'
 		},
 		{
-			id: 'fuse-message',
-			title: 'FuseMessage',
-			type: 'item',
-			url: '/documentation/fuse-components/fuse-message'
-		},
-		{
 			id: 'fuse-dialog',
 			title: 'FuseDialog',
 			type: 'item',

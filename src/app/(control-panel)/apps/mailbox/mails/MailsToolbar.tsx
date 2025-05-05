@@ -4,7 +4,6 @@ import Menu from '@mui/material/Menu';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import { ChangeEvent, MouseEvent, useMemo, useState } from 'react';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -13,15 +12,11 @@ import { OutlinedInput } from '@mui/material';
 import _ from 'lodash';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import MailListTitle from './MailListTitle';
-import { useGetMailboxFoldersQuery, useGetMailboxLabelsQuery, useUpdateMailboxMailsMutation } from '../MailboxApi';
-import {
-	selectSearchText,
-	setSearchText,
-	deselectAllMails,
-	selectSelectedMailIds,
-	setSelectedMailIds
-} from '../mailboxAppSlice';
-import useGetMails from '../hooks/useGetMails';
+import { useMailbox } from '../contexts/MailboxContext';
+import { useMailboxLabels } from '../api/hooks/labels/useMailboxLabels';
+import { useUpdateMailboxMails } from '../api/hooks/mails/useUpdateMailboxMails';
+import { useMailboxFolders } from '../api/hooks/folders/useMailboxFolders';
+import { useMailboxMails } from '../api/hooks/mails/useMailboxMails';
 
 type MailToolbarProps = {
 	onToggleLeftSidebar: () => void;
@@ -38,23 +33,18 @@ type MenuType = {
  */
 function MailToolbar(props: MailToolbarProps) {
 	const { onToggleLeftSidebar } = props;
-	const dispatch = useAppDispatch();
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-
-	const { data: mails, isLoading: isMailsLoading } = useGetMails();
+	const { searchText, selectedMailIds, setSearchText, setSelectedMailIds, deselectAllMails } = useMailbox();
+	const { data: mails, isLoading: isMailsLoading } = useMailboxMails();
 
 	const mailIds = mails?.map((mail) => mail.id);
 
-	const { data: folders, isLoading: isFoldersLoading } = useGetMailboxFoldersQuery();
-	const { data: labels, isLoading: isLabelsLoading } = useGetMailboxLabelsQuery();
+	const { data: folders, isLoading: isFoldersLoading } = useMailboxFolders();
+	const { data: labels, isLoading: isLabelsLoading } = useMailboxLabels();
 
-	const [updateMails] = useUpdateMailboxMailsMutation();
-
-	const searchText = useAppSelector(selectSearchText);
+	const { mutate: updateMails } = useUpdateMailboxMails();
 
 	const { t } = useTranslation('mailboxApp');
-
-	const selectedMailIds = useAppSelector(selectSelectedMailIds);
 
 	const trashFolderId = useMemo(() => _.find(folders, { slug: 'trash' })?.id, [folders]);
 
@@ -81,12 +71,12 @@ function MailToolbar(props: MailToolbarProps) {
 	}
 
 	function handleSelectAll() {
-		dispatch(setSelectedMailIds(mailIds));
+		setSelectedMailIds(mailIds);
 		handleMenuClose();
 	}
 
 	function handleDeselectAll() {
-		dispatch(deselectAllMails());
+		deselectAllMails();
 		handleMenuClose();
 	}
 
@@ -99,7 +89,7 @@ function MailToolbar(props: MailToolbarProps) {
 
 		const newMailIds = selectedMails.map((mail) => mail.id);
 
-		dispatch(setSelectedMailIds(newMailIds));
+		setSelectedMailIds(newMailIds);
 
 		handleMenuClose();
 	}
@@ -134,7 +124,7 @@ function MailToolbar(props: MailToolbarProps) {
 					fullWidth
 					placeholder={t('SEARCH_PLACEHOLDER')}
 					value={searchText}
-					onChange={(ev: ChangeEvent<HTMLInputElement>) => dispatch(setSearchText(ev))}
+					onChange={(ev: ChangeEvent<HTMLInputElement>) => setSearchText(ev)}
 					startAdornment={
 						<InputAdornment position="start">
 							<FuseSvgIcon color="disabled">heroicons-solid:magnifying-glass</FuseSvgIcon>

@@ -6,7 +6,7 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import CryptoDashboardAppHeader from './CryptoDashboardAppHeader';
 import CryptoDashboardAppSidebar from './CryptoDashboardAppSidebar';
 import CryptoDashboardAppContent from './CryptoDashboardAppContent';
-import { useGetCryptoDashboardWidgetsQuery } from './CryptoDashboardApi';
+import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-header': {
@@ -29,7 +29,7 @@ function CryptoDashboardApp() {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 	const [leftSidebarOpen, setLeftSidebarOpen] = useState(!isMobile);
 
-	const { data: widgets, isLoading } = useGetCryptoDashboardWidgetsQuery();
+	const { data: widgets, isLoading } = useGetWidgets();
 
 	useEffect(() => {
 		setLeftSidebarOpen(!isMobile);

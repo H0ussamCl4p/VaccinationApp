@@ -10,16 +10,17 @@ import { useEffect } from 'react';
 import { useDebounce } from '@fuse/hooks';
 import _ from 'lodash';
 import FormLabel from '@mui/material/FormLabel';
-import { closeDialog, openDialog } from '@fuse/core/FuseDialog/fuseDialogSlice';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
-import { useAppDispatch } from 'src/store/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Label, useDeleteCalendarLabelMutation, useUpdateCalendarLabelMutation } from '../../CalendarApi';
+import { CalendarLabel } from '../../api/types';
+import { useDeleteLabel } from '../../api/hooks/labels/useDeleteLabel';
+import { useUpdateLabel } from '../../api/hooks/labels/useUpdateLabel';
+import { useFuseDialog } from '@fuse/core/FuseDialog/FuseDialogContext';
 
 /**
  * Form Validation Schema
@@ -33,7 +34,7 @@ const schema = z.object({
 type FormType = z.infer<typeof schema>;
 
 type NewLabelFormProps = {
-	label: Label;
+	label: CalendarLabel;
 	isLast: boolean;
 };
 
@@ -42,9 +43,9 @@ type NewLabelFormProps = {
  */
 function NewLabelForm(props: NewLabelFormProps) {
 	const { label, isLast } = props;
-	const dispatch = useAppDispatch();
-	const [deleteLabel] = useDeleteCalendarLabelMutation();
-	const [updateLabel] = useUpdateCalendarLabelMutation();
+	const { openDialog } = useFuseDialog();
+	const { mutate: deleteLabel } = useDeleteLabel();
+	const { mutate: updateLabel } = useUpdateLabel();
 
 	const { control, formState, reset, watch } = useForm<FormType>({
 		mode: 'onChange',
@@ -71,39 +72,38 @@ function NewLabelForm(props: NewLabelFormProps) {
 	}, [debouncedUpdateLabel, form]);
 
 	function handleOnRemove() {
-		dispatch(
-			openDialog({
-				children: (
-					<>
-						<DialogTitle id="alert-dialog-title">Are you sure?</DialogTitle>
-						<DialogContent>
-							<DialogContentText id="alert-dialog-description">
-								All associated events will be removed.
-							</DialogContentText>
-						</DialogContent>
-						<DialogActions>
-							<Button
-								onClick={() => dispatch(closeDialog())}
-								color="primary"
-							>
-								Disagree
-							</Button>
-							<Button
-								onClick={async () => {
-									await deleteLabel(label.id);
+		openDialog({
+			id: 'confirm-delete-label',
+			content: ({ handleClose }) => (
+				<>
+					<DialogTitle id="alert-dialog-title">Are you sure?</DialogTitle>
+					<DialogContent>
+						<DialogContentText id="alert-dialog-description">
+							All associated events will be removed.
+						</DialogContentText>
+					</DialogContent>
+					<DialogActions>
+						<Button
+							onClick={handleClose}
+							color="primary"
+						>
+							Disagree
+						</Button>
+						<Button
+							onClick={async () => {
+								await deleteLabel(label.id);
 
-									dispatch(closeDialog());
-								}}
-								color="primary"
-								autoFocus
-							>
-								Agree
-							</Button>
-						</DialogActions>
-					</>
-				)
-			})
-		);
+								handleClose();
+							}}
+							color="primary"
+							autoFocus
+						>
+							Agree
+						</Button>
+					</DialogActions>
+				</>
+			)
+		});
 	}
 
 	return (

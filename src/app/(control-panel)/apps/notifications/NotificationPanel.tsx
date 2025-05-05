@@ -5,25 +5,18 @@ import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import Typography from '@mui/material/Typography';
 import { useSnackbar } from 'notistack';
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Button from '@mui/material/Button';
 import _ from 'lodash';
 import usePathname from '@fuse/hooks/usePathname';
 import NotificationCard from './NotificationCard';
-import {
-	closeNotificationPanel,
-	selectNotificationPanelState,
-	toggleNotificationPanel
-} from './notificationPanelSlice';
-import {
-	useCreateNotificationMutation,
-	useDeleteNotificationMutation,
-	useDeleteNotificationsMutation,
-	useGetAllNotificationsQuery
-} from './NotificationApi';
+import { useGetAllNotifications } from './api/hooks/useGetAllNotifications';
+import { useDeleteNotification } from './api/hooks/useDeleteNotification';
+import { useDeleteNotifications } from './api/hooks/useDeleteNotifications';
+import { useCreateNotification } from './api/hooks/useCreateNotification';
 import NotificationModel from './models/NotificationModel';
 import NotificationTemplate from './NotificationTemplate';
+import { useNotificationPanel } from './contexts/NotificationPanelContext';
 
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
 	'& .MuiDrawer-paper': {
@@ -37,24 +30,19 @@ const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
  */
 function NotificationPanel() {
 	const pathname = usePathname();
-	const dispatch = useAppDispatch();
-	const state = useAppSelector(selectNotificationPanelState);
-
-	const [deleteNotification] = useDeleteNotificationMutation();
-
-	const [deleteNotifications] = useDeleteNotificationsMutation();
-	const [addNotification] = useCreateNotificationMutation();
-
-	const { data: notifications } = useGetAllNotificationsQuery();
-
+	const { data: notifications } = useGetAllNotifications();
+	const { mutate: deleteNotification } = useDeleteNotification();
+	const { mutate: deleteNotifications } = useDeleteNotifications();
+	const { mutate: addNotification } = useCreateNotification();
 	const { enqueueSnackbar, closeSnackbar } = useSnackbar();
+	const { isOpen, close, toggle } = useNotificationPanel();
 
 	useEffect(() => {
-		if (state) {
-			dispatch(closeNotificationPanel());
+		if (isOpen) {
+			close();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [pathname, dispatch]);
+	}, [pathname]);
 
 	useEffect(() => {
 		const item = NotificationModel({
@@ -84,7 +72,7 @@ function NotificationPanel() {
 	}, [addNotification, closeSnackbar, enqueueSnackbar]);
 
 	function handleClose() {
-		dispatch(closeNotificationPanel());
+		close();
 	}
 
 	function handleDismiss(id: string) {
@@ -102,8 +90,6 @@ function NotificationPanel() {
 
 		enqueueSnackbar(item.title, {
 			key: item.id,
-
-			// autoHideDuration: 3000,
 			content: (
 				<NotificationTemplate
 					item={item}
@@ -117,10 +103,10 @@ function NotificationPanel() {
 
 	return (
 		<StyledSwipeableDrawer
-			open={state}
+			open={isOpen}
 			anchor="right"
 			onOpen={() => {}}
-			onClose={() => dispatch(toggleNotificationPanel())}
+			onClose={() => toggle()}
 			disableSwipeToOpen
 		>
 			<IconButton

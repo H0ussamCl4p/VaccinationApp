@@ -5,7 +5,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import { ListItemText } from '@mui/material';
 import clsx from 'clsx';
 import useNavigate from '@fuse/hooks/useNavigate';
-import { Task } from '../TasksApi';
+import { Task } from '../api/types';
 
 type SectionListItemProps = {
 	data: Task;

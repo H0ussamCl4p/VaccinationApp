@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import { ScrumboardList } from '../ScrumboardApi';
+import { ScrumboardList } from '../api/types';
 
 /**
  * The list model.

@@ -1,9 +1,8 @@
 import Button from '@mui/material/Button';
 import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
-import { useAppDispatch } from 'src/store/hooks';
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
-import _ from 'lodash';
+import _, { debounce } from 'lodash';
 import { Controller, useForm } from 'react-hook-form';
 import Box from '@mui/system/Box';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
@@ -14,24 +13,21 @@ import Checkbox from '@mui/material/Checkbox';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import IconButton from '@mui/material/IconButton';
 import { useDeepCompareEffect } from '@fuse/hooks';
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useParams } from 'react-router';
 import useNavigate from '@fuse/hooks/useNavigate';
 import TaskPrioritySelector from './TaskPrioritySelector';
 import FormActionsMenu from './FormActionsMenu';
-import {
-	Tag,
-	Task,
-	useCreateTasksItemMutation,
-	useGetTasksItemQuery,
-	useGetTasksTagsQuery,
-	useUpdateTasksItemMutation
-} from '../../TasksApi';
+import { Tag, Task } from '../../api/types';
+import { useUpdateTask } from '../../api/hooks/tasks/useUpdateTask';
+import { useCreateTask } from '../../api/hooks/tasks/useCreateTask';
 import SectionModel from '../../models/SectionModel';
 import TaskModel from '../../models/TaskModel';
 import { subTaskModel } from '../../models/TaskModel';
+import { useGetTask } from '../../api/hooks/tasks/useGetTask';
+import { useGetTags } from '../../api/hooks/tags/useGetTags';
+import { useSnackbar } from 'notistack';
 /**
  * Form Validation Schema
  */
@@ -66,17 +62,18 @@ function TaskForm() {
 	const taskId = routeParams?.taskId;
 	const newTaskType = routeParams?.newTaskType;
 	const isNew = taskId === 'new';
+	const { enqueueSnackbar } = useSnackbar();
 
-	const { data: task, isError } = useGetTasksItemQuery(taskId, {
-		skip: !taskId || isNew
-	});
+	const {
+		data: task,
+		isLoading: isTaskLoading,
+		isError: isTaskError
+	} = useGetTask(taskId, { enabled: !!taskId && !isNew });
+	const { data: tags } = useGetTags();
 
-	const { data: tags } = useGetTasksTagsQuery();
+	const { mutate: updateTask } = useUpdateTask();
+	const { mutate: createTask } = useCreateTask();
 
-	const [updateTask] = useUpdateTasksItemMutation();
-	const [createTask] = useCreateTasksItemMutation();
-
-	const dispatch = useAppDispatch();
 	const navigate = useNavigate();
 
 	const { control, watch, reset, handleSubmit, formState } = useForm<FormType>({
@@ -87,14 +84,48 @@ function TaskForm() {
 	const { isValid, dirtyFields, errors } = formState;
 
 	const form = watch();
+
 	/**
-	 * Update Task
+	 * Handle Auto Save
+	 */
+	const handleAutoSave = useCallback(
+		(data: FormType) => {
+			// Only save if the form is valid *at the time of execution*
+			// and it's not a new task (new tasks use onSubmitNew)
+			if (isValid && task && !isNew) {
+				updateTask({
+					taskId: task?.id,
+					task: TaskModel({
+						...data,
+						title: data.title,
+						subTasks: data.subTasks?.map((subTask) => subTaskModel(subTask))
+					})
+				});
+			}
+		},
+		[isValid, task, isNew, updateTask]
+	);
+
+	// Create the debounced function
+	const debouncedAutoSave = useCallback(
+		debounce(handleAutoSave, 1000), // Debounce by 1 second
+		[handleAutoSave] // Recreate debounce if handleAutoSave changes
+	);
+
+	/**
+	 * Trigger Auto Save on Form Change
 	 */
 	useDeepCompareEffect(() => {
-		if (!(!isValid || _.isEmpty(form) || !task || isNew) && !_.isEqual(task, form)) {
-			onSubmit(form);
+		if (!isNew && !_.isEmpty(dirtyFields)) {
+			// Only trigger if it's not a new task and the form has been modified
+			debouncedAutoSave(form);
 		}
-	}, [form, isValid]);
+
+		// Cleanup function to cancel debounce on unmount or before next run
+		return () => {
+			debouncedAutoSave.cancel();
+		};
+	}, [form, isNew, dirtyFields, debouncedAutoSave]); // form is deep compared
 
 	useEffect(() => {
 		if (isNew) {
@@ -106,46 +137,39 @@ function TaskForm() {
 				reset(TaskModel({}));
 			}
 		} else {
-			reset({ ...task });
+			reset(task);
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [task, reset, taskId, newTaskType]);
+	}, [reset, task, isNew, taskId, newTaskType]);
 
 	/**
-	 * Form Submit
+	 * Form Submit (for creating new task)
 	 */
-	function onSubmit(data: FormType) {
-		updateTask(
-			TaskModel({
-				...data,
-				title: data.title,
-				subTasks: data.subTasks?.map((subTask) => subTaskModel(subTask))
-			})
-		);
-	}
-
 	function onSubmitNew(data: Task) {
-		createTask(data)
-			.unwrap()
-			.then((newTask) => {
+		createTask(data, {
+			onSuccess: (newTask) => {
 				navigate(`/apps/tasks/${newTask?.id}`);
-			})
-			.catch((rejected) => {
-				dispatch(showMessage({ message: `Error creating task item ${rejected}`, variant: 'error' }));
-			});
+			},
+			onError: (rejected) => {
+				enqueueSnackbar(`Error creating task item ${rejected}`, {
+					variant: 'error'
+				});
+			}
+		});
 	}
 
-	if (isError && taskId !== 'new') {
+	if (isTaskLoading) {
+		return <FuseLoading />;
+	}
+
+	if (!isNew && isTaskError) {
 		setTimeout(() => {
 			navigate('/apps/tasks');
-			dispatch(showMessage({ message: 'NOT FOUND' }));
+			enqueueSnackbar('Task not found', {
+				variant: 'error'
+			});
 		}, 0);
 
 		return null;
-	}
-
-	if (_.isEmpty(form)) {
-		return <FuseLoading />;
 	}
 
 	return (

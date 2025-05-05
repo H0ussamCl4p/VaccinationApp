@@ -9,21 +9,16 @@ import MailLabel from './MailLabel';
 import MailToolbar from './MailToolbar';
 import MailAttachment from '../components/MailAttachment';
 import MailInfo from './MailInfo';
-import useGetMail from '../hooks/useGetMail';
-import SelectMailMessage from './SelectMailMessage';
+import { useMailboxMail } from '../api/hooks/mails/useMailboxMail';
 
 /**
  * The mail details.
  */
 function Mail() {
-	const { data: mail, isLoading, isUninitialized } = useGetMail();
+	const { data: mail, isLoading } = useMailboxMail();
 
 	if (isLoading) {
 		return <FuseLoading />;
-	}
-
-	if (isUninitialized) {
-		return <SelectMailMessage />;
 	}
 
 	if (!mail) {

@@ -4,7 +4,7 @@ import List from '@mui/material/List';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
-import { useContext, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
@@ -13,21 +13,19 @@ import ContactListItem from './ContactListItem';
 import UserAvatar from '../../components/UserAvatar';
 import MainSidebarMoreMenu from './MainSidebarMoreMenu';
 import ChatListItem from './ChatListItem';
-import {
-	useGetMessengerChatsQuery,
-	useGetMessengerContactsQuery,
-	useGetMessengerUserProfileQuery
-} from '../../MessengerApi';
-import MessengerAppContext from '@/app/(control-panel)/apps/messenger/contexts/MessengerAppContext';
+import { useProfile } from '../../api/hooks/profile/useProfile';
+import { useContacts } from '../../api/hooks/contacts/useContacts';
+import { useChats } from '../../api/hooks/chats/useChats';
+import { useMessengerAppContext } from '../../contexts/MessengerAppContext';
 
 /**
  * The main sidebar.
  */
 function MainSidebar() {
-	const { setUserSidebarOpen } = useContext(MessengerAppContext);
-	const { data: contacts } = useGetMessengerContactsQuery();
-	const { data: user } = useGetMessengerUserProfileQuery();
-	const { data: chatList } = useGetMessengerChatsQuery();
+	const { setUserSidebarOpen } = useMessengerAppContext();
+	const { data: contacts } = useContacts();
+	const { data: user } = useProfile();
+	const { data: chatList } = useChats();
 
 	const [searchText, setSearchText] = useState('');
 

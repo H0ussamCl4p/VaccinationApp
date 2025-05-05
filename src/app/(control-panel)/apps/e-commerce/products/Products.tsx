@@ -1,6 +1,6 @@
 import GlobalStyles from '@mui/material/GlobalStyles';
-import ProductsHeader from './ProductsHeader';
-import ProductsTable from './ProductsTable';
+import ProductsHeader from './components/ProductsHeader';
+import ProductsTable from './components/ProductsTable';
 
 /**
  * The products page.

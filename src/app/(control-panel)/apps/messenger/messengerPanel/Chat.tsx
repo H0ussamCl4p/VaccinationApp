@@ -7,14 +7,11 @@ import { formatDistanceToNow } from 'date-fns/formatDistanceToNow';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import InputBase from '@mui/material/InputBase';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useAppSelector } from 'src/store/hooks';
-import { selectSelectedChatId } from './messengerPanelSlice';
-import {
-	Message,
-	useGetMessengerChatQuery,
-	useGetMessengerUserProfileQuery,
-	useSendMessengerMessageMutation
-} from '../MessengerApi';
+import { Message } from '../api/types';
+import { useChatMessages } from '../api/hooks/chats/useChatMessages';
+import { useProfile } from '../api/hooks/profile/useProfile';
+import { useSendMessage } from '../api/hooks/chats/useSendMessage';
+import { useMessengerPanel } from './contexts/MessengerPanelContext';
 
 const StyledMessageRow = styled('div')(({ theme }) => ({
 	'&.contact': {
@@ -97,14 +94,12 @@ type ChatProps = {
  */
 function Chat(props: ChatProps) {
 	const { className } = props;
-	const selectedChatId = useAppSelector(selectSelectedChatId);
+	const { selectedChatId } = useMessengerPanel();
 
-	const { data: chat } = useGetMessengerChatQuery(selectedChatId);
-	const { data: user } = useGetMessengerUserProfileQuery();
-	const [sendMessage] = useSendMessengerMessageMutation();
-	const { data: messages } = useGetMessengerChatQuery(selectedChatId, {
-		skip: !selectedChatId
-	});
+	const { data: chat } = useChatMessages(selectedChatId);
+	const { data: user } = useProfile();
+	const { mutate: sendMessage } = useSendMessage();
+	const { data: messages } = useChatMessages(selectedChatId);
 
 	const [messageText, setMessageText] = useState('');
 

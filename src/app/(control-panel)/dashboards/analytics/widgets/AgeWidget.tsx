@@ -5,9 +5,8 @@ import Chip from '@mui/material/Chip';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 import { ApexOptions } from 'apexcharts';
-import { useAppSelector } from 'src/store/hooks';
-import AgeWidgetModelType from './types/AgeWidgetType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
+import AgeWidgetModelType from '../api/types/AgeWidgetType';
 import ReactApexChart from 'react-apexcharts';
 
 /**
@@ -15,7 +14,8 @@ import ReactApexChart from 'react-apexcharts';
  */
 function AgeWidget() {
 	const theme = useTheme();
-	const widget = useAppSelector(selectWidget<AgeWidgetModelType>('age'));
+	const { data: widget } = useGetWidget<AgeWidgetModelType>('age');
+
 	const series = widget?.series;
 	const labels = widget?.labels;
 	const uniqueVisitors = widget?.uniqueVisitors;

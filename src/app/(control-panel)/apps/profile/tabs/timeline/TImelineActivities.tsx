@@ -1,10 +1,10 @@
 import FuseLoading from '@fuse/core/FuseLoading';
 import List from '@mui/material/List';
-import { useGetProfileActivitiesQuery } from '../../ProfileApi';
+import { useProfileActivities } from '../../api/hooks/useProfileActivities';
 import TimelineActivityItem from './TimelineActivityItem';
 
 function TImelineActivities() {
-	const { data: activities, isLoading } = useGetProfileActivitiesQuery();
+	const { data: activities, isLoading } = useProfileActivities();
 
 	if (isLoading) {
 		return <FuseLoading />;

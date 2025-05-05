@@ -1,16 +1,14 @@
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import { OutlinedInput } from '@mui/material';
 import { motion } from 'motion/react';
 import InputAdornment from '@mui/material/InputAdornment';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { setSearchText, selectSearchText } from '../notesAppSlice';
+import { useNotesApp } from '../contexts/NotesAppContext';
 
 /**
  * The notes search.
  */
 function NotesSearch() {
-	const dispatch = useAppDispatch();
-	const searchText = useAppSelector(selectSearchText);
+	const { searchText, setSearchText } = useNotesApp();
 
 	return (
 		<motion.div
@@ -33,7 +31,7 @@ function NotesSearch() {
 					}
 				}}
 				value={searchText}
-				onChange={(ev) => dispatch(setSearchText(ev))}
+				onChange={(ev) => setSearchText(ev)}
 			/>
 		</motion.div>
 	);

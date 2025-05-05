@@ -12,8 +12,8 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import Table from '@mui/material/Table';
 import TableHead from '@mui/material/TableHead';
-import { useGetECommerceOrderQuery } from '../../../../ECommerceApi';
-import OrdersStatus from '../../../OrdersStatus';
+import { useOrder } from '../../../../api/hooks/orders/useOrder';
+import OrdersStatus from '../../../components/OrdersStatus';
 import GoogleAddressMap from './GoogleAddressMap';
 
 /**
@@ -24,9 +24,7 @@ function DetailsTab() {
 
 	const { orderId } = routeParams as { orderId: string };
 
-	const { data: order, isError } = useGetECommerceOrderQuery(orderId, {
-		skip: !orderId
-	});
+	const { data: order, isError } = useOrder(orderId);
 
 	const [map, setMap] = useState<string>('shipping');
 

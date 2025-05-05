@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material';
 import _ from 'lodash';
-import { AiImageGenItem } from '@/app/(control-panel)/apps/ai-image-generator/AiImageGenApi';
+import { AiImageGenItem } from '../api/types';
 import AiImageGenListItem from './AiImageGenListItem';
 
 type AiImageGenListProps = {

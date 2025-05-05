@@ -8,9 +8,9 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import _ from 'lodash';
 import FuseTabs from 'src/components/tabs/FuseTabs';
 import FuseTab from 'src/components/tabs/FuseTab';
-import GithubIssuesDataType from './types/GithubIssuesDataType';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
+import GithubIssuesDataType from '../../../api/types/home/GithubIssuesDataType';
 import ReactApexChart from 'react-apexcharts';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 
 /**
  * The GithubIssuesWidget widget.
@@ -19,8 +19,8 @@ function GithubIssuesWidget() {
 	const theme = useTheme();
 	const [awaitRender, setAwaitRender] = useState(true);
 	const [tabValue, setTabValue] = useState(0);
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.githubIssues as GithubIssuesDataType;
+	const { data: widget, isLoading } = useGetWidget<GithubIssuesDataType>('githubIssues');
+
 	const overview = widget?.overview;
 	const series = widget?.series;
 	const ranges = widget?.ranges;

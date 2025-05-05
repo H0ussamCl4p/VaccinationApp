@@ -17,12 +17,11 @@ import clsx from 'clsx';
 import { DraggableProvidedDragHandleProps } from '@hello-pangea/dnd';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-	ScrumboardList,
-	useDeleteScrumboardBoardListMutation,
-	useUpdateScrumboardBoardListMutation
-} from '../../../ScrumboardApi';
-import useUpdateScrumboardBoard from '../../../hooks/useUpdateScrumboardBoard';
+import { ScrumboardList } from '../../../api/types';
+import { useDeleteScrumboardBoardList } from '../../../api/hooks/lists/useDeleteScrumboardBoardList';
+import { useUpdateScrumboardBoardList } from '../../../api/hooks/lists/useUpdateScrumboardBoardList';
+import { useUpdateScrumboardBoard } from '../../../api/hooks/boards/useUpdateScrumboardBoard';
+import { useGetScrumboardBoard } from '../../../api/hooks/boards/useGetScrumboardBoard';
 
 /**
  * Form Validation Schema
@@ -45,14 +44,15 @@ type BoardListHeaderProps = {
  * The board list header component.
  */
 function BoardListHeader(props: BoardListHeaderProps) {
-	const { list, cardIds, className, handleProps } = props;
+	const { list, cardIds, className, handleProps, boardId } = props;
 
 	const [anchorEl, setAnchorEl] = useState<null | HTMLButtonElement>(null);
 	const [formOpen, setFormOpen] = useState(false);
 
-	const updateBoard = useUpdateScrumboardBoard();
-	const [removeList] = useDeleteScrumboardBoardListMutation();
-	const [updateList] = useUpdateScrumboardBoardListMutation();
+	const { data: board } = useGetScrumboardBoard(boardId);
+	const { mutateAsync: updateBoard } = useUpdateScrumboardBoard();
+	const { mutateAsync: removeList } = useDeleteScrumboardBoardList();
+	const { mutateAsync: updateList } = useUpdateScrumboardBoardList();
 
 	const { control, formState, handleSubmit, reset } = useForm<FormType>({
 		mode: 'onChange',
@@ -175,15 +175,13 @@ function BoardListHeader(props: BoardListHeaderProps) {
 					>
 						<MenuItem
 							onClick={() => {
-								removeList(list.id)
-									.unwrap()
-									.then(() => {
-										updateBoard((board) => ({
-											...board,
-											lists: board.lists.filter((l) => l.id !== list.id)
-										}));
-										handleMenuClose();
+								removeList(list.id).then(() => {
+									updateBoard({
+										...board,
+										lists: board.lists.filter((l) => l.id !== list.id)
 									});
+									handleMenuClose();
+								});
 							}}
 						>
 							<ListItemIcon className="min-w-9">

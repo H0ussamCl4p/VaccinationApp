@@ -1,11 +1,11 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { Label } from '../CalendarApi';
+import { CalendarLabel } from '../api/types';
 
 /**
  * The label model.
  */
-function LabelModel(data?: PartialDeep<Label>) {
+function LabelModel(data?: PartialDeep<CalendarLabel>) {
 	data = data || {};
 
 	return _.defaults(data, {

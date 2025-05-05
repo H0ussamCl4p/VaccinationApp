@@ -3,16 +3,15 @@ import { styled } from '@mui/material/styles';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
 import clsx from 'clsx';
 import { memo, useEffect, useState } from 'react';
-import { useAppDispatch } from 'src/store/hooks';
 import FuseNavigation from '@fuse/core/FuseNavigation';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import isUrlInChildren from '@fuse/core/FuseNavigation/isUrlInChildren';
 import { Theme } from '@mui/system';
 import { FuseNavItemType } from '@fuse/core/FuseNavigation/types/FuseNavItemType';
-import { navbarCloseMobile } from 'src/components/theme-layouts/components/navbar/navbarSlice';
 import UserMenu from 'src/components/theme-layouts/components/UserMenu';
 import usePathname from '@fuse/hooks/usePathname';
-import useNavigation from '@/components/theme-layouts/components/navigation/hooks/useNavigation';
+import useNavigationItems from '@/components/theme-layouts/components/navigation/hooks/useNavigationItems';
+import { useNavbar } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext';
 
 const Root = styled('div')(({ theme }) => ({
 	backgroundColor: theme.vars.palette.background.default,
@@ -60,10 +59,10 @@ type NavbarStyle3ContentProps = { className?: string; dense?: number };
 function NavbarStyle3Content(props: NavbarStyle3ContentProps) {
 	const { className = '', dense = false } = props;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-	const { navigation } = useNavigation();
+	const { data: navigation } = useNavigationItems();
+	const { closeMobileNavbar } = useNavbar();
 	const [selectedNavigation, setSelectedNavigation] = useState<FuseNavItemType[]>([]);
 	const [panelOpen, setPanelOpen] = useState(false);
-	const dispatch = useAppDispatch();
 	const pathname = usePathname();
 
 	useEffect(() => {
@@ -101,7 +100,7 @@ function NavbarStyle3Content(props: NavbarStyle3ContentProps) {
 		setPanelOpen(false);
 
 		if (isMobile) {
-			dispatch(navbarCloseMobile());
+			closeMobileNavbar();
 		}
 	}
 

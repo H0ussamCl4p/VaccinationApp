@@ -13,7 +13,7 @@ import FuseTab from 'src/components/tabs/FuseTab';
 import InvoiceTab from './tabs/invoice/InvoiceTab';
 import DetailsTab from './tabs/details/DetailsTab';
 import ProductsTab from './tabs/products/ProductsTab';
-import { useGetECommerceOrderQuery } from '../../ECommerceApi';
+import { useOrder } from '../../api/hooks/orders/useOrder';
 
 /**
  * The order.
@@ -22,13 +22,7 @@ function Order() {
 	const routeParams = useParams();
 	const { orderId } = routeParams;
 
-	const {
-		data: order,
-		isLoading,
-		isError
-	} = useGetECommerceOrderQuery(orderId, {
-		skip: !orderId
-	});
+	const { data: order, isLoading, isError } = useOrder(orderId);
 
 	const isMobile = useThemeMediaQuery((_theme) => _theme.breakpoints.down('lg'));
 

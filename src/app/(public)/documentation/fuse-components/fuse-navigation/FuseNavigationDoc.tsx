@@ -1,24 +1,11 @@
 import FuseHighlight from '@fuse/core/FuseHighlight';
-import FuseUtils from '@fuse/utils';
-import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { useAppDispatch } from 'src/store/hooks';
-import {
-	appendNavigationItem,
-	prependNavigationItem,
-	removeNavigationItem,
-	resetNavigation,
-	setNavigation,
-	updateNavigationItem
-} from 'src/components/theme-layouts/components/navigation/store/navigationSlice';
 
 /**
  * FuseNavigation Doc
  * This document provides information on how to use the FuseNavigation.
  */
 function FuseNavigationDoc() {
-	const dispatch = useAppDispatch();
-
 	return (
 		<>
 			<Typography
@@ -120,9 +107,7 @@ function FuseNavigationDoc() {
 				component="pre"
 				className="language-jsx"
 			>
-				{`
-                                    <FuseNavigation navigation={navigation} layout="vertical" active="square" dense={true}/>
-                                `}
+				{`<FuseNavigation navigation={navigation} layout="vertical" active="square" dense={true}/>`}
 			</FuseHighlight>
 
 			<Typography
@@ -162,7 +147,7 @@ function FuseNavigationDoc() {
                     url: '/apps/academy',
                   }
                 ]
-             }
+            }
         `}
 			</FuseHighlight>
 
@@ -206,7 +191,7 @@ function FuseNavigationDoc() {
 				className="language-json"
 			>
 				{`
-           {
+          {
               id: 'dashboards.project',
               title: 'Project',
               type: 'item',
@@ -260,8 +245,8 @@ function FuseNavigationDoc() {
                 'icon'  : 'link',
                 'url'   : 'http://fusetheme.com',
                 'target': '_blank'
-            },
-         `}
+            }
+        `}
 			</FuseHighlight>
 			<Typography
 				className="text-lg mt-4 mb-2.5 font-bold"
@@ -300,12 +285,6 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
-				variant="h6"
-			>
-				setNavigation
-			</Typography>
-			<Typography
 				className="text-lg mb-2"
 				component="h2"
 			>
@@ -317,74 +296,24 @@ function FuseNavigationDoc() {
 					className="text-lg mb-6"
 					component="h2"
 				>
-					With the button below, whole navigation is changed.
+					With the button below, whole navigation will be changed.
 				</Typography>
-
-				<Button
-					onClick={() => {
-						dispatch(
-							setNavigation([
-								{
-									id: 'dashboards',
-									title: 'Dashboards',
-									subtitle: 'Unique dashboard designs',
-									type: 'group',
-									icon: 'heroicons-outline:home',
-									children: [
-										{
-											id: 'dashboards.project',
-											title: 'Project',
-											type: 'item',
-											icon: 'heroicons-outline:clipboard-check',
-											url: '/dashboards/project'
-										},
-										{
-											id: 'dashboards.analytics',
-											title: 'Analytics',
-											type: 'item',
-											icon: 'heroicons-outline:chart-pie',
-											url: '/dashboards/analytics'
-										}
-									]
-								},
-								{
-									id: 'auth',
-									title: 'Auth',
-									type: 'group',
-									icon: 'verified_user',
-									children: [
-										{
-											id: 'sign-out',
-											title: 'Sign out',
-											type: 'item',
-											url: 'sign-out',
-											icon: 'exit_to_app'
-										}
-									]
-								}
-							])
-						);
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Set Navigation
-				</Button>
 
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
+          const {setNavigation} = useNavigation();
+
           <Button
             onClick={() => {
-              dispatch(
-                setNavigation([
-                  {
-                    id: 'dashboards',
-                    title: 'Dashboards',
-                    subtitle: 'Unique dashboard designs',
-                    type: 'group',
+              setNavigation([
+                {
+                  id: 'dashboards',
+                  title: 'Dashboards',
+                  subtitle: 'Unique dashboard designs',
+                  type: 'group',
                     icon: 'heroicons-outline:home',
                     children: [
                       {
@@ -419,7 +348,6 @@ function FuseNavigationDoc() {
                     ],
                   },
                 ])
-              );
             }}
             variant="contained"
             color="secondary"
@@ -430,12 +358,6 @@ function FuseNavigationDoc() {
 				</FuseHighlight>
 			</div>
 
-			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
-				variant="h6"
-			>
-				resetNavigation
-			</Typography>
 			<Typography
 				className="text-lg mb-2"
 				component="h2"
@@ -451,24 +373,16 @@ function FuseNavigationDoc() {
 					With the button below, navigation is returned to config defaults.
 				</Typography>
 
-				<Button
-					onClick={() => {
-						dispatch(resetNavigation());
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Reset Navigation
-				</Button>
-
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
+            const {resetNavigation} = useNavigation();
+
             <Button
                 onClick={()=> {
-                    dispatch(resetNavigation());
+                    resetNavigation();
                 }}
                 variant="contained"
                 color="secondary"
@@ -479,12 +393,6 @@ function FuseNavigationDoc() {
 				</FuseHighlight>
 			</div>
 
-			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
-				variant="h6"
-			>
-				updateNavigationItem
-			</Typography>
 			<Typography
 				className="text-lg mb-2"
 				component="h2"
@@ -504,53 +412,30 @@ function FuseNavigationDoc() {
 					With clicking the button below, a badge will be added into the 'Project' dashboard navigation item.
 				</Typography>
 
-				<Button
-					onClick={() => {
-						dispatch(
-							updateNavigationItem('dashboards.project', {
-								badge: {
-									title: 'NEW'
-								}
-							})
-						);
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Update Navigation Item
-				</Button>
-
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
-					<Button
-						onClick={() => {
-							dispatch(
-								updateNavigationItem('dashboards.project', {
-									badge: {
-										title: 'NEW'
-									}
-								})
-							);
-						}}
-						variant="contained"
-						color="secondary"
-					>
-						Update Navigation Item
-					</Button>
-					
+          const {updateNavigationItem} = useNavigation();
+          
+          <Button
+            onClick={() => {
+                updateNavigationItem('dashboards.project', {
+                  badge: {
+                    title: 'NEW'
+                    }
+                })
+            }}
+            variant="contained"
+            color="secondary"
+          >
+              Update Navigation Item
+            </Button>
         `}
 				</FuseHighlight>
 			</div>
 
-			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
-				variant="h6"
-			>
-				removeNavigationItem
-			</Typography>
 			<Typography
 				className="text-lg mb-2"
 				component="h2"
@@ -566,24 +451,16 @@ function FuseNavigationDoc() {
 					With the button below, "Calendar" navigation item is removed.
 				</Typography>
 
-				<Button
-					onClick={() => {
-						dispatch(removeNavigationItem('apps.calendar'));
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Remove Navigation Item
-				</Button>
-
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
+            const {removeNavigationItem} = useNavigation();
+
             <Button
                   onClick={()=> {
-                      dispatch(removeNavigationItem('apps.calendar'))
+                      removeNavigationItem('apps.calendar')
                   }}
                   variant="contained"
                   color="secondary"
@@ -594,12 +471,6 @@ function FuseNavigationDoc() {
 				</FuseHighlight>
 			</div>
 
-			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
-				variant="h6"
-			>
-				prependNavigationItem
-			</Typography>
 			<Typography
 				className="text-lg mb-2"
 				component="h2"
@@ -619,33 +490,16 @@ function FuseNavigationDoc() {
 					With the button below, "fusetheme.com" navigation item is added at the top of the navigation array.
 				</Typography>
 
-				<Button
-					onClick={() => {
-						dispatch(
-							prependNavigationItem({
-								id: `test-link-${FuseUtils.generateGUID()}`,
-								title: 'fusetheme.com',
-								type: 'link',
-								icon: 'link',
-								url: 'http://fusetheme.com',
-								target: '_blank'
-							})
-						);
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Prepend Navigation Item
-				</Button>
-
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
+            const {prependNavigationItem} = useNavigation();
+
             <Button
                 onClick={()=> {
-                    dispatch(prependNavigationItem(
+                    prependNavigationItem(
                         {
                             'id'    : 'test-link',
                             'title' : 'fusetheme.com',
@@ -654,7 +508,7 @@ function FuseNavigationDoc() {
                             'url'   : 'http://fusetheme.com',
                             'target': '_blank'
                         }
-                    ))
+                    )
                 }}
                 variant="contained"
                 color="secondary"
@@ -674,61 +528,35 @@ function FuseNavigationDoc() {
 					children.
 				</Typography>
 
-				<Button
-					onClick={() => {
-						dispatch(
-							prependNavigationItem(
-								{
-									id: `test-link-${FuseUtils.generateGUID()}`,
-									title: 'fusetheme.com',
-									type: 'link',
-									icon: 'link',
-									url: 'http://fusetheme.com',
-									target: '_blank'
-								},
-								'dashboards'
-							)
-						);
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Prepend Navigation Item
-				</Button>
-
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
-                                <Button
-                                    onClick={()=> {
-                                        dispatch(prependNavigationItem(
-                                            {
-                                                'id'    : 'test-link',
-                                                'title' : 'fusetheme.com',
-                                                'type'  : 'link',
-                                                'icon'  : 'link',
-                                                'url'   : 'http://fusetheme.com',
-                                                'target': '_blank'
-                                            }, 'dashboards'
-                                        ))
-                                    }}
-                                    variant="contained"
-                                    color="secondary"
-                                >
-                                    Prepend Navigation Item
-                                </Button>
-                                `}
+          const {prependNavigationItem} = useNavigation();
+
+          <Button
+              onClick={()=> {
+                  prependNavigationItem(
+                      {
+                          'id'    : 'test-link',
+                          'title' : 'fusetheme.com',
+                          'type'  : 'link',
+                          'icon'  : 'link',
+                          'url'   : 'http://fusetheme.com',
+                          'target': '_blank'
+                      }, 'dashboards'
+                  )
+              }}
+              variant="contained"
+              color="secondary"
+          >
+              Prepend Navigation Item
+          </Button>
+          `}
 				</FuseHighlight>
 			</div>
 
-			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
-				variant="h6"
-			>
-				appendNavigationItem
-			</Typography>
 			<Typography
 				className="text-lg mb-2"
 				component="h2"
@@ -748,32 +576,16 @@ function FuseNavigationDoc() {
 					With the button below, "fusetheme.com" navigation item is added at the bottom of the array.
 				</Typography>
 
-				<Button
-					onClick={() => {
-						dispatch(
-							appendNavigationItem({
-								id: `test-link-${FuseUtils.generateGUID()}`,
-								title: 'fusetheme.com',
-								type: 'link',
-								icon: 'link',
-								url: 'http://fusetheme.com',
-								target: '_blank'
-							})
-						);
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Append Navigation Item
-				</Button>
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
-            <Button
+          const {appendNavigationItem} = useNavigation();
+
+          <Button
                 onClick={()=> {
-                    dispatch(appendNavigationItem(
+                    appendNavigationItem(
                         {
                             'id'    : 'test-link',
                             'title' : 'fusetheme.com',
@@ -782,7 +594,7 @@ function FuseNavigationDoc() {
                             'url'   : 'http://fusetheme.com',
                             'target': '_blank'
                         }
-                    ))
+                    )
                 }}
                 variant="contained"
                 color="secondary"
@@ -802,52 +614,32 @@ function FuseNavigationDoc() {
 					children.
 				</Typography>
 
-				<Button
-					onClick={() => {
-						dispatch(
-							appendNavigationItem(
-								{
-									id: `test-link-${FuseUtils.generateGUID()}`,
-									title: 'fusetheme.com',
-									type: 'link',
-									icon: 'link',
-									url: 'http://fusetheme.com',
-									target: '_blank'
-								},
-								'dashboards'
-							)
-						);
-					}}
-					variant="contained"
-					color="secondary"
-				>
-					Append Navigation Item
-				</Button>
-
 				<FuseHighlight
 					component="pre"
 					className="language-jsx mt-6"
 				>
 					{`
-                                <Button
-                                    onClick={()=> {
-                                        dispatch(appendNavigationItem(
-                                            {
-                                                'id'    : 'test-link',
-                                                'title' : 'fusetheme.com',
-                                                'type'  : 'link',
-                                                'icon'  : 'link',
-                                                'url'   : 'http://fusetheme.com',
-                                                'target': '_blank'
-                                            }, 'dashboards'
-                                        ))
-                                    }}
-                                    variant="contained"
-                                    color="secondary"
-                                >
-                                    Append Navigation Item
-                                </Button>
-                                `}
+          const {appendNavigationItem} = useNavigation();
+
+          <Button
+              onClick={()=> {
+                  appendNavigationItem(
+                      {
+                          'id'    : 'test-link',
+                          'title' : 'fusetheme.com',
+                          'type'  : 'link',
+                          'icon'  : 'link',
+                          'url'   : 'http://fusetheme.com',
+                          'target': '_blank'
+                      }, 'dashboards'
+                  )
+              }}
+              variant="contained"
+              color="secondary"
+          >
+              Append Navigation Item
+          </Button>
+          `}
 				</FuseHighlight>
 			</div>
 		</>

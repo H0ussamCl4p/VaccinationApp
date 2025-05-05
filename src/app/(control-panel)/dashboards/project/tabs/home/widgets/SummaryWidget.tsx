@@ -6,15 +6,15 @@ import { memo, useState } from 'react';
 import MenuItem from '@mui/material/MenuItem';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
-import WidgetDataType, { RangeType } from './types/WidgetDataType';
+import WidgetDataType, { RangeType } from '../../../api/types/home/WidgetDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 
 /**
  * The SummaryWidget widget.
  */
 function SummaryWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.summary as WidgetDataType;
+	const { data: widget, isLoading } = useGetWidget<WidgetDataType>('summary');
+
 	const data = widget?.data;
 	const ranges = widget?.ranges;
 	const currentRangeDefault = widget?.currentRange;

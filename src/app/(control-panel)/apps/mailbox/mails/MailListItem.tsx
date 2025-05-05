@@ -3,7 +3,6 @@ import { styled } from '@mui/material/styles';
 import Avatar from '@mui/material/Avatar';
 import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { format } from 'date-fns/format';
@@ -11,8 +10,8 @@ import ListItemButton, { ListItemButtonProps } from '@mui/material/ListItemButto
 import { WithRouterProps } from '@fuse/core/withRouter/withRouter';
 import { NavLinkAdapterPropsType } from '@fuse/core/NavLinkAdapter/NavLinkAdapter';
 import { useParams } from 'react-router';
-import { selectSelectedMailIds, toggleInSelectedMails } from '../mailboxAppSlice';
-import { MailboxMail } from '../MailboxApi';
+import { MailboxMail } from '../api/types';
+import { useMailbox } from '../contexts/MailboxContext';
 
 const StyledListItem = styled(ListItemButton)<ListItemButtonProps & NavLinkAdapterPropsType & { unread: number }>(
 	({ theme }) => ({
@@ -50,14 +49,9 @@ type MailListItemProps = WithRouterProps & {
  */
 function MailListItem(props: MailListItemProps) {
 	const { mail } = props;
-	const dispatch = useAppDispatch();
-
+	const { selectedMailIds, toggleInSelectedMails } = useMailbox();
 	const routerParams = useParams();
-
 	const { category, subCategory } = routerParams;
-
-	const selectedMailIds = useAppSelector(selectSelectedMailIds);
-
 	const checked = selectedMailIds.length > 0 && selectedMailIds.find((id) => id === mail.id) !== undefined;
 
 	return (
@@ -77,7 +71,7 @@ function MailListItem(props: MailListItemProps) {
 				onClick={(ev) => {
 					ev.preventDefault();
 					ev.stopPropagation();
-					dispatch(toggleInSelectedMails(mail.id));
+					toggleInSelectedMails(mail.id);
 				}}
 				size="small"
 			/>

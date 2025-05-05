@@ -7,7 +7,7 @@ import { useState, MouseEvent } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useParams } from 'react-router';
 import ToolbarMenu from './ToolbarMenu';
-import { useGetScrumboardBoardLabelsQuery } from '../../../../../ScrumboardApi';
+import { useGetScrumboardBoardLabels } from '../../../../../api/hooks/labels/useGetScrumboardBoardLabels';
 
 type LabelsMenuProps = {
 	labels: string[];
@@ -23,7 +23,7 @@ function LabelsMenu(props: LabelsMenuProps) {
 	const routeParams = useParams();
 	const { boardId } = routeParams as { boardId: string };
 
-	const { data: labelsArr } = useGetScrumboardBoardLabelsQuery(boardId);
+	const { data: labelsArr } = useGetScrumboardBoardLabels(boardId);
 
 	const [anchorEl, setAnchorEl] = useState<null | HTMLButtonElement>(null);
 

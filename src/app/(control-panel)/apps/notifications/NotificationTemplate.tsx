@@ -1,6 +1,6 @@
 import { SnackbarContent } from 'notistack';
 import NotificationCard from './NotificationCard';
-import { Notification } from './NotificationApi';
+import { Notification } from './api/types';
 
 type NotificationTemplateProps = {
 	item: Notification;

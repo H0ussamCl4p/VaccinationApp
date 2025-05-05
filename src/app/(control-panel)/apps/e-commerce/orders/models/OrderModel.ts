@@ -1,11 +1,11 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { EcommerceOrder } from '../../ECommerceApi';
+import { Order } from '../../api/types';
 
 /**
  * The order model.
  */
-const OrderModel = (data: PartialDeep<EcommerceOrder>): EcommerceOrder =>
+const OrderModel = (data: PartialDeep<Order>): Order =>
 	_.defaults(data || {}, {
 		id: _.uniqueId('order-'),
 		reference: '',

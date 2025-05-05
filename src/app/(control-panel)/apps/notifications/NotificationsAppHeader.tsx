@@ -3,11 +3,9 @@ import Button from '@mui/material/Button';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useSnackbar } from 'notistack';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
-import {
-	useCreateNotificationMutation,
-	useDeleteNotificationsMutation,
-	useGetAllNotificationsQuery
-} from './NotificationApi';
+import { useCreateNotification } from './api/hooks/useCreateNotification';
+import { useDeleteNotifications } from './api/hooks/useDeleteNotifications';
+import { useGetAllNotifications } from './api/hooks/useGetAllNotifications';
 import NotificationModel from './models/NotificationModel';
 import NotificationTemplate from './NotificationTemplate';
 
@@ -15,10 +13,12 @@ import NotificationTemplate from './NotificationTemplate';
  * The Notifications app header.
  */
 function NotificationsAppHeader() {
-	const [addNotification] = useCreateNotificationMutation();
 	const { enqueueSnackbar, closeSnackbar } = useSnackbar();
-	const [deleteNotifications] = useDeleteNotificationsMutation();
-	const { data: notifications } = useGetAllNotificationsQuery();
+
+	const { data: notifications } = useGetAllNotifications();
+
+	const { mutate: addNotification } = useCreateNotification();
+	const { mutate: deleteNotifications } = useDeleteNotifications();
 
 	function handleDismissAll() {
 		deleteNotifications(notifications.map((notification) => notification.id));

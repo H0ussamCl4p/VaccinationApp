@@ -5,7 +5,7 @@ import IconButton from '@mui/material/IconButton';
 import Card from '@mui/material/Card';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import DemoContent from '@fuse/core/DemoContent';
-import { useGetHelpCenterGuideByIdQuery } from '../../HelpCenterApi';
+import { useGuide } from '../../api/hooks/guides/useGuide';
 
 /**
  * The help center guide.
@@ -14,7 +14,7 @@ function HelpCenterGuide() {
 	const routeParams = useParams();
 	const { guideId } = routeParams;
 
-	const { data: guide } = useGetHelpCenterGuideByIdQuery(guideId);
+	const { data: guide } = useGuide(guideId);
 
 	if (!guide) {
 		return null;

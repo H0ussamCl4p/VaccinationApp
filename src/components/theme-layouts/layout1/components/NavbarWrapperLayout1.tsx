@@ -1,8 +1,6 @@
 import { ThemeProvider } from '@mui/material/styles';
 import { useEffect } from 'react';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
-import { navbarCloseMobile, selectFuseNavbar } from 'src/components/theme-layouts/components/navbar/navbarSlice';
 import usePathname from '@fuse/hooks/usePathname';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import { useNavbarTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
@@ -10,24 +8,24 @@ import NavbarToggleFabLayout1 from './NavbarToggleFabLayout1';
 import NavbarStyle1 from './navbar/style-1/NavbarStyle1';
 import NavbarStyle2 from './navbar/style-2/NavbarStyle2';
 import NavbarStyle3 from './navbar/style-3/NavbarStyle3';
+import { useNavbar } from '../../components/navbar/contexts/NavbarContext';
 
 /**
  * The navbar wrapper layout 1.
  */
 function NavbarWrapperLayout1() {
 	const { config } = useFuseLayoutSettings();
+	const { closeMobileNavbar, isOpen: isNavbarOpen } = useNavbar();
 
-	const navbar = useAppSelector(selectFuseNavbar);
 	const pathname = usePathname();
 
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-	const dispatch = useAppDispatch();
 
 	useEffect(() => {
 		if (isMobile) {
-			dispatch(navbarCloseMobile());
+			closeMobileNavbar();
 		}
-	}, [dispatch, pathname, isMobile]);
+	}, [pathname, isMobile]);
 
 	const navbarTheme = useNavbarTheme();
 
@@ -41,7 +39,7 @@ function NavbarWrapperLayout1() {
 					{config.navbar.style === 'style-3-dense' && <NavbarStyle3 dense />}
 				</>
 			</ThemeProvider>
-			{config.navbar.display && !config.toolbar.display && !navbar.open && <NavbarToggleFabLayout1 />}
+			{config.navbar.display && !config.toolbar.display && !isNavbarOpen && <NavbarToggleFabLayout1 />}
 		</>
 	);
 }

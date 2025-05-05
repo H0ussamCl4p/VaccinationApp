@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { Tag } from '../TasksApi';
+import { Tag } from '../api/types';
 
 /**
  * The tag model.

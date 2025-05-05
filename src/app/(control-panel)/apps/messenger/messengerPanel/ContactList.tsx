@@ -3,18 +3,14 @@ import { styled } from '@mui/material/styles';
 import Divider from '@mui/material/Divider';
 import { motion } from 'motion/react';
 import { memo, useMemo, useRef } from 'react';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import clsx from 'clsx';
 import { Box, CircularProgress } from '@mui/material';
-import { selectSelectedChatId, setSelectedChatId, openChatPanel } from './messengerPanelSlice';
 import ContactButton from './ContactButton';
-import {
-	useCreateMessengerChatMutation,
-	useGetMessengerChatsQuery,
-	useGetMessengerContactsQuery,
-	useGetMessengerUserProfileQuery
-} from '../MessengerApi';
-
+import { useCreateChat } from '../api/hooks/chats/useCreateChat';
+import { useChats } from '../api/hooks/chats/useChats';
+import { useContacts } from '../api/hooks/contacts/useContacts';
+import { useProfile } from '../api/hooks/profile/useProfile';
+import { useMessengerPanel } from './contexts/MessengerPanelContext';
 const Root = styled(FuseScrollbars)(({ theme }) => ({
 	background: theme.vars.palette.background.paper
 }));
@@ -40,15 +36,14 @@ type ContactListProps = {
  */
 function ContactList(props: ContactListProps) {
 	const { className } = props;
-	const dispatch = useAppDispatch();
-	const selectedChatId = useAppSelector(selectSelectedChatId);
+	const { selectedChatId, openChatPanel, setSelectedChatId } = useMessengerPanel();
 	const contactListScroll = useRef<HTMLDivElement>(null);
-	const { data: user } = useGetMessengerUserProfileQuery();
+	const { data: user } = useProfile();
 
-	const [createChat] = useCreateMessengerChatMutation();
-	const { data: chats, isLoading: isChatsLoading } = useGetMessengerChatsQuery();
-	const { data: contacts, isLoading: isContactsLoading } = useGetMessengerContactsQuery();
-	const { data: chatList } = useGetMessengerChatsQuery();
+	const { mutateAsync: createChat } = useCreateChat();
+	const { data: chats, isLoading: isChatsLoading } = useChats();
+	const { data: contacts, isLoading: isContactsLoading } = useContacts();
+	const { data: chatList } = useChats();
 
 	const chatListContacts = useMemo(() => {
 		return contacts?.length > 0 && chats?.length > 0
@@ -68,17 +63,16 @@ function ContactList(props: ContactListProps) {
 	};
 
 	const handleContactClick = (contactId: string) => {
-		dispatch(openChatPanel());
+		openChatPanel();
 
 		const chat = chatList?.find((chat) => chat.contactIds.includes(contactId));
 
 		if (chat) {
-			dispatch(setSelectedChatId(chat.id));
+			setSelectedChatId(chat.id);
 			scrollToTop();
 		} else {
 			createChat({ contactIds: [contactId, user.id] }).then((res) => {
-				const chatId = res.data.id;
-				dispatch(setSelectedChatId(chatId));
+				setSelectedChatId(res.id);
 				scrollToTop();
 			});
 		}

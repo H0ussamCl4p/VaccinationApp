@@ -23,13 +23,9 @@ import FormSection from './FormSection';
 import useAiImageGenAppContext from '../../contexts/useAiImageGenAppContext';
 import artStylePresets from '../../constants/artStylePresets';
 import SizeFormController from './controllers/SizeFormController';
-import {
-	AiImageGenPreset,
-	AiImageGenSettings,
-	useCreateAiImageGenPresetMutation,
-	useCreateAiImageGenItemMutation,
-	AiImageGenApiResponse
-} from '../../AiImageGenApi';
+import { AiImageGenPreset, AiImageGenSettings, AiImageGenApiResponse } from '../../api/types';
+import { useCreatePreset } from '../../api/hooks/presets/useCreatePreset';
+import { useCreateItem } from '../../api/hooks/items/useCreateItem';
 
 type FormType = AiImageGenSettings;
 
@@ -56,9 +52,9 @@ const schema = z.object({
 });
 
 function ImageGeneratorForm() {
-	const [createPreset] = useCreateAiImageGenPresetMutation();
+	const { mutate: createPreset } = useCreatePreset();
 	const { setConfigDialogOpen, apiKey, setLoading } = useAiImageGenAppContext();
-	const [createItem] = useCreateAiImageGenItemMutation();
+	const { mutate: createItem } = useCreateItem();
 
 	const { control, handleSubmit, watch, formState, reset } = useForm({
 		mode: 'all',

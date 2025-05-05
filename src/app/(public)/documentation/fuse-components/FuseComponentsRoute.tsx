@@ -13,7 +13,6 @@ const FuseScrollbarsDoc = lazy(() => import('./fuse-scrollbars/FuseScrollbarsDoc
 const FuseHighlightDoc = lazy(() => import('./fuse-highlight/FuseHighlightDoc'));
 const FuseCountdownDoc = lazy(() => import('./fuse-countdown/FuseCountdownDoc'));
 const FuseNavigationDoc = lazy(() => import('./fuse-navigation/FuseNavigationDoc'));
-const FuseMessageDoc = lazy(() => import('./fuse-message/FuseMessageDoc'));
 const FuseDialogDoc = lazy(() => import('./fuse-dialog/FuseDialogDoc'));
 
 /**
@@ -60,10 +59,6 @@ const FuseComponentsRoute: FuseRouteItemType = {
 		{
 			path: 'fuse-navigation',
 			element: <FuseNavigationDoc />
-		},
-		{
-			path: 'fuse-message',
-			element: <FuseMessageDoc />
 		},
 		{
 			path: 'fuse-dialog',

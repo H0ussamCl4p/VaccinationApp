@@ -3,14 +3,15 @@ import FusePageSimple from '@fuse/core/FusePageSimple/FusePageSimple';
 import Typography from '@mui/material/Typography';
 import Masonry from '@mui/lab/Masonry';
 import _ from 'lodash';
-import { useDeleteNotificationMutation, useGetAllNotificationsQuery } from './NotificationApi';
+import { useDeleteNotification } from './api/hooks/useDeleteNotification';
+import { useGetAllNotifications } from './api/hooks/useGetAllNotifications';
 import NotificationCard from './NotificationCard';
 import NotificationsAppHeader from './NotificationsAppHeader';
 
 function NotificationsApp() {
-	const [deleteNotification] = useDeleteNotificationMutation();
+	const { mutate: deleteNotification } = useDeleteNotification();
 
-	const { data: notifications, isLoading } = useGetAllNotificationsQuery();
+	const { data: notifications, isLoading } = useGetAllNotifications();
 
 	function handleDismiss(id: string) {
 		deleteNotification(id);

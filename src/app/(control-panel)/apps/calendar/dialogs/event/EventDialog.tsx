@@ -10,18 +10,15 @@ import { MouseEvent, useCallback, useEffect } from 'react';
 import _ from 'lodash';
 import { Popover } from '@mui/material';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { closeEditEventDialog, closeNewEventDialog, selectEventDialog } from '../../calendarAppSlice';
-import EventLabelSelect, { EventLabelSelectProps } from '../../EventLabelSelect';
+import EventLabelSelect, { EventLabelSelectProps } from '../../components/EventLabelSelect';
 import EventModel from '../../models/EventModel';
-import {
-	useCreateCalendarEventMutation,
-	useDeleteCalendarEventMutation,
-	useGetCalendarLabelsQuery,
-	useUpdateCalendarEventMutation
-} from '../../CalendarApi';
+import { useCreateEvent } from '../../api/hooks/events/useCreateEvent';
+import { useDeleteEvent } from '../../api/hooks/events/useDeleteEvent';
+import { useUpdateEvent } from '../../api/hooks/events/useUpdateEvent';
+import { useLabels } from '../../api/hooks/labels/useLabels';
+import { useCalendarApp } from '../../contexts/CalendarAppContext';
 
 const defaultValues = EventModel();
 
@@ -48,13 +45,12 @@ type FormType = z.infer<typeof schema>;
  * The event dialog.
  */
 function EventDialog() {
-	const dispatch = useAppDispatch();
-	const eventDialog = useAppSelector(selectEventDialog);
-	const { data: labels } = useGetCalendarLabelsQuery();
+	const { eventDialog, closeEditEventDialog, closeNewEventDialog } = useCalendarApp();
+	const { data: labels } = useLabels();
 	const firstLabelId = labels ? labels[0]?.id : null;
-	const [createEvent] = useCreateCalendarEventMutation();
-	const [updateEvent] = useUpdateCalendarEventMutation();
-	const [deleteEvent] = useDeleteCalendarEventMutation();
+	const { mutate: createEvent } = useCreateEvent();
+	const { mutate: updateEvent } = useUpdateEvent();
+	const { mutate: deleteEvent } = useDeleteEvent();
 
 	const { reset, formState, watch, control, getValues } = useForm<FormType>({
 		defaultValues,
@@ -109,7 +105,7 @@ function EventDialog() {
 	 * Close Dialog
 	 */
 	function closeComposeDialog() {
-		return eventDialog.type === 'edit' ? dispatch(closeEditEventDialog()) : dispatch(closeNewEventDialog());
+		return eventDialog.type === 'edit' ? closeEditEventDialog() : closeNewEventDialog();
 	}
 
 	/**
@@ -120,7 +116,7 @@ function EventDialog() {
 		const data = getValues();
 
 		if (eventDialog.type === 'new') {
-			createEvent({ Event: data });
+			createEvent(data);
 		} else {
 			// Ensure eventDialog.data exists for update
 			if (eventDialog?.data) {

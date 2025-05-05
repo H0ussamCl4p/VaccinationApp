@@ -34,7 +34,7 @@ const IconsUIRoute: FuseRouteItemType = {
 							pageTitle="Heroicons Outline"
 							referenceUrl="https://heroicons.com/"
 							iconSet="heroicons-outline"
-							apiUrl="/api/mock/ui-icons/heroicons"
+							apiUrl="mock/ui-icons/heroicons"
 						/>
 					)
 				},
@@ -45,7 +45,7 @@ const IconsUIRoute: FuseRouteItemType = {
 							pageTitle="Heroicons Solid"
 							referenceUrl="https://heroicons.com/"
 							iconSet="heroicons-solid"
-							apiUrl="/api/mock/ui-icons/heroicons"
+							apiUrl="mock/ui-icons/heroicons"
 						/>
 					)
 				}
@@ -64,7 +64,7 @@ const IconsUIRoute: FuseRouteItemType = {
 						<IconListPage
 							pageTitle="Material Outline"
 							iconSet="material-outline"
-							apiUrl="/api/mock/ui-icons/material"
+							apiUrl="mock/ui-icons/material"
 						/>
 					)
 				},
@@ -74,7 +74,7 @@ const IconsUIRoute: FuseRouteItemType = {
 						<IconListPage
 							pageTitle="Material Solid"
 							iconSet="material-solid"
-							apiUrl="/api/mock/ui-icons/material"
+							apiUrl="mock/ui-icons/material"
 						/>
 					)
 				},
@@ -84,7 +84,7 @@ const IconsUIRoute: FuseRouteItemType = {
 						<IconListPage
 							pageTitle="Material Twotone"
 							iconSet="material-twotone"
-							apiUrl="/api/mock/ui-icons/material"
+							apiUrl="mock/ui-icons/material"
 						/>
 					)
 				}
@@ -96,7 +96,7 @@ const IconsUIRoute: FuseRouteItemType = {
 				<IconListPage
 					pageTitle="Feather"
 					iconSet="feather"
-					apiUrl="/api/mock/ui-icons/feather"
+					apiUrl="mock/ui-icons/feather"
 				/>
 			)
 		}

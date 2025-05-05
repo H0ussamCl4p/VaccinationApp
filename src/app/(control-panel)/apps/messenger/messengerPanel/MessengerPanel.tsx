@@ -9,16 +9,13 @@ import keycode from 'keycode';
 import { useCallback, useEffect, useRef } from 'react';
 import { useSwipeable } from 'react-swipeable';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import _ from 'lodash';
 import Chat from './Chat';
 import ContactList from './ContactList';
-import { selectSelectedChatId, closeChatPanel, openChatPanel, selectChatPanelOpen } from './messengerPanelSlice';
-import {
-	useGetMessengerChatsQuery,
-	useGetMessengerContactsQuery,
-	useGetMessengerUserProfileQuery
-} from '../MessengerApi';
+import { useContacts } from '../api/hooks/contacts/useContacts';
+import { useChats } from '../api/hooks/chats/useChats';
+import { useProfile } from '../api/hooks/profile/useProfile';
+import { MessengerPanelProvider, useMessengerPanel } from './contexts/MessengerPanelContext';
 
 const Root = styled('div')<{ opened: number }>(({ theme }) => ({
 	position: 'sticky',
@@ -118,14 +115,13 @@ const Root = styled('div')<{ opened: number }>(({ theme }) => ({
  * The chat panel component.
  */
 function MessengerPanel() {
-	const dispatch = useAppDispatch();
 	const theme = useTheme();
 	const ref = useRef<HTMLDivElement>(null);
 
-	const selectedChatId = useAppSelector(selectSelectedChatId);
-	const { data: contacts } = useGetMessengerContactsQuery();
-	const { data: chatList } = useGetMessengerChatsQuery();
-	const { data: user } = useGetMessengerUserProfileQuery();
+	const { selectedChatId, open, openChatPanel, closeChatPanel } = useMessengerPanel();
+	const { data: contacts } = useContacts();
+	const { data: chatList } = useChats();
+	const { data: user } = useProfile();
 
 	const chat = chatList?.find((chat) => chat.id === selectedChatId);
 
@@ -133,31 +129,29 @@ function MessengerPanel() {
 
 	const selectedContact = _.find(contacts, { id: contactId });
 
-	const open = useAppSelector(selectChatPanelOpen);
-
 	const handlers = useSwipeable({
 		onSwipedLeft: () => {
-			return open && theme.direction === 'rtl' && dispatch(closeChatPanel());
+			return open && theme.direction === 'rtl' && closeChatPanel();
 		},
 		onSwipedRight: () => {
-			return open && theme.direction === 'ltr' && dispatch(closeChatPanel());
+			return open && theme.direction === 'ltr' && closeChatPanel();
 		}
 	});
 
 	const handleDocumentKeyDown = useCallback(
 		(event: KeyboardEvent) => {
 			if (keycode(event) === 'esc') {
-				dispatch(closeChatPanel());
+				closeChatPanel();
 			}
 		},
-		[dispatch]
+		[closeChatPanel]
 	);
 
 	useEffect(() => {
 		return () => {
 			document.removeEventListener('keydown', handleDocumentKeyDown);
 		};
-	}, [dispatch, handleDocumentKeyDown]);
+	}, [handleDocumentKeyDown]);
 
 	useEffect(() => {
 		if (open) {
@@ -173,7 +167,7 @@ function MessengerPanel() {
 	useEffect(() => {
 		function handleDocumentClick(ev: MouseEvent) {
 			if (ref.current && !ref.current.contains(ev.target as Node)) {
-				dispatch(closeChatPanel());
+				closeChatPanel();
 			}
 		}
 
@@ -188,7 +182,7 @@ function MessengerPanel() {
 
 			document.removeEventListener('click', handleDocumentClick, true);
 		};
-	}, [open, dispatch]);
+	}, [open, closeChatPanel]);
 
 	return (
 		<Root
@@ -209,7 +203,7 @@ function MessengerPanel() {
 								<IconButton
 									className="w-14 h-14"
 									color="inherit"
-									onClick={() => dispatch(openChatPanel())}
+									onClick={() => openChatPanel()}
 									size="large"
 								>
 									<FuseSvgIcon size={24}>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
@@ -237,7 +231,7 @@ function MessengerPanel() {
 						)}
 						<div className="flex px-1">
 							<IconButton
-								onClick={() => dispatch(closeChatPanel())}
+								onClick={() => closeChatPanel()}
 								color="inherit"
 								size="large"
 							>
@@ -273,4 +267,12 @@ function MessengerPanel() {
 	);
 }
 
-export default MessengerPanel;
+const MessengerPanelWrapper = () => {
+	return (
+		<MessengerPanelProvider>
+			<MessengerPanel />
+		</MessengerPanelProvider>
+	);
+};
+
+export default MessengerPanelWrapper;

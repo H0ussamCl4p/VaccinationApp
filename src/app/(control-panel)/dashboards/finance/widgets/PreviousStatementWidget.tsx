@@ -4,15 +4,15 @@ import Typography from '@mui/material/Typography';
 import { memo } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
-import PreviousStatementWidgetType from './types/PreviousStatementWidgetType';
-import { useGetFinanceDashboardWidgetsQuery } from '../FinanceDashboardApi';
+import PreviousStatementWidgetType from '../api/types/PreviousStatementWidgetType';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 
 /**
  * The PreviousStatementWidget widget.
  */
 function PreviousStatementWidget() {
-	const { data: widgets, isLoading } = useGetFinanceDashboardWidgetsQuery();
-	const widget = widgets?.previousStatement as PreviousStatementWidgetType;
+	const { data: widget, isLoading } = useGetWidget<PreviousStatementWidgetType>('previousStatement');
+
 	const status = widget?.status;
 	const date = widget?.date;
 	const limit = widget?.limit;

@@ -7,7 +7,7 @@ import CurrentStatementWidget from './widgets/CurrentStatementWidget';
 import AccountBalanceWidget from './widgets/AccountBalanceWidget';
 import RecentTransactionsWidget from './widgets/RecentTransactionsWidget';
 import BudgetWidget from './widgets/BudgetWidget';
-import { useGetFinanceDashboardWidgetsQuery } from './FinanceDashboardApi';
+import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
 
 const container = {
 	show: {
@@ -26,7 +26,7 @@ const item = {
  * The finance dashboard app.
  */
 function FinanceDashboardApp() {
-	const { data: widgets, isLoading } = useGetFinanceDashboardWidgetsQuery();
+	const { data: widgets, isLoading } = useGetWidgets();
 
 	if (isLoading) {
 		return <FuseLoading />;

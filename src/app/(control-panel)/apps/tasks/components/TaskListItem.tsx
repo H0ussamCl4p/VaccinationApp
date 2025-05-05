@@ -6,9 +6,9 @@ import { format } from 'date-fns/format';
 import Typography from '@mui/material/Typography';
 import { Draggable } from '@hello-pangea/dnd';
 import clsx from 'clsx';
-
 import useNavigate from '@fuse/hooks/useNavigate';
-import { Task, useUpdateTasksItemMutation } from '../TasksApi';
+import { Task } from '../api/types';
+import { useUpdateTask } from '../api/hooks/tasks/useUpdateTask';
 
 type TaskListItemProps = {
 	data: Task;
@@ -19,7 +19,7 @@ type TaskListItemProps = {
  */
 function TaskListItem(props: TaskListItemProps) {
 	const { data } = props;
-	const [updateTask] = useUpdateTasksItemMutation();
+	const { mutate: updateTask } = useUpdateTask();
 	const navigate = useNavigate();
 
 	return (
@@ -55,7 +55,7 @@ function TaskListItem(props: TaskListItemProps) {
 								onClick={(ev) => {
 									ev.preventDefault();
 									ev.stopPropagation();
-									updateTask({ ...data, completed: !data.completed });
+									updateTask({ taskId: data.id, task: { completed: !data.completed } });
 								}}
 							>
 								<FuseSvgIcon>heroicons-outline:check-circle</FuseSvgIcon>

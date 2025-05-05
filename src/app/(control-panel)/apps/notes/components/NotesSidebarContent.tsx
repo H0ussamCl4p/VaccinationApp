@@ -4,12 +4,11 @@ import { styled } from '@mui/material/styles';
 import List from '@mui/material/List';
 import ListItemText from '@mui/material/ListItemText';
 import { motion } from 'motion/react';
-import { useAppDispatch } from 'src/store/hooks';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { NavLinkAdapterPropsType } from '@fuse/core/NavLinkAdapter/NavLinkAdapter';
 import { PartialDeep } from 'type-fest';
-import { openLabelsDialog } from '../notesAppSlice';
-import { useGetNotesLabelsQuery } from '../NotesApi';
+import { useNotesApp } from '../contexts/NotesAppContext';
+import { useLabels } from '../api/hooks/labels/useLabels';
 
 const StyledListItemButton = styled(ListItemButton)<ListItemButtonProps & PartialDeep<NavLinkAdapterPropsType>>(
 	({ theme }) => ({
@@ -42,8 +41,8 @@ const StyledListItemButton = styled(ListItemButton)<ListItemButtonProps & Partia
  * The notes sidebar content.
  */
 function NotesSidebarContent() {
-	const dispatch = useAppDispatch();
-	const { data: labels, isLoading } = useGetNotesLabelsQuery();
+	const { openLabelsDialog } = useNotesApp();
+	const { data: labels, isLoading } = useLabels();
 
 	if (isLoading) {
 		return null;
@@ -109,7 +108,7 @@ function NotesSidebarContent() {
 						/>
 					</StyledListItemButton>
 
-					{labels.map((label) => (
+					{labels?.map((label) => (
 						<StyledListItemButton
 							key={label.id}
 							component={NavLinkAdapter}
@@ -129,7 +128,7 @@ function NotesSidebarContent() {
 							/>
 						</StyledListItemButton>
 					))}
-					<StyledListItemButton onClick={() => dispatch(openLabelsDialog())}>
+					<StyledListItemButton onClick={() => openLabelsDialog()}>
 						<FuseSvgIcon
 							className="list-item-icon"
 							color="disabled"

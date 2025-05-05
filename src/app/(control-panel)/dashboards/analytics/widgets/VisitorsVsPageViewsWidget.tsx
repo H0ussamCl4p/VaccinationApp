@@ -5,10 +5,9 @@ import Typography from '@mui/material/Typography';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { Tooltip } from '@mui/material';
 import { ApexOptions } from 'apexcharts';
-import { useAppSelector } from 'src/store/hooks';
 import _ from 'lodash';
-import VisitorsVsPageViewsType from './types/VisitorsVsPageViewsType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import VisitorsVsPageViewsType from '../api/types/VisitorsVsPageViewsType';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
 
 /**
@@ -16,7 +15,8 @@ import ReactApexChart from 'react-apexcharts';
  */
 function VisitorsVsPageViewsWidget() {
 	const theme = useTheme();
-	const widget = useAppSelector(selectWidget<VisitorsVsPageViewsType>('visitorsVsPageViews'));
+	const { data: widget } = useGetWidget<VisitorsVsPageViewsType>('visitorsVsPageViews');
+
 	const series = widget?.series;
 	const averageRatio = widget?.averageRatio;
 	const predictedRatio = widget?.predictedRatio;

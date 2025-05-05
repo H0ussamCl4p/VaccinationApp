@@ -1,7 +1,7 @@
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import { Controller, useFormContext } from 'react-hook-form';
-import { EcommerceProduct } from '../../../ECommerceApi';
+import { Product } from '../../../api/types';
 
 /**
  * The basic info tab.
@@ -60,7 +60,7 @@ function BasicInfoTab() {
 						multiple
 						freeSolo
 						options={[]}
-						value={value as EcommerceProduct['categories']}
+						value={value as Product['categories']}
 						onChange={(event, newValue) => {
 							onChange(newValue);
 						}}
@@ -89,7 +89,7 @@ function BasicInfoTab() {
 						multiple
 						freeSolo
 						options={[]}
-						value={value as EcommerceProduct['tags']}
+						value={value as Product['tags']}
 						onChange={(event, newValue) => {
 							onChange(newValue);
 						}}

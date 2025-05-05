@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { NotesLabel } from '../NotesApi';
+import { NotesLabel } from '../api/types';
 
 /**
  * The label model.

@@ -8,7 +8,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 import { memo } from 'react';
-import { EcommerceOrder } from '../../../../ECommerceApi';
+import { Order } from '../../../../api/types';
 
 const Root = styled('div')(({ theme }) => ({
 	'& table ': {
@@ -38,7 +38,7 @@ const Root = styled('div')(({ theme }) => ({
 }));
 
 type InvoiceTabProps = {
-	order: EcommerceOrder;
+	order: Order;
 };
 
 /**

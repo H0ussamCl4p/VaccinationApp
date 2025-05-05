@@ -8,9 +8,8 @@ import clsx from 'clsx';
 import { useMainTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
 import useFuseSettings from '@fuse/core/FuseSettings/hooks/useFuseSettings';
 import { FuseSettingsConfigType } from '@fuse/core/FuseSettings/FuseSettings';
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
 import useUser from '@auth/useUser';
-import { useAppDispatch } from '@/store/hooks';
+import { useSnackbar } from 'notistack';
 
 type LightDarkModeToggleProps = {
 	className?: string;
@@ -23,8 +22,7 @@ function LightDarkModeToggle(props: LightDarkModeToggleProps) {
 	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 	const { setSettings } = useFuseSettings();
 	const { isGuest, updateUserSettings } = useUser();
-	const dispatch = useAppDispatch();
-
+	const { enqueueSnackbar } = useSnackbar();
 	const mainTheme = useMainTheme();
 
 	const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -52,7 +50,9 @@ function LightDarkModeToggle(props: LightDarkModeToggleProps) {
 			const updatedUserData = await updateUserSettings(_newSettings);
 
 			if (updatedUserData) {
-				dispatch(showMessage({ message: 'User settings saved.' }));
+				enqueueSnackbar('User settings saved.', {
+					variant: 'success'
+				});
 			}
 		}
 	}

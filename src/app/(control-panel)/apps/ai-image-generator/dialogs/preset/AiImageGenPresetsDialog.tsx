@@ -1,10 +1,8 @@
 import { Dialog, DialogTitle, DialogContent } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import PresetItem from './AiImageGenPresetItem';
-import {
-	useGetAiImageGenPresetsQuery,
-	AiImageGenPreset
-} from '@/app/(control-panel)/apps/ai-image-generator/AiImageGenApi';
+import { AiImageGenPreset } from '../../api/types';
+import { usePresets } from '../../api/hooks/presets/usePresets';
 
 type AiImageGenPresetsDialogProps = {
 	open: boolean;
@@ -14,7 +12,7 @@ type AiImageGenPresetsDialogProps = {
 
 function AiImageGenPresetsDialog(props: AiImageGenPresetsDialogProps) {
 	const { open, onClose, onLoad } = props;
-	const { data: presets } = useGetAiImageGenPresetsQuery(undefined, { skip: !open });
+	const { data: presets } = usePresets();
 
 	function handleItemClick(preset: AiImageGenPreset) {
 		onLoad(preset);

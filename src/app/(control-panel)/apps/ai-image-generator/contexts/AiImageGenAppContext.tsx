@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import { AiImageGenItem } from '../AiImageGenApi';
+import { AiImageGenItem } from '../api/types';
 
 export type AiImageGenAppContextType = {
 	apiKey: string;

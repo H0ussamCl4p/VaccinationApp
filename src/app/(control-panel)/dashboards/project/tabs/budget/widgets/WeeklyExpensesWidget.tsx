@@ -6,16 +6,16 @@ import Typography from '@mui/material/Typography';
 import { ApexOptions } from 'apexcharts';
 import FuseLoading from '@fuse/core/FuseLoading';
 import _ from 'lodash';
-import ExpensesDataType from './types/ExpensesDataType';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
+import ExpensesDataType from '../../../api/types/budget/ExpensesDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
 
 /**
  * The MonthlyExpensesWidget widget.
  */
 function WeeklyExpensesWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.weeklyExpenses as ExpensesDataType;
+	const { data: widget, isLoading } = useGetWidget<ExpensesDataType>('weeklyExpenses');
+
 	const amount = widget?.amount;
 	const series = widget?.series;
 	const labels = widget?.labels;

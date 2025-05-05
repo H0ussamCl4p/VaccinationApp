@@ -5,7 +5,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Typography from '@mui/material/Typography';
 import { format } from 'date-fns/format';
 import { MouseEvent } from 'react';
-import useGetMail from '../hooks/useGetMail';
+import { useMailboxMail } from '../api/hooks/mails/useMailboxMail';
 
 type MailInfoProps = {
 	className?: string;
@@ -17,7 +17,7 @@ type MailInfoProps = {
 function MailInfo(props: MailInfoProps) {
 	const { className } = props;
 
-	const { data: mail } = useGetMail();
+	const { data: mail } = useMailboxMail();
 
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);

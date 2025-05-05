@@ -1,9 +1,8 @@
 import Tooltip from '@mui/material/Tooltip';
 import Chip from '@mui/material/Chip';
-import useSelectLabel from '../../../hooks/useSelectLabel';
+import { useGetScrumboardBoardLabel } from '../../../api/hooks/labels/useGetScrumboardBoardLabel';
 
 type BoardCardLabelProps = {
-	boardId: string;
 	id: string;
 };
 
@@ -11,8 +10,8 @@ type BoardCardLabelProps = {
  * The board card label component.
  */
 function BoardCardLabel(props: BoardCardLabelProps) {
-	const { boardId, id } = props;
-	const label = useSelectLabel({ boardId, id });
+	const { id } = props;
+	const { data: label } = useGetScrumboardBoardLabel(id);
 
 	if (!label) {
 		return null;

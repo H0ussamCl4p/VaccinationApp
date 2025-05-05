@@ -1,18 +1,16 @@
 import FusePageCarded from '@fuse/core/FusePageCarded';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
-import { useAppSelector } from 'src/store/hooks';
-import DetailSidebarContent from './DetailSidebarContent';
-import FileManagerHeader from './FileManagerHeader';
-import { selectSelectedItemId } from './fileManagerAppSlice';
-import FileManagerList from '@/app/(control-panel)/apps/file-manager/FileManagerList';
+import DetailSidebarContent from './components/DetailSidebarContent';
+import FileManagerHeader from './components/FileManagerHeader';
+import FileManagerList from './components/FileManagerList';
+import { FileManagerProvider, useFileManager } from './context/FileManagerContext';
 
 /**
  * The file manager app.
  */
 function FileManagerApp() {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-
-	const selectedItemId = useAppSelector(selectSelectedItemId);
+	const { selectedItemId } = useFileManager();
 
 	return (
 		<FusePageCarded
@@ -26,4 +24,12 @@ function FileManagerApp() {
 	);
 }
 
-export default FileManagerApp;
+const FileManagerAppWrapper = () => {
+	return (
+		<FileManagerProvider>
+			<FileManagerApp />
+		</FileManagerProvider>
+	);
+};
+
+export default FileManagerAppWrapper;

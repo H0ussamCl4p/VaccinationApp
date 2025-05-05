@@ -5,7 +5,7 @@ import _ from 'lodash';
 import { User } from '@auth/user';
 import useUser from '@auth/useUser';
 import setIn from '@/utils/setIn';
-import useNavigation from './hooks/useNavigation';
+import useNavigationItems from './hooks/useNavigationItems';
 
 type NavigationShortcutsProps = {
 	className?: string;
@@ -17,7 +17,7 @@ type NavigationShortcutsProps = {
  */
 function NavigationShortcuts(props: NavigationShortcutsProps) {
 	const { variant, className } = props;
-	const { flattenNavigation: navigation } = useNavigation();
+	const { flattenData: navigation } = useNavigationItems();
 	const { data: user, updateUser, isGuest } = useUser();
 	const [userShortcuts, setUserShortcuts] = useState<string[]>(user?.shortcuts || []);
 	const prevUserShortcuts = usePrevious(userShortcuts);

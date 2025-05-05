@@ -8,7 +8,8 @@ import Typography from '@mui/material/Typography';
 import { formatDistance } from 'date-fns';
 import _ from 'lodash';
 import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
-import { ScrumboardBoard, useGetScrumboardMembersQuery } from '../ScrumboardApi';
+import { ScrumboardBoard } from '../api/types';
+import { useGetScrumboardMembers } from '../api/hooks/members/useGetScrumboardMembers';
 
 type BoardItemProps = {
 	board: ScrumboardBoard;
@@ -20,9 +21,9 @@ type BoardItemProps = {
 function BoardItem(props: BoardItemProps) {
 	const { board } = props;
 
-	const { data: members } = useGetScrumboardMembersQuery();
+	const { data: members = [] } = useGetScrumboardMembers();
 
-	const boardMembers = board?.members?.map((id) => _.find(members, { id }));
+	const boardMembers = board?.members?.map((id) => _.find(members, (member) => member.id === id));
 
 	return (
 		<Card

@@ -5,14 +5,13 @@ import Typography from '@mui/material/Typography';
 import { ApexOptions } from 'apexcharts';
 
 import { private_safeDarken } from '@mui/system/colorManipulator';
-import { useAppSelector } from 'src/store/hooks';
 import _ from 'lodash';
 import FuseTabs from 'src/components/tabs/FuseTabs';
 import FuseTab from 'src/components/tabs/FuseTab';
 import { useContrastMainTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
-import VisitorsOverviewWidgetType from './types/VisitorsOverviewWidgetType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
+import VisitorsVsPageViewsType from '../api/types/VisitorsVsPageViewsType';
 
 /**
  * The visitors overview widget.
@@ -20,7 +19,8 @@ import ReactApexChart from 'react-apexcharts';
 function VisitorsOverviewWidget() {
 	const theme = useTheme();
 	const contrastTheme = useContrastMainTheme(theme.palette.primary.dark);
-	const widget = useAppSelector(selectWidget<VisitorsOverviewWidgetType>('visitors'));
+	const { data: widget } = useGetWidget<VisitorsVsPageViewsType>('visitors');
+
 	const series = widget?.series;
 	const ranges = widget?.ranges;
 	const [tabValue, setTabValue] = useState(0);

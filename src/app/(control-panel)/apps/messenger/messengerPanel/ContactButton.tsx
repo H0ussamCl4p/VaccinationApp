@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import clsx from 'clsx';
 import { styled } from '@mui/material/styles';
 import ContactStatus from './ContactStatus';
-import { Chat, Contact } from '../MessengerApi';
+import { Chat, Contact } from '../api/types';
 import UserAvatar from '../components/UserAvatar';
 
 const Root = styled(Tooltip)<{ active: number }>(({ theme }) => ({

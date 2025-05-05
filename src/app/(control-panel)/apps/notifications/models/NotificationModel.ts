@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import FuseUtils from '@fuse/utils';
-import { Notification } from '@/app/(control-panel)/apps/notifications/NotificationApi';
+import { Notification } from '../api/types';
 
 /**
  * The NotificationModel class.

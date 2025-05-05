@@ -4,7 +4,8 @@ import ImageListItem from '@mui/material/ImageListItem';
 import ImageListItemBar from '@mui/material/ImageListItemBar';
 import IconButton from '@mui/material/IconButton';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { ProfileAlbum, useGetProfileMediaItemsQuery } from '../../ProfileApi';
+import { ProfileAlbum } from '../../api/types';
+import { useProfileMediaItems } from '../../api/hooks/useProfileMediaItems';
 
 type AlbumProps = {
 	album: ProfileAlbum;
@@ -13,7 +14,7 @@ type AlbumProps = {
 function Album(props: AlbumProps) {
 	const { album } = props;
 
-	const { data, isLoading } = useGetProfileMediaItemsQuery();
+	const { data, isLoading } = useProfileMediaItems();
 
 	const mediaItems = data?.filter((item) => item.album_id === album.id);
 

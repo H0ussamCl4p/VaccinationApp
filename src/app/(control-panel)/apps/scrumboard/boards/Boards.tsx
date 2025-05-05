@@ -4,13 +4,13 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import BoardItem from './BoardItem';
 import NewBoardItem from './NewBoardItem';
-import { useGetScrumboardBoardsQuery } from '../ScrumboardApi';
+import { useGetScrumboardBoards } from '../api/hooks/boards/useGetScrumboardBoards';
 
 /**
  * The Scrumboard boards component.
  */
 function Boards() {
-	const { data: boards, isLoading } = useGetScrumboardBoardsQuery();
+	const { data: boards, isLoading } = useGetScrumboardBoards();
 
 	const container = {
 		show: {

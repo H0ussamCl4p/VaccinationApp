@@ -17,13 +17,10 @@ import { getUnixTime } from 'date-fns/getUnixTime';
 import { format } from 'date-fns/format';
 import { Controller, useForm } from 'react-hook-form';
 import { SyntheticEvent, useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
 import { useParams } from 'react-router';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
-import { closeCardDialog, selectCardDialogData } from '../../../../scrumboardSlice';
 import CardActivity from './activity/CardActivity';
 import CardAttachment from './attachment/CardAttachment';
 import CardChecklist from './checklist/CardChecklist';
@@ -38,36 +35,38 @@ import {
 	ScrumboardChecklist,
 	ScrumboardComment,
 	ScrumboardLabel,
-	ScrumboardMember,
-	useDeleteScrumboardBoardCardMutation,
-	useGetScrumboardBoardLabelsQuery,
-	useGetScrumboardBoardListsQuery,
-	useGetScrumboardBoardQuery,
-	useGetScrumboardMembersQuery,
-	useUpdateScrumboardBoardCardMutation
-} from '../../../../ScrumboardApi';
-import useUpdateScrumboardBoard from '../../../../hooks/useUpdateScrumboardBoard';
+	ScrumboardMember
+} from '../../../../api/types';
 import setIn from '@/utils/setIn';
+import { useScrumboardApp } from '../../../../contexts/ScrumboardAppContext';
+import { useUpdateScrumboardBoard } from '../../../../api/hooks/boards/useUpdateScrumboardBoard';
+import { useGetScrumboardBoard } from '../../../../api/hooks/boards/useGetScrumboardBoard';
+import { useGetScrumboardMembers } from '../../../../api/hooks/members/useGetScrumboardMembers';
+import { useGetScrumboardBoardLabels } from '../../../../api/hooks/labels/useGetScrumboardBoardLabels';
+import { useGetScrumboardBoardLists } from '../../../../api/hooks/lists/useGetScrumboardBoardLists';
+import { useUpdateScrumboardBoardCard } from '../../../../api/hooks/cards/useUpdateScrumboardBoardCard';
+import { useDeleteScrumboardBoardCard } from '../../../../api/hooks/cards/useDeleteScrumboardBoardCard';
+import { useSnackbar } from 'notistack';
 
 /**
  * The board card form component.
  */
 function BoardCardForm() {
-	const dispatch = useAppDispatch();
 	const routeParams = useParams<{ boardId: string }>();
 	const { boardId } = routeParams;
+	const { enqueueSnackbar } = useSnackbar();
+	const { cardDialog, closeCardDialog } = useScrumboardApp();
+	const card = cardDialog?.data;
 
-	const { data: board, isLoading: isBoardLoading } = useGetScrumboardBoardQuery(boardId);
-	const { data: members, isLoading: isMembersLoading } = useGetScrumboardMembersQuery();
-	const { data: labels, isLoading: isLabelsLoading } = useGetScrumboardBoardLabelsQuery(boardId);
-	const { data: listItems, isLoading: isListItemsLoading } = useGetScrumboardBoardListsQuery(boardId);
+	const { data: board, isLoading: isBoardLoading } = useGetScrumboardBoard(boardId);
+	const { data: members, isLoading: isMembersLoading } = useGetScrumboardMembers();
+	const { data: labels, isLoading: isLabelsLoading } = useGetScrumboardBoardLabels(boardId);
+	const { data: listItems, isLoading: isListItemsLoading } = useGetScrumboardBoardLists(boardId);
 	const loading = isBoardLoading || isMembersLoading || isLabelsLoading || isListItemsLoading;
 
-	const card = useAppSelector(selectCardDialogData);
-
-	const [updateCard] = useUpdateScrumboardBoardCardMutation();
-	const [removeCard] = useDeleteScrumboardBoardCardMutation();
-	const updateBoard = useUpdateScrumboardBoard();
+	const { mutateAsync: updateCard } = useUpdateScrumboardBoardCard();
+	const { mutateAsync: removeCard } = useDeleteScrumboardBoardCard();
+	const { mutate: updateBoard } = useUpdateScrumboardBoard();
 
 	const list = _.find(listItems, { id: card?.listId });
 
@@ -75,24 +74,16 @@ function BoardCardForm() {
 		mode: 'onChange',
 		defaultValues: card
 	});
+
 	const { isValid } = formState;
 	const cardForm = watch();
 
 	const updateCardData = useDebounce((newCard: ScrumboardCard) => {
-		updateCard(newCard)
-			.unwrap()
-			.then(() => {
-				dispatch(
-					showMessage({
-						message: 'Card Saved',
-						autoHideDuration: 2000,
-						anchorOrigin: {
-							vertical: 'top',
-							horizontal: 'right'
-						}
-					})
-				);
+		updateCard(newCard).then(() => {
+			enqueueSnackbar('Card Saved', {
+				variant: 'success'
 			});
+		});
 	}, 600);
 
 	/**
@@ -404,7 +395,7 @@ function BoardCardForm() {
 					<IconButton
 						className="order-last sm:order-first rounded-none"
 						color="inherit"
-						onClick={() => dispatch(closeCardDialog())}
+						onClick={() => closeCardDialog()}
 						size="large"
 					>
 						<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
@@ -473,32 +464,23 @@ function BoardCardForm() {
 
 						<OptionsMenu
 							onRemoveCard={() => {
-								removeCard(card.id)
-									.unwrap()
-									.then(() => {
-										updateBoard((board) => ({
-											...board,
-											lists: board.lists.map((list) =>
-												list.id === card.listId
-													? {
-															...list,
-															cards: list.cards.filter((id) => id !== card.id)
-														}
-													: list
-											)
-										}));
-										dispatch(closeCardDialog());
-										dispatch(
-											showMessage({
-												message: 'Card Removed',
-												autoHideDuration: 2000,
-												anchorOrigin: {
-													vertical: 'top',
-													horizontal: 'right'
-												}
-											})
-										);
+								removeCard(card.id).then(() => {
+									updateBoard({
+										...board,
+										lists: board.lists.map((list) =>
+											list.id === card.listId
+												? {
+														...list,
+														cards: list.cards.filter((id) => id !== card.id)
+													}
+												: list
+										)
 									});
+									closeCardDialog();
+									enqueueSnackbar('Card Removed', {
+										variant: 'success'
+									});
+								});
 							}}
 						/>
 					</div>

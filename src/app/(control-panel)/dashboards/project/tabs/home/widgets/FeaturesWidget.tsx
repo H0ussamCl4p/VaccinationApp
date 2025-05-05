@@ -4,15 +4,15 @@ import Typography from '@mui/material/Typography';
 import { memo } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
-import WidgetDataType from './types/WidgetDataType';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
+import WidgetDataType from '../../../api/types/home/WidgetDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 
 /**
  * The FeaturesWidget widget.
  */
 function FeaturesWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.features as WidgetDataType;
+	const { data: widget, isLoading } = useGetWidget<WidgetDataType>('features');
+
 	const data = widget?.data;
 	const title = widget?.title;
 

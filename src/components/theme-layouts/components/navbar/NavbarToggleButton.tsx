@@ -1,5 +1,4 @@
 import IconButton from '@mui/material/IconButton';
-import { useAppDispatch } from 'src/store/hooks';
 import _ from 'lodash';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
@@ -7,7 +6,7 @@ import clsx from 'clsx';
 import { IconButtonProps } from '@mui/material/IconButton';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import useFuseSettings from '@fuse/core/FuseSettings/hooks/useFuseSettings';
-import { navbarToggle, navbarToggleMobile } from './navbarSlice';
+import { useNavbar } from './contexts/NavbarContext';
 
 export type NavbarToggleButtonProps = IconButtonProps;
 
@@ -28,7 +27,7 @@ function NavbarToggleButton(props: NavbarToggleButtonProps) {
 		...rest
 	} = props;
 
-	const dispatch = useAppDispatch();
+	const { toggleMobileNavbar, toggleNavbar } = useNavbar();
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 	const { config } = useFuseLayoutSettings();
 	const { setSettings } = useFuseSettings();
@@ -37,11 +36,11 @@ function NavbarToggleButton(props: NavbarToggleButtonProps) {
 		<IconButton
 			onClick={() => {
 				if (isMobile) {
-					dispatch(navbarToggleMobile());
+					toggleMobileNavbar();
 				} else if (config?.navbar?.style === 'style-2') {
 					setSettings(_.set({}, 'layout.config.navbar.folded', !config?.navbar?.folded));
 				} else {
-					dispatch(navbarToggle());
+					toggleNavbar();
 				}
 			}}
 			{...rest}

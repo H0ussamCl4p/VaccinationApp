@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { Contact, ContactEmail, ContactPhoneNumber } from '../ContactsApi';
+import { Contact, ContactEmail, ContactPhoneNumber } from '../api/types';
 
 /**
  * The contact phone number model.

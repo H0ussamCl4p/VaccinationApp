@@ -4,7 +4,7 @@ import Link from '@fuse/core/Link';
 import { darken } from '@mui/material/styles';
 import { MouseEvent } from 'react';
 import _ from 'lodash';
-import { useGetNotesLabelsQuery } from '../NotesApi';
+import { useLabels } from '../api/hooks/labels/useLabels';
 
 type NoteLabelProps = {
 	id: string;
@@ -23,7 +23,7 @@ type NoteLabelProps = {
  */
 function NoteLabel(props: NoteLabelProps) {
 	const { id, linkable, onDelete, className, classes } = props;
-	const { data: labels } = useGetNotesLabelsQuery();
+	const { data: labels } = useLabels();
 
 	if (!labels) {
 		return null;

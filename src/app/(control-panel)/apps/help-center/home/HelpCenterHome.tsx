@@ -9,20 +9,18 @@ import Link from '@fuse/core/Link';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import { useMainThemeDark } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
-import FaqList from '../faqs/FaqList';
-import { useGetHelpCenterFaqCategoriesQuery, useGetHelpCenterFaqsByCategoryQuery } from '../HelpCenterApi';
+import FaqList from '../faqs/components/FaqList';
+import { useFaqCategories } from '../api/hooks/faqs/useFaqCategories';
+import { useFaqsByCategory } from '../api/hooks/faqs/useFaqsByCategory';
 
 /**
  * The help center home.
  */
 function HelpCenterHome() {
 	const mainThemeDark = useMainThemeDark();
-	const { data: faqsCategories } = useGetHelpCenterFaqCategoriesQuery();
+	const { data: faqsCategories } = useFaqCategories();
 	const mostFaqCategoryId = faqsCategories?.[0]?.id;
-	const { data: faqsMost } = useGetHelpCenterFaqsByCategoryQuery(
-		{ categoryId: mostFaqCategoryId },
-		{ skip: !mostFaqCategoryId }
-	);
+	const { data: faqsMost } = useFaqsByCategory(mostFaqCategoryId);
 
 	return (
 		<div className="flex flex-col flex-auto min-w-0">

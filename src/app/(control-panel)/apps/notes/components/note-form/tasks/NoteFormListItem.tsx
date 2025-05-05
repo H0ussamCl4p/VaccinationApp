@@ -5,7 +5,7 @@ import ListItem from '@mui/material/ListItem';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { ChangeEvent } from 'react';
-import { NoteListItemType } from '../../../NotesApi';
+import { NoteListItemType } from '../../../api/types';
 import setIn from '@/utils/setIn';
 
 type NoteFormListItemProps = {

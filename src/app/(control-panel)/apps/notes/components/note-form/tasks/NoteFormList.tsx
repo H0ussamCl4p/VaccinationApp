@@ -1,7 +1,7 @@
 import List from '@mui/material/List';
 import NoteFormAddListItem from './NoteFormAddListItem';
 import NoteFormListItem from './NoteFormListItem';
-import { NoteListItemType } from '../../../NotesApi';
+import { NoteListItemType } from '../../../api/types';
 
 type NoteFormListProps = {
 	className?: string;

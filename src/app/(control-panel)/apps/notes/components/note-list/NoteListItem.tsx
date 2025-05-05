@@ -2,13 +2,12 @@ import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
 import { motion } from 'motion/react';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import NoteLabel from '../NoteLabel';
 import NoteReminderLabel from '../NoteReminderLabel';
 import setDescriptionStyle from '../../utils/setDescriptionStyle';
-import { openNoteDialog, selectVariateDescSize } from '../../notesAppSlice';
-import { NotesNote } from '../../NotesApi';
+import { NotesNote } from '../../api/types';
+import { useNotesApp } from '../../contexts/NotesAppContext';
 
 type NoteListItemProps = {
 	note: NotesNote;
@@ -21,9 +20,7 @@ type NoteListItemProps = {
 function NoteListItem(props: NoteListItemProps) {
 	const { note, className } = props;
 
-	const variateDescSize = useAppSelector(selectVariateDescSize);
-
-	const dispatch = useAppDispatch();
+	const { variateDesc, openNoteDialog } = useNotesApp();
 
 	return (
 		<motion.div
@@ -32,7 +29,7 @@ function NoteListItem(props: NoteListItemProps) {
 		>
 			<Card
 				className={clsx('cursor-pointer', className)}
-				onClick={() => dispatch(openNoteDialog(note.id))}
+				onClick={() => openNoteDialog(note.id)}
 			>
 				{note.image && note.image !== '' && (
 					<img
@@ -52,9 +49,9 @@ function NoteListItem(props: NoteListItemProps) {
 						component="div"
 					>
 						<div
-							className={clsx('w-full break-words', variateDescSize ? 'font-medium' : 'text-base')}
+							className={clsx('w-full break-words', variateDesc ? 'font-medium' : 'text-base')}
 							ref={(el) => {
-								setTimeout(() => setDescriptionStyle(note.content, el, Boolean(variateDescSize)));
+								setTimeout(() => setDescriptionStyle(note.content, el, Boolean(variateDesc)));
 							}}
 						>
 							{note.content}

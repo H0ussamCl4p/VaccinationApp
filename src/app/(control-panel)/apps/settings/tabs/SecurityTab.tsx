@@ -12,7 +12,8 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useGetSecuritySettingsQuery, useUpdateSecuritySettingsMutation } from '../SettingsApi';
+import { useSecuritySettings } from '../api/hooks/security/useSecuritySettings';
+import { useUpdateSecuritySettings } from '../api/hooks/security/useUpdateSecuritySettings';
 
 const defaultValues: FormType = {
 	id: '',
@@ -35,17 +36,9 @@ const schema = z.object({
 
 type FormType = z.infer<typeof schema>;
 
-type ErrorRecord = {
-	name: keyof FormType;
-	message: string;
-};
-
 function SecurityTab() {
-	const { data: securitySettings } = useGetSecuritySettingsQuery();
-	const [updateSecuritySettings, { error: updateError, isSuccess }] = useUpdateSecuritySettingsMutation<{
-		isSuccess: boolean;
-		error: ErrorRecord[];
-	}>();
+	const { data: securitySettings } = useSecuritySettings();
+	const { mutate: updateSecuritySettings, isSuccess, error: updateError } = useUpdateSecuritySettings();
 
 	const { control, setError, reset, handleSubmit, formState } = useForm<FormType>({
 		defaultValues,
@@ -66,10 +59,7 @@ function SecurityTab() {
 
 	useEffect(() => {
 		if (updateError) {
-			updateError?.map((err) => {
-				setError(err.name, { type: 'manual', message: err.message });
-				return undefined;
-			});
+			setError('root', { type: 'manual', message: updateError.message });
 		}
 	}, [updateError, setError]);
 

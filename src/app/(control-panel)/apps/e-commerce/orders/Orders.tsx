@@ -1,6 +1,6 @@
 import GlobalStyles from '@mui/material/GlobalStyles';
-import OrdersHeader from './OrdersHeader';
-import OrdersTable from './OrdersTable';
+import OrdersHeader from './components/OrdersHeader';
+import OrdersTable from './components/OrdersTable';
 
 /**
  * The orders page.

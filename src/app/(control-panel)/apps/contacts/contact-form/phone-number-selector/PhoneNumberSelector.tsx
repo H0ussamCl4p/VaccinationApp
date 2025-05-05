@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import FormHelperText from '@mui/material/FormHelperText';
 import PhoneNumberInput from './PhoneNumberInput';
 import { ContactPhoneModel } from '../../models/ContactModel';
-import { ContactPhoneNumber } from '../../ContactsApi';
+import { ContactPhoneNumber } from '../../api/types';
 
 type PhoneNumberSelectorProps = {
 	value: ContactPhoneNumber[] | undefined;

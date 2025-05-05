@@ -11,10 +11,10 @@ import Typography from '@mui/material/Typography';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import FuseLoading from '@fuse/core/FuseLoading';
-import WalletsType from '../types/WalletsType';
-import PricesType from '../types/PricesType';
-import CoinTypes from '../types/CoinTypes';
-import { useGetCryptoDashboardWidgetsQuery } from '../CryptoDashboardApi';
+import WalletsType from '../api/types/WalletsType';
+import PricesType from '../api/types/PricesType';
+import CoinTypes from '../api/types/CoinTypes';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 
 const actionValues = [
 	{ title: 'Buy', value: 'buy' },
@@ -56,10 +56,10 @@ type FormType = z.infer<typeof schema>;
  * The buy sell form.
  */
 function BuySellForm() {
-	const { data: widgets, isLoading } = useGetCryptoDashboardWidgetsQuery();
-	const wallets = widgets?.wallets as WalletsType;
-	const prices = widgets?.prices as PricesType;
+	const { data: walletsWidget, isLoading: walletsLoading } = useGetWidget<WalletsType>('wallets');
+	const { data: pricesWidget, isLoading: pricesLoading } = useGetWidget<PricesType>('prices');
 
+	const isLoading = walletsLoading || pricesLoading;
 	const { handleSubmit, reset, control, watch, formState, setValue } = useForm<FormType>({
 		defaultValues,
 		mode: 'all',
@@ -80,7 +80,7 @@ function BuySellForm() {
 		return <FuseLoading />;
 	}
 
-	if (!wallets || !prices) {
+	if (!walletsWidget || !pricesWidget) {
 		return null;
 	}
 
@@ -155,7 +155,7 @@ function BuySellForm() {
 										value={item.value}
 									>
 										{`${item.title} - ${
-											wallets[item.value as keyof WalletsType]
+											walletsWidget[item.value as keyof WalletsType]
 										} ${item.value.toUpperCase()}`}
 									</MenuItem>
 								))}
@@ -172,7 +172,7 @@ function BuySellForm() {
 									className="font-mono font-medium text-md"
 								>
 									{(
-										wallets[field.value as CoinTypes] * prices[field.value as CoinTypes]
+										walletsWidget[field.value as CoinTypes] * pricesWidget[field.value as CoinTypes]
 									).toLocaleString('en-US', {
 										style: 'currency',
 										currency: 'USD'
@@ -214,7 +214,7 @@ function BuySellForm() {
 													component="span"
 													className="font-mono font-medium text-md mx-1"
 												>
-													{(value / prices[walletValue as CoinTypes]).toLocaleString(
+													{(value / pricesWidget[walletValue as CoinTypes]).toLocaleString(
 														'en-US',
 														{
 															style: 'currency',
@@ -238,7 +238,7 @@ function BuySellForm() {
 													component="span"
 													className="font-mono font-medium text-md mx-1"
 												>
-													{(value * prices[walletValue as CoinTypes]).toLocaleString(
+													{(value * pricesWidget[walletValue as CoinTypes]).toLocaleString(
 														'en-US',
 														{
 															style: 'currency',
@@ -261,7 +261,7 @@ function BuySellForm() {
 													component="span"
 													className="font-mono font-medium text-md mx-1"
 												>
-													{(value / prices[walletValue as CoinTypes]).toLocaleString(
+													{(value / pricesWidget[walletValue as CoinTypes]).toLocaleString(
 														'en-US',
 														{
 															style: 'currency',
@@ -285,7 +285,7 @@ function BuySellForm() {
 													component="span"
 													className="font-mono font-medium text-md mx-1"
 												>
-													{(value * prices[walletValue as CoinTypes]).toLocaleString(
+													{(value * pricesWidget[walletValue as CoinTypes]).toLocaleString(
 														'en-US',
 														{
 															style: 'currency',

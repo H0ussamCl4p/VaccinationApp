@@ -19,7 +19,7 @@ import InventoryTab from './tabs/InventoryTab';
 import PricingTab from './tabs/PricingTab';
 import ProductImagesTab from './tabs/ProductImagesTab';
 import ShippingTab from './tabs/ShippingTab';
-import { useGetECommerceProductQuery } from '../../ECommerceApi';
+import { useProduct } from '../../api/hooks/products/useProduct';
 import ProductModel from '../models/ProductModel';
 
 /**
@@ -39,13 +39,7 @@ function Product() {
 
 	const { productId } = routeParams;
 
-	const {
-		data: product,
-		isLoading,
-		isError
-	} = useGetECommerceProductQuery(productId, {
-		skip: !productId || productId === 'new'
-	});
+	const { data: product, isLoading, isError } = useProduct(productId);
 
 	const [tabValue, setTabValue] = useState('basic-info');
 

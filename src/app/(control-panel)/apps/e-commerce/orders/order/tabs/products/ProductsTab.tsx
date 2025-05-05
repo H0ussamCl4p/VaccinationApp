@@ -2,7 +2,7 @@ import Typography from '@mui/material/Typography';
 
 import { useParams } from 'react-router';
 import Link from '@fuse/core/Link';
-import { useGetECommerceOrderQuery } from '../../../../ECommerceApi';
+import { useOrder } from '../../../../api/hooks/orders/useOrder';
 
 /**
  * The products tab.
@@ -12,9 +12,7 @@ function ProductsTab() {
 
 	const { orderId } = routeParams;
 
-	const { data: order } = useGetECommerceOrderQuery(orderId, {
-		skip: !orderId
-	});
+	const { data: order } = useOrder(orderId);
 
 	return (
 		<div className="w-full max-w-5xl table-responsive border rounded-md">

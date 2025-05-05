@@ -1,9 +1,9 @@
-import { EcommerceOrder } from '../../ECommerceApi';
+import { Order } from '../../api/types';
 
 /**
  * The order statuses.
  */
-const orderStatuses: EcommerceOrder['status'] = [
+const orderStatuses: Order['status'] = [
 	{
 		id: '1',
 		name: 'Awaiting check payment',

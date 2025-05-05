@@ -71,7 +71,7 @@ function FirebaseAuthProvider(props: FuseAuthProviderComponentProps) {
 					try {
 						// Fetch user data from db
 						const userResponse = await authGetDbUserByEmail(userAttributes.email);
-						userDbData = (await userResponse.json()) as User;
+						userDbData = userResponse as User;
 					} catch (error) {
 						console.error(error);
 
@@ -82,7 +82,7 @@ function FirebaseAuthProvider(props: FuseAuthProviderComponentProps) {
 							displayName: userAttributes.displayName,
 							photoURL: userAttributes.photoURL
 						});
-						userDbData = (await newUserResponse.json()) as User;
+						userDbData = newUserResponse as User;
 					}
 
 					setAuthState({

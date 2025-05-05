@@ -12,8 +12,8 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import FuseHighlight from '@fuse/core/FuseHighlight';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { useGetIconsListQuery } from '../IconsApi';
 import IconListItem from './IconListItem';
+import { useIcons } from '../api/hooks/icons/useIcons';
 
 type IconListPageProps = {
 	pageTitle: string;
@@ -24,7 +24,7 @@ type IconListPageProps = {
 
 function IconListPage(props: IconListPageProps) {
 	const { pageTitle, referenceUrl, apiUrl, iconSet } = props;
-	const { data: listData, isLoading } = useGetIconsListQuery(apiUrl);
+	const { data: listData, isLoading } = useIcons(apiUrl);
 
 	const [selectedIcon, setSelectedIcon] = useState('');
 	const [filteredData, setFilteredData] = useState<string[]>([]);

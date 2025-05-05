@@ -1,18 +1,14 @@
 import { DragDropContext, Droppable, DropResult } from '@hello-pangea/dnd';
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
-import { useAppDispatch } from 'src/store/hooks';
 import { styled } from '@mui/material/styles';
 import BoardAddList from './board-list/BoardAddList';
 import BoardList from './board-list/BoardList';
 import BoardCardDialog from './dialogs/card/BoardCardDialog';
 import BoardHeader from './BoardHeader';
-import {
-	useUpdateScrumboardBoardListOrderMutation,
-	useUpdateScrumboardBoardCardOrderMutation
-} from '../../ScrumboardApi';
-import useGetScrumboardBoard from '../../hooks/useGetScrumboardBoard';
+import { useParams } from 'react-router';
+import { useScrumboardReorder } from '../../api/hooks/order/useScrumboardReorder';
+import { useSnackbar } from 'notistack';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .container': {
@@ -30,13 +26,12 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
  * The board component.
  */
 function Board() {
-	const dispatch = useAppDispatch();
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
+	const routeParams = useParams<{ boardId: string }>();
+	const { boardId } = routeParams;
+	const { enqueueSnackbar } = useSnackbar();
 
-	const { data: board } = useGetScrumboardBoard();
-
-	const [reorderList] = useUpdateScrumboardBoardListOrderMutation();
-	const [reorderCard] = useUpdateScrumboardBoardCardOrderMutation();
+	const { reorderList, reorderCard, board } = useScrumboardReorder(boardId);
 
 	function onDragEnd(result: DropResult) {
 		const { source, destination } = result;
@@ -53,44 +48,18 @@ function Board() {
 
 		// reordering list
 		if (result.type === 'list') {
-			reorderList({
-				orderResult: result,
-				board
-			})
-				.unwrap()
-				.then(() => {
-					dispatch(
-						showMessage({
-							message: 'List Order Saved',
-							autoHideDuration: 2000,
-							anchorOrigin: {
-								vertical: 'top',
-								horizontal: 'right'
-							}
-						})
-					);
-				});
+			reorderList(result);
+			enqueueSnackbar('List Order Saved', {
+				variant: 'success'
+			});
 		}
 
 		// reordering card
 		if (result.type === 'card') {
-			reorderCard({
-				orderResult: result,
-				board
-			})
-				.unwrap()
-				.then(() => {
-					dispatch(
-						showMessage({
-							message: 'Card Order Saved',
-							autoHideDuration: 2000,
-							anchorOrigin: {
-								vertical: 'top',
-								horizontal: 'right'
-							}
-						})
-					);
-				});
+			reorderCard(result);
+			enqueueSnackbar('Card Order Saved', {
+				variant: 'success'
+			});
 		}
 	}
 

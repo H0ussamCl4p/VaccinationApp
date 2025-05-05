@@ -4,8 +4,6 @@ import Toolbar from '@mui/material/Toolbar';
 import clsx from 'clsx';
 import { memo } from 'react';
 import NavbarToggleButton from 'src/components/theme-layouts/components/navbar/NavbarToggleButton';
-import { selectFuseNavbar } from 'src/components/theme-layouts/components/navbar/navbarSlice';
-import { useAppSelector } from 'src/store/hooks';
 import themeOptions from 'src/configs/themeOptions';
 import _ from 'lodash';
 import LightDarkModeToggle from 'src/components/LightDarkModeToggle';
@@ -20,6 +18,7 @@ import NavigationSearch from '../../components/navigation/NavigationSearch';
 import QuickPanelToggleButton from '../../components/quickPanel/QuickPanelToggleButton';
 import { Layout1ConfigDefaultsType } from '@/components/theme-layouts/layout1/Layout1Config';
 import useThemeMediaQuery from '../../../../@fuse/hooks/useThemeMediaQuery';
+import { useNavbar } from '../../components/navbar/contexts/NavbarContext';
 
 type ToolbarLayout1Props = {
 	className?: string;
@@ -34,8 +33,8 @@ function ToolbarLayout1(props: ToolbarLayout1Props) {
 	const settings = useFuseLayoutSettings();
 	const config = settings.config as Layout1ConfigDefaultsType;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
+	const { isOpen: isNavbarOpen } = useNavbar();
 
-	const navbar = useAppSelector(selectFuseNavbar);
 	const toolbarTheme = useToolbarTheme();
 
 	return (
@@ -64,7 +63,7 @@ function ToolbarLayout1(props: ToolbarLayout1Props) {
 											<NavbarToggleButton className="h-10 w-10 p-0" />
 										)}
 
-										{config.navbar.style === 'style-1' && !navbar.open && (
+										{config.navbar.style === 'style-1' && !isNavbarOpen && (
 											<NavbarToggleButton className="h-10 w-10 p-0" />
 										)}
 									</>
@@ -98,7 +97,7 @@ function ToolbarLayout1(props: ToolbarLayout1Props) {
 										<NavbarToggleButton className="h-10 w-10 p-0" />
 									)}
 
-									{config.navbar.style === 'style-1' && !navbar.open && (
+									{config.navbar.style === 'style-1' && !isNavbarOpen && (
 										<NavbarToggleButton className="h-10 w-10 p-0" />
 									)}
 								</>

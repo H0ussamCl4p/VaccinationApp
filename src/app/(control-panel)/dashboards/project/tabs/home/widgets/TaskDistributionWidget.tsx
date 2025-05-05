@@ -7,16 +7,16 @@ import { ApexOptions } from 'apexcharts';
 import FuseLoading from '@fuse/core/FuseLoading';
 import FuseTab from 'src/components/tabs/FuseTab';
 import FuseTabs from 'src/components/tabs/FuseTabs';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
-import TaskDistributionDataType from './types/TaskDistributionDataType';
+import TaskDistributionDataType from '../../../api/types/home/TaskDistributionDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
 
 /**
  * The TaskDistributionWidget widget.
  */
 function TaskDistributionWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.taskDistribution as TaskDistributionDataType;
+	const { data: widget, isLoading } = useGetWidget<TaskDistributionDataType>('taskDistribution');
+
 	const overview = widget?.overview;
 	const series = widget?.series;
 	const labels = widget?.labels;

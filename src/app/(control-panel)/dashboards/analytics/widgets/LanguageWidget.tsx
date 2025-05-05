@@ -5,9 +5,8 @@ import Chip from '@mui/material/Chip';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 import { ApexOptions } from 'apexcharts';
-import { useAppSelector } from 'src/store/hooks';
-import LanguageWidgetType from './types/LanguageWidgetType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import LanguageWidgetType from '../api/types/LanguageWidgetType';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
 
 /**
@@ -15,7 +14,8 @@ import ReactApexChart from 'react-apexcharts';
  */
 function LanguageWidget() {
 	const theme = useTheme();
-	const widget = useAppSelector(selectWidget<LanguageWidgetType>('language'));
+	const { data: widget } = useGetWidget<LanguageWidgetType>('language');
+
 	const series = widget?.series;
 	const labels = widget?.labels;
 	const uniqueVisitors = widget?.uniqueVisitors;

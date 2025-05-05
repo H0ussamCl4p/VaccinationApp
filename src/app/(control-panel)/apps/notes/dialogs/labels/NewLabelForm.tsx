@@ -9,7 +9,8 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import LabelModel from '../../models/LabelModel';
-import { useCreateNotesLabelMutation, useGetNotesLabelsQuery } from '../../NotesApi';
+import { useCreateLabel } from '../../api/hooks/labels/useCreateLabel';
+import { useLabels } from '../../api/hooks/labels/useLabels';
 
 const defaultValues = {
 	title: ''
@@ -19,8 +20,8 @@ const defaultValues = {
  * The new label form.
  */
 function NewLabelForm() {
-	const [createLabel] = useCreateNotesLabelMutation();
-	const { data: labels } = useGetNotesLabelsQuery();
+	const { mutate: createLabel } = useCreateLabel();
+	const { data: labels } = useLabels();
 
 	/**
 	 * Form Validation Schema

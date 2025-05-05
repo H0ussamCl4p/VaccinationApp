@@ -1,13 +1,5 @@
 import { styled } from '@mui/material/styles';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
-import {
-	navbarCloseFolded,
-	navbarCloseMobile,
-	navbarOpenFolded,
-	resetNavbar,
-	selectFuseNavbar
-} from 'src/components/theme-layouts/components/navbar/navbarSlice';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 
 import { Theme } from '@mui/system';
 import { useEffect } from 'react';
@@ -15,6 +7,7 @@ import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import NavbarStyle2Content from './NavbarStyle2Content';
 import { Layout1ConfigDefaultsType } from '@/components/theme-layouts/layout1/Layout1Config';
+import { useNavbar } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext';
 
 const navbarWidth = 280;
 
@@ -172,28 +165,33 @@ const StyledNavbarMobile = styled(SwipeableDrawer)<StyledNavBarProps>(({ theme }
  * The navbar style 2.
  */
 function NavbarStyle2() {
-	const dispatch = useAppDispatch();
-
 	const settings = useFuseLayoutSettings();
 	const config = settings.config as Layout1ConfigDefaultsType;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-
-	const navbar = useAppSelector(selectFuseNavbar);
+	const {
+		isOpen: isNavbarOpen,
+		mobileOpen: isNavbarMobileOpen,
+		reset: resetNavbar,
+		closeMobileNavbar,
+		foldedOpen: isNavbarFoldedOpen,
+		openFolded,
+		closeFolded
+	} = useNavbar();
 
 	const folded = config.navbar?.folded;
-	const foldedandclosed = folded && !navbar.foldedOpen;
-	const foldedandopened = folded && navbar.foldedOpen;
+	const foldedandclosed = folded && !isNavbarFoldedOpen;
+	const foldedandopened = folded && isNavbarFoldedOpen;
 
 	useEffect(() => {
 		return () => {
-			dispatch(resetNavbar());
+			resetNavbar();
 		};
-	}, [dispatch]);
+	}, []);
 
 	return (
 		<Root
 			folded={folded ? 1 : 0}
-			open={navbar.open}
+			open={isNavbarOpen}
 			id="fuse-navbar"
 			className="sticky top-0 z-20 h-screen shrink-0"
 		>
@@ -204,8 +202,8 @@ function NavbarStyle2() {
 					folded={folded ? 1 : 0}
 					foldedandopened={foldedandopened ? 1 : 0}
 					foldedandclosed={foldedandclosed ? 1 : 0}
-					onMouseEnter={() => foldedandclosed && dispatch(navbarOpenFolded())}
-					onMouseLeave={() => foldedandopened && dispatch(navbarCloseFolded())}
+					onMouseEnter={() => foldedandclosed && openFolded()}
+					onMouseLeave={() => foldedandopened && closeFolded()}
 				>
 					<NavbarStyle2Content className="NavbarStyle2-content" />
 				</StyledNavbar>
@@ -222,8 +220,8 @@ function NavbarStyle2() {
 					foldedandclosed={foldedandclosed ? 1 : 0}
 					anchor={config?.navbar?.position as 'left' | 'top' | 'right' | 'bottom'}
 					variant="temporary"
-					open={navbar.mobileOpen}
-					onClose={() => dispatch(navbarCloseMobile())}
+					open={isNavbarMobileOpen}
+					onClose={() => closeMobileNavbar()}
 					onOpen={() => {}}
 					disableSwipeToOpen
 					ModalProps={{

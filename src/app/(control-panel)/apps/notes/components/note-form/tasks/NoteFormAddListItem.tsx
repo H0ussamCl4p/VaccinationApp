@@ -7,7 +7,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import NoteListItemModel from '../../../models/NoteListItemModel';
-import { NoteListItemType } from '../../../NotesApi';
+import { NoteListItemType } from '../../../api/types';
 
 /**
  * Form Validation Schema

@@ -7,7 +7,7 @@ import { format } from 'date-fns/format';
 import { fromUnixTime } from 'date-fns/fromUnixTime';
 import { MouseEvent, useState } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { ScrumboardAttachment, ScrumboardCard } from '../../../../../ScrumboardApi';
+import { ScrumboardAttachment, ScrumboardCard } from '../../../../../api/types';
 
 type CardAttachmentProps = {
 	item: ScrumboardAttachment;

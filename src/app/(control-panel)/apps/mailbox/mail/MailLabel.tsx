@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { useMemo } from 'react';
 import _ from 'lodash';
 import { labelColorDefs } from './labelColors';
-import { useGetMailboxLabelsQuery } from '../MailboxApi';
+import { useMailboxLabels } from '../api/hooks/labels/useMailboxLabels';
 
 type MailLabelProps = {
 	className?: string;
@@ -15,7 +15,7 @@ type MailLabelProps = {
  */
 function MailLabel(props: MailLabelProps) {
 	const { labelId, className = '' } = props;
-	const { data: labels } = useGetMailboxLabelsQuery();
+	const { data: labels } = useMailboxLabels();
 
 	const label = useMemo(() => _.find(labels, { id: labelId }), [labels, labelId]);
 

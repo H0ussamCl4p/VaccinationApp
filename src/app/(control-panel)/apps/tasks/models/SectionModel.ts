@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { Task } from '../TasksApi';
+import { Task } from '../api/types';
 
 /**
  * The section model.
@@ -16,7 +16,7 @@ const SectionModel = (data: PartialDeep<Task>): Task =>
 		tags: [],
 		assignedTo: null,
 		subTasks: [],
-		order: 1
+		order: 0
 	}) as Task;
 
 export default SectionModel;

@@ -6,21 +6,18 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
 import { Draggable } from '@hello-pangea/dnd';
-import { useAppDispatch } from 'src/store/hooks';
 import { AvatarGroup } from '@mui/material';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { MouseEvent } from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { openCardDialog } from '../../../scrumboardSlice';
 import BoardCardLabel from './BoardCardLabel';
 import BoardCardDueDate from './BoardCardDueDate';
 import BoardCardCheckItems from './BoardCardCheckItems';
-import {
-	ScrumboardCard,
-	useGetScrumboardBoardCardsQuery,
-	useGetScrumboardBoardQuery,
-	useGetScrumboardMembersQuery
-} from '../../../ScrumboardApi';
+import { ScrumboardCard } from '../../../api/types';
+import { useScrumboardApp } from '../../../contexts/ScrumboardAppContext';
+import { useGetScrumboardBoard } from '../../../api/hooks/boards/useGetScrumboardBoard';
+import { useGetScrumboardBoardCards } from '../../../api/hooks/cards/useGetScrumboardBoardCards';
+import { useGetScrumboardMembers } from '../../../api/hooks/members/useGetScrumboardMembers';
 
 const StyledCard = styled(Card)(({ theme }) => ({
 	'& ': {
@@ -41,18 +38,18 @@ type BoardCardProps = {
  */
 function BoardCard(props: BoardCardProps) {
 	const { cardId, index, boardId } = props;
-	const dispatch = useAppDispatch();
+	const { openCardDialog } = useScrumboardApp();
 
-	const { data: board, isLoading: isBoardLoading } = useGetScrumboardBoardQuery(boardId);
-	const { data: cards, isLoading: isCardsLoading } = useGetScrumboardBoardCardsQuery(boardId);
-	const { data: members, isLoading: isMembersLoading } = useGetScrumboardMembersQuery();
+	const { data: board, isLoading: isBoardLoading } = useGetScrumboardBoard(boardId);
+	const { data: cards, isLoading: isCardsLoading } = useGetScrumboardBoardCards(boardId);
+	const { data: members, isLoading: isMembersLoading } = useGetScrumboardMembers();
 
 	const card = _.find(cards, { id: cardId });
 
 	function handleCardClick(ev: MouseEvent<HTMLDivElement>, _card: ScrumboardCard) {
 		ev.preventDefault();
 
-		dispatch(openCardDialog(_card));
+		openCardDialog(_card);
 	}
 
 	if (isBoardLoading || isCardsLoading || isMembersLoading) {
@@ -102,7 +99,6 @@ function BoardCard(props: BoardCardProps) {
 								<div className="flex flex-wrap mb-2 -mx-1">
 									{card.labels.map((id) => (
 										<BoardCardLabel
-											boardId={boardId}
 											id={id}
 											key={id}
 										/>

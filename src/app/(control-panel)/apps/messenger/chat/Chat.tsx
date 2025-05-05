@@ -3,7 +3,7 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
 import { formatDistanceToNow } from 'date-fns/formatDistanceToNow';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import InputBase from '@mui/material/InputBase';
 import Paper from '@mui/material/Paper';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
@@ -12,16 +12,14 @@ import { useParams } from 'react-router';
 import Box from '@mui/material/Box';
 import Error404Page from 'src/app/(public)/404/Error404Page';
 import ChatMoreMenu from './ChatMoreMenu';
-import {
-	Message,
-	useGetMessengerChatQuery,
-	useGetMessengerChatsQuery,
-	useGetMessengerContactQuery,
-	useGetMessengerUserProfileQuery,
-	useSendMessengerMessageMutation
-} from '../MessengerApi';
+import { useChats } from '../api/hooks/chats/useChats';
+import { useChatMessages } from '../api/hooks/chats/useChatMessages';
+import { useContact } from '../api/hooks/contacts/useContact';
+import { useProfile } from '../api/hooks/profile/useProfile';
+import { useSendMessage } from '../api/hooks/chats/useSendMessage';
 import UserAvatar from '../components/UserAvatar';
-import MessengerAppContext from '@/app/(control-panel)/apps/messenger/contexts/MessengerAppContext';
+import { useMessengerAppContext } from '../contexts/MessengerAppContext';
+import { Message } from '../api/types';
 
 const StyledMessageRow = styled('div')(({ theme }) => ({
 	'&.contact': {
@@ -104,28 +102,24 @@ type ChatProps = {
  */
 function Chat(props: ChatProps) {
 	const { className } = props;
-	const { setMainSidebarOpen, setContactSidebarOpen } = useContext(MessengerAppContext);
+	const { setMainSidebarOpen, setContactSidebarOpen } = useMessengerAppContext();
 	const chatRef = useRef<HTMLDivElement>(null);
 	const [message, setMessage] = useState('');
 
 	const routeParams = useParams<{ chatId: string }>();
 	const { chatId } = routeParams;
 
-	const { data: chatList } = useGetMessengerChatsQuery();
+	const { data: chatList } = useChats();
 
 	const chat = chatList?.find((chat) => chat.id === chatId);
 
-	const { data: user } = useGetMessengerUserProfileQuery();
-	const { data: messages } = useGetMessengerChatQuery(chatId, {
-		skip: !chatId
-	});
+	const { data: user } = useProfile();
+	const { data: messages } = useChatMessages(chatId);
 
 	const contactId = chat?.contactIds?.find((id) => id !== user?.id);
 
-	const { data: selectedContact } = useGetMessengerContactQuery(contactId, {
-		skip: !contactId
-	});
-	const [sendMessage] = useSendMessengerMessageMutation();
+	const { data: selectedContact } = useContact(contactId);
+	const { mutate: sendMessage } = useSendMessage();
 
 	useEffect(() => {
 		if (messages) {

@@ -12,7 +12,7 @@ import NewVsReturningWidget from './widgets/NewVsReturningWidget';
 import AgeWidget from './widgets/AgeWidget';
 import LanguageWidget from './widgets/LanguageWidget';
 import GenderWidget from './widgets/GenderWidget';
-import { useGetAnalyticsDashboardWidgetsQuery } from './AnalyticsDashboardApi';
+import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
 
 const container = {
 	show: {
@@ -31,7 +31,7 @@ const item = {
  * The analytics dashboard app.
  */
 function AnalyticsDashboardApp() {
-	const { isLoading } = useGetAnalyticsDashboardWidgetsQuery();
+	const { isLoading } = useGetWidgets();
 
 	if (isLoading) {
 		return <FuseLoading />;

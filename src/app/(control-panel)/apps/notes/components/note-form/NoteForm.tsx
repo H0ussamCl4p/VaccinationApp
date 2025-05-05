@@ -16,7 +16,6 @@ import { useDebounce } from '@fuse/hooks';
 import FuseLoading from '@fuse/core/FuseLoading';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAppSelector } from 'src/store/hooks';
 import NoteFormList from './tasks/NoteFormList';
 import NoteFormLabelMenu from './NoteFormLabelMenu';
 import NoteFormReminder from './NoteFormReminder';
@@ -24,16 +23,13 @@ import NoteFormUploadImage from './NoteFormUploadImage';
 import NoteModel from '../../models/NoteModel';
 import NoteReminderLabel from '../NoteReminderLabel';
 import NoteLabel from '../NoteLabel';
-import {
-	NotesNote,
-	useCreateNotesItemMutation,
-	useDeleteNotesItemMutation,
-	useGetNotesListQuery,
-	useUpdateNotesItemMutation
-} from '../../NotesApi';
-import { selectNoteDialogId } from '../../notesAppSlice';
+import { NotesNote } from '../../api/types';
+import { useNotesApp } from '../../contexts/NotesAppContext';
 import NoteListItemModel from '../../models/NoteListItemModel';
-
+import { useNotesList } from '../../api/hooks/notes/useNotesList';
+import { useCreateNote } from '../../api/hooks/notes/useCreateNote';
+import { useDeleteNote } from '../../api/hooks/notes/useDeleteNote';
+import { useUpdateNote } from '../../api/hooks/notes/useUpdateNote';
 /**
  * Form Validation Schema
  */
@@ -94,14 +90,14 @@ function NoteForm(props: NoteFormProps) {
 	const [showList, setShowList] = useState(false);
 	const routeParams = useParams();
 
-	const [updateNote] = useUpdateNotesItemMutation();
-	const [removeNote] = useDeleteNotesItemMutation();
-	const [createNote] = useCreateNotesItemMutation();
+	const { mutate: updateNote } = useUpdateNote();
+	const { mutate: removeNote } = useDeleteNote();
+	const { mutate: createNote } = useCreateNote();
 
-	const { data: notes } = useGetNotesListQuery(routeParams);
-	const noteId = useAppSelector(selectNoteDialogId);
+	const { data: notes } = useNotesList(routeParams);
+	const { noteDialogId } = useNotesApp();
 
-	const note = useMemo(() => _.find(notes, { id: noteId }), [noteId, notes]);
+	const note = useMemo(() => _.find(notes, { id: noteDialogId }), [noteDialogId, notes]);
 
 	const { formState, handleSubmit, getValues, watch, reset, setValue, control } = useForm<FormType>({
 		mode: 'onChange',

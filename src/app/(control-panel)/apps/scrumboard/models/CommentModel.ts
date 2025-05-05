@@ -2,7 +2,7 @@ import FuseUtils from '@fuse/utils';
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
 import { getUnixTime } from 'date-fns/getUnixTime';
-import { ScrumboardComment } from '../ScrumboardApi';
+import { ScrumboardComment } from '../api/types';
 
 /**
  * The comment model.

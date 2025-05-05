@@ -1,4 +1,4 @@
-import { AiImageGenItem } from '../AiImageGenApi';
+import { AiImageGenItem } from '../api/types';
 
 const mockGeneratedImagesList: AiImageGenItem[] = [
 	{

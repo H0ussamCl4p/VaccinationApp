@@ -7,12 +7,10 @@ import _ from 'lodash';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import useNavigate from '@fuse/hooks/useNavigate';
-import {
-	EcommerceProduct,
-	useCreateECommerceProductMutation,
-	useDeleteECommerceProductMutation,
-	useUpdateECommerceProductMutation
-} from '../../ECommerceApi';
+import { Product } from '../../api/types';
+import { useCreateProduct } from '../../api/hooks/products/useCreateProduct';
+import { useUpdateProduct } from '../../api/hooks/products/useUpdateProduct';
+import { useDeleteProduct } from '../../api/hooks/products/useDeleteProduct';
 
 /**
  * The product header.
@@ -21,9 +19,9 @@ function ProductHeader() {
 	const routeParams = useParams<{ productId: string }>();
 	const { productId } = routeParams;
 
-	const [createProduct] = useCreateECommerceProductMutation();
-	const [saveProduct] = useUpdateECommerceProductMutation();
-	const [removeProduct] = useDeleteECommerceProductMutation();
+	const { mutate: createProduct } = useCreateProduct();
+	const { mutate: saveProduct } = useUpdateProduct();
+	const { mutate: removeProduct } = useDeleteProduct();
 
 	const methods = useFormContext();
 	const { formState, watch, getValues } = methods;
@@ -31,18 +29,14 @@ function ProductHeader() {
 
 	const navigate = useNavigate();
 
-	const { name, images, featuredImageId } = watch() as EcommerceProduct;
+	const { name, images, featuredImageId } = watch() as Product;
 
 	function handleSaveProduct() {
-		saveProduct(getValues() as EcommerceProduct);
+		saveProduct(getValues() as Product);
 	}
 
 	function handleCreateProduct() {
-		createProduct(getValues() as EcommerceProduct)
-			.unwrap()
-			.then((data) => {
-				navigate(`/apps/e-commerce/products/${data.id}`);
-			});
+		createProduct(getValues() as Product);
 	}
 
 	function handleRemoveProduct() {

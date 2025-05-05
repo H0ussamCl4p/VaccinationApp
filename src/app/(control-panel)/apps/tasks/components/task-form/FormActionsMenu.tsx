@@ -6,7 +6,7 @@ import ListItemText from '@mui/material/ListItemText';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useState, MouseEvent } from 'react';
 import useNavigate from '@fuse/hooks/useNavigate';
-import { useDeleteTasksItemMutation } from '../../TasksApi';
+import { useDeleteTask } from '../../api/hooks/tasks/useDeleteTask';
 
 type FormActionsMenuProps = {
 	taskId: string;
@@ -18,7 +18,7 @@ type FormActionsMenuProps = {
 function FormActionsMenu(props: FormActionsMenuProps) {
 	const { taskId } = props;
 	const navigate = useNavigate();
-	const [removeTask] = useDeleteTasksItemMutation();
+	const { mutate: removeTask } = useDeleteTask();
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const open = Boolean(anchorEl);
 
@@ -31,11 +31,11 @@ function FormActionsMenu(props: FormActionsMenuProps) {
 	};
 
 	function handleRemoveTask() {
-		removeTask(taskId)
-			.unwrap()
-			.then(() => {
+		removeTask(taskId, {
+			onSuccess: () => {
 				navigate('/apps/tasks');
-			});
+			}
+		});
 	}
 
 	return (

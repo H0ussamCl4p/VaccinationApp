@@ -16,21 +16,18 @@ import Checkbox from '@mui/material/Checkbox';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
-import { useAppDispatch } from 'src/store/hooks';
 import useNavigate from '@fuse/hooks/useNavigate';
 import ContactEmailSelector from './email-selector/ContactEmailSelector';
 import PhoneNumberSelector from './phone-number-selector/PhoneNumberSelector';
-import {
-	useCreateContactsItemMutation,
-	useDeleteContactsItemMutation,
-	useGetContactsItemQuery,
-	useGetContactsTagsQuery,
-	useUpdateContactsItemMutation,
-	Tag
-} from '../ContactsApi';
 import ContactModel from '../models/ContactModel';
 import { ContactEmailModel, ContactPhoneModel } from '../models/ContactModel';
+import { useContact } from '../api/hooks/contacts/useContact';
+import { useTags } from '../api/hooks/tags/useTags';
+import { Tag } from '../api/types';
+import { useCreateContact } from '../api/hooks/contacts/useCreateContact';
+import { useUpdateContact } from '../api/hooks/contacts/useUpdateContact';
+import { useDeleteContact } from '../api/hooks/contacts/useDeleteContact';
+import { useSnackbar } from 'notistack';
 
 function BirtdayIcon() {
 	return <FuseSvgIcon size={20}>heroicons-solid:cake</FuseSvgIcon>;
@@ -79,20 +76,16 @@ type ContactFormProps = {
 function ContactForm(props: ContactFormProps) {
 	const { isNew } = props;
 	const navigate = useNavigate();
-	const dispatch = useAppDispatch();
-
+	const { enqueueSnackbar } = useSnackbar();
 	const routeParams = useParams<{ contactId: string }>();
 	const { contactId } = routeParams;
 
-	const { data: contact, isError } = useGetContactsItemQuery(contactId, {
-		skip: !contactId || contactId === 'new'
-	});
+	const { data: contact, isError } = useContact(contactId);
+	const { data: tags } = useTags();
 
-	const [createContact] = useCreateContactsItemMutation();
-	const [updateContact] = useUpdateContactsItemMutation();
-	const [deleteContact] = useDeleteContactsItemMutation();
-
-	const { data: tags } = useGetContactsTagsQuery();
+	const { mutate: createContact } = useCreateContact();
+	const { mutate: updateContact } = useUpdateContact();
+	const { mutate: deleteContact } = useDeleteContact();
 
 	const { control, watch, reset, handleSubmit, formState } = useForm<FormType>({
 		mode: 'all',
@@ -125,11 +118,11 @@ function ContactForm(props: ContactFormProps) {
 
 		if (isNew) {
 			const contact = ContactModel(formData);
-			createContact({ contact })
-				.unwrap()
-				.then((action) => {
+			createContact(contact, {
+				onSuccess: (action) => {
 					navigate(`/apps/contacts/${action.id}`);
-				});
+				}
+			});
 		} else {
 			updateContact({ id: contact.id, name: formData.name, ...formData });
 		}
@@ -141,8 +134,10 @@ function ContactForm(props: ContactFormProps) {
 			return;
 		}
 
-		deleteContact(contact.id).then(() => {
-			navigate('/apps/contacts');
+		deleteContact(contact.id, {
+			onSuccess: () => {
+				navigate('/apps/contacts');
+			}
 		});
 	}
 
@@ -152,7 +147,9 @@ function ContactForm(props: ContactFormProps) {
 	if (isError && !isNew) {
 		setTimeout(() => {
 			navigate('/apps/contacts');
-			dispatch(showMessage({ message: 'NOT FOUND' }));
+			enqueueSnackbar('NOT FOUND', {
+				variant: 'error'
+			});
 		}, 0);
 
 		return null;

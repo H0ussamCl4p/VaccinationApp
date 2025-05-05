@@ -1,27 +1,20 @@
 import { useParams } from 'react-router';
 import _ from 'lodash';
-import { useAppSelector } from 'src/store/hooks';
 import { useMemo } from 'react';
-import {
-	FileManagerItem,
-	FileManagerPath,
-	useGetFileManagerAllFolderItemsQuery,
-	useGetFileManagerFolderQuery
-} from '../FileManagerApi';
-import { selectSelectedItemId } from '../fileManagerAppSlice';
+import { FileManagerItem, FileManagerPath } from '../api/types';
+import { useFolderItems } from '../api/hooks/folders/useFolderItems';
+import { useFileManager } from '../context/FileManagerContext';
 
 function useFileManagerData() {
 	const routeParams = useParams();
 	const { folderId } = routeParams;
 
 	const _folderId = folderId ?? 'root';
-	const { data, isLoading } = useGetFileManagerFolderQuery(_folderId);
-	// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-	// @ts-expect-error
-	const { data: folderItems } = useGetFileManagerAllFolderItemsQuery();
+	const { selectedItemId } = useFileManager();
+	const { data: folderItems, isLoading } = useFolderItems(_folderId);
+	const folders = useMemo(() => _.filter(folderItems, { type: 'folder' }), [folderItems]);
+	const files = useMemo(() => _.reject(folderItems, { type: 'folder' }), [folderItems]);
 
-	const folders = _.filter(data, { type: 'folder' });
-	const files = _.reject(data, { type: 'folder' });
 	const path = useMemo(() => {
 		const path: FileManagerPath[] = [];
 
@@ -46,8 +39,7 @@ function useFileManagerData() {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [folderItems, folderId]);
 
-	const selectedItemId = useAppSelector(selectSelectedItemId);
-	const selectedItem = _.find(data, { id: selectedItemId });
+	const selectedItem = useMemo(() => _.find(folderItems, { id: selectedItemId }), [folderItems, selectedItemId]);
 
 	return {
 		folders,

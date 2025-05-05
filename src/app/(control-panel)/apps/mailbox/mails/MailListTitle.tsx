@@ -1,5 +1,5 @@
 import Typography from '@mui/material/Typography';
-import useSelectMailsTitle from '../hooks/useSelectMailsTitle';
+import useSelectMailsTitle from '../api/hooks/mails/useSelectMailsTitle';
 
 /**
  * The mail list title.

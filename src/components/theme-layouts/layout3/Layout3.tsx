@@ -1,8 +1,6 @@
-import FuseDialog from '@fuse/core/FuseDialog';
 import { styled } from '@mui/material/styles';
-import FuseMessage from '@fuse/core/FuseMessage';
 import clsx from 'clsx';
-import { memo, ReactNode, Suspense } from 'react';
+import { memo, ReactNode } from 'react';
 import Configurator from 'src/components/theme-layouts/components/configurator/Configurator';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import FuseSuspense from '@fuse/core/FuseSuspense';
@@ -88,9 +86,6 @@ function Layout3(props: Layout3Props) {
 						<FuseSuspense>
 							<Outlet />
 						</FuseSuspense>
-						<Suspense>
-							<FuseDialog />
-						</Suspense>
 						{children}
 					</div>
 
@@ -101,7 +96,6 @@ function Layout3(props: Layout3Props) {
 			</div>
 
 			{config.rightSidePanel.display && <RightSideLayout3 />}
-			<FuseMessage />
 		</Root>
 	);
 }

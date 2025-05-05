@@ -6,7 +6,7 @@ import ListItem from '@mui/material/ListItem';
 import TextField from '@mui/material/TextField';
 import _ from 'lodash';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { ScrumboardCheckListItem } from '../../../../../ScrumboardApi';
+import { ScrumboardCheckListItem } from '../../../../../api/types';
 
 type CardChecklistItemProps = {
 	item: ScrumboardCheckListItem;

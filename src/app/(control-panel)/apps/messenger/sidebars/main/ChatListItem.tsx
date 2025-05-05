@@ -8,7 +8,9 @@ import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
 import ListItemButton from '@mui/material/ListItemButton';
 import { NavLinkAdapterPropsType } from '@fuse/core/NavLinkAdapter/NavLinkAdapter';
 import UserAvatar from '../../components/UserAvatar';
-import { Chat, Contact, useGetMessengerContactsQuery, useGetMessengerUserProfileQuery } from '../../MessengerApi';
+import { Chat, Contact } from '../../api/types';
+import { useContacts } from '../../api/hooks/contacts/useContacts';
+import { useProfile } from '../../api/hooks/profile/useProfile';
 
 type ExtendedListItemProps = NavLinkAdapterPropsType & {
 	component: React.ElementType<NavLinkAdapterPropsType>;
@@ -29,8 +31,8 @@ type ChatListItemProps = {
  */
 function ChatListItem(props: ChatListItemProps) {
 	const { item } = props;
-	const { data: user } = useGetMessengerUserProfileQuery();
-	const { data: contacts } = useGetMessengerContactsQuery();
+	const { data: user } = useProfile();
+	const { data: contacts } = useContacts();
 
 	const contactId = item.contactIds.find((id) => id !== user?.id);
 	const contact = contacts?.find((contact) => contact.id === contactId);

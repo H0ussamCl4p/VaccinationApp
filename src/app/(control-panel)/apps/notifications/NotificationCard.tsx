@@ -10,7 +10,7 @@ import { MouseEvent } from 'react';
 import { darken, ThemeProvider, useTheme } from '@mui/material/styles';
 import { green, blue, red, orange, yellow } from '@mui/material/colors';
 import { useContrastMainTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
-import { Notification } from '@/app/(control-panel)/apps/notifications/NotificationApi';
+import { Notification } from './api/types';
 
 type NotificationCardProps = {
 	item: Notification;

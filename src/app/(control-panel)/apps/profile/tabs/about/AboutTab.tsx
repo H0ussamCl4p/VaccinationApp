@@ -11,13 +11,13 @@ import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { useGetProfileAboutQuery } from '../../ProfileApi';
+import { useProfileAbout } from '../../api/hooks/useProfileAbout';
 
 /**
  * The about tab.
  */
 function AboutTab() {
-	const { data: profile, isLoading } = useGetProfileAboutQuery();
+	const { data: profile, isLoading } = useProfileAbout();
 
 	if (isLoading) {
 		return <FuseLoading />;

@@ -5,13 +5,13 @@ import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import _ from 'lodash';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
-import { useGetTasksQuery } from '../TasksApi';
+import { useGetTasks } from '../api/hooks/tasks/useGetTasks';
 
 /**
  * The tasks header.
  */
 function TasksHeader() {
-	const { data: tasks } = useGetTasksQuery();
+	const { data: tasks } = useGetTasks();
 
 	const remainingTasks = _.filter(tasks, (item) => item.type === 'task' && !item.completed).length;
 

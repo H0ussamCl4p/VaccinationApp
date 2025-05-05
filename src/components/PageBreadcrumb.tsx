@@ -5,7 +5,7 @@ import usePathname from '@fuse/hooks/usePathname';
 import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
 import Link from '@fuse/core/Link';
-import useNavigation from './theme-layouts/components/navigation/hooks/useNavigation';
+import useNavigationItems from './theme-layouts/components/navigation/hooks/useNavigationItems';
 
 type PageBreadcrumbProps = BreadcrumbsProps & {
 	className?: string;
@@ -33,7 +33,7 @@ function getNavigationItem(url: string, navigationItems: FuseNavItemType[]): Fus
 function PageBreadcrumb(props: PageBreadcrumbProps) {
 	const { className, skipHome = false, ...rest } = props;
 	const pathname = usePathname();
-	const { navigation } = useNavigation();
+	const { data: navigation } = useNavigationItems();
 
 	const crumbs = pathname
 		.split('/')

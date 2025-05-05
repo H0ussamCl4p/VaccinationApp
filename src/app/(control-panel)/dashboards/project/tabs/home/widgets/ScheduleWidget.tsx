@@ -10,15 +10,15 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
 import FuseTab from 'src/components/tabs/FuseTab';
 import FuseTabs from 'src/components/tabs/FuseTabs';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
-import ScheduleDataType from './types/ScheduleDataType';
+import ScheduleDataType from '../../../api/types/home/ScheduleDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 
 /**
  * The ScheduleWidget widget.
  */
 function ScheduleWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.schedule as ScheduleDataType;
+	const { data: widget, isLoading } = useGetWidget<ScheduleDataType>('schedule');
+
 	const series = widget?.series;
 	const ranges = widget?.ranges;
 	const [tabValue, setTabValue] = useState(0);

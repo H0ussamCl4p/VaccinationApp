@@ -9,7 +9,7 @@ import ProjectDashboardAppHeader from './ProjectDashboardAppHeader';
 import HomeTab from './tabs/home/HomeTab';
 import TeamTab from './tabs/team/TeamTab';
 import BudgetTab from './tabs/budget/BudgetTab';
-import { useGetProjectDashboardWidgetsQuery } from './ProjectDashboardApi';
+import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-header': {
@@ -22,7 +22,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
  * The ProjectDashboardApp page.
  */
 function ProjectDashboardApp() {
-	const { isLoading } = useGetProjectDashboardWidgetsQuery();
+	const { isLoading } = useGetWidgets();
 
 	const [tabValue, setTabValue] = useState('home');
 

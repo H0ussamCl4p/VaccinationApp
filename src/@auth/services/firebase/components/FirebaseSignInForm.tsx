@@ -5,10 +5,9 @@ import { Controller, useForm } from 'react-hook-form';
 import _ from 'lodash';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAppDispatch } from 'src/store/hooks';
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
 import firebase from 'firebase/compat/app';
 import useFirebaseAuth from '../useFirebaseAuth';
+import { useSnackbar } from 'notistack';
 
 /**
  * Form Validation Schema
@@ -30,7 +29,7 @@ const defaultValues: FormType = {
 
 function FirebaseSignInForm() {
 	const { signIn } = useFirebaseAuth();
-	const dispatch = useAppDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const { control, formState, handleSubmit, setValue, setError } = useForm<FormType>({
 		mode: 'onChange',
@@ -83,7 +82,9 @@ function FirebaseSignInForm() {
 			}
 
 			if (!emailErrorCodes.includes(error.code)) {
-				dispatch(showMessage({ message: error.message }));
+				enqueueSnackbar(error.message, {
+					variant: 'error'
+				});
 			}
 
 			errors.forEach((err) => {

@@ -12,7 +12,8 @@ import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 import Alert from '@mui/material/Alert';
 import { useEffect } from 'react';
-import { useGetPlanBillingSettingsQuery, useUpdatePlanBillingSettingsMutation } from '../SettingsApi';
+import { usePlanBillingSettings } from '../api/hooks/billing/usePlanBillingSettings';
+import { useUpdatePlanBillingSettings } from '../api/hooks/billing/useUpdatePlanBillingSettings';
 
 const plans = [
 	{
@@ -63,8 +64,8 @@ const defaultValues: FormType = {
 };
 
 function PlanBillingTab() {
-	const { data: planBillingSettings } = useGetPlanBillingSettingsQuery();
-	const [updatePlanBillingSettings] = useUpdatePlanBillingSettingsMutation();
+	const { data: planBillingSettings } = usePlanBillingSettings();
+	const { mutate: updatePlanBillingSettings } = useUpdatePlanBillingSettings();
 
 	const { control, reset, handleSubmit, formState } = useForm<FormType>({
 		defaultValues,

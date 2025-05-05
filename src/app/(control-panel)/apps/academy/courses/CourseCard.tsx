@@ -5,9 +5,9 @@ import Button from '@mui/material/Button';
 import Link from '@fuse/core/Link';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { lighten } from '@mui/material/styles';
-import CourseInfo from '../CourseInfo';
-import CourseProgress from '../CourseProgress';
-import { Course } from '../AcademyApi';
+import CourseInfo from '../components/CourseInfo';
+import CourseProgress from '../components/CourseProgress';
+import { Course } from '../api/types';
 
 type CourseCardProps = {
 	course: Course;

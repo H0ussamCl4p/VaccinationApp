@@ -7,7 +7,8 @@ import Popover from '@mui/material/Popover';
 import { useState, MouseEvent } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import ListItemButton from '@mui/material/ListItemButton';
-import { NotesNote, useGetNotesLabelsQuery } from '../../NotesApi';
+import { NotesNote } from '../../api/types';
+import { useLabels } from '../../api/hooks/labels/useLabels';
 
 type NoteFormLabelMenuProps = {
 	note: NotesNote;
@@ -18,7 +19,7 @@ type NoteFormLabelMenuProps = {
 function NoteFormLabelMenu(props: NoteFormLabelMenuProps) {
 	const { note, onChange, ref } = props;
 
-	const { data: labels } = useGetNotesLabelsQuery();
+	const { data: labels } = useLabels();
 
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 

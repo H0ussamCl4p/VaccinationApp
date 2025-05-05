@@ -7,6 +7,7 @@ import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import './i18n';
 import Mails from '@/app/(control-panel)/apps/mailbox/mails/Mails';
 import MailboxAppSidebarContent from '@/app/(control-panel)/apps/mailbox/sidebar/MailboxSidebarContent';
+import { MailboxProvider } from './contexts/MailboxContext';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-rightSidebar': {
@@ -67,4 +68,10 @@ function MailboxApp() {
 	);
 }
 
-export default MailboxApp;
+const MailboxAppWrapper = () => (
+	<MailboxProvider>
+		<MailboxApp />
+	</MailboxProvider>
+);
+
+export default MailboxAppWrapper;

@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 import { ApexOptions } from 'apexcharts';
 import _ from 'lodash';
-import { WatchListItemType } from '../types/WatchlistType';
+import { WatchListItemType } from '../api/types/WatchlistType';
 import ReactApexChart from 'react-apexcharts';
 
 type WatchlistItemProps = {

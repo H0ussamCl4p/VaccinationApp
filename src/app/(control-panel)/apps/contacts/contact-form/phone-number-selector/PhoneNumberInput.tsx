@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import CountryCodeSelector from './CountryCodeSelector';
-import { ContactPhoneNumber } from '../../ContactsApi';
+import { ContactPhoneNumber } from '../../api/types';
 
 // Zod schema for ContactPhoneNumber
 const schema = z.object({

@@ -1,15 +1,17 @@
 import Typography from '@mui/material/Typography';
 import { useMemo } from 'react';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
-import FaqList from './FaqList';
-import { useGetHelpCenterFaqCategoriesQuery, useGetHelpCenterFaqsQuery } from '../HelpCenterApi';
+import FaqList from './components/FaqList';
+import { useFaqs } from '../api/hooks/faqs/useFaqs';
+import { useFaqCategories } from '../api/hooks/faqs/useFaqCategories';
 
 /**
  * The help center faqs page.
  */
 function HelpCenterFaqs() {
-	const { data: faqs } = useGetHelpCenterFaqsQuery();
-	const { data: categories } = useGetHelpCenterFaqCategoriesQuery();
+	const { data: faqs } = useFaqs();
+	const { data: categories } = useFaqCategories();
+
 	const groupedFaqs = useMemo(() => {
 		return categories?.map((category) => ({
 			...category,

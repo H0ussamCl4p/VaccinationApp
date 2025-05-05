@@ -4,8 +4,8 @@ import Typography from '@mui/material/Typography';
 import { fromUnixTime } from 'date-fns/fromUnixTime';
 import { formatDistanceToNow } from 'date-fns/formatDistanceToNow';
 import Box from '@mui/material/Box';
-import { ScrumboardComment } from '../../../../../ScrumboardApi';
-import useSelectMember from '../../../../../hooks/useSelectMember';
+import { ScrumboardComment } from '../../../../../api/types';
+import { useGetScrumboardMember } from '../../../../../api/hooks/members/useGetScrumboardMember';
 
 type CardActivityProps = {
 	item: ScrumboardComment;
@@ -16,7 +16,7 @@ type CardActivityProps = {
  */
 function CardActivity(props: CardActivityProps) {
 	const { item } = props;
-	const user = useSelectMember(item.idMember);
+	const { data: user } = useGetScrumboardMember(item.idMember);
 
 	switch (item.type) {
 		case 'comment': {

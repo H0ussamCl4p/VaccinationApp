@@ -12,8 +12,10 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useParams } from 'react-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ScrumboardList, useCreateScrumboardBoardListMutation } from '../../../ScrumboardApi';
-import useUpdateScrumboardBoard from '../../../hooks/useUpdateScrumboardBoard';
+import { ScrumboardList } from '../../../api/types';
+import { useCreateScrumboardBoardList } from '../../../api/hooks/lists/useCreateScrumboardBoardList';
+import { useUpdateScrumboardBoard } from '../../../api/hooks/boards/useUpdateScrumboardBoard';
+import { useGetScrumboardBoard } from '../../../api/hooks/boards/useGetScrumboardBoard';
 
 // type FormType = {
 // 	title: ScrumboardList['title'];
@@ -41,9 +43,10 @@ function BoardAddList() {
 	const routeParams = useParams();
 	const { boardId } = routeParams as { boardId: string };
 
-	const updateBoard = useUpdateScrumboardBoard();
+	const { data: board } = useGetScrumboardBoard(boardId);
+	const { mutateAsync: updateBoard } = useUpdateScrumboardBoard();
 
-	const [createList] = useCreateScrumboardBoardListMutation();
+	const { mutateAsync: createList } = useCreateScrumboardBoardList();
 
 	const [formOpen, setFormOpen] = useState(false);
 
@@ -76,11 +79,11 @@ function BoardAddList() {
 			title: data.title
 		};
 		createList(payload).then((res) => {
-			const newList = res?.data as ScrumboardList;
-			updateBoard((board) => ({
+			const newList = res as ScrumboardList;
+			updateBoard({
 				...board,
 				lists: [...board.lists, { id: newList.id, cards: [] }]
-			}));
+			});
 			handleCloseForm();
 		});
 	}

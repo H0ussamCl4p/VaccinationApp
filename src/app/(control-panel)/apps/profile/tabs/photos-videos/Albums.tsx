@@ -2,11 +2,11 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import { motion } from 'motion/react';
 import ListSubheader from '@mui/material/ListSubheader';
 import Typography from '@mui/material/Typography';
-import { useGetProfileAlbumsQuery } from '../../ProfileApi';
+import { useProfileAlbums } from '../../api/hooks/useProfileAlbums';
 import Album from './Album';
 
 function Albums() {
-	const { data: albums, isLoading } = useGetProfileAlbumsQuery();
+	const { data: albums, isLoading } = useProfileAlbums();
 
 	const container = {
 		show: {

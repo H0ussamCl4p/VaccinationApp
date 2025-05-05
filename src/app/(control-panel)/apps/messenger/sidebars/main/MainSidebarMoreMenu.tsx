@@ -1,9 +1,9 @@
-import { useContext, useState } from 'react';
+import { useState } from 'react';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import MessengerAppContext from '@/app/(control-panel)/apps/messenger/contexts/MessengerAppContext';
+import { useMessengerAppContext } from '../../contexts/MessengerAppContext';
 
 type MainSidebarMoreMenuProps = {
 	className?: string;
@@ -15,7 +15,7 @@ type MainSidebarMoreMenuProps = {
 function MainSidebarMoreMenu(props: MainSidebarMoreMenuProps) {
 	const { className } = props;
 
-	const { setUserSidebarOpen } = useContext(MessengerAppContext);
+	const { setUserSidebarOpen } = useMessengerAppContext();
 
 	const [moreMenuEl, setMoreMenuEl] = useState<HTMLElement | null>(null);
 

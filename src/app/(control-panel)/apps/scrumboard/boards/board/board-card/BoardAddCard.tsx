@@ -9,8 +9,9 @@ import _ from 'lodash';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCreateScrumboardBoardCardMutation } from '../../../ScrumboardApi';
-import useUpdateScrumboardBoard from '../../../hooks/useUpdateScrumboardBoard';
+import { useCreateScrumboardBoardCard } from '../../../api/hooks/cards/useCreateScrumboardBoardCard';
+import { useUpdateScrumboardBoard } from '../../../api/hooks/boards/useUpdateScrumboardBoard';
+import { useGetScrumboardBoard } from '../../../api/hooks/boards/useGetScrumboardBoard';
 
 const defaultValues = {
 	title: ''
@@ -36,11 +37,11 @@ type BoardAddCardProps = {
  */
 function BoardAddCard(props: BoardAddCardProps) {
 	const { boardId, listId, onCardAdded } = props;
-	const updateBoard = useUpdateScrumboardBoard();
-
 	const [formOpen, setFormOpen] = useState(false);
 
-	const [createCard] = useCreateScrumboardBoardCardMutation();
+	const { data: board } = useGetScrumboardBoard(boardId);
+	const { mutate: updateBoard } = useUpdateScrumboardBoard();
+	const { mutateAsync: createCard } = useCreateScrumboardBoardCard();
 
 	const { control, formState, handleSubmit, reset } = useForm<FormType>({
 		mode: 'onChange',
@@ -66,22 +67,20 @@ function BoardAddCard(props: BoardAddCardProps) {
 	}
 
 	function onSubmit(card: FormType) {
-		createCard({ boardId, listId, card })
-			.unwrap()
-			.then((newCard) => {
-				updateBoard((board) => ({
-					...board,
-					lists: board.lists.map((list) =>
-						list.id === listId
-							? {
-									...list,
-									cards: [...list.cards, newCard.id]
-								}
-							: list
-					)
-				}));
-				onCardAdded();
+		createCard({ boardId, listId, card }).then((newCard) => {
+			updateBoard({
+				...board,
+				lists: board.lists.map((list) =>
+					list.id === listId
+						? {
+								...list,
+								cards: [...list.cards, newCard.id]
+							}
+						: list
+				)
 			});
+			onCardAdded();
+		});
 
 		handleCloseForm();
 	}

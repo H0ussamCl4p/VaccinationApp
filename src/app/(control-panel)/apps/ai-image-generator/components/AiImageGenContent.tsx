@@ -5,7 +5,7 @@ import _ from 'lodash';
 import FuseTabs from '@/components/tabs/FuseTabs';
 import FuseTab from '@/components/tabs/FuseTab';
 import GeneratedImagesList from './AiImageGenList';
-import { useGetAiImageGenItemsQuery } from '@/app/(control-panel)/apps/ai-image-generator/AiImageGenApi';
+import { useItems } from '../api/hooks/items/useItems';
 import AiImageGenItemInfoDialog from '../dialogs/item-info/AiImageGenItemInfoDialog';
 
 const tabValues = [
@@ -23,7 +23,7 @@ const tabValues = [
 
 function AiImageGenContent() {
 	const [tabValue, setTabValue] = useState(0);
-	const { data, isLoading } = useGetAiImageGenItemsQuery();
+	const { data, isLoading } = useItems();
 
 	const items = useMemo(() => _.filter(data, (item) => (tabValue === 1 ? item.favorite : true)), [data, tabValue]);
 

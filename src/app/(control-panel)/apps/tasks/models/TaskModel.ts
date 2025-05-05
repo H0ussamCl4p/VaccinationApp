@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { Task, SubTask } from '../TasksApi';
+import { Task, SubTask } from '../api/types';
 
 /**
  * The sub task model.
@@ -27,7 +27,7 @@ const TaskModel = (data: PartialDeep<Task>): Task =>
 		tags: [],
 		assignedTo: null,
 		subTasks: [],
-		order: 1
+		order: 0
 	}) as Task;
 
 export default TaskModel;

@@ -9,13 +9,13 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { darken } from '@mui/material/styles';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import useUser from '@auth/useUser';
-import { useGetProjectDashboardProjectsQuery } from './ProjectDashboardApi';
+import { useGetProjects } from './api/hooks/projects/useGetProjects';
 
 /**
  * The ProjectDashboardAppHeader page.
  */
 function ProjectDashboardAppHeader() {
-	const { data: projects } = useGetProjectDashboardProjectsQuery();
+	const { data: projects } = useGetProjects();
 
 	const { data: user, isGuest } = useUser();
 

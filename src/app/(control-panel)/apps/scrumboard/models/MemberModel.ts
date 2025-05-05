@@ -1,6 +1,6 @@
 import FuseUtils from '@fuse/utils';
 import _ from 'lodash';
-import { ScrumboardMember } from '../ScrumboardApi';
+import { ScrumboardMember } from '../api/types';
 
 /**
  * The Member model.

@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { Country } from '../ContactsApi';
+import { Country } from '../api/types';
 
 /**
  * The country model.

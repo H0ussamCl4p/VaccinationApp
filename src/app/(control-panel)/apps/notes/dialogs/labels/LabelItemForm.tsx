@@ -10,13 +10,11 @@ import { useDebounce } from '@fuse/hooks';
 import _ from 'lodash';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import {
-	NotesLabel,
-	useDeleteNotesLabelMutation,
-	useGetNotesLabelsQuery,
-	useUpdateNotesLabelMutation
-} from '../../NotesApi';
+import { NotesLabel } from '../../api/types';
+import { useLabels } from '../../api/hooks/labels/useLabels';
 import LabelModel from '../../models/LabelModel';
+import { useUpdateLabel } from '../../api/hooks/labels/useUpdateLabel';
+import { useDeleteLabel } from '../../api/hooks/labels/useDeleteLabel';
 
 type LabelFormProps = {
 	label: NotesLabel;
@@ -27,10 +25,10 @@ type LabelFormProps = {
  */
 function NewLabelForm(props: LabelFormProps) {
 	const { label } = props;
-	const { data: labels } = useGetNotesLabelsQuery();
+	const { data: labels } = useLabels();
 
-	const [updateLabel] = useUpdateNotesLabelMutation();
-	const [removeLabel] = useDeleteNotesLabelMutation();
+	const { mutate: updateLabel } = useUpdateLabel();
+	const { mutate: removeLabel } = useDeleteLabel();
 
 	/**
 	 * Form Validation Schema

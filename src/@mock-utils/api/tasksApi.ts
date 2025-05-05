@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import mockApi from '../mockApi';
+import { v4 as uuidv4 } from 'uuid';
 
 const tasksApi = [
 	/**
@@ -18,7 +19,23 @@ const tasksApi = [
 	http.post('/api/mock/tasks/items', async ({ request }) => {
 		const api = mockApi('tasks_items');
 		const data = (await request.json()) as Record<string, unknown>;
-		const newItem = await api.create(data);
+		const newItem = { ...data, id: data?.id || uuidv4(), order: 0 } as {
+			id?: string;
+			order: number;
+		};
+
+		const table = await api.findAll<{ order: number; id: string }>();
+		const updatedTable = [
+			...table.map((item) => ({
+				...item,
+				order: item.order + 1
+			}))
+		];
+
+		await api.updateMany(updatedTable);
+
+		await api.create(newItem);
+
 		return HttpResponse.json(newItem, { status: 201 });
 	}),
 

@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { FileManagerItem } from '../FileManagerApi';
+import { FileManagerItem } from '../api/types';
 
 /**
  * FileManager Item Model

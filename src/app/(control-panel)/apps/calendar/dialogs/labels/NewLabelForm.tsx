@@ -12,7 +12,8 @@ import { PartialDeep } from 'type-fest';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import LabelModel from '../../models/LabelModel';
-import { Label, useCreateCalendarLabelMutation } from '../../CalendarApi';
+import { CalendarLabel } from '../../api/types';
+import { useCreateLabel } from '../../api/hooks/labels/useCreateLabel';
 
 const defaultValues = LabelModel();
 
@@ -28,7 +29,7 @@ const schema = z.object({
  * The new label form.
  */
 function NewLabelForm() {
-	const [createLabel] = useCreateCalendarLabelMutation();
+	const { mutate: createLabel } = useCreateLabel();
 
 	const { control, formState, handleSubmit, reset } = useForm({
 		mode: 'onChange',
@@ -38,7 +39,7 @@ function NewLabelForm() {
 
 	const { isValid, dirtyFields, errors } = formState;
 
-	function onSubmit(data: PartialDeep<Label>) {
+	function onSubmit(data: PartialDeep<CalendarLabel>) {
 		const newLabel = LabelModel(data);
 
 		createLabel(newLabel);

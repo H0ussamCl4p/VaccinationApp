@@ -10,15 +10,15 @@ import { format } from 'date-fns/format';
 import clsx from 'clsx';
 import Button from '@mui/material/Button';
 import FuseLoading from '@fuse/core/FuseLoading';
-import RecentTransactionsWidgetType from './types/RecentTransactionsWidgetType';
-import { useGetFinanceDashboardWidgetsQuery } from '../FinanceDashboardApi';
+import RecentTransactionsWidgetType from '../api/types/RecentTransactionsWidgetType';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 
 /**
  * The RecentTransactionsWidget widget.
  */
 function RecentTransactionsWidget() {
-	const { data: widgets, isLoading } = useGetFinanceDashboardWidgetsQuery();
-	const widget = widgets?.recentTransactions as RecentTransactionsWidgetType;
+	const { data: widget, isLoading } = useGetWidget<RecentTransactionsWidgetType>('recentTransactions');
+
 	const columns = widget?.columns;
 	const rows = widget?.rows;
 

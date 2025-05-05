@@ -1,13 +1,12 @@
 import Badge from '@mui/material/Badge';
 import IconButton from '@mui/material/IconButton';
-import { useAppDispatch } from 'src/store/hooks';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { motion, useAnimation } from 'motion/react';
 import { useTheme } from '@mui/material';
 import clsx from 'clsx';
-import { toggleNotificationPanel } from './notificationPanelSlice';
-import { useGetAllNotificationsQuery } from './NotificationApi';
+import { useGetAllNotifications } from './api/hooks/useGetAllNotifications';
+import { useNotificationPanel } from './contexts/NotificationPanelContext';
 
 type NotificationPanelToggleButtonProps = {
 	className?: string;
@@ -35,11 +34,12 @@ function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps
 			</FuseSvgIcon>
 		)
 	} = props;
-	const { data: notifications } = useGetAllNotificationsQuery();
+	const { toggle } = useNotificationPanel();
+
+	const { data: notifications } = useGetAllNotifications();
 	const [animate, setAnimate] = useState(false);
 	const prevNotificationCount = useRef(notifications?.length);
 	const theme = useTheme();
-	const dispatch = useAppDispatch();
 	const controls = useAnimation();
 
 	useEffect(() => {
@@ -57,13 +57,19 @@ function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps
 					theme.palette.mode === 'dark' ? theme.vars.palette.text.primary : theme.vars.palette.text.secondary
 			});
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [animate, controls]);
+	}, [
+		animate,
+		controls,
+		theme.palette.mode,
+		theme.vars.palette.secondary.main,
+		theme.vars.palette.text.primary,
+		theme.vars.palette.text.secondary
+	]);
 
 	useEffect(() => {
 		if (notifications?.length > prevNotificationCount.current) {
 			setAnimate(true);
-			const timer = setTimeout(() => setAnimate(false), 1000); // Reset after 1 second
+			const timer = setTimeout(() => setAnimate(false), 1000);
 			return () => clearTimeout(timer);
 		}
 
@@ -73,7 +79,7 @@ function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps
 
 	return (
 		<IconButton
-			onClick={() => dispatch(toggleNotificationPanel())}
+			onClick={() => toggle()}
 			className={clsx('border border-divider', className)}
 		>
 			<Badge

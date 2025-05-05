@@ -3,20 +3,20 @@ import Typography from '@mui/material/Typography';
 import { useEffect, useState } from 'react';
 import Masonry from '@mui/lab/Masonry';
 import { useParams } from 'react-router';
-import { useAppSelector } from 'src/store/hooks';
 import FuseLoading from '@fuse/core/FuseLoading';
 import NoteListItem from './NoteListItem';
-import { NotesNote, RouteParams, useGetNotesListQuery } from '../../NotesApi';
-import { selectSearchText } from '../../notesAppSlice';
+import { NotesNote, RouteParams } from '../../api/types';
+import { useNotesApp } from '../../contexts/NotesAppContext';
+import { useNotesList } from '../../api/hooks/notes/useNotesList';
 
 /**
  * The note list.
  */
 function NoteList() {
 	const routeParams = useParams<RouteParams>();
-	const { data: notes, isLoading } = useGetNotesListQuery(routeParams);
+	const { data: notes, isLoading } = useNotesList(routeParams);
 
-	const searchText = useAppSelector(selectSearchText);
+	const { searchText } = useNotesApp();
 
 	const [filteredData, setFilteredData] = useState<NotesNote[]>([]);
 

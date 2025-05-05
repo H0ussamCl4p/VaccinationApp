@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import clsx from 'clsx';
 import EmailInput from './EmailInput';
 import { ContactEmailModel } from '../../models/ContactModel';
-import { ContactEmail } from '../../ContactsApi';
+import { ContactEmail } from '../../api/types';
 
 type ContactEmailSelectorProps = {
 	value: ContactEmail[] | undefined;

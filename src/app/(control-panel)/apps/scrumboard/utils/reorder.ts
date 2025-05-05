@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { DropResult } from '@hello-pangea/dnd';
-import { ScrumboardBoardList } from '../ScrumboardApi';
+import { ScrumboardBoardList } from '../api/types';
 
 // a little function to help us with reordering the result
 const reorder = (list: unknown[], startIndex: number, endIndex: number) => {

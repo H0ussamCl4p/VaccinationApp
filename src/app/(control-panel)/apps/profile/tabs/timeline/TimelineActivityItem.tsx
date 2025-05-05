@@ -2,7 +2,7 @@ import Avatar from '@mui/material/Avatar';
 import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
 import ListItem from '@mui/material/ListItem';
-import { ProfileActivity } from '../../ProfileApi';
+import { ProfileActivity } from '../../api/types';
 
 type ActivityItemProps = {
 	item: ProfileActivity;

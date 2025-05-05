@@ -4,10 +4,9 @@ import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { ApexOptions } from 'apexcharts';
-import { useAppSelector } from 'src/store/hooks';
 import _ from 'lodash';
-import VisitsWidgetType from './types/VisitsWidgetType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import VisitsWidgetType from '../api/types/VisitsWidgetType';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
 
 /**
@@ -15,7 +14,8 @@ import ReactApexChart from 'react-apexcharts';
  */
 function Impressions() {
 	const theme = useTheme();
-	const widget = useAppSelector(selectWidget<VisitsWidgetType>('visits'));
+	const { data: widget } = useGetWidget<VisitsWidgetType>('visits');
+
 	const series = widget?.series;
 	const amount = widget?.amount;
 	const labels = widget?.labels;

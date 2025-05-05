@@ -9,7 +9,8 @@ import InputAdornment from '@mui/material/InputAdornment';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useGetAccountSettingsQuery, useUpdateAccountSettingsMutation } from '../SettingsApi';
+import { useAccountSettings } from '../api/hooks/account/useAccountSettings';
+import { useUpdateAccountSettings } from '../api/hooks/account/useUpdateAccountSettings';
 
 const defaultValues: FormType = {
 	id: '',
@@ -43,8 +44,8 @@ const schema = z.object({
 type FormType = z.infer<typeof schema>;
 
 function AccountTab() {
-	const { data: accountSettings } = useGetAccountSettingsQuery();
-	const [updateAccountSettings] = useUpdateAccountSettingsMutation();
+	const { data: accountSettings } = useAccountSettings();
+	const { mutate: updateAccountSettings } = useUpdateAccountSettings();
 
 	const { control, reset, handleSubmit, formState } = useForm<FormType>({
 		defaultValues,

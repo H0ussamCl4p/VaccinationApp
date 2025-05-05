@@ -8,7 +8,7 @@ import TextField from '@mui/material/TextField';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import { Controller, useForm } from 'react-hook-form';
-import { useContext, useEffect } from 'react';
+import { useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import _ from 'lodash';
@@ -18,17 +18,19 @@ import { lighten } from '@mui/material/styles';
 import { PartialDeep } from 'type-fest/source/partial-deep';
 import Statuses from '../../components/Statuses';
 import UserAvatar from '../../components/UserAvatar';
-import { Profile, useGetMessengerUserProfileQuery, useUpdateMessengerUserProfileMutation } from '../../MessengerApi';
-import MessengerAppContext from '@/app/(control-panel)/apps/messenger/contexts/MessengerAppContext';
+import { Profile } from '../../api/types';
+import { useProfile } from '../../api/hooks/profile/useProfile';
+import { useUpdateProfile } from '../../api/hooks/profile/useUpdateProfile';
+import { useMessengerAppContext } from '../../contexts/MessengerAppContext';
 
 /**
  * The user sidebar.
  */
 function UserSidebar() {
-	const { setUserSidebarOpen } = useContext(MessengerAppContext);
+	const { setUserSidebarOpen } = useMessengerAppContext();
 
-	const { data: user } = useGetMessengerUserProfileQuery();
-	const [updateUserData] = useUpdateMessengerUserProfileMutation();
+	const { data: user } = useProfile();
+	const { mutateAsync: updateUserData } = useUpdateProfile();
 
 	const { control, handleSubmit, reset, formState, watch } = useForm({});
 	const { isValid, dirtyFields, errors } = formState;

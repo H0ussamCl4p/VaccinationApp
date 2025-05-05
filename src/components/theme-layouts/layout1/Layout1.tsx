@@ -1,6 +1,5 @@
 import { styled } from '@mui/material/styles';
-import FuseMessage from '@fuse/core/FuseMessage';
-import { memo, ReactNode, Suspense } from 'react';
+import { memo, ReactNode } from 'react';
 import { Outlet } from 'react-router';
 import { Layout1ConfigDefaultsType } from 'src/components/theme-layouts/layout1/Layout1Config';
 import Configurator from 'src/components/theme-layouts/components/configurator/Configurator';
@@ -11,7 +10,6 @@ import LeftSideLayout1 from './components/LeftSideLayout1';
 import NavbarWrapperLayout1 from './components/NavbarWrapperLayout1';
 import RightSideLayout1 from './components/RightSideLayout1';
 import ToolbarLayout1 from './components/ToolbarLayout1';
-import FuseDialog from '@fuse/core/FuseDialog';
 
 const Root = styled('div')(({ config }: { config: Layout1ConfigDefaultsType }) => ({
 	...(config.mode === 'boxed' && {
@@ -74,9 +72,6 @@ function Layout1(props: Layout1Props) {
 					</div>
 
 					<div className="relative z-10 flex min-h-0 flex-auto flex-col">
-						<Suspense>
-							<FuseDialog />
-						</Suspense>
 						<FuseSuspense>
 							<Outlet />
 						</FuseSuspense>
@@ -92,7 +87,6 @@ function Layout1(props: Layout1Props) {
 			</div>
 
 			{config.rightSidePanel.display && <RightSideLayout1 />}
-			<FuseMessage />
 		</Root>
 	);
 }

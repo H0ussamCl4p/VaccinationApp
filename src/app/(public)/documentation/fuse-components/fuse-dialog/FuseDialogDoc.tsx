@@ -5,15 +5,14 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Typography from '@mui/material/Typography';
-import { useAppDispatch } from 'src/store/hooks';
-import { closeDialog, openDialog } from '@fuse/core/FuseDialog/fuseDialogSlice';
+import { useFuseDialog } from '@fuse/core/FuseDialog/FuseDialogContext';
 
 /**
  * FuseDialog Doc
  * This document provides information on how to use the FuseDialog.
  */
 function FuseDialogDoc() {
-	const dispatch = useAppDispatch();
+	const { openDialog, closeDialog } = useFuseDialog();
 
 	return (
 		<>
@@ -28,8 +27,8 @@ function FuseDialogDoc() {
 				className="mb-4"
 				component="p"
 			>
-				<code>FuseDialog</code> is a simple dialog trigger for easily showing dialog messages via redux action.
-				It should be located in the theme layouts.
+				<code>FuseDialog</code> is a simple dialog trigger for easily showing dialog messages. It should be
+				located in the theme layouts.
 			</Typography>
 
 			<Typography
@@ -43,8 +42,8 @@ function FuseDialogDoc() {
 				className="mb-4"
 				component="p"
 			>
-				You can show dialog anywhere with dispatching the action openDialog, it is using Material-UI's dialog so
-				you can pass the props in the object:
+				You can show a dialog anywhere by using the <code>openDialog</code> function from the{' '}
+				<code>useFuseDialog</code> hook:
 			</Typography>
 
 			<FuseHighlight
@@ -52,34 +51,80 @@ function FuseDialogDoc() {
 				className="language-jsx"
 			>
 				{`
+                import { useFuseDialog } from '@fuse/core/FuseDialog/FuseDialogContext';
+
+                function MyComponent() {
+                    const { openDialog, closeDialog } = useFuseDialog();
+                    
+                    const handleOpenDialog = () => {
+                        openDialog({
+                            id: 'my-dialog',
+                            content: ({ handleClose }) => (
+                                <>
+                                    <DialogTitle>Use Google's location service?</DialogTitle>
+                                    <DialogContent>
+                                        <DialogContentText>
+                                            Let Google help apps determine location. This means sending anonymous location data to
+                                            Google, even when no apps are running.
+                                        </DialogContentText>
+                                    </DialogContent>
+                                    <DialogActions>
+                                        <Button onClick={handleClose} color="primary">
+                                            Disagree
+                                        </Button>
+                                        <Button onClick={handleClose} color="primary" autoFocus>
+                                            Agree
+                                        </Button>
+                                    </DialogActions>
+                                </>
+                            )
+                        });
+                    };
+
+                    return (
                         <Button
-                            onClick={()=> dispatch(openDialog({
-                                children: (
-                                    <React.Fragment>
-                                        <DialogTitle id="alert-dialog-title">Use Google's location service?</DialogTitle>
-                                        <DialogContent>
-                                            <DialogContentText id="alert-dialog-description">
-                                                Let Google help apps determine location. This means sending anonymous location data to
-                                                Google, even when no apps are running.
-                                            </DialogContentText>
-                                        </DialogContent>
-                                        <DialogActions>
-                                            <Button onClick={()=> dispatch(closeDialog())} color="primary">
-                                                Disagree
-                                            </Button>
-                                            <Button onClick={()=> dispatch(closeDialog())} color="primary" autoFocus>
-                                                Agree
-                                            </Button>
-                                        </DialogActions>
-                                    </React.Fragment>
-                                     )
-                                 }))}
+                            onClick={handleOpenDialog}
                             variant="contained"
                             color="secondary"
                         >
                             Open Dialog
                         </Button>
-                        `}
+                    );
+                }
+                `}
+			</FuseHighlight>
+
+			<Typography
+				className="text-2xl mt-5 mb-2.5 font-bold"
+				variant="h5"
+			>
+				Dialog Props
+			</Typography>
+
+			<Typography
+				className="mb-4"
+				component="p"
+			>
+				The <code>openDialog</code> function accepts the following props:
+			</Typography>
+
+			<FuseHighlight
+				component="pre"
+				className="language-tsx"
+			>
+				{`
+                interface FuseDialogProps {
+                    id: string;                                  // Unique identifier for the dialog
+                    open?: boolean;                              // Control dialog visibility
+                    onClose?: (id: string) => void;              // Custom close handler
+                    content: (props: {                           // Render function for dialog content
+                        handleClose: () => void;                 // Function to close the dialog
+                        data?: unknown;                          // Optional data to pass to the content
+                    }) => ReactNode;
+                    data?: unknown;                              // Optional data
+                    classes?: { paper?: string };                // Optional styling classes
+                }
+                `}
 			</FuseHighlight>
 
 			<Typography
@@ -90,38 +135,37 @@ function FuseDialogDoc() {
 			</Typography>
 
 			<Button
-				onClick={() =>
-					dispatch(
-						openDialog({
-							children: (
-								<>
-									<DialogTitle id="alert-dialog-title">Use Google's location service?</DialogTitle>
-									<DialogContent>
-										<DialogContentText id="alert-dialog-description">
-											Let Google help apps determine location. This means sending anonymous
-											location data to Google, even when no apps are running.
-										</DialogContentText>
-									</DialogContent>
-									<DialogActions>
-										<Button
-											onClick={() => dispatch(closeDialog())}
-											color="primary"
-										>
-											Disagree
-										</Button>
-										<Button
-											onClick={() => dispatch(closeDialog())}
-											color="primary"
-											autoFocus
-										>
-											Agree
-										</Button>
-									</DialogActions>
-								</>
-							)
-						})
-					)
-				}
+				onClick={() => {
+					openDialog({
+						id: 'example-dialog',
+						content: ({ handleClose }) => (
+							<>
+								<DialogTitle id="alert-dialog-title">Use Google's location service?</DialogTitle>
+								<DialogContent>
+									<DialogContentText id="alert-dialog-description">
+										Let Google help apps determine location. This means sending anonymous location
+										data to Google, even when no apps are running.
+									</DialogContentText>
+								</DialogContent>
+								<DialogActions>
+									<Button
+										onClick={handleClose}
+										color="primary"
+									>
+										Disagree
+									</Button>
+									<Button
+										onClick={handleClose}
+										color="primary"
+										autoFocus
+									>
+										Agree
+									</Button>
+								</DialogActions>
+							</>
+						)
+					});
+				}}
 				variant="contained"
 				color="secondary"
 			>

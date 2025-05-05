@@ -6,14 +6,14 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useState } from 'react';
 import NewLabelForm from './NewLabelForm';
 import LabelItemForm from './LabelItemForm';
-import { useGetCalendarLabelsQuery } from '../../CalendarApi';
+import { useLabels } from '../../api/hooks/labels/useLabels';
 
 /**
  * The labels dialog.
  */
 function LabelsDialog() {
 	const [openDialog, setOpenDialog] = useState(false);
-	const { data: labels } = useGetCalendarLabelsQuery();
+	const { data: labels } = useLabels();
 
 	function handleOpenDialog() {
 		setOpenDialog(true);

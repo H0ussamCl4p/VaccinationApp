@@ -1,6 +1,6 @@
 import FuseLoading from '@fuse/core/FuseLoading';
 import { motion } from 'motion/react';
-import { useGetProfilePostsQuery } from '../../ProfileApi';
+import { useProfilePosts } from '../../api/hooks/useProfilePosts';
 import TimelinePostItem from './TimelinePostItem';
 
 const item = {
@@ -9,7 +9,7 @@ const item = {
 };
 
 function TimelinePosts() {
-	const { data: posts, isLoading } = useGetProfilePostsQuery();
+	const { data: posts, isLoading } = useProfilePosts();
 
 	if (isLoading) {
 		return <FuseLoading />;

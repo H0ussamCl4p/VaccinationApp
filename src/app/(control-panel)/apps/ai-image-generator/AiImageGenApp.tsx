@@ -7,7 +7,7 @@ import AiImageGenHeader from './components/AiImageGenHeader';
 import AiImageGenSidebarContent from './components/AiImageGenSidebarContent';
 import AiImageGenContent from './components/AiImageGenContent';
 import AiImageGenAppContext from './contexts/AiImageGenAppContext';
-import { AiImageGenItem } from './AiImageGenApi';
+import { AiImageGenItem } from './api/types';
 
 const Root = styled(FusePageCarded)(() => ({
 	'& .FusePageCarded-leftSidebar': {

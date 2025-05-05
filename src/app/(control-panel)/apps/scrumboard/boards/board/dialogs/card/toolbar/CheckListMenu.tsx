@@ -9,7 +9,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import ToolbarMenu from './ToolbarMenu';
 import ChecklistModel from '../../../../../models/ChecklistModel';
-import { ScrumboardChecklist } from '../../../../../ScrumboardApi';
+import { ScrumboardChecklist } from '../../../../../api/types';
 
 /**
  * Form Validation Schema

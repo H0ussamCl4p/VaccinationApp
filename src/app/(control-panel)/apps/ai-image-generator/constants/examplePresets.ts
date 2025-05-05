@@ -1,4 +1,4 @@
-import { AiImageGenPreset } from '../AiImageGenApi';
+import { AiImageGenPreset } from '../api/types';
 
 export const examplePresets: AiImageGenPreset[] = [
 	{

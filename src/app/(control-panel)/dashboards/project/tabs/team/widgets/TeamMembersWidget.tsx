@@ -4,15 +4,15 @@ import Paper from '@mui/material/Paper';
 import { motion } from 'motion/react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
-import TeamMemberType from './types/TeamMemberType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
+import TeamMemberType from '../../../api/types/team/TeamMemberType';
 
 /**
  * The TeamMembersWidget widget.
  */
 function TeamMembersWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const members = widgets?.teamMembers as TeamMemberType[];
+	const { data: widget, isLoading } = useGetWidget<TeamMemberType[]>('teamMembers');
+	const members = widget;
 
 	if (isLoading) {
 		return <FuseLoading />;

@@ -16,7 +16,9 @@ import { styled } from '@mui/material/styles';
 import FuseLoading from '@fuse/core/FuseLoading';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import CourseCard from './CourseCard';
-import { Course, useGetAcademyCategoriesQuery, useGetAcademyCoursesQuery } from '../AcademyApi';
+import { Course } from '../api/types';
+import { useAcademyCourses } from '../api/hooks/courses/useAcademyCourses';
+import { useCategories } from '../api/hooks/categories/useCategories';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-header': {
@@ -48,12 +50,12 @@ const item = {
  * The Courses page.
  */
 function Courses() {
-	const { data: courses, isLoading } = useGetAcademyCoursesQuery();
-	const { data: categories } = useGetAcademyCategoriesQuery();
+	const { data: courses, isLoading } = useAcademyCourses();
+	const { data: categories } = useCategories();
 
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
-	const [filteredData, setFilteredData] = useState<Course[]>(courses);
+	const [filteredData, setFilteredData] = useState<Course[]>(courses || []);
 	const [searchText, setSearchText] = useState('');
 	const [selectedCategory, setSelectedCategory] = useState('all');
 	const [hideCompleted, setHideCompleted] = useState(false);

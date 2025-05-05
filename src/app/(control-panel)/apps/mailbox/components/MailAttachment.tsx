@@ -1,7 +1,6 @@
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import { MailboxMailAttachment } from '../MailboxApi';
-
+import { MailboxMailAttachment } from '../api/types';
 type MailAttachmentProps = {
 	attachment: MailboxMailAttachment;
 };

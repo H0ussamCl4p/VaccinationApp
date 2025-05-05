@@ -8,15 +8,14 @@ import Typography from '@mui/material/Typography';
 import { memo } from 'react';
 import Chip from '@mui/material/Chip';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
-import BudgetDetailsDataType from './types/BudgetDetailsDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
+import BudgetDetailsDataType from '../../../api/types/budget/BudgetDetailsDataType';
 
 /**
  * The BudgetDetailsWidget widget.
  */
 function BudgetDetailsWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.budgetDetails as BudgetDetailsDataType;
+	const { data: widget, isLoading } = useGetWidget<BudgetDetailsDataType>('budgetDetails');
 
 	if (isLoading) {
 		return <FuseLoading />;

@@ -1,6 +1,6 @@
 import FuseUtils from '@fuse/utils';
 import _ from 'lodash';
-import { ScrumboardLabel } from '../ScrumboardApi';
+import { ScrumboardLabel } from '../api/types';
 
 /**
  * The label model.

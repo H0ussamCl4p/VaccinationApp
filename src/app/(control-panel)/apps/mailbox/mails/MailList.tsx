@@ -5,20 +5,18 @@ import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useAppSelector } from 'src/store/hooks';
 import FuseLoading from '@fuse/core/FuseLoading';
 import MailListItem from './MailListItem';
-import { selectSearchText } from '../mailboxAppSlice';
-import { MailboxMail } from '../MailboxApi';
-import useGetMails from '../hooks/useGetMails';
+import { MailboxMail } from '../api/types';
+import { useMailbox } from '../contexts/MailboxContext';
+import { useMailboxMails } from '../api/hooks/mails/useMailboxMails';
 
 /**
  * The mail list.
  */
 function MailList() {
-	const { data: mails, isLoading } = useGetMails();
-
-	const searchText = useAppSelector(selectSearchText);
+	const { data: mails, isLoading } = useMailboxMails();
+	const { searchText } = useMailbox();
 
 	const [filteredData, setFilteredData] = useState<MailboxMail[]>([]);
 

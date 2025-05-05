@@ -3,7 +3,7 @@ import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { NotesNote } from '../../NotesApi';
+import { NotesNote } from '../../api/types';
 
 type NoteFormReminderProps = {
 	reminder: NotesNote['reminder'];

@@ -2,12 +2,11 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import NotesSearch from './NotesSearch';
-import { selectVariateDescSize, toggleVariateDescSize } from '../notesAppSlice';
-import useThemeMediaQuery from '../../../../../@fuse/hooks/useThemeMediaQuery';
+import { useNotesApp } from '../contexts/NotesAppContext';
+import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 
 type NotesHeaderProps = {
 	onSetSidebarOpen: (open: boolean) => void;
@@ -20,8 +19,7 @@ function NotesHeader(props: NotesHeaderProps) {
 	const { onSetSidebarOpen } = props;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
-	const dispatch = useAppDispatch();
-	const variateDescSize = useAppSelector(selectVariateDescSize);
+	const { variateDesc, toggleVariateDescSize } = useNotesApp();
 
 	return (
 		<div className="flex flex-1 flex-col sm:flex-row sm:items-center justify-between py-2 sm:py-6 relative">
@@ -52,9 +50,9 @@ function NotesHeader(props: NotesHeaderProps) {
 				<Tooltip title="Toggle Variate Description Size">
 					<IconButton
 						className="border border-divider"
-						onClick={() => dispatch(toggleVariateDescSize())}
+						onClick={() => toggleVariateDescSize()}
 					>
-						<FuseSvgIcon color={variateDescSize ? 'action' : 'disabled'}>
+						<FuseSvgIcon color={variateDesc ? 'action' : 'disabled'}>
 							heroicons-solid:arrows-up-down
 						</FuseSvgIcon>
 					</IconButton>

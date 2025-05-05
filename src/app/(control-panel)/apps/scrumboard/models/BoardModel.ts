@@ -1,13 +1,13 @@
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { ScrumboardBoard, ScrumboardCard } from '../ScrumboardApi';
+import { ScrumboardBoard, ScrumboardCard } from '../api/types';
 
 export type CardIdsType = ScrumboardCard['id'][];
 
 /**
  * The board model.
  */
-function BoardModel(data: PartialDeep<ScrumboardBoard>): ScrumboardBoard {
+function BoardModel(data?: PartialDeep<ScrumboardBoard>): ScrumboardBoard {
 	data = data || {};
 
 	return _.defaults(data, {

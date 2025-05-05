@@ -13,7 +13,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import CardAddChecklistItem from './CardAddChecklistItem';
 import CardChecklistItem from './CardChecklistItem';
 import CardChecklistName, { CardChecklistHandle } from './CardChecklistName';
-import { ScrumboardChecklist } from '../../../../../ScrumboardApi';
+import { ScrumboardChecklist } from '../../../../../api/types';
 import setIn from '@/utils/setIn';
 
 type CardChecklistProps = {

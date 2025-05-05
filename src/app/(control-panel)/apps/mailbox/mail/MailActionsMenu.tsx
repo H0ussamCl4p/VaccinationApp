@@ -7,8 +7,9 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { MouseEvent, useMemo, useState } from 'react';
 import _ from 'lodash';
 import useNavigate from '@fuse/hooks/useNavigate';
-import { useUpdateMailboxMailsMutation, useGetMailboxFoldersQuery } from '../MailboxApi';
-import useGetMail from '../hooks/useGetMail';
+import { useUpdateMailboxMails } from '../api/hooks/mails/useUpdateMailboxMails';
+import { useMailboxFolders } from '../api/hooks/folders/useMailboxFolders';
+import { useMailboxMail } from '../api/hooks/mails/useMailboxMail';
 
 type MailActionsMenuProps = {
 	className?: string;
@@ -24,11 +25,11 @@ function MailActionsMenu(props: MailActionsMenuProps) {
 	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);
 
-	const [updateMails] = useUpdateMailboxMailsMutation();
+	const { mutate: updateMails } = useUpdateMailboxMails();
 
-	const { data: mail } = useGetMail();
+	const { data: mail } = useMailboxMail();
 
-	const { data: folders } = useGetMailboxFoldersQuery();
+	const { data: folders } = useMailboxFolders();
 	const spamFolderId = useMemo(() => _.find(folders, { slug: 'spam' })?.id, [folders]);
 	const trashFolderId = useMemo(() => _.find(folders, { slug: 'trash' })?.id, [folders]);
 

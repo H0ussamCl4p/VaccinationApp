@@ -5,9 +5,8 @@ import Chip from '@mui/material/Chip';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 import { ApexOptions } from 'apexcharts';
-import { useAppSelector } from 'src/store/hooks';
-import GenderWidgetType from './types/GenderWidgetType';
-import { selectWidget } from '../AnalyticsDashboardApi';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
+import GenderWidgetType from '../api/types/GenderWidgetType';
 import ReactApexChart from 'react-apexcharts';
 
 /**
@@ -15,7 +14,8 @@ import ReactApexChart from 'react-apexcharts';
  */
 function GenderWidget() {
 	const theme = useTheme();
-	const widget = useAppSelector(selectWidget<GenderWidgetType>('gender'));
+	const { data: widget } = useGetWidget<GenderWidgetType>('gender');
+
 	const series = widget?.series;
 	const labels = widget?.labels;
 	const uniqueVisitors = widget?.uniqueVisitors;

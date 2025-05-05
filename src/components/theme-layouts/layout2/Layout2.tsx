@@ -1,8 +1,6 @@
-import FuseDialog from '@fuse/core/FuseDialog';
 import { styled } from '@mui/material/styles';
-import FuseMessage from '@fuse/core/FuseMessage';
 import clsx from 'clsx';
-import { ReactNode, memo, Suspense } from 'react';
+import { ReactNode, memo } from 'react';
 import { Layout2ConfigDefaultsType } from 'src/components/theme-layouts/layout2/Layout2Config';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import FuseSuspense from '@fuse/core/FuseSuspense';
@@ -85,9 +83,6 @@ function Layout2(props: Layout2Props) {
 					</div>
 
 					<div className="relative z-10 flex min-h-0 flex-auto flex-col">
-						<Suspense>
-							<FuseDialog />
-						</Suspense>
 						<FuseSuspense>
 							<Outlet />
 						</FuseSuspense>
@@ -101,7 +96,6 @@ function Layout2(props: Layout2Props) {
 			</div>
 
 			{config.rightSidePanel.display && <RightSideLayout2 />}
-			<FuseMessage />
 		</Root>
 	);
 }

@@ -7,16 +7,16 @@ import Tooltip from '@mui/material/Tooltip';
 import useNavigate from '@fuse/hooks/useNavigate';
 import MailActionsMenu from './MailActionsMenu';
 import MailLabelsMenu from './MailLabelsMenu';
-import { useUpdateMailboxMailsMutation } from '../MailboxApi';
-import useGetMail from '../hooks/useGetMail';
+import { useUpdateMailboxMails } from '../api/hooks/mails/useUpdateMailboxMails';
+import { useMailboxMail } from '../api/hooks/mails/useMailboxMail';
 
 /**
  * The mail toolbar.
  */
 function MailToolbar() {
-	const { data: mail } = useGetMail();
+	const { data: mail } = useMailboxMail();
 
-	const [updateMails] = useUpdateMailboxMailsMutation();
+	const { mutate: updateMails } = useUpdateMailboxMails();
 
 	const theme = useTheme();
 	const navigate = useNavigate();

@@ -1,7 +1,7 @@
 import FuseUtils from '@fuse/utils';
 import _ from 'lodash';
 import { PartialDeep } from 'type-fest';
-import { ScrumboardChecklist } from '../ScrumboardApi';
+import { ScrumboardChecklist } from '../api/types';
 
 /**
  * The checklist model.

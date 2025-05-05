@@ -10,7 +10,6 @@ import Checkbox from '@mui/material/Checkbox';
 import Link from '@fuse/core/Link';
 import Button from '@mui/material/Button';
 import useJwtAuth from '../useJwtAuth';
-import { FetchApiError } from '@/utils/apiFetch';
 
 /**
  * Form Validation Schema
@@ -54,8 +53,8 @@ function JwtSignInForm() {
 		signIn({
 			email,
 			password
-		}).catch((error: FetchApiError) => {
-			const errorData = error.data as {
+		}).catch((error) => {
+			const errorData = error?.data as {
 				type: 'email' | 'password' | 'remember' | `root.${string}` | 'root';
 				message: string;
 			}[];

@@ -2,28 +2,22 @@ import Typography from '@mui/material/Typography';
 import List from '@mui/material/List';
 import { DragDropContext, Droppable, DroppableProvided, DropResult } from '@hello-pangea/dnd';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { useMemo } from 'react';
-import _ from 'lodash';
 import TaskListItem from './TaskListItem';
 import SectionListItem from './SectionListItem';
-import { Task, useGetTasksQuery } from '../TasksApi';
-import useReorderTasks from '../hooks/useReorderTasks';
+import { Task } from '../api/types';
+import { useReorderTasks } from '../api/hooks/tasks/useReorderTasks';
 
 /**
  * The tasks list.
  */
 function TasksList() {
-	const { data: tasks, isLoading } = useGetTasksQuery();
-	const reorderList = useReorderTasks();
-	const orderedTasks = useMemo(() => {
-		return _.merge([], tasks).sort((a: Task, b: Task) => a.order - b.order) as Task[];
-	}, [tasks]);
+	const { tasks, reorder, isLoading } = useReorderTasks();
 
-	if (isLoading) {
+	if (isLoading && !tasks.length) {
 		return <FuseLoading />;
 	}
 
-	if (tasks.length === 0) {
+	if (!tasks?.length) {
 		return (
 			<div className="flex flex-1 items-center justify-center h-full">
 				<Typography
@@ -39,20 +33,13 @@ function TasksList() {
 	function onDragEnd(result: DropResult) {
 		const { source, destination } = result;
 
-		if (!destination) {
+		if (!destination || destination.index === source.index) {
 			return;
 		}
 
-		const { index: destinationIndex } = destination;
-		const { index: sourceIndex } = source;
-
-		if (destinationIndex === sourceIndex) {
-			return;
-		}
-
-		reorderList({
-			startIndex: sourceIndex,
-			endIndex: destinationIndex
+		reorder({
+			startIndex: source.index,
+			endIndex: destination.index
 		});
 	}
 
@@ -66,13 +53,16 @@ function TasksList() {
 				>
 					{(provided: DroppableProvided) => (
 						<>
-							<div ref={provided.innerRef}>
-								{orderedTasks?.map((item) => {
+							<div
+								ref={provided.innerRef}
+								{...provided.droppableProps}
+							>
+								{tasks.map((item, index) => {
 									if (item.type === 'task') {
 										return (
 											<TaskListItem
 												key={item.id}
-												data={item}
+												data={{ ...item, order: index } as Task}
 											/>
 										);
 									}
@@ -81,7 +71,7 @@ function TasksList() {
 										return (
 											<SectionListItem
 												key={item.id}
-												data={item}
+												data={{ ...item, order: index } as Task}
 											/>
 										);
 									}

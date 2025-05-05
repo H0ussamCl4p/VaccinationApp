@@ -2,12 +2,10 @@ import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 import useNavigate from '@fuse/hooks/useNavigate';
 import UserAvatar from '../../components/UserAvatar';
-import {
-	Contact,
-	useCreateMessengerChatMutation,
-	useGetMessengerChatsQuery,
-	useGetMessengerUserProfileQuery
-} from '../../MessengerApi';
+import { Contact } from '../../api/types';
+import { useChats } from '../../api/hooks/chats/useChats';
+import { useProfile } from '../../api/hooks/profile/useProfile';
+import { useCreateChat } from '../../api/hooks/chats/useCreateChat';
 
 type ContactListItemProps = {
 	item: Contact;
@@ -18,9 +16,9 @@ type ContactListItemProps = {
  */
 function ContactListItem(props: ContactListItemProps) {
 	const { item } = props;
-	const { data: chatList } = useGetMessengerChatsQuery();
-	const [createChat] = useCreateMessengerChatMutation();
-	const { data: user } = useGetMessengerUserProfileQuery();
+	const { data: chatList } = useChats();
+	const { mutateAsync: createChat } = useCreateChat();
+	const { data: user } = useProfile();
 
 	const navigate = useNavigate();
 
@@ -31,8 +29,7 @@ function ContactListItem(props: ContactListItemProps) {
 			navigate(`/apps/messenger/${chat.id}`);
 		} else {
 			createChat({ contactIds: [item.id, user.id] }).then((res) => {
-				const chatId = res.data.id;
-				navigate(`/apps/messenger/${chatId}`);
+				navigate(`/apps/messenger/${res.id}`);
 			});
 		}
 	}

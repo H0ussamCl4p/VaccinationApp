@@ -4,10 +4,10 @@ import { useParams } from 'react-router';
 import { styled } from '@mui/material/styles';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import useNavigate from '@fuse/hooks/useNavigate';
-import ContactsHeader from './ContactsHeader';
-import ContactsList from './contact-list/ContactsList';
-import { useGetContactsListQuery, useGetContactsCountriesQuery, useGetContactsTagsQuery } from './ContactsApi';
-import ContactsSidebarContent from './ContactsSidebarContent';
+import ContactsHeader from './components/ContactsHeader';
+import ContactsList from './components/contact-list/ContactsList';
+import ContactsSidebarContent from './components/ContactsSidebarContent';
+import { ContactsAppProvider } from './context/ContactsAppContext';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .container': {
@@ -19,19 +19,13 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	}
 }));
 
-/**
- * The ContactsApp page.
- */
-function ContactsApp() {
+function ContactsAppContent() {
 	const navigate = useNavigate();
 	const routeParams = useParams();
 
 	const [rightSidebarOpen, setRightSidebarOpen] = useState(false);
 	const pageLayout = useRef(null);
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-	useGetContactsListQuery();
-	useGetContactsCountriesQuery();
-	useGetContactsTagsQuery();
 
 	useEffect(() => {
 		setRightSidebarOpen(!!routeParams.contactId);
@@ -49,6 +43,14 @@ function ContactsApp() {
 			rightSidebarVariant="temporary"
 			scroll={isMobile ? 'normal' : 'content'}
 		/>
+	);
+}
+
+function ContactsApp() {
+	return (
+		<ContactsAppProvider>
+			<ContactsAppContent />
+		</ContactsAppProvider>
 	);
 }
 

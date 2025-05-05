@@ -7,7 +7,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import ChecklistItemModel from '../../../../../models/ChecklistItemModel';
-import { ScrumboardCheckListItem } from '../../../../../ScrumboardApi';
+import { ScrumboardCheckListItem } from '../../../../../api/types';
 
 /**
  * Form Validation Schema

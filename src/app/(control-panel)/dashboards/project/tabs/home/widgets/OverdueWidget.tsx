@@ -4,15 +4,14 @@ import Typography from '@mui/material/Typography';
 import { memo } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { useGetProjectDashboardWidgetsQuery } from '../../../ProjectDashboardApi';
-import WidgetDataType from './types/WidgetDataType';
+import WidgetDataType from '../../../api/types/home/WidgetDataType';
+import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 
 /**
  * The OverdueWidget widget.
  */
 function OverdueWidget() {
-	const { data: widgets, isLoading } = useGetProjectDashboardWidgetsQuery();
-	const widget = widgets?.overdue as WidgetDataType;
+	const { data: widget, isLoading } = useGetWidget<WidgetDataType>('overdue');
 
 	if (isLoading) {
 		return <FuseLoading />;

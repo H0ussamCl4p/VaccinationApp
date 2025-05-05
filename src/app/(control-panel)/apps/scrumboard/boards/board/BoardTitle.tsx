@@ -9,8 +9,10 @@ import _ from 'lodash';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ScrumboardBoard, useUpdateScrumboardBoardMutation } from '../../ScrumboardApi';
-import useGetScrumboardBoard from '../../hooks/useGetScrumboardBoard';
+import { ScrumboardBoard } from '../../api/types';
+import { useUpdateScrumboardBoard } from '../../api/hooks/boards/useUpdateScrumboardBoard';
+import { useGetScrumboardBoard } from '../../api/hooks/boards/useGetScrumboardBoard';
+import { useParams } from 'react-router';
 
 /**
  * Form Validation Schema
@@ -23,9 +25,12 @@ const schema = z.object({
  * The board title component.
  */
 function BoardTitle() {
-	const { data: board } = useGetScrumboardBoard();
+	const routeParams = useParams<{ boardId: string }>();
+	const { boardId } = routeParams;
 
-	const [updateBoard] = useUpdateScrumboardBoardMutation();
+	const { data: board } = useGetScrumboardBoard(boardId);
+
+	const { mutate: updateBoard } = useUpdateScrumboardBoard();
 
 	const [formOpen, setFormOpen] = useState(false);
 

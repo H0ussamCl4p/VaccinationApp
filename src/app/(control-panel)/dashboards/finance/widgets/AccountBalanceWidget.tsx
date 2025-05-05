@@ -5,16 +5,16 @@ import Typography from '@mui/material/Typography';
 import { ApexOptions } from 'apexcharts';
 import FuseLoading from '@fuse/core/FuseLoading';
 import _ from 'lodash';
-import AccountBalanceWidgetType from './types/AccountBalanceWidgetType';
-import { useGetFinanceDashboardWidgetsQuery } from '../FinanceDashboardApi';
+import AccountBalanceWidgetType from '../api/types/AccountBalanceWidgetType';
 import ReactApexChart from 'react-apexcharts';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 
 /**
  * The AccountBalanceWidget widget.
  */
 function AccountBalanceWidget() {
-	const { data: widgets, isLoading } = useGetFinanceDashboardWidgetsQuery();
-	const widget = widgets?.accountBalance as AccountBalanceWidgetType;
+	const { data: widget, isLoading } = useGetWidget<AccountBalanceWidgetType>('accountBalance');
+
 	const series = widget?.series;
 	const growRate = widget?.growRate;
 	const ami = widget?.ami;

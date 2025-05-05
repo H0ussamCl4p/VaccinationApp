@@ -6,7 +6,7 @@ import IconButton from '@mui/material/IconButton';
 import { useEffect } from 'react';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ContactEmail } from '../../ContactsApi';
+import { ContactEmail } from '../../api/types';
 
 // Define schema for validation
 const schema = z.object({

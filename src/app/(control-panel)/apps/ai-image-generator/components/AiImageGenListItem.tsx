@@ -2,11 +2,9 @@ import { Paper, ButtonGroup } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import {
-	AiImageGenItem,
-	useDeleteAiImageGenItemMutation,
-	useUpdateAiImageGenItemMutation
-} from '@/app/(control-panel)/apps/ai-image-generator/AiImageGenApi';
+import { AiImageGenItem } from '../api/types';
+import { useDeleteItem } from '../api/hooks/items/useDeleteItem';
+import { useUpdateItem } from '../api/hooks/items/useUpdateItem';
 import useAiImageGenAppContext from '../contexts/useAiImageGenAppContext';
 import Tooltip from '@mui/material/Tooltip';
 
@@ -19,8 +17,8 @@ function AiImageGenListItem(props: AiImageGenListItemProps) {
 	const { item, className = '' } = props;
 	const { setSelectedItem } = useAiImageGenAppContext();
 
-	const [remove] = useDeleteAiImageGenItemMutation();
-	const [update] = useUpdateAiImageGenItemMutation();
+	const { mutate: remove } = useDeleteItem();
+	const { mutate: update } = useUpdateItem();
 
 	function handleInfo() {
 		setSelectedItem(item);

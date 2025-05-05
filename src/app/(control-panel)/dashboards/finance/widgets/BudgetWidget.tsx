@@ -6,15 +6,15 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import LinearProgress from '@mui/material/LinearProgress';
 import IconButton from '@mui/material/IconButton';
 import FuseLoading from '@fuse/core/FuseLoading';
-import BudgetWidgetType from './types/BudgetWidgetType';
-import { useGetFinanceDashboardWidgetsQuery } from '../FinanceDashboardApi';
+import BudgetWidgetType from '../api/types/BudgetWidgetType';
+import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 
 /**
  * The BudgetWidget widget.
  */
 function BudgetWidget() {
-	const { data: widgets, isLoading } = useGetFinanceDashboardWidgetsQuery();
-	const widget = widgets?.budget as BudgetWidgetType;
+	const { data: widget, isLoading } = useGetWidget<BudgetWidgetType>('budget');
+
 	const expenses = widget?.expenses;
 	const expensesLimit = widget?.expensesLimit;
 	const savings = widget?.savings;

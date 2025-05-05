@@ -1,11 +1,5 @@
 import { styled } from '@mui/material/styles';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
-import {
-	navbarCloseMobile,
-	resetNavbar,
-	selectFuseNavbar
-} from 'src/components/theme-layouts/components/navbar/navbarSlice';
 import GlobalStyles from '@mui/material/GlobalStyles';
 import { Theme } from '@mui/system';
 import clsx from 'clsx';
@@ -14,7 +8,7 @@ import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import NavbarStyle3Content from './NavbarStyle3Content';
 import { Layout1ConfigDefaultsType } from '@/components/theme-layouts/layout1/Layout1Config';
-
+import { useNavbar } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext';
 const navbarWidth = 120;
 const navbarWidthDense = 64;
 const panelWidth = 280;
@@ -200,21 +194,19 @@ type NavbarStyle3Props = {
  */
 function NavbarStyle3(props: NavbarStyle3Props) {
 	const { className = '', dense = false } = props;
-	const dispatch = useAppDispatch();
-
 	const settings = useFuseLayoutSettings();
 	const config = settings.config as Layout1ConfigDefaultsType;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	const { folded } = config.navbar;
 
-	const navbar = useAppSelector(selectFuseNavbar);
+	const { isOpen: isNavbarOpen, mobileOpen: isNavbarMobileOpen, reset: resetNavbar, closeMobileNavbar } = useNavbar();
 
 	useEffect(() => {
 		return () => {
-			dispatch(resetNavbar());
+			resetNavbar();
 		};
-	}, [dispatch]);
+	}, []);
 
 	return (
 		<>
@@ -240,7 +232,7 @@ function NavbarStyle3(props: NavbarStyle3Props) {
 
 			{!isMobile && (
 				<StyledNavBar
-					open={navbar.open}
+					open={isNavbarOpen}
 					dense={dense ? 1 : 0}
 					folded={folded ? 1 : 0}
 					position={config.navbar.position}
@@ -257,8 +249,8 @@ function NavbarStyle3(props: NavbarStyle3Props) {
 					}}
 					anchor={config.navbar.position as 'left' | 'right'}
 					variant="temporary"
-					open={navbar.mobileOpen}
-					onClose={() => dispatch(navbarCloseMobile())}
+					open={isNavbarMobileOpen}
+					onClose={() => closeMobileNavbar()}
 					onOpen={() => {}}
 					disableSwipeToOpen
 					ModalProps={{

@@ -1,8 +1,7 @@
 import Dialog from '@mui/material/Dialog';
 import Slide from '@mui/material/Slide';
 import { ReactElement, ReactNode } from 'react';
-import { useAppDispatch, useAppSelector } from 'src/store/hooks';
-import { closeNoteDialog, selectNoteDialogId } from '../../notesAppSlice';
+import { useNotesApp } from '../../contexts/NotesAppContext';
 import NoteForm from '../../components/note-form/NoteForm';
 
 type TransitionProps = {
@@ -28,8 +27,7 @@ const Transition = function Transition(props: TransitionProps) {
  * The note dialog.
  */
 function NoteDialog() {
-	const dispatch = useAppDispatch();
-	const noteDialogId = useAppSelector(selectNoteDialogId);
+	const { closeNoteDialog, noteDialogId } = useNotesApp();
 
 	return (
 		<Dialog
@@ -37,10 +35,10 @@ function NoteDialog() {
 				paper: 'w-full m-6'
 			}}
 			TransitionComponent={Transition}
-			onClose={() => dispatch(closeNoteDialog())}
+			onClose={() => closeNoteDialog()}
 			open={Boolean(noteDialogId)}
 		>
-			<NoteForm onClose={() => dispatch(closeNoteDialog())} />
+			<NoteForm onClose={() => closeNoteDialog()} />
 		</Dialog>
 	);
 }
