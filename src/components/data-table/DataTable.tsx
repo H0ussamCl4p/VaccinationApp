@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { Theme } from '@mui/material/styles';
 import DataTableTopToolbar from './DataTableTopToolbar';
+import { useThemeMediaQuery } from '@fuse/hooks';
 
 const tableIcons: Partial<MRT_Icons> = {
 	ArrowDownwardIcon: (props) => (
@@ -71,17 +72,17 @@ const tableIcons: Partial<MRT_Icons> = {
 
 function DataTable<TData>(props: MaterialReactTableProps<TData>) {
 	const { columns, data, ...rest } = props;
-
+	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 	const defaults = useMemo(
 		() =>
 			_.defaults(rest, {
 				initialState: {
-					density: 'spacious',
+					density: 'compact',
 					showColumnFilters: false,
 					showGlobalFilter: true,
 					columnPinning: {
-						left: ['mrt-row-expand', 'mrt-row-select'],
-						right: ['mrt-row-actions']
+						left: isMobile ? [] : ['mrt-row-expand', 'mrt-row-select'],
+						right: isMobile ? [] : ['mrt-row-actions']
 					},
 					pagination: {
 						pageSize: 15
@@ -193,7 +194,8 @@ function DataTable<TData>(props: MaterialReactTableProps<TData>) {
 					pinnedColumnBackgroundColor: theme.palette.background.paper
 				}),
 				renderTopToolbar: (_props) => <DataTableTopToolbar {..._props} />,
-				icons: tableIcons
+				icons: tableIcons,
+				positionActionsColumn: 'last'
 			} as Partial<MaterialReactTableProps<TData>>),
 		[rest]
 	);

@@ -43,16 +43,20 @@ function CardedWithSidebarsContentScrollComponent() {
 				/>
 			}
 			content={<DemoContent />}
-			leftSidebarOpen={leftSidebarOpen}
-			leftSidebarOnClose={() => {
-				setLeftSidebarOpen(false);
+			leftSidebarProps={{
+				open: leftSidebarOpen,
+				onClose: () => {
+					setLeftSidebarOpen(false);
+				},
+				content: <DemoSidebar />
 			}}
-			leftSidebarContent={<DemoSidebar />}
-			rightSidebarOpen={rightSidebarOpen}
-			rightSidebarOnClose={() => {
-				setRightSidebarOpen(false);
+			rightSidebarProps={{
+				open: rightSidebarOpen,
+				onClose: () => {
+					setRightSidebarOpen(false);
+				},
+				content: <DemoSidebar />
 			}}
-			rightSidebarContent={<DemoSidebar />}
 			scroll="content"
 		/>
 	);

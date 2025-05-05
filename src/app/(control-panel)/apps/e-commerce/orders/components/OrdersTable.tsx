@@ -68,19 +68,6 @@ function OrdersTable() {
 			elevation={0}
 		>
 			<DataTable
-				initialState={{
-					density: 'spacious',
-					showColumnFilters: false,
-					showGlobalFilter: true,
-					columnPinning: {
-						left: ['mrt-row-expand', 'mrt-row-select'],
-						right: ['mrt-row-actions']
-					},
-					pagination: {
-						pageIndex: 0,
-						pageSize: 20
-					}
-				}}
 				data={orders}
 				columns={columns}
 				renderRowActionMenuItems={({ closeMenu, row, table }) => [

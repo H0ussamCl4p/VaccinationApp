@@ -50,18 +50,22 @@ function MessengerApp() {
 		<>
 			<Root
 				content={<Outlet />}
-				leftSidebarContent={<MainSidebar />}
-				leftSidebarOpen={mainSidebarOpen}
-				leftSidebarOnClose={() => {
-					setMainSidebarOpen(false);
+				leftSidebarProps={{
+					content: <MainSidebar />,
+					open: mainSidebarOpen,
+					onClose: () => {
+						setMainSidebarOpen(false);
+					},
+					width: 400
 				}}
-				leftSidebarWidth={400}
-				rightSidebarContent={<ContactSidebar />}
-				rightSidebarOpen={Boolean(contactSidebarOpen)}
-				rightSidebarOnClose={() => {
-					setContactSidebarOpen(null);
+				rightSidebarProps={{
+					content: <ContactSidebar />,
+					open: Boolean(contactSidebarOpen),
+					onClose: () => {
+						setContactSidebarOpen(null);
+					},
+					width: 400
 				}}
-				rightSidebarWidth={400}
 				scroll="content"
 			/>
 			<StyledSwipeableDrawer

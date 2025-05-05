@@ -55,13 +55,15 @@ function AiImageGenApp() {
 				<Root
 					header={<AiImageGenHeader onSetSidebarOpen={setLeftSidebarOpen} />}
 					content={<AiImageGenContent />}
-					leftSidebarOpen={leftSidebarOpen}
-					leftSidebarOnClose={() => {
-						setLeftSidebarOpen(false);
+					leftSidebarProps={{
+						open: leftSidebarOpen,
+						onClose: () => {
+							setLeftSidebarOpen(false);
+						},
+						content: <AiImageGenSidebarContent />,
+						width: 320
 					}}
-					leftSidebarContent={<AiImageGenSidebarContent />}
-					scroll={isMobile ? 'normal' : 'content'}
-					leftSidebarWidth={320}
+					scroll={isMobile ? 'page' : 'content'}
 				/>
 
 				<Backdrop

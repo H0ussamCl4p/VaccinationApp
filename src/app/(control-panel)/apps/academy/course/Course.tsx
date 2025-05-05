@@ -125,187 +125,191 @@ function Course() {
 	return (
 		<FusePageSimple
 			content={
-				<div className="flex flex-col min-h-full w-full relative">
-					{!isMobile && (
-						<CourseProgress
-							className="sticky top-0 z-10"
-							course={course}
-						/>
-					)}
-
-					{isMobile && (
-						<Paper
-							className="flex sticky top-0 z-10 items-center w-full px-4 py-2 border-b-1 shadow-0"
-							square
-						>
-							<IconButton
-								to="/apps/academy/courses"
-								component={Link}
-							>
-								<FuseSvgIcon>
-									{theme.direction === 'ltr'
-										? 'heroicons-outline:arrow-left'
-										: 'heroicons-outline:arrow-right'}
-								</FuseSvgIcon>
-							</IconButton>
-
-							<Typography className="text-md font-medium tracking-tight mx-2.5">
-								{course.title}
-							</Typography>
-						</Paper>
-					)}
-
-					<div className="flex flex-col flex-auto w-full min-h-full">
-						{courseSteps?.map((step, index) => (
-							<TabPanel
-								key={index}
-								value={activeStep - 1}
-								index={index}
-								dir={theme.direction}
-							>
-								<div className="flex justify-center p-4 pb-16 sm:p-6 sm:pb-16 md:p-12 md:pb-24 min-h-full">
-									<CourseStepContent step={step} />
-								</div>
-							</TabPanel>
-						))}
-					</div>
-
-					{!isMobile && (
-						<div className="flex justify-center w-full absolute bottom-0 left-0 right-0 p-4 pb-8 z-10">
-							<ButtonGroup
-								variant="contained"
-								aria-label="Next and previous buttons"
-								color="secondary"
-							>
-								<Button
-									startIcon={<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>}
-									onClick={handleBack}
-								>
-									Prev
-								</Button>
-								<Button className="pointer-events-none">{`${activeStep}/${course.totalSteps}`}</Button>
-								<Button
-									endIcon={<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>}
-									onClick={handleNext}
-								>
-									Next
-								</Button>
-							</ButtonGroup>
-						</div>
-					)}
-
-					{isMobile && (
-						<Box
-							sx={{ backgroundColor: 'background.paper' }}
-							className="flex sticky bottom-0 z-10 items-center w-full p-4 border-t-1"
-						>
-							<IconButton
-								onClick={() => setLeftSidebarOpen(true)}
-								aria-label="open left sidebar"
-								size="large"
-							>
-								<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
-							</IconButton>
-
-							<Typography className="mx-2">{`${activeStep}/${course.totalSteps}`}</Typography>
-
+				<>
+					<div className="flex flex-col">
+						{!isMobile && (
 							<CourseProgress
-								className="flex flex-1 mx-2"
+								className="sticky top-0 z-10"
 								course={course}
 							/>
+						)}
 
-							<IconButton onClick={handleBack}>
-								<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>
-							</IconButton>
-
-							<IconButton onClick={handleNext}>
-								<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>
-							</IconButton>
-						</Box>
-					)}
-				</div>
-			}
-			leftSidebarOpen={leftSidebarOpen}
-			leftSidebarOnClose={() => {
-				setLeftSidebarOpen(false);
-			}}
-			leftSidebarWidth={300}
-			leftSidebarContent={
-				<>
-					<div className="p-8">
-						<Button
-							to="/apps/academy/courses"
-							component={Link}
-							className="mb-6"
-							color="secondary"
-							variant="text"
-							startIcon={
-								<FuseSvgIcon size={20}>
-									{theme.direction === 'ltr'
-										? 'heroicons-outline:arrow-small-left'
-										: 'heroicons-outline:arrow-small-right'}
-								</FuseSvgIcon>
-							}
-						>
-							Back to courses
-						</Button>
-
-						<CourseInfo course={course} />
-					</div>
-					<Divider />
-					<Stepper
-						classes={{ root: 'p-8' }}
-						activeStep={activeStep - 1}
-						orientation="vertical"
-					>
-						{courseSteps?.map((step, index) => {
-							return (
-								<Step
-									key={index}
-									sx={{
-										'& .MuiStepLabel-root, & .MuiStepContent-root': {
-											cursor: 'pointer!important'
-										},
-										'& .MuiStepContent-root': {
-											color: 'text.secondary',
-											fontSize: 13
-										}
-									}}
-									onClick={() => handleStepChange(step.order)}
-									expanded
+						{isMobile && (
+							<Paper
+								className="flex sticky top-0 z-10 items-center w-full px-4 py-2 border-b-1 shadow-0"
+								square
+							>
+								<IconButton
+									to="/apps/academy/courses"
+									component={Link}
 								>
-									<StepLabel
-										className="font-medium"
-										sx={{
-											'& .MuiSvgIcon-root': {
-												color: 'background.default',
-												'& .MuiStepIcon-text': {
-													fill: (_theme) => _theme.vars.palette.text.secondary
-												},
-												'&.Mui-completed': {
-													color: 'secondary.main',
-													'& .MuiStepIcon-text ': {
-														fill: (_theme) => _theme.vars.palette.secondary.contrastText
-													}
-												},
-												'&.Mui-active': {
-													color: 'secondary.main',
-													'& .MuiStepIcon-text ': {
-														fill: (_theme) => _theme.vars.palette.secondary.contrastText
-													}
-												}
-											}
-										}}
+									<FuseSvgIcon>
+										{theme.direction === 'ltr'
+											? 'heroicons-outline:arrow-left'
+											: 'heroicons-outline:arrow-right'}
+									</FuseSvgIcon>
+								</IconButton>
+
+								<Typography className="text-md font-medium tracking-tight mx-2.5">
+									{course.title}
+								</Typography>
+							</Paper>
+						)}
+
+						<div className="flex flex-col flex-auto w-full min-h-full">
+							{courseSteps?.map((step, index) => (
+								<TabPanel
+									key={index}
+									value={activeStep - 1}
+									index={index}
+									dir={theme.direction}
+								>
+									<div className="flex justify-center p-4 pb-16 sm:p-6 sm:pb-16 md:p-12 md:pb-24 min-h-full">
+										<CourseStepContent step={step} />
+									</div>
+								</TabPanel>
+							))}
+
+							{!isMobile && (
+								<div className="flex sticky bottom-0 z-10 items-center justify-center w-full p-4 pb-8 z-10">
+									<ButtonGroup
+										variant="contained"
+										aria-label="Next and previous buttons"
+										color="secondary"
 									>
-										{step.title}
-									</StepLabel>
-									<StepContent>{step.subtitle}</StepContent>
-								</Step>
-							);
-						})}
-					</Stepper>
+										<Button
+											startIcon={<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>}
+											onClick={handleBack}
+										>
+											Prev
+										</Button>
+										<Button className="pointer-events-none">{`${activeStep}/${course.totalSteps}`}</Button>
+										<Button
+											endIcon={<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>}
+											onClick={handleNext}
+										>
+											Next
+										</Button>
+									</ButtonGroup>
+								</div>
+							)}
+
+							{isMobile && (
+								<Paper
+									className="flex sticky bottom-0 z-10 items-center w-full px-4 py-2 border-b-1 shadow-0"
+									square
+								>
+									<IconButton
+										onClick={() => setLeftSidebarOpen(true)}
+										aria-label="open left sidebar"
+										size="large"
+									>
+										<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+									</IconButton>
+
+									<Typography className="mx-2">{`${activeStep}/${course.totalSteps}`}</Typography>
+
+									<CourseProgress
+										className="flex flex-1 mx-2"
+										course={course}
+									/>
+
+									<IconButton onClick={handleBack}>
+										<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>
+									</IconButton>
+
+									<IconButton onClick={handleNext}>
+										<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>
+									</IconButton>
+								</Paper>
+							)}
+						</div>
+					</div>
 				</>
 			}
+			leftSidebarProps={{
+				open: leftSidebarOpen,
+				onClose: () => {
+					setLeftSidebarOpen(false);
+				},
+				width: 300,
+				content: (
+					<>
+						<div className="p-8">
+							<Button
+								to="/apps/academy/courses"
+								component={Link}
+								className="mb-6"
+								color="secondary"
+								variant="text"
+								startIcon={
+									<FuseSvgIcon size={20}>
+										{theme.direction === 'ltr'
+											? 'heroicons-outline:arrow-small-left'
+											: 'heroicons-outline:arrow-small-right'}
+									</FuseSvgIcon>
+								}
+							>
+								Back to courses
+							</Button>
+
+							<CourseInfo course={course} />
+						</div>
+						<Divider />
+						<Stepper
+							classes={{ root: 'p-8' }}
+							activeStep={activeStep - 1}
+							orientation="vertical"
+						>
+							{courseSteps?.map((step, index) => {
+								return (
+									<Step
+										key={index}
+										sx={{
+											'& .MuiStepLabel-root, & .MuiStepContent-root': {
+												cursor: 'pointer!important'
+											},
+											'& .MuiStepContent-root': {
+												color: 'text.secondary',
+												fontSize: 13
+											}
+										}}
+										onClick={() => handleStepChange(step.order)}
+										expanded
+									>
+										<StepLabel
+											className="font-medium"
+											sx={{
+												'& .MuiSvgIcon-root': {
+													color: 'background.default',
+													'& .MuiStepIcon-text': {
+														fill: (_theme) => _theme.vars.palette.text.secondary
+													},
+													'&.Mui-completed': {
+														color: 'secondary.main',
+														'& .MuiStepIcon-text ': {
+															fill: (_theme) => _theme.vars.palette.secondary.contrastText
+														}
+													},
+													'&.Mui-active': {
+														color: 'secondary.main',
+														'& .MuiStepIcon-text ': {
+															fill: (_theme) => _theme.vars.palette.secondary.contrastText
+														}
+													}
+												}
+											}}
+										>
+											{step.title}
+										</StepLabel>
+										<StepContent>{step.subtitle}</StepContent>
+									</Step>
+								);
+							})}
+						</Stepper>
+					</>
+				)
+			}}
 			scroll="content"
 			ref={pageLayout}
 			contentScrollbarsProps={{

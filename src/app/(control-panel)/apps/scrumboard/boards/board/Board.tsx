@@ -105,7 +105,7 @@ function Board() {
 						</div>
 					) : null
 				}
-				scroll={isMobile ? 'normal' : 'content'}
+				scroll={isMobile ? 'page' : 'content'}
 			/>
 			<BoardCardDialog />
 		</>

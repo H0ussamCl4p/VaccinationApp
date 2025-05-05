@@ -36,12 +36,14 @@ function ContactsAppContent() {
 			header={<ContactsHeader />}
 			content={<ContactsList />}
 			ref={pageLayout}
-			rightSidebarContent={<ContactsSidebarContent />}
-			rightSidebarOpen={rightSidebarOpen}
-			rightSidebarOnClose={() => navigate('/apps/contacts')}
-			rightSidebarWidth={640}
-			rightSidebarVariant="temporary"
-			scroll={isMobile ? 'normal' : 'content'}
+			rightSidebarProps={{
+				content: <ContactsSidebarContent />,
+				open: rightSidebarOpen,
+				onClose: () => navigate('/apps/contacts'),
+				width: 640,
+				variant: 'temporary'
+			}}
+			scroll={isMobile ? 'page' : 'content'}
 		/>
 	);
 }

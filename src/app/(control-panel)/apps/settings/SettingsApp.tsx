@@ -1,17 +1,10 @@
 import { useEffect, useState } from 'react';
-import { styled } from '@mui/material/styles';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import usePathname from '@fuse/hooks/usePathname';
 import { Outlet } from 'react-router';
 import SettingsAppSidebarContent from './SettingsAppSidebarContent';
 import SettingsAppHeader from './SettingsAppHeader';
-
-const Root = styled(FusePageSimple)(() => ({
-	'& .FusePageCarded-header': {},
-	'& .FusePageCarded-sidebar': {},
-	'& .FusePageCarded-leftSidebar': {}
-}));
 
 /**
  * The notes app.
@@ -32,7 +25,7 @@ function SettingsApp() {
 	}, [pathname, isMobile]);
 
 	return (
-		<Root
+		<FusePageSimple
 			content={
 				<div className="flex-auto p-3 md:p-8 lg:p-12">
 					<SettingsAppHeader
@@ -42,13 +35,15 @@ function SettingsApp() {
 					<Outlet />
 				</div>
 			}
-			leftSidebarOpen={leftSidebarOpen}
-			leftSidebarOnClose={() => {
-				setLeftSidebarOpen(false);
+			leftSidebarProps={{
+				open: leftSidebarOpen,
+				onClose: () => {
+					setLeftSidebarOpen(false);
+				},
+				content: <SettingsAppSidebarContent onSetSidebarOpen={setLeftSidebarOpen} />,
+				width: 380
 			}}
-			leftSidebarContent={<SettingsAppSidebarContent onSetSidebarOpen={setLeftSidebarOpen} />}
-			leftSidebarWidth={380}
-			scroll={isMobile ? 'normal' : 'content'}
+			scroll={isMobile ? 'page' : 'content'}
 		/>
 	);
 }

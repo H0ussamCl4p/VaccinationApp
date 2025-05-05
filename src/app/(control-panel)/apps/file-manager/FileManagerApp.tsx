@@ -16,10 +16,12 @@ function FileManagerApp() {
 		<FusePageCarded
 			header={<FileManagerHeader />}
 			content={<FileManagerList />}
-			rightSidebarOpen={!!selectedItemId}
-			rightSidebarContent={<DetailSidebarContent />}
-			rightSidebarWidth={400}
-			scroll={isMobile ? 'normal' : 'content'}
+			rightSidebarProps={{
+				open: !!selectedItemId,
+				content: <DetailSidebarContent />,
+				width: 400
+			}}
+			scroll={isMobile ? 'page' : 'content'}
 		/>
 	);
 }

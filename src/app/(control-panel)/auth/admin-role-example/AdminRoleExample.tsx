@@ -71,14 +71,14 @@ function AdminRoleExample() {
 					>
 						{`
               export const fuseNavigationConfig = [
-                 {
-                      'id'   : 'only-admin-navigation-item',
-                      'title': 'Nav item only for Admin',
-                      'type' : 'item',
-                      'auth' : authRoles.admin,//['admin']
-                      'url'  : '/auth/admin-role-example',
-                      'icon' : 'verified_user'
-                  }
+                {
+                    'id'   : 'only-admin-navigation-item',
+                    'title': 'Nav item only for Admin',
+                    'type' : 'item',
+                    'auth' : authRoles.admin,//['admin']
+                    'url'  : '/auth/admin-role-example',
+                    'icon' : 'verified_user'
+                }
               ];
           `}
 					</FuseHighlight>

@@ -71,14 +71,14 @@ function StaffRoleExample() {
 					>
 						{`
               export const fuseNavigationConfig = [
-                 {
-                      'id'   : 'only-staff-navigation-item',
-                      'title': 'Nav item only for Staff',
-                      'type' : 'item',
-                      'auth' : authRoles.staff,//['admin','staff']
-                      'url'  : '/auth/staff-role-example',
-                      'icon' : 'verified_user'
-                  }
+                {
+                    'id'   : 'only-staff-navigation-item',
+                    'title': 'Nav item only for Staff',
+                    'type' : 'item',
+                    'auth' : authRoles.staff,//['admin','staff']
+                    'url'  : '/auth/staff-role-example',
+                    'icon' : 'verified_user'
+                }
               ];
           `}
 					</FuseHighlight>

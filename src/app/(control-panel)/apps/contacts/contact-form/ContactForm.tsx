@@ -161,24 +161,24 @@ function ContactForm(props: ContactFormProps) {
 
 	return (
 		<>
-			<Box
-				className="relative w-full h-40 sm:h-48 px-8 sm:px-12"
-				sx={{
-					backgroundColor: 'background.default'
-				}}
-			>
-				{background && (
-					<img
-						className="absolute inset-0 object-cover w-full h-full"
-						src={background}
-						alt="user background"
-					/>
-				)}
-			</Box>
+			<div className="relative flex flex-col flex-auto items-center overflow-y-auto">
+				<Box
+					className="relative w-full min-h-40 sm:min-h-48 px-8 sm:px-12"
+					sx={{
+						backgroundColor: 'background.default'
+					}}
+				>
+					{background && (
+						<img
+							className="absolute inset-0 object-cover w-full h-full"
+							src={background}
+							alt="user background"
+						/>
+					)}
+				</Box>
 
-			<div className="relative flex flex-col flex-auto items-center px-6 sm:px-12">
-				<div className="w-full">
-					<div className="flex flex-auto items-end -mt-16">
+				<div className="px-6 sm:px-12">
+					<div className="flex flex-auto items-end -mt-16 w-full">
 						<Controller
 							control={control}
 							name="avatar"
@@ -271,245 +271,245 @@ function ContactForm(props: ContactFormProps) {
 							)}
 						/>
 					</div>
-				</div>
-				<Controller
-					control={control}
-					name="name"
-					render={({ field }) => (
-						<TextField
-							className="mt-8"
-							{...field}
-							label="Name"
-							placeholder="Name"
-							id="name"
-							error={!!errors.name}
-							helperText={errors?.name?.message}
-							variant="outlined"
-							required
-							fullWidth
-							slotProps={{
-								input: {
-									startAdornment: (
-										<InputAdornment position="start">
-											<FuseSvgIcon size={20}>heroicons-solid:user-circle</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
-					)}
-				/>
-				<Controller
-					control={control}
-					name="tags"
-					render={({ field: { onChange, value } }) => (
-						<Autocomplete
-							multiple
-							id="tags"
-							className="mt-8"
-							options={tags || []}
-							disableCloseOnSelect
-							getOptionLabel={(option) => option?.title}
-							renderOption={(_props, option, { selected }) => (
-								<li {..._props}>
-									<Checkbox
-										style={{ marginRight: 8 }}
-										checked={selected}
+					<Controller
+						control={control}
+						name="name"
+						render={({ field }) => (
+							<TextField
+								className="mt-8"
+								{...field}
+								label="Name"
+								placeholder="Name"
+								id="name"
+								error={!!errors.name}
+								helperText={errors?.name?.message}
+								variant="outlined"
+								required
+								fullWidth
+								slotProps={{
+									input: {
+										startAdornment: (
+											<InputAdornment position="start">
+												<FuseSvgIcon size={20}>heroicons-solid:user-circle</FuseSvgIcon>
+											</InputAdornment>
+										)
+									}
+								}}
+							/>
+						)}
+					/>
+					<Controller
+						control={control}
+						name="tags"
+						render={({ field: { onChange, value } }) => (
+							<Autocomplete
+								multiple
+								id="tags"
+								className="mt-8"
+								options={tags || []}
+								disableCloseOnSelect
+								getOptionLabel={(option) => option?.title}
+								renderOption={(_props, option, { selected }) => (
+									<li {..._props}>
+										<Checkbox
+											style={{ marginRight: 8 }}
+											checked={selected}
+										/>
+										{option?.title}
+									</li>
+								)}
+								value={value ? value?.map((id) => _.find(tags, { id })) : ([] as Tag[])}
+								onChange={(_event, newValue) => {
+									onChange(newValue?.map((item) => item?.id));
+								}}
+								fullWidth
+								renderInput={(params) => (
+									<TextField
+										{...params}
+										label="Tags"
+										placeholder="Tags"
 									/>
-									{option?.title}
-								</li>
-							)}
-							value={value ? value?.map((id) => _.find(tags, { id })) : ([] as Tag[])}
-							onChange={(_event, newValue) => {
-								onChange(newValue?.map((item) => item?.id));
-							}}
-							fullWidth
-							renderInput={(params) => (
-								<TextField
-									{...params}
-									label="Tags"
-									placeholder="Tags"
-								/>
-							)}
-						/>
-					)}
-				/>
+								)}
+							/>
+						)}
+					/>
 
-				<Controller
-					control={control}
-					name="title"
-					render={({ field }) => (
-						<TextField
-							className="mt-8"
-							{...field}
-							label="Title"
-							placeholder="Job title"
-							id="title"
-							error={!!errors.title}
-							helperText={errors?.title?.message}
-							variant="outlined"
-							fullWidth
-							slotProps={{
-								input: {
-									startAdornment: (
-										<InputAdornment position="start">
-											<FuseSvgIcon size={20}>heroicons-solid:briefcase</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
-					)}
-				/>
+					<Controller
+						control={control}
+						name="title"
+						render={({ field }) => (
+							<TextField
+								className="mt-8"
+								{...field}
+								label="Title"
+								placeholder="Job title"
+								id="title"
+								error={!!errors.title}
+								helperText={errors?.title?.message}
+								variant="outlined"
+								fullWidth
+								slotProps={{
+									input: {
+										startAdornment: (
+											<InputAdornment position="start">
+												<FuseSvgIcon size={20}>heroicons-solid:briefcase</FuseSvgIcon>
+											</InputAdornment>
+										)
+									}
+								}}
+							/>
+						)}
+					/>
 
-				<Controller
-					control={control}
-					name="company"
-					render={({ field }) => (
-						<TextField
-							className="mt-8"
-							{...field}
-							label="Company"
-							placeholder="Company"
-							id="company"
-							error={!!errors.company}
-							helperText={errors?.company?.message}
-							variant="outlined"
-							fullWidth
-							slotProps={{
-								input: {
-									startAdornment: (
-										<InputAdornment position="start">
-											<FuseSvgIcon size={20}>heroicons-solid:building-office-2</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
-					)}
-				/>
-				<Controller
-					control={control}
-					name="emails"
-					render={({ field }) => (
-						<ContactEmailSelector
-							className="mt-8"
-							{...field}
-							value={field.value.map((email) => ContactEmailModel(email))}
-							onChange={(val) => field.onChange(val)}
-						/>
-					)}
-				/>
+					<Controller
+						control={control}
+						name="company"
+						render={({ field }) => (
+							<TextField
+								className="mt-8"
+								{...field}
+								label="Company"
+								placeholder="Company"
+								id="company"
+								error={!!errors.company}
+								helperText={errors?.company?.message}
+								variant="outlined"
+								fullWidth
+								slotProps={{
+									input: {
+										startAdornment: (
+											<InputAdornment position="start">
+												<FuseSvgIcon size={20}>heroicons-solid:building-office-2</FuseSvgIcon>
+											</InputAdornment>
+										)
+									}
+								}}
+							/>
+						)}
+					/>
+					<Controller
+						control={control}
+						name="emails"
+						render={({ field }) => (
+							<ContactEmailSelector
+								className="mt-8"
+								{...field}
+								value={field.value.map((email) => ContactEmailModel(email))}
+								onChange={(val) => field.onChange(val)}
+							/>
+						)}
+					/>
 
-				<Controller
-					control={control}
-					name="phoneNumbers"
-					render={({ field }) => (
-						<PhoneNumberSelector
-							className="mt-8"
-							{...field}
-							error={!!errors.phoneNumbers}
-							helperText={errors?.phoneNumbers?.message}
-							value={field.value.map((phone) => ContactPhoneModel(phone))}
-							onChange={(val) => field.onChange(val)}
-						/>
-					)}
-				/>
+					<Controller
+						control={control}
+						name="phoneNumbers"
+						render={({ field }) => (
+							<PhoneNumberSelector
+								className="mt-8"
+								{...field}
+								error={!!errors.phoneNumbers}
+								helperText={errors?.phoneNumbers?.message}
+								value={field.value.map((phone) => ContactPhoneModel(phone))}
+								onChange={(val) => field.onChange(val)}
+							/>
+						)}
+					/>
 
-				<Controller
-					control={control}
-					name="address"
-					render={({ field }) => (
-						<TextField
-							className="mt-8"
-							{...field}
-							label="Address"
-							placeholder="Address"
-							id="address"
-							error={!!errors.address}
-							helperText={errors?.address?.message}
-							variant="outlined"
-							fullWidth
-							slotProps={{
-								input: {
-									startAdornment: (
-										<InputAdornment position="start">
-											<FuseSvgIcon size={20}>heroicons-solid:map-pin</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
-					)}
-				/>
-				<Controller
-					control={control}
-					name="birthday"
-					render={({ field: { value, onChange } }) => (
-						<DateTimePicker
-							value={new Date(value)}
-							onChange={(val) => {
-								onChange(val?.toISOString());
-							}}
-							className="mt-8 mb-4 w-full"
-							slotProps={{
-								textField: {
-									id: 'birthday',
-									label: 'Birthday',
-									InputLabelProps: {
-										shrink: true
+					<Controller
+						control={control}
+						name="address"
+						render={({ field }) => (
+							<TextField
+								className="mt-8"
+								{...field}
+								label="Address"
+								placeholder="Address"
+								id="address"
+								error={!!errors.address}
+								helperText={errors?.address?.message}
+								variant="outlined"
+								fullWidth
+								slotProps={{
+									input: {
+										startAdornment: (
+											<InputAdornment position="start">
+												<FuseSvgIcon size={20}>heroicons-solid:map-pin</FuseSvgIcon>
+											</InputAdornment>
+										)
+									}
+								}}
+							/>
+						)}
+					/>
+					<Controller
+						control={control}
+						name="birthday"
+						render={({ field: { value, onChange } }) => (
+							<DateTimePicker
+								value={new Date(value)}
+								onChange={(val) => {
+									onChange(val?.toISOString());
+								}}
+								className="mt-8 mb-4 w-full"
+								slotProps={{
+									textField: {
+										id: 'birthday',
+										label: 'Birthday',
+										InputLabelProps: {
+											shrink: true
+										},
+										fullWidth: true,
+										variant: 'outlined',
+										error: !!errors.birthday,
+										helperText: errors?.birthday?.message
 									},
-									fullWidth: true,
-									variant: 'outlined',
-									error: !!errors.birthday,
-									helperText: errors?.birthday?.message
-								},
-								actionBar: {
-									actions: ['clear', 'today']
-								}
-							}}
-							slots={{
-								openPickerIcon: BirtdayIcon
-							}}
-						/>
-					)}
-				/>
-				<Controller
-					control={control}
-					name="notes"
-					render={({ field }) => (
-						<TextField
-							className="mt-8"
-							{...field}
-							label="Notes"
-							placeholder="Notes"
-							id="notes"
-							error={!!errors.notes}
-							helperText={errors?.notes?.message}
-							variant="outlined"
-							fullWidth
-							multiline
-							minRows={5}
-							maxRows={10}
-							slotProps={{
-								input: {
-									className: 'max-h-min h-min items-start',
-									startAdornment: (
-										<InputAdornment
-											className="mt-4"
-											position="start"
-										>
-											<FuseSvgIcon size={20}>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
-					)}
-				/>
+									actionBar: {
+										actions: ['clear', 'today']
+									}
+								}}
+								slots={{
+									openPickerIcon: BirtdayIcon
+								}}
+							/>
+						)}
+					/>
+					<Controller
+						control={control}
+						name="notes"
+						render={({ field }) => (
+							<TextField
+								className="mt-8"
+								{...field}
+								label="Notes"
+								placeholder="Notes"
+								id="notes"
+								error={!!errors.notes}
+								helperText={errors?.notes?.message}
+								variant="outlined"
+								fullWidth
+								multiline
+								minRows={5}
+								maxRows={10}
+								slotProps={{
+									input: {
+										className: 'max-h-min h-min items-start',
+										startAdornment: (
+											<InputAdornment
+												className="mt-4"
+												position="start"
+											>
+												<FuseSvgIcon size={20}>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
+											</InputAdornment>
+										)
+									}
+								}}
+							/>
+						)}
+					/>
+				</div>
 			</div>
 			<Box
-				className="flex items-center mt-10 py-3.5 pr-4 pl-1 sm:pr-12 sm:pl-9 border-t"
+				className="flex items-center py-3.5 pr-4 pl-1 sm:pr-12 sm:pl-9 border-t"
 				sx={{ backgroundColor: 'background.default' }}
 			>
 				{!isNew && (

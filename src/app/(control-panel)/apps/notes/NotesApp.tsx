@@ -52,12 +52,14 @@ function NotesApp() {
 						<LabelsDialog />
 					</div>
 				}
-				leftSidebarOpen={leftSidebarOpen}
-				leftSidebarOnClose={() => {
-					setLeftSidebarOpen(false);
+				leftSidebarProps={{
+					open: leftSidebarOpen,
+					onClose: () => {
+						setLeftSidebarOpen(false);
+					},
+					content: <NotesSidebarContent />
 				}}
-				leftSidebarContent={<NotesSidebarContent />}
-				scroll={isMobile ? 'normal' : 'content'}
+				scroll={isMobile ? 'page' : 'content'}
 			/>
 		</NotesAppProvider>
 	);

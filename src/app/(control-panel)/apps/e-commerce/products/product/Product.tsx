@@ -166,7 +166,7 @@ function Product() {
 						</div>
 					</div>
 				}
-				scroll={isMobile ? 'normal' : 'content'}
+				scroll={isMobile ? 'page' : 'content'}
 			/>
 		</FormProvider>
 	);

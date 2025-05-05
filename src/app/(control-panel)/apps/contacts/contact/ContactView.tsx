@@ -59,22 +59,22 @@ function ContactView() {
 
 	return (
 		<>
-			<Box
-				className="relative w-full h-40 sm:h-48 px-8 sm:px-12"
-				sx={{
-					backgroundColor: 'background.default'
-				}}
-			>
-				{contact.background && (
-					<img
-						className="absolute inset-0 object-cover w-full h-full"
-						src={contact.background}
-						alt="user background"
-					/>
-				)}
-			</Box>
-			<div className="relative flex flex-col flex-auto items-center p-6 pt-0 sm:p-12 sm:pt-0">
-				<div className="w-full max-w-5xl">
+			<div className="relative flex flex-col flex-auto items-center overflow-y-auto">
+				<Box
+					className="relative w-full min-h-40 sm:min-h-48 px-8 sm:px-12"
+					sx={{
+						backgroundColor: 'background.default'
+					}}
+				>
+					{contact.background && (
+						<img
+							className="absolute inset-0 object-cover w-full h-full"
+							src={contact.background}
+							alt="user background"
+						/>
+					)}
+				</Box>
+				<div className="px-6 sm:px-12">
 					<div className="flex flex-auto items-end -mt-16">
 						<Avatar
 							sx={{

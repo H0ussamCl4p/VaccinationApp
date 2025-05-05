@@ -48,16 +48,18 @@ function SimpleWithSidebarsNormalScrollComponent() {
 				/>
 			}
 			content={<DemoContent />}
-			leftSidebarOpen={leftSidebarOpen}
-			leftSidebarOnClose={() => {
-				setLeftSidebarOpen(false);
+			leftSidebarProps={{
+				content: <DemoSidebar />,
+				open: leftSidebarOpen,
+				onClose: () => setLeftSidebarOpen(false),
+				width: 288
 			}}
-			leftSidebarContent={<DemoSidebar />}
-			rightSidebarOpen={rightSidebarOpen}
-			rightSidebarOnClose={() => {
-				setRightSidebarOpen(false);
+			rightSidebarProps={{
+				content: <DemoSidebar />,
+				open: rightSidebarOpen,
+				onClose: () => setRightSidebarOpen(false),
+				width: 288
 			}}
-			rightSidebarContent={<DemoSidebar />}
 			scroll="normal"
 		/>
 	);

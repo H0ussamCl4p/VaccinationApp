@@ -1,27 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useParams } from 'react-router';
 import usePathname from '@fuse/hooks/usePathname';
-import { styled } from '@mui/material/styles';
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import './i18n';
 import Mails from '@/app/(control-panel)/apps/mailbox/mails/Mails';
 import MailboxAppSidebarContent from '@/app/(control-panel)/apps/mailbox/sidebar/MailboxSidebarContent';
 import { MailboxProvider } from './contexts/MailboxContext';
-
-const Root = styled(FusePageSimple)(({ theme }) => ({
-	'& .FusePageSimple-rightSidebar': {
-		flex: '1',
-		[theme.breakpoints.down('lg')]: {
-			minWidth: '100%'
-		}
-	},
-	'& .FusePageSimple-contentWrapper': {
-		[theme.breakpoints.up('lg')]: {
-			maxWidth: 400
-		}
-	}
-}));
 
 /**
  * The mailbox app.
@@ -54,16 +39,20 @@ function MailboxApp() {
 	}, [pathname, isMobile]);
 
 	return (
-		<Root
+		<FusePageSimple
 			content={<Mails onToggleLeftSidebar={() => setLeftSidebarOpen(!leftSidebarOpen)} />}
-			leftSidebarContent={<MailboxAppSidebarContent />}
-			leftSidebarOpen={leftSidebarOpen}
-			leftSidebarOnClose={() => setLeftSidebarOpen(false)}
-			leftSidebarWidth={288}
-			scroll={isMobile ? 'normal' : 'content'}
-			rightSidebarContent={<Outlet />}
-			rightSidebarOpen={rightSidebarOpen}
-			rightSidebarOnClose={() => setRightSidebarOpen(false)}
+			leftSidebarProps={{
+				content: <MailboxAppSidebarContent />,
+				open: leftSidebarOpen,
+				onClose: () => setLeftSidebarOpen(false),
+				width: 288
+			}}
+			rightSidebarProps={{
+				content: <Outlet />,
+				open: rightSidebarOpen,
+				onClose: () => setRightSidebarOpen(false)
+			}}
+			scroll={isMobile ? 'page' : 'content'}
 		/>
 	);
 }

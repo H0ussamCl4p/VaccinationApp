@@ -35,15 +35,17 @@ function TasksApp() {
 		<Root
 			header={<TasksHeader />}
 			content={<TasksList />}
-			rightSidebarContent={
-				<TasksSidebarContent>
-					<Outlet />
-				</TasksSidebarContent>
-			}
-			rightSidebarOpen={rightSidebarOpen}
-			rightSidebarOnClose={() => setRightSidebarOpen(false)}
-			rightSidebarWidth={640}
-			scroll={isMobile ? 'normal' : 'content'}
+			rightSidebarProps={{
+				content: (
+					<TasksSidebarContent>
+						<Outlet />
+					</TasksSidebarContent>
+				),
+				open: rightSidebarOpen,
+				onClose: () => setRightSidebarOpen(false),
+				width: 640
+			}}
+			scroll={isMobile ? 'page' : 'content'}
 		/>
 	);
 }

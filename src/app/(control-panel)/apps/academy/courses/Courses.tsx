@@ -251,7 +251,7 @@ function Courses() {
 						))}
 				</div>
 			}
-			scroll={isMobile ? 'normal' : 'page'}
+			scroll={isMobile ? 'page' : 'content'}
 		/>
 	);
 }

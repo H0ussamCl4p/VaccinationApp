@@ -46,10 +46,12 @@ function CryptoDashboardApp() {
 	return (
 		<Root
 			header={<CryptoDashboardAppHeader onToggleLeftSidebar={() => setLeftSidebarOpen(!leftSidebarOpen)} />}
-			leftSidebarContent={<CryptoDashboardAppSidebar />}
-			leftSidebarOpen={leftSidebarOpen}
-			leftSidebarOnClose={() => setLeftSidebarOpen(false)}
-			leftSidebarWidth={320}
+			leftSidebarProps={{
+				content: <CryptoDashboardAppSidebar />,
+				open: leftSidebarOpen,
+				onClose: () => setLeftSidebarOpen(false),
+				width: 320
+			}}
 			content={<CryptoDashboardAppContent />}
 		/>
 	);

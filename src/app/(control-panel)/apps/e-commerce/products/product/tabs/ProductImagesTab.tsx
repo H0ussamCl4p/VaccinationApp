@@ -53,7 +53,7 @@ function ProductImagesTab() {
 
 	return (
 		<Root>
-			<div className="flex justify-center sm:justify-start flex-wrap -mx-3">
+			<div className="flex sm:justify-center sm:justify-start flex-wrap -mx-3">
 				<Controller
 					name="images"
 					control={control}

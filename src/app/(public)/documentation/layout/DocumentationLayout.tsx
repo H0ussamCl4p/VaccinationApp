@@ -79,21 +79,21 @@ function DocumentationLayout() {
 					</div>
 				</div>
 			}
-			leftSidebarContent={
-				<div className="px-1 py-6">
-					<DocumentationSidebarHeader className="mb-8 px-4" />
-					<FuseNavigation
-						className={clsx('navigation')}
-						navigation={DocumentationNavigation.children}
-					/>
-				</div>
-			}
-			leftSidebarOpen={leftSidebarOpen}
-			leftSidebarWidth={288}
-			leftSidebarOnClose={() => {
-				setLeftSidebarOpen(false);
+			leftSidebarProps={{
+				content: (
+					<div className="px-1 py-6">
+						<DocumentationSidebarHeader className="mb-8 px-4" />
+						<FuseNavigation
+							className={clsx('navigation')}
+							navigation={DocumentationNavigation.children}
+						/>
+					</div>
+				),
+				open: leftSidebarOpen,
+				onClose: () => setLeftSidebarOpen(false),
+				width: 288
 			}}
-			scroll={isMobile ? 'normal' : 'content'}
+			scroll={isMobile ? 'page' : 'content'}
 		/>
 	);
 }

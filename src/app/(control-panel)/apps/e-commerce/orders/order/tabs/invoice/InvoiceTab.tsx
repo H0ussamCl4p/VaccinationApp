@@ -54,9 +54,12 @@ function InvoiceTab(props: InvoiceTabProps) {
 	});
 
 	return (
-		<Root className="w-full max-w-7xl grow shrink-0 p-0 border-1 rounded-lg">
+		<Root className="w-full max-w-7xl grow shrink-0 p-0">
 			{order && (
-				<Card className="w-3xl mx-auto shadow-0">
+				<Card
+					className="w-3xl mx-auto"
+					elevation={0}
+				>
 					<CardContent className="p-22 print:p-0">
 						<Typography
 							color="text.secondary"

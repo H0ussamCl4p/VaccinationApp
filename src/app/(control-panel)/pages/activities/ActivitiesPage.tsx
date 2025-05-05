@@ -1,7 +1,6 @@
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import Typography from '@mui/material/Typography';
 import Timeline from '@mui/lab/Timeline';
-import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import exampleActivitiesData from './exampleActivitiesData';
 import ActivityTimelineItem from './ActivityTimelineItem';
@@ -10,8 +9,6 @@ import ActivityTimelineItem from './ActivityTimelineItem';
  * The activities page.
  */
 function ActivitiesPage() {
-	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-
 	return (
 		<FusePageSimple
 			content={
@@ -45,7 +42,7 @@ function ActivitiesPage() {
 					</Timeline>
 				</div>
 			}
-			scroll={isMobile ? 'normal' : 'page'}
+			scroll="page"
 		/>
 	);
 }

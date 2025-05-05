@@ -209,12 +209,15 @@ function CalendarApp() {
 						eventDrop={handleEventDrop}
 						initialDate={new Date(2022, 3, 1)}
 						ref={calendarRef}
+						// longPressDelay={500} //if you want to use this for mobile - default is 1000
 					/>
 				}
-				leftSidebarContent={<CalendarAppSidebar />}
-				leftSidebarOpen={leftSidebarOpen}
-				leftSidebarOnClose={() => setLeftSidebarOpen(false)}
-				leftSidebarWidth={256}
+				leftSidebarProps={{
+					content: <CalendarAppSidebar />,
+					open: leftSidebarOpen,
+					onClose: () => setLeftSidebarOpen(false),
+					width: 256
+				}}
 				scroll="content"
 			/>
 			<EventDialog />
