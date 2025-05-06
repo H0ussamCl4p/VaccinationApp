@@ -25,7 +25,7 @@ function IntroductionDoc() {
 				component="p"
 			>
 				While Fuse React is a great tool and source for learning React, it also requires at least an entry-level
-				of React, Redux knowledge so you can find your way within the source code.
+				of React, Tanstack Query, knowledge so you can find your way within the source code.
 			</Typography>
 			<Typography
 				className="mb-8"

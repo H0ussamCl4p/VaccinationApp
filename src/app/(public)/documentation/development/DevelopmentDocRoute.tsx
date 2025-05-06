@@ -2,7 +2,6 @@ import { lazy } from 'react';
 import { FuseRouteItemType } from '@fuse/utils/FuseUtils';
 import { Navigate } from 'react-router';
 import TsFileRenamingMigrationDoc from './ts-migration/TsFileRenamingMigrationDoc';
-import CodeSplittingDoc from './code-splitting/CodeSplittingDoc';
 import MultiLanguageDoc from './multi-language/MultiLanguageDoc';
 import documentationLayoutSettings from '@/app/(public)/documentation/layout/documentationLayoutSettings';
 import DocumentationLayout from '@/app/(public)/documentation/layout/DocumentationLayout';
@@ -57,10 +56,6 @@ const DevelopmentDocRoute: FuseRouteItemType = {
 					element: <ApiConfigurationDoc />
 				}
 			]
-		},
-		{
-			path: 'code-splitting',
-			element: <CodeSplittingDoc />
 		},
 		{
 			path: 'multi-language',

@@ -14,7 +14,7 @@ import useNavigate from '@fuse/hooks/useNavigate';
 import { useContact } from '../api/hooks/contacts/useContact';
 import { useCountries } from '../api/hooks/countries/useCountries';
 import { useTags } from '../api/hooks/tags/useTags';
-import ContactForm from '@/app/(control-panel)/apps/contacts/contact-form/ContactForm';
+import ContactForm from './ContactNewEditForm';
 import { useSnackbar } from 'notistack';
 
 /**

@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 import { FuseRouteItemType } from '@fuse/utils/FuseUtils';
 import ContactView from './contact/ContactView';
-import ContactForm from './contact-form/ContactForm';
+import ContactNewEditForm from './contact/ContactNewEditForm';
 
 const ContactsApp = lazy(() => import('./ContactsApp'));
 
@@ -18,7 +18,7 @@ const ContactsAppRoute: FuseRouteItemType = {
 		},
 		{
 			path: ':contactId/edit',
-			element: <ContactForm />
+			element: <ContactNewEditForm />
 		}
 	]
 };

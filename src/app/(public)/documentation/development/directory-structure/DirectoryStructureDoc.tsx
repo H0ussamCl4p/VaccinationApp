@@ -28,97 +28,158 @@ function DirectoryStructureDoc() {
 			>
 				{`
 				├── contacts
-				│   ├── ContactListItem.tsx
-				│   ├── ContactsApi.ts
-				│   ├── ContactsApp.tsx
-				│   ├── ContactsAppRoute.tsx
-				│   ├── ContactsHeader.tsx
-				│   ├── ContactsList.tsx
-				│   ├── ContactsSidebarContent.tsx
-				│   ├── contact
-				│   │   ├── ContactForm.tsx
-				│   │   ├── ContactView.tsx
-				│   │   ├── email-selector
-				│   │   │   ├── ContactEmailSelector.tsx
-				│   │   │   └── EmailInput.tsx
-				│   │   └── phone-number-selector
-				│   │       ├── CountryCodeSelector.tsx
-				│   │       ├── PhoneNumberInput.tsx
-				│   │       └── PhoneNumberSelector.tsx
-				│   ├── models
-				│   │   ├── ContactModel.ts
-				│   │   ├── CountryModel.ts
-				│   │   └── TagModel.ts
-				│   └── store
-				│       ├── index.ts
-				│       └── searchTextSlice.ts`}
+            ├── ContactsApp.tsx
+            ├── ContactsAppRoute.tsx
+            ├── api
+            │   ├── contactsApi.ts
+            │   ├── hooks
+            │   │   ├── contacts
+            │   │   ├── countries
+            │   │   └── tags
+            │   └── types.ts
+            ├── components
+            │   ├── ContactTitle.tsx
+            │   ├── ContactsHeader.tsx
+            │   ├── ContactsSidebarContent.tsx
+            │   ├── contact-list
+            │   │   ├── ContactListItem.tsx
+            │   │   └── ContactsList.tsx
+            │   ├── email-selector
+            │   │   ├── ContactEmailSelector.tsx
+            │   │   └── EmailInput.tsx
+            │   └── phone-number-selector
+            │       ├── CountryCodeSelector.tsx
+            │       ├── PhoneNumberInput.tsx
+            │       └── PhoneNumberSelector.tsx
+            ├── contact
+            │   ├── ContactNewEditForm.tsx
+            │   └── ContactView.tsx
+            ├── context
+            │   └── ContactsAppContext.tsx
+            ├── hooks
+            │   ├── useFilteredContacts.ts
+            │   ├── useGroupedContacts.ts
+            │   └── useSearch.ts
+            └── models
+                ├── ContactModel.ts
+                ├── CountryModel.ts
+                └── TagModel.ts
+        `}
 			</FuseHighlight>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
-				The directory structure of Fuse React is organized by feature, with each feature having its own
-				directory. Within each feature directory, there are subdirectories for components, models, sidebars,
-				store.
+				The directory structure of Fuse React is organized by route, with each route having its own directory.
+				As shown in the example above, a route (like "/contacts") contains several subdirectories that organize
+				all the functionality needed for that route to work properly.
+			</Typography>
+			<Typography
+				variant="h6"
+				className="mt-8 mb-2 font-semibold"
+			>
+				Directory and File Naming Conventions
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
 				<strong>Directories:</strong> named in lowercase and use hyphens to separate words. Example: `chat`,
-				`contacts`.
+				`contacts`, `contact-form`.
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
 				<strong>Files:</strong> named in PascalCase and use the name of the component, type, or model they
-				represent. Example: ` ContactApp.tsx`.
+				represent. Example: `ContactsApp.tsx`.
+			</Typography>
+			<Typography
+				variant="h6"
+				className="mt-8 mb-2 font-semibold"
+			>
+				Route Structure Breakdown
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
-				<strong>Components:</strong> named in PascalCase and use the name of the component they represent.
-				Example: ` ContactApp.tsx`, ` ContactForm.tsx`.
+				<strong>Main Application:</strong> The root of each route typically contains the main application
+				component and route definition (e.g., `ContactsApp.tsx`, `ContactsAppRoute.tsx`).
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
-				<strong>Models:</strong> named in PascalCase and use the name of the model they represent. Example:
-				`ContactModel.tsx`.
+				<strong>Components:</strong> named in PascalCase and organized in a `components` directory. Related
+				components can be grouped in subdirectories. Example: `ContactsHeader.tsx`,
+				`contact-list/ContactListItem.tsx`.
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
-				<strong>Sidebars/Tabs/Sections/Dialogs etc:</strong> For example Sidebar named in PascalCase and use the
-				name of the sidebar they represent. The `sidebars` folder is used to store components that represent
-				sidebars in the application. Other similar types of components, such as tabs, sections, or dialogs, may
-				have their own folders with similar naming conventions. Example: `ContactSidebar.tsx`,
-				`MainSidebar.tsx`.
+				<strong>Views/Pages:</strong> Specific views or pages are often separated in their own directories.
+				Example: `contact/ContactView.tsx`, `contact/ContactNewEditForm.tsx`.
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
-				<strong>Store files:</strong> named in camelCase and use the name of the slice they represent. Example:
-				`contactListSlice.tsx`, `userSlice.tsx`.
+				<strong>Context:</strong> React context providers and related files are placed in a `context` directory.
+				These files manage shared state across components within the route. Example:
+				`context/ContactsAppContext.tsx`.
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
-				<strong>Api files:</strong> have api endpoints and named in PascalCase. RTK Query is used for API calls.
-				Example: `ContaactsApi.ts`
+				<strong>Hooks:</strong> Custom React hooks are placed in a `hooks` directory. These files contain
+				reusable logic separated from the UI. Example: `hooks/useFilteredContacts.ts`, `hooks/useSearch.ts`.
 			</Typography>
 			<Typography
 				className="mb-4"
 				component="p"
 			>
-				<strong>Route files:</strong> named in PascalCase and use the name of the feature they represent,
-				followed by `Route`. Example: ` ContactAppRoute.tsx`.
+				<strong>Models:</strong> named in PascalCase and placed in a `models` directory. These files define the
+				data structures used in the route. Example: `models/ContactModel.ts`, `models/CountryModel.ts`.
+			</Typography>
+			<Typography
+				className="mb-4"
+				component="p"
+			>
+				<strong>API:</strong> API-related files are organized in an `api` directory with the following
+				structure:
+				<ul className="list-disc ml-8 mt-2">
+					<li>
+						API files are named in camelCase (e.g., `contactsApi.ts`) and contain the API endpoints and
+						request functions
+					</li>
+					<li>
+						Tanstack Query (formerly React Query) is used for data fetching, caching, and state management
+					</li>
+					<li>
+						Type definitions are centralized in a `types.ts` file for better type safety and reusability
+					</li>
+					<li>
+						API-related hooks are organized in a dedicated `hooks` folder, grouped by entity (e.g.,
+						`/api/hooks/contacts`)
+					</li>
+				</ul>
+			</Typography>
+			<Typography
+				className="mb-4"
+				component="p"
+			>
+				<strong>Sidebars/Tabs/Sections/Dialogs:</strong> These UI components use PascalCase naming and may have
+				their own dedicated directories when needed. Example: `components/ContactsSidebarContent.tsx`.
+			</Typography>
+			<Typography
+				className="mb-4"
+				component="p"
+			>
+				<strong>Route files:</strong> named in PascalCase and use the name of the route they represent, followed
+				by `Route`. Example: `ContactsAppRoute.tsx`.
 			</Typography>
 			<Typography
 				className="mb-4"
@@ -132,8 +193,20 @@ function DirectoryStructureDoc() {
 				className="mb-4"
 				component="p"
 			>
-				Fuse React's directory structure might look overwhelming and intimidating at first, but following this
-				page and giving a bit time to understand it before jumping right into code will help immensely.
+				<strong>Benefits of route-based organization:</strong>
+			</Typography>
+			<ul className="list-disc ml-8 mb-4">
+				<li>Each route is self-contained with all necessary components, hooks, models, and API calls</li>
+				<li>Makes it easier to understand the codebase by focusing on one route at a time</li>
+				<li>Facilitates code splitting and lazy loading for better performance</li>
+				<li>Improves maintainability by clearly separating concerns</li>
+			</ul>
+			<Typography
+				className="mb-4"
+				component="p"
+			>
+				Before diving into the code, understanding Fuse React's directory structure will significantly improve
+				your development experience.
 			</Typography>
 		</>
 	);

@@ -111,13 +111,6 @@ const DocumentationNavigation: FuseNavItemType = {
 					]
 				},
 				{
-					id: 'fuse-react-code-splitting-doc',
-					title: 'Code Splitting',
-					type: 'item',
-					icon: 'heroicons-outline:scissors',
-					url: '/documentation/development/code-splitting'
-				},
-				{
 					id: 'fuse-react-multi-language-doc',
 					title: 'Localization (Multi-Language)',
 					type: 'item',
