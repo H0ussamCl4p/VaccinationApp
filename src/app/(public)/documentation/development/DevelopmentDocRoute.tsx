@@ -1,7 +1,6 @@
 import { lazy } from 'react';
 import { FuseRouteItemType } from '@fuse/utils/FuseUtils';
 import { Navigate } from 'react-router';
-import TsFileRenamingMigrationDoc from './ts-migration/TsFileRenamingMigrationDoc';
 import MultiLanguageDoc from './multi-language/MultiLanguageDoc';
 import documentationLayoutSettings from '@/app/(public)/documentation/layout/documentationLayoutSettings';
 import DocumentationLayout from '@/app/(public)/documentation/layout/DocumentationLayout';
@@ -64,10 +63,6 @@ const DevelopmentDocRoute: FuseRouteItemType = {
 		{
 			path: 'updating-fuse-react',
 			element: <UpdatingFuseReactDoc />
-		},
-		{
-			path: 'ts-file-rename-migration',
-			element: <TsFileRenamingMigrationDoc />
 		},
 		{
 			path: 'ides-vscode-webstorm',
