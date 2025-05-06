@@ -10,6 +10,7 @@ import NotesHeader from './components/NotesHeader';
 import NotesSidebarContent from './components/NotesSidebarContent';
 import NoteList from './components/note-list/NoteList';
 import { NotesAppProvider } from './contexts/NotesAppContext';
+import usePathname from '@fuse/hooks/usePathname';
 
 const Root = styled(FusePageCarded)(() => ({
 	'& .FusePageCarded-header': {},
@@ -23,10 +24,17 @@ const Root = styled(FusePageCarded)(() => ({
 function NotesApp() {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 	const [leftSidebarOpen, setLeftSidebarOpen] = useState(!isMobile);
+	const pathname = usePathname();
 
 	useEffect(() => {
 		setLeftSidebarOpen(!isMobile);
 	}, [isMobile]);
+
+	useEffect(() => {
+		if (isMobile) {
+			setLeftSidebarOpen(false);
+		}
+	}, [pathname, isMobile]);
 
 	return (
 		<NotesAppProvider>

@@ -14,7 +14,7 @@ function NoteModel(data: PartialDeep<NotesNote>) {
 		content: '',
 		tasks: [],
 		image: '',
-		reminder: '',
+		reminder: null,
 		labels: [],
 		archived: false,
 		createdAt: '',

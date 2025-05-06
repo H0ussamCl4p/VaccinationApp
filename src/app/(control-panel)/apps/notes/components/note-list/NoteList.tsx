@@ -14,7 +14,7 @@ import { useNotesList } from '../../api/hooks/notes/useNotesList';
  */
 function NoteList() {
 	const routeParams = useParams<RouteParams>();
-	const { data: notes, isLoading } = useNotesList(routeParams);
+	const { data: notes, isLoading } = useNotesList();
 
 	const { searchText } = useNotesApp();
 

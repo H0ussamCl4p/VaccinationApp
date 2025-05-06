@@ -4,7 +4,6 @@ import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
 import { SyntheticEvent, useState } from 'react';
-import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import FuseTabs from 'src/components/tabs/FuseTabs';
 import FuseTab from 'src/components/tabs/FuseTab';
 import AboutTab from './tabs/about/AboutTab';
@@ -28,7 +27,6 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
  */
 function ProfileApp() {
 	const [selectedTab, setSelectedTab] = useState('timeline');
-	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	function handleTabChange(event: SyntheticEvent, value: string) {
 		setSelectedTab(value);
@@ -116,7 +114,7 @@ function ProfileApp() {
 					{selectedTab === 'photos-videos' && <PhotosVideosTab />}
 				</div>
 			}
-			scroll={isMobile ? 'normal' : 'page'}
+			scroll="page"
 		/>
 	);
 }

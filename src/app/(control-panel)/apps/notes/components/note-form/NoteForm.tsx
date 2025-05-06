@@ -94,7 +94,7 @@ function NoteForm(props: NoteFormProps) {
 	const { mutate: removeNote } = useDeleteNote();
 	const { mutate: createNote } = useCreateNote();
 
-	const { data: notes } = useNotesList(routeParams);
+	const { data: notes } = useNotesList();
 	const { noteDialogId } = useNotesApp();
 
 	const note = useMemo(() => _.find(notes, { id: noteDialogId }), [noteDialogId, notes]);
@@ -134,7 +134,14 @@ function NoteForm(props: NoteFormProps) {
 	 * Create New Note
 	 */
 	function handleNewNote(data: FormType) {
-		createNote(NoteModel({ ...data, tasks: data.tasks?.map((task) => NoteListItemModel(task)) }));
+		createNote(
+			NoteModel({
+				...data,
+				tasks: data.tasks?.map((task) => NoteListItemModel(task)),
+				...(routeParams.filter === 'labels' ? { labels: [routeParams.id] } : {}),
+				...(routeParams.filter === 'archive' ? { archived: true } : {})
+			})
+		);
 		resetForm();
 	}
 
