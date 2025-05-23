@@ -87,7 +87,7 @@ function MailCompose(props: MailComposeProps) {
 				color="secondary"
 				className="w-full"
 				onClick={handleOpenDialog}
-				startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
 			>
 				{t('COMPOSE')}
 			</Button>
@@ -227,19 +227,19 @@ function MailCompose(props: MailComposeProps) {
 					<DialogActions className="flex flex-col justify-between px-6 py-4 sm:flex-row sm:items-center sm:py-6">
 						<div className="-mx-2">
 							<IconButton>
-								<FuseSvgIcon>heroicons-solid:paper-clip</FuseSvgIcon>
+								<FuseSvgIcon>lucide:paperclip</FuseSvgIcon>
 							</IconButton>
 
 							<IconButton>
-								<FuseSvgIcon>heroicons-solid:arrow-top-right-on-square</FuseSvgIcon>
+								<FuseSvgIcon>lucide:external-link</FuseSvgIcon>
 							</IconButton>
 
 							<IconButton>
-								<FuseSvgIcon>heroicons-outline:face-smile</FuseSvgIcon>
+								<FuseSvgIcon>lucide:smile</FuseSvgIcon>
 							</IconButton>
 
 							<IconButton>
-								<FuseSvgIcon>heroicons-solid:photo</FuseSvgIcon>
+								<FuseSvgIcon>lucide:image</FuseSvgIcon>
 							</IconButton>
 						</div>
 

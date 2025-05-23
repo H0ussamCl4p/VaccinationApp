@@ -64,8 +64,8 @@ function LightDarkModeToggle(props: LightDarkModeToggleProps) {
 				onClick={handleClick}
 				className={className}
 			>
-				{mainTheme.palette.mode === 'light' && <FuseSvgIcon>heroicons-outline:sun</FuseSvgIcon>}
-				{mainTheme.palette.mode === 'dark' && <FuseSvgIcon>heroicons-outline:moon</FuseSvgIcon>}
+				{mainTheme.palette.mode === 'light' && <FuseSvgIcon>lucide:sun</FuseSvgIcon>}
+				{mainTheme.palette.mode === 'dark' && <FuseSvgIcon>lucide:moon</FuseSvgIcon>}
 			</IconButton>
 			<Menu
 				id="light-dark-toggle-menu"

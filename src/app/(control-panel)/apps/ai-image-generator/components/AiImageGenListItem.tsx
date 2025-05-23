@@ -48,14 +48,12 @@ function AiImageGenListItem(props: AiImageGenListItemProps) {
 				background: `url(${item.response?.data[0]?.url}) no-repeat center center / cover`
 			}}
 		>
-			{item.favorite && (
-				<FuseSvgIcon className="absolute top-2 right-2 text-red-500">heroicons-solid:heart</FuseSvgIcon>
-			)}
+			{item.favorite && <FuseSvgIcon className="absolute top-2 right-2 text-red-500">lucide:heart</FuseSvgIcon>}
 
 			{item.sourceImageUrl && (
 				<Tooltip title="Modified from source image">
 					<FuseSvgIcon className="absolute top-2 left-2 rounded-full bg-white/30 p-1 text-blue-500">
-						heroicons-solid:photograph
+						lucide:imagegraph
 					</FuseSvgIcon>
 				</Tooltip>
 			)}
@@ -69,16 +67,16 @@ function AiImageGenListItem(props: AiImageGenListItemProps) {
 					}}
 				>
 					<IconButton onClick={handleInfo}>
-						<FuseSvgIcon>heroicons-solid:information-circle</FuseSvgIcon>
+						<FuseSvgIcon>lucide:info</FuseSvgIcon>
 					</IconButton>
 					<IconButton onClick={handleDownload}>
-						<FuseSvgIcon>heroicons-solid:cloud-arrow-down</FuseSvgIcon>
+						<FuseSvgIcon>lucide:cloud-download</FuseSvgIcon>
 					</IconButton>
 					<IconButton onClick={handleToggleFavorite}>
-						<FuseSvgIcon>{item.favorite ? 'heroicons-solid:heart' : 'heroicons-outline:heart'}</FuseSvgIcon>
+						<FuseSvgIcon>{item.favorite ? 'lucide:heart' : 'lucide:heart'}</FuseSvgIcon>
 					</IconButton>
 					<IconButton onClick={handleRemove}>
-						<FuseSvgIcon>heroicons-solid:trash</FuseSvgIcon>
+						<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 					</IconButton>
 				</ButtonGroup>
 			</div>

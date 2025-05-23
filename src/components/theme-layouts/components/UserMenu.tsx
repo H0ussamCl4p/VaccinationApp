@@ -25,13 +25,7 @@ type UserMenuProps = {
  * The user menu.
  */
 function UserMenu(props: UserMenuProps) {
-	const {
-		className,
-		popoverProps,
-		arrowIcon = 'heroicons-outline:chevron-up',
-		dense = false,
-		onlyAvatar = false
-	} = props;
+	const { className, popoverProps, arrowIcon = 'lucide:chevron-up', dense = false, onlyAvatar = false } = props;
 	const { data: user, signOut, isGuest } = useUser();
 	const [userMenu, setUserMenu] = useState<HTMLElement | null>(null);
 	const userMenuClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -120,7 +114,7 @@ function UserMenu(props: UserMenuProps) {
 									</>
 								}
 							>
-								<FuseSvgIcon className="info-icon">heroicons-outline:information-circle</FuseSvgIcon>
+								<FuseSvgIcon className="info-icon">lucide:info</FuseSvgIcon>
 							</Tooltip>
 							<FuseSvgIcon
 								className="arrow"
@@ -157,7 +151,7 @@ function UserMenu(props: UserMenuProps) {
 							role="button"
 						>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>heroicons-outline:lock-closed</FuseSvgIcon>
+								<FuseSvgIcon>lucide:lock</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Sign In" />
 						</MenuItem>
@@ -167,7 +161,7 @@ function UserMenu(props: UserMenuProps) {
 							role="button"
 						>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>heroicons-outline:user-plus</FuseSvgIcon>
+								<FuseSvgIcon>lucide:user-plus</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Sign up" />
 						</MenuItem>
@@ -181,7 +175,7 @@ function UserMenu(props: UserMenuProps) {
 							role="button"
 						>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>heroicons-outline:user-circle</FuseSvgIcon>
+								<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="My Profile" />
 						</MenuItem>
@@ -192,7 +186,7 @@ function UserMenu(props: UserMenuProps) {
 							role="button"
 						>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>heroicons-outline:envelope</FuseSvgIcon>
+								<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Inbox" />
 						</MenuItem>
@@ -202,7 +196,7 @@ function UserMenu(props: UserMenuProps) {
 							}}
 						>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>heroicons-outline:arrow-right-on-rectangle</FuseSvgIcon>
+								<FuseSvgIcon>lucide:square-arrow-right</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Sign out" />
 						</MenuItem>

@@ -82,7 +82,7 @@ function AboutTab() {
 											size={16}
 											color="action"
 										>
-											heroicons-outline:map-pin
+											lucide:map-pin
 										</FuseSvgIcon>
 									</div>
 								))}
@@ -249,7 +249,7 @@ function AboutTab() {
 										className="gap-2 px-0"
 										secondaryAction={
 											<IconButton>
-												<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+												<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 											</IconButton>
 										}
 										disableGutters

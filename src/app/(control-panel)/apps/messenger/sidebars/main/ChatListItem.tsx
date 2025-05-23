@@ -72,7 +72,7 @@ function ChatListItem(props: ChatListItemProps) {
 								size={20}
 								color="disabled"
 							>
-								heroicons-solid:volume-off
+								lucide:volume-off
 							</FuseSvgIcon>
 						)}
 						{Boolean(item.unreadCount) && (

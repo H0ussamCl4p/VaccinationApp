@@ -22,7 +22,7 @@ function ReactGoogleMapsApiDoc() {
 					href="https://github.com/JustFly1984/react-google-maps-api"
 					target="_blank"
 					role="button"
-					startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+					startIcon={<FuseSvgIcon>lucide:external-link</FuseSvgIcon>}
 					className="not-prose"
 				>
 					Reference

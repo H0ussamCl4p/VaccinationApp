@@ -27,7 +27,7 @@ function NoteLabel(props: NoteLabelProps) {
 
 	return (
 		<Chip
-			icon={<FuseSvgIcon>heroicons-outline:clock</FuseSvgIcon>}
+			icon={<FuseSvgIcon>lucide:clock</FuseSvgIcon>}
 			label={format(new Date(date), 'MMM dd yy, h:mm')}
 			classes={{
 				root: clsx('h-6 border-0', className),

@@ -49,7 +49,7 @@ function AdjustFontSize(props: AdjustFontSizeProps) {
 				aria-haspopup="true"
 				onClick={handleClick}
 			>
-				<FuseSvgIcon>material-outline:format_size</FuseSvgIcon>
+				<FuseSvgIcon>lucide:a-large-small</FuseSvgIcon>
 			</IconButton>
 			<Menu
 				classes={{ paper: 'w-80' }}
@@ -68,13 +68,11 @@ function AdjustFontSize(props: AdjustFontSizeProps) {
 				}}
 			>
 				<div className="px-6 py-3">
-					<Typography className="mb-2 flex items-center justify-center text-lg font-semibold">
-						<FuseSvgIcon
-							color="action"
-							className="mr-1"
-						>
-							material-outline:format_size
-						</FuseSvgIcon>
+					<Typography
+						className="text-md mb-2 flex items-center justify-center gap-2 font-semibold"
+						color="text.secondary"
+					>
+						<FuseSvgIcon color="action">lucide:a-large-small</FuseSvgIcon>
 						Font Size
 					</Typography>
 					<Slider

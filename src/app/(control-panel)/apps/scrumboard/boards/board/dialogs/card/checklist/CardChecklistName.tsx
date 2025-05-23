@@ -95,7 +95,7 @@ function CardChecklistName(props: CardChecklistNameProps) {
 												disabled={_.isEmpty(dirtyFields) || !isValid}
 												size="large"
 											>
-												<FuseSvgIcon>heroicons-outline:check</FuseSvgIcon>
+												<FuseSvgIcon>lucide:check</FuseSvgIcon>
 											</IconButton>
 										</InputAdornment>
 									)

@@ -16,32 +16,32 @@ const navigationData: FuseNavItemType[] = [
 				id: '1.1',
 				title: 'Create task',
 				type: 'item',
-				icon: 'heroicons-outline:plus-circle'
+				icon: 'lucide:circle-plus'
 			},
 			{
 				id: '1.2',
 				title: 'Create team',
 				type: 'item',
-				icon: 'heroicons-outline:user-group'
+				icon: 'lucide:users'
 			},
 			{
 				id: '1.3',
 				title: 'Create project',
 				type: 'item',
-				icon: 'heroicons-outline:briefcase'
+				icon: 'lucide:briefcase'
 			},
 			{
 				id: '1.4',
 				title: 'Create user',
 				type: 'item',
-				icon: 'heroicons-outline:user-plus'
+				icon: 'lucide:user-plus'
 			},
 			{
 				id: '1.5',
 				title: 'Assign user or team',
 				subtitle: 'Assign to a task or a project',
 				type: 'item',
-				icon: 'heroicons-outline:badge-check'
+				icon: 'lucide:badge-check'
 			}
 		]
 	},
@@ -54,7 +54,7 @@ const navigationData: FuseNavItemType[] = [
 				id: '2.1',
 				title: 'All tasks',
 				type: 'item',
-				icon: 'heroicons-outline:clipboard-document-list',
+				icon: 'lucide:clipboard-list',
 				badge: {
 					title: '49',
 					classes: 'px-2 bg-primary text-on-primary rounded-full'
@@ -64,27 +64,27 @@ const navigationData: FuseNavItemType[] = [
 				id: '2.2',
 				title: 'Ongoing tasks',
 				type: 'item',
-				icon: 'heroicons-outline:clipboard-copy'
+				icon: 'lucide:clipboard-copy'
 			},
 			{
 				id: '2.3',
 				title: 'Completed tasks',
 				type: 'item',
-				icon: 'heroicons-outline:clipboard-check'
+				icon: 'lucide:clipboard-check'
 			},
 			{
 				id: '2.4',
 				title: 'Abandoned tasks',
 				type: 'item',
-				icon: 'heroicons-outline:clipboard'
+				icon: 'lucide:clipboard'
 			},
 			{
 				id: '2.5',
 				title: 'Assigned to me',
 				type: 'item',
-				icon: 'heroicons-outline:user'
+				icon: 'lucide:user'
 			},
-			{ id: '2.6', title: 'Assigned to my team', type: 'item', icon: 'heroicons-outline:users' }
+			{ id: '2.6', title: 'Assigned to my team', type: 'item', icon: 'lucide:users' }
 		]
 	},
 	{
@@ -96,7 +96,7 @@ const navigationData: FuseNavItemType[] = [
 				id: '3.1',
 				title: 'General',
 				type: 'collapse',
-				icon: 'heroicons-outline:cog-6-tooth',
+				icon: 'lucide:settings',
 				children: [
 					{
 						id: '3.1.1',
@@ -119,7 +119,7 @@ const navigationData: FuseNavItemType[] = [
 				id: '3.2',
 				title: 'Account',
 				type: 'collapse',
-				icon: 'heroicons-outline:user-circle',
+				icon: 'lucide:circle-user',
 				children: [
 					{
 						id: '3.2.1',

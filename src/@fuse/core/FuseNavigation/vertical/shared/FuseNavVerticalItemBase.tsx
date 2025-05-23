@@ -192,7 +192,7 @@ function FuseNavVerticalItemBase(props: FuseNavVerticalBaseProps) {
 							className="arrow-icon"
 							color="inherit"
 						>
-							{open ? 'heroicons-solid:chevron-down' : 'heroicons-solid:chevron-right'}
+							{open ? 'lucide:chevron-down' : 'lucide:chevron-right'}
 						</FuseSvgIcon>
 					</IconButton>
 				)}

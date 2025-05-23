@@ -26,7 +26,7 @@ function AiImageGenConfigDialog() {
 				variant="contained"
 				color="secondary"
 				onClick={() => setConfigDialogOpen(true)}
-				startIcon={<FuseSvgIcon>heroicons-outline:cog-6-tooth</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>lucide:settings</FuseSvgIcon>}
 			>
 				Settings
 			</Button>

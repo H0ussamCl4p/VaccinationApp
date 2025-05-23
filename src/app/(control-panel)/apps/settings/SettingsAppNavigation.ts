@@ -4,12 +4,12 @@ const SettingsAppNavigation: FuseNavItemType = {
 	id: 'apps.settings',
 	title: 'Settings',
 	type: 'collapse',
-	icon: 'heroicons-outline:cog-6-tooth',
+	icon: 'lucide:settings',
 	url: '/apps/settings',
 	children: [
 		{
 			id: 'apps.settings.account',
-			icon: 'heroicons-outline:user-circle',
+			icon: 'lucide:circle-user',
 			title: 'Account',
 			type: 'item',
 			url: '/apps/settings/account',
@@ -17,7 +17,7 @@ const SettingsAppNavigation: FuseNavItemType = {
 		},
 		{
 			id: 'apps.settings.security',
-			icon: 'heroicons-outline:lock-closed',
+			icon: 'lucide:lock',
 			title: 'Security',
 			type: 'item',
 			url: '/apps/settings/security',
@@ -25,7 +25,7 @@ const SettingsAppNavigation: FuseNavItemType = {
 		},
 		{
 			id: 'apps.settings.planBilling',
-			icon: 'heroicons-outline:credit-card',
+			icon: 'lucide:credit-card',
 			title: 'Plan & Billing',
 			type: 'item',
 			url: '/apps/settings/plan-billing',
@@ -33,7 +33,7 @@ const SettingsAppNavigation: FuseNavItemType = {
 		},
 		{
 			id: 'apps.settings.notifications',
-			icon: 'heroicons-outline:bell',
+			icon: 'lucide:bell',
 			title: 'Notifications',
 			type: 'item',
 			url: '/apps/settings/notifications',
@@ -41,7 +41,7 @@ const SettingsAppNavigation: FuseNavItemType = {
 		},
 		{
 			id: 'apps.settings.team',
-			icon: 'heroicons-outline:user-group',
+			icon: 'lucide:users',
 			title: 'Team',
 			type: 'item',
 			url: '/apps/settings/team',

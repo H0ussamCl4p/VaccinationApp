@@ -58,7 +58,7 @@ function NoteFormAddListItem(props: NoteFormAddListItemProps) {
 					disabled={_.isEmpty(dirtyFields) || !isValid}
 					size="small"
 				>
-					<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
+					<FuseSvgIcon>lucide:plus</FuseSvgIcon>
 				</IconButton>
 				<Controller
 					name="content"

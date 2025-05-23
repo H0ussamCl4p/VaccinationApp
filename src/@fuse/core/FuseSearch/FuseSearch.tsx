@@ -91,7 +91,7 @@ function renderInputComponent(props: RenderInputComponentProps) {
 						className="pointer-events-none absolute top-0 h-9 w-9 p-2 ltr:right-0 rtl:left-0"
 						color="action"
 					>
-						heroicons-outline:magnifying-glass
+						lucide:search
 					</FuseSvgIcon>
 				</>
 			) : (
@@ -282,7 +282,7 @@ function FuseSearch(props: FuseSearchProps) {
 		noResults = 'No results..',
 		trigger = (
 			<IconButton>
-				<FuseSvgIcon>heroicons-outline:magnifying-glass</FuseSvgIcon>
+				<FuseSvgIcon>lucide:search</FuseSvgIcon>
 			</IconButton>
 		)
 	} = props;
@@ -522,7 +522,7 @@ function FuseSearch(props: FuseSearchProps) {
 										className="mx-2"
 										size="large"
 									>
-										<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+										<FuseSvgIcon>lucide:x</FuseSvgIcon>
 									</IconButton>
 								</div>
 							</Paper>

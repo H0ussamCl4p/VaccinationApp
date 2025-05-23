@@ -47,7 +47,7 @@ function FormActionsMenu(props: FormActionsMenuProps) {
 				aria-expanded={open ? 'true' : undefined}
 				onClick={handleClick}
 			>
-				<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+				<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 			</IconButton>
 			<Menu
 				id="basic-menu"
@@ -60,7 +60,7 @@ function FormActionsMenu(props: FormActionsMenuProps) {
 			>
 				<MenuItem onClick={handleRemoveTask}>
 					<ListItemIcon className="min-w-9">
-						<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+						<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Delete" />
 				</MenuItem>

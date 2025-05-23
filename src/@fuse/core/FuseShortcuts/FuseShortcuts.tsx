@@ -80,13 +80,7 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 	);
 
 	return (
-		<Box
-			className={clsx(
-				'flex shrink rounded-lg border border-1',
-				variant === 'vertical' ? 'flex-col' : '',
-				className
-			)}
-		>
+		<Box className={clsx('flex shrink', variant === 'vertical' ? 'flex-col' : '', className)}>
 			{useMemo(() => {
 				return (
 					<Box className={clsx('flex flex-1 items-center', variant === 'vertical' ? 'flex-col' : 'max-h-9')}>
@@ -125,7 +119,7 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 								aria-haspopup="true"
 								onClick={addMenuClick}
 							>
-								<FuseSvgIcon sx={{ color: amber[600] }}>heroicons-solid:star</FuseSvgIcon>
+								<FuseSvgIcon sx={{ color: amber[600] }}>lucide:star</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
 					</Box>
@@ -250,7 +244,7 @@ function ShortcutMenuItem(props: {
 					}}
 				>
 					<FuseSvgIcon color="action">
-						{shortcuts.includes(item.id) ? 'heroicons-solid:star' : 'heroicons-outline:star'}
+						{shortcuts.includes(item.id) ? 'lucide:star' : 'lucide:star'}
 					</FuseSvgIcon>
 				</IconButton>
 			</MenuItem>

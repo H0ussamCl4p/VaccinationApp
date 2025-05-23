@@ -66,7 +66,7 @@ function TeamMembersWidget() {
 							href={`mailto:${member.email}`}
 							role="button"
 						>
-							<FuseSvgIcon color="action">heroicons-solid:envelope</FuseSvgIcon>
+							<FuseSvgIcon color="action">lucide:mail</FuseSvgIcon>
 							<Typography className="ml-2">Email</Typography>
 						</a>
 						<a
@@ -74,7 +74,7 @@ function TeamMembersWidget() {
 							href={`tel${member.phone}`}
 							role="button"
 						>
-							<FuseSvgIcon color="action">heroicons-solid:phone</FuseSvgIcon>
+							<FuseSvgIcon color="action">lucide:phone</FuseSvgIcon>
 							<Typography className="ml-2">Call</Typography>
 						</a>
 					</div>

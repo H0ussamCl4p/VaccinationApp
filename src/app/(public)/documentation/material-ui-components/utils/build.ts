@@ -372,7 +372,7 @@ function writePage(fileDir: string) {
 							target="_blank"
 							role="button"
 							size="small"
-							startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon>lucide:external-link</FuseSvgIcon>}
 							>
 							Reference
 						</Button>
@@ -470,7 +470,7 @@ function writeNavigationFile(pages: string[]) {
 													id: 'material-ui-components',
 													title: 'Material UI Components',
 													type: 'collapse',
-													icon: 'layers',
+													icon: 'lucide:layers',
 													children: [${navigation.join()}]
 												};
 												

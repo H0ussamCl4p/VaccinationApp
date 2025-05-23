@@ -70,7 +70,7 @@ function CheckListMenu(props: CheckListMenuProps) {
 				onClick={handleMenuOpen}
 				size="large"
 			>
-				<FuseSvgIcon>heroicons-outline:check-circle</FuseSvgIcon>
+				<FuseSvgIcon>lucide:circle-check</FuseSvgIcon>
 			</IconButton>
 			<ToolbarMenu
 				state={anchorEl}

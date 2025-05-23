@@ -30,7 +30,7 @@ function NoteFormReminder(props: NoteFormReminderProps) {
 					onClick={handleOpen}
 					ref={buttonRef}
 				>
-					<FuseSvgIcon>heroicons-outline:bell</FuseSvgIcon>
+					<FuseSvgIcon>lucide:bell</FuseSvgIcon>
 				</IconButton>
 			</Tooltip>
 

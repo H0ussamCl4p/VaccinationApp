@@ -16,7 +16,7 @@ const tabValues = [
 	{
 		label: 'Favorites',
 		value: 'favorites',
-		icon: 'heroicons-solid:heart'
+		icon: 'lucide:heart'
 	}
 ];
 

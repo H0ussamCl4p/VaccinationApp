@@ -48,7 +48,7 @@ function DocumentationLayout() {
 							onClick={() => setLeftSidebarOpen(!leftSidebarOpen)}
 							aria-label="toggle left sidebar"
 						>
-							<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+							<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 						</IconButton>
 
 						<PageBreadcrumb
@@ -56,14 +56,14 @@ function DocumentationLayout() {
 							maxItems={isMobile ? 2 : 5}
 						/>
 					</div>
-					<div className="flex shrink items-center justify-end gap-1">
+					<div className="flex shrink items-center justify-end gap-2">
 						<PurchaseButton size="small">Purchase</PurchaseButton>
 						<Button
 							className="whitespace-nowrap"
 							component={Link}
 							to="/"
 							variant="contained"
-							startIcon={<FuseSvgIcon>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon>lucide:corner-up-left</FuseSvgIcon>}
 							color="primary"
 							size="small"
 						>

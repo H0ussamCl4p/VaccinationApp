@@ -67,7 +67,7 @@ function CardChecklistItem(props: CardChecklistItemProps) {
 				onClick={onListItemRemove}
 				size="large"
 			>
-				<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+				<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 			</IconButton>
 		</ListItem>
 	);

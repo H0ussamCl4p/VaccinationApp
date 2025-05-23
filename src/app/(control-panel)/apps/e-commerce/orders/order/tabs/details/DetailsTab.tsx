@@ -40,7 +40,7 @@ function DetailsTab() {
 						color="action"
 						size={20}
 					>
-						heroicons-outline:user-circle
+						lucide:circle-user
 					</FuseSvgIcon>
 					<Typography
 						className="text-xl"
@@ -143,7 +143,7 @@ function DetailsTab() {
 						color="action"
 						size={20}
 					>
-						heroicons-outline:clock
+						lucide:clock
 					</FuseSvgIcon>
 					<Typography
 						className="text-xl"
@@ -185,7 +185,7 @@ function DetailsTab() {
 						color="action"
 						size={20}
 					>
-						heroicons-outline:currency-dollar
+						lucide:dollar-sign
 					</FuseSvgIcon>
 					<Typography
 						className="text-xl"
@@ -238,7 +238,7 @@ function DetailsTab() {
 						color="action"
 						size={20}
 					>
-						heroicons-outline:truck
+						lucide:truck
 					</FuseSvgIcon>
 					<Typography
 						className="text-xl"

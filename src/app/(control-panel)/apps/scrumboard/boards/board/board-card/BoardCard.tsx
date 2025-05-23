@@ -124,7 +124,7 @@ function BoardCard(props: BoardCardProps) {
 										size={16}
 										color="action"
 									>
-										heroicons-outline:eye
+										lucide:eye
 									</FuseSvgIcon>
 								)}
 
@@ -133,7 +133,7 @@ function BoardCard(props: BoardCardProps) {
 										size={16}
 										color="action"
 									>
-										heroicons-outline:document-text
+										lucide:file-text
 									</FuseSvgIcon>
 								)}
 
@@ -143,7 +143,7 @@ function BoardCard(props: BoardCardProps) {
 											size={16}
 											color="action"
 										>
-											heroicons-outline:paper-clip
+											lucide:paperclip
 										</FuseSvgIcon>
 										<Typography color="text.secondary">{card.attachments.length}</Typography>
 									</span>
@@ -154,7 +154,7 @@ function BoardCard(props: BoardCardProps) {
 											size={16}
 											color="action"
 										>
-											heroicons-outline:chat-bubble-left-right
+											lucide:message-square-text
 										</FuseSvgIcon>
 
 										<Typography color="text.secondary">{commentsCount}</Typography>

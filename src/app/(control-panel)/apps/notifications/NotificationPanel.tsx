@@ -49,7 +49,7 @@ function NotificationPanel() {
 			title: 'New Fuse React version is released! ',
 			description: ' Checkout the release notes for more information. 🚀 ',
 			link: '/documentation/changelog',
-			icon: 'heroicons-solid:fire',
+			icon: 'lucide:flame',
 			variant: 'secondary'
 		});
 
@@ -114,7 +114,7 @@ function NotificationPanel() {
 				onClick={handleClose}
 				size="large"
 			>
-				<FuseSvgIcon color="action">heroicons-outline:x-mark</FuseSvgIcon>
+				<FuseSvgIcon color="action">lucide:x</FuseSvgIcon>
 			</IconButton>
 
 			<FuseScrollbars className="flex h-full flex-col p-4">

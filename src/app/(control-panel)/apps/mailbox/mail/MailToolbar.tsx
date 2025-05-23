@@ -35,11 +35,7 @@ function MailToolbar() {
 				onClick={handleGoBack}
 				className="md:-mx-1 lg:hidden"
 			>
-				<FuseSvgIcon>
-					{theme.direction === 'ltr'
-						? 'heroicons-outline:arrow-small-left'
-						: 'heroicons-outline:arrow-small-right'}
-				</FuseSvgIcon>
+				<FuseSvgIcon>{theme.direction === 'ltr' ? 'lucide:arrow-left' : 'lucide:arrow-right'}</FuseSvgIcon>
 			</IconButton>
 
 			<div className="flex flex-1 items-center justify-end">
@@ -59,7 +55,7 @@ function MailToolbar() {
 						}}
 					>
 						<FuseSvgIcon className={clsx(mail.important && 'text-red-600 dark:text-red-500')}>
-							heroicons-outline:exclamation-circle
+							lucide:circle-alert
 						</FuseSvgIcon>
 					</IconButton>
 				</Tooltip>
@@ -72,7 +68,7 @@ function MailToolbar() {
 						}}
 					>
 						<FuseSvgIcon className={clsx(mail.starred && 'text-orange-500 dark:text-red-400')}>
-							heroicons-outline:star
+							lucide:star
 						</FuseSvgIcon>
 					</IconButton>
 				</Tooltip>

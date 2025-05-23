@@ -120,9 +120,7 @@ function BoardAddList() {
 															onClick={handleCloseForm}
 															size="small"
 														>
-															<FuseSvgIcon size={18}>
-																heroicons-outline:x-mark
-															</FuseSvgIcon>
+															<FuseSvgIcon size={18}>lucide:x</FuseSvgIcon>
 														</IconButton>
 													</InputAdornment>
 												)
@@ -152,7 +150,7 @@ function BoardAddList() {
 							root: 'w-full p-4 justify-start'
 						}}
 						variant="contained"
-						startIcon={<FuseSvgIcon>heroicons-outline:plus-circle</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:circle-plus</FuseSvgIcon>}
 						sx={{
 							color: 'text.secondary'
 						}}

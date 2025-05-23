@@ -23,36 +23,36 @@ function PricingContent() {
 					</div>
 					<div className="mt-12 grid w-full grid-cols-1 gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-16">
 						<PricingFeatureItem
-							icon="heroicons-outline:pencil-square"
+							icon="lucide:square-pen"
 							title="Create and Edit Projects"
 							subtitle="Create and edit projects, upload images via drag drop, add categories, add custom
                 fields, create interactive forms and more."
 						/>
 						<PricingFeatureItem
-							icon="heroicons-outline:funnel"
+							icon="lucide:funnel"
 							title="Search and Filter"
 							subtitle="Search and filter within the projects, categories and custom fields. Save search and
                 filter details for easy access."
 						/>
 						<PricingFeatureItem
-							icon="heroicons-outline:arrow-path"
+							icon="lucide:refresh-cw"
 							title="Real Time Updates"
 							subtitle="Real time updates that doesn't require page reload. Lean back and watch the changes
                 happen in real time."
 						/>
 						<PricingFeatureItem
-							icon="heroicons-outline:tag"
+							icon="lucide:tag"
 							title="Meta Information"
 							subtitle="Add and remove meta information to custom fields to differentiate them in reports and analytics results, use them for detailed reports."
 						/>
 						<PricingFeatureItem
-							icon="heroicons-outline:document-text"
+							icon="lucide:file-text"
 							title="Pre-rendered Results"
 							subtitle="Pre-render results to make reports and analytics more accessible by screen readers
                 and other accessibility tools."
 						/>
 						<PricingFeatureItem
-							icon="heroicons-outline:chart-bar-square"
+							icon="lucide:chart-area"
 							title="Simple Analytics"
 							subtitle="Simple analytics with no unnecessary data flow or weight. More readable results with
                 less data consumption."

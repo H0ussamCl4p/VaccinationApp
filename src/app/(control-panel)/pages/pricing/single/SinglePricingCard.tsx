@@ -38,7 +38,7 @@ function SinglePricingCard() {
 							size={20}
 							color="secondary"
 						>
-							heroicons-solid:check-circle
+							lucide:circle-check
 						</FuseSvgIcon>
 						<div className="ml-2">Private forum access</div>
 					</div>
@@ -47,7 +47,7 @@ function SinglePricingCard() {
 							size={20}
 							color="secondary"
 						>
-							heroicons-solid:check-circle
+							lucide:circle-check
 						</FuseSvgIcon>
 						<div className="ml-2">Access to annual online conference</div>
 					</div>
@@ -56,7 +56,7 @@ function SinglePricingCard() {
 							size={20}
 							color="secondary"
 						>
-							heroicons-solid:check-circle
+							lucide:circle-check
 						</FuseSvgIcon>
 						<div className="ml-2">Member resources</div>
 					</div>
@@ -65,7 +65,7 @@ function SinglePricingCard() {
 							size={20}
 							color="secondary"
 						>
-							heroicons-solid:check-circle
+							lucide:circle-check
 						</FuseSvgIcon>
 						<div className="ml-2">Official member T-Shirt</div>
 					</div>

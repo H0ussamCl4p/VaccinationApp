@@ -33,10 +33,10 @@ function ProjectDashboardAppHeader() {
 							{isGuest ? 'Hi Guest!' : `Welcome back, ${user?.displayName || user?.email}!`}
 						</Typography>
 
-						<div className="flex items-center">
-							<FuseSvgIcon color="action">heroicons-solid:bell</FuseSvgIcon>
+						<div className="flex items-center gap-1">
+							<FuseSvgIcon color="action">lucide:bell</FuseSvgIcon>
 							<Typography
-								className="text-md gap-1 truncate"
+								className="text-md truncate"
 								color="text.secondary"
 							>
 								You have 2 new messages and 15 new tasks
@@ -50,7 +50,7 @@ function ProjectDashboardAppHeader() {
 						className="whitespace-nowrap"
 						variant="contained"
 						color="primary"
-						startIcon={<FuseSvgIcon>heroicons-solid:envelope</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:mail</FuseSvgIcon>}
 					>
 						Messages
 					</Button>
@@ -58,7 +58,7 @@ function ProjectDashboardAppHeader() {
 						className="whitespace-nowrap"
 						variant="contained"
 						color="secondary"
-						startIcon={<FuseSvgIcon>heroicons-solid:cog-6-tooth</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:settings</FuseSvgIcon>}
 					>
 						Settings
 					</Button>

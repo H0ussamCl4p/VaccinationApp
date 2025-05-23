@@ -206,7 +206,7 @@ function MessengerPanel() {
 									onClick={() => openChatPanel()}
 									size="large"
 								>
-									<FuseSvgIcon size={20}>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
+									<FuseSvgIcon size={20}>lucide:message-square-text</FuseSvgIcon>
 								</IconButton>
 								{selectedChatId === '' && (
 									<Typography
@@ -235,7 +235,7 @@ function MessengerPanel() {
 								color="inherit"
 								size="large"
 							>
-								<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+								<FuseSvgIcon>lucide:x</FuseSvgIcon>
 							</IconButton>
 						</div>
 					</Toolbar>
@@ -248,10 +248,10 @@ function MessengerPanel() {
 					) : (
 						<div className="flex flex-1 flex-col items-center justify-center p-6">
 							<FuseSvgIcon
-								size={128}
+								size={64}
 								color="disabled"
 							>
-								heroicons-outline:chat-bubble-left-right
+								lucide:message-square-text
 							</FuseSvgIcon>
 							<Typography
 								className="mt-6 px-4 pb-6 text-center"

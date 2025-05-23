@@ -195,7 +195,7 @@ function TaskForm() {
 												}
 									]}
 								>
-									<FuseSvgIcon>heroicons-outline:check-circle</FuseSvgIcon>
+									<FuseSvgIcon>lucide:circle-check</FuseSvgIcon>
 								</Box>
 								<span className="mx-2">
 									{task?.completed ? 'MARK AS INCOMPLETE' : 'MARK AS COMPLETE'}
@@ -210,7 +210,7 @@ function TaskForm() {
 							to="/apps/tasks"
 							size="large"
 						>
-							<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+							<FuseSvgIcon>lucide:x</FuseSvgIcon>
 						</IconButton>
 					</div>
 				</div>
@@ -328,7 +328,7 @@ function TaskForm() {
 											className="mt-4"
 											position="start"
 										>
-											<FuseSvgIcon>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
+											<FuseSvgIcon>lucide:align-left</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}

@@ -38,7 +38,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 						aria-label="open left sidebar"
 						className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 					>
-						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+						<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 					</IconButton>
 
 					<Typography className="hidden px-2 text-2xl font-semibold tracking-tight whitespace-nowrap sm:flex">
@@ -54,9 +54,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 							className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 						>
 							<FuseSvgIcon>
-								{mainTheme.direction === 'ltr'
-									? 'heroicons-solid:chevron-left'
-									: 'heroicons-solid:chevron-right'}
+								{mainTheme.direction === 'ltr' ? 'lucide:chevron-left' : 'lucide:chevron-right'}
 							</FuseSvgIcon>
 						</IconButton>
 					</Tooltip>
@@ -67,9 +65,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 							className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 						>
 							<FuseSvgIcon>
-								{mainTheme.direction === 'ltr'
-									? 'heroicons-solid:chevron-right'
-									: 'heroicons-solid:chevron-left'}
+								{mainTheme.direction === 'ltr' ? 'lucide:chevron-right' : 'lucide:chevron-left'}
 							</FuseSvgIcon>
 						</IconButton>
 					</Tooltip>
@@ -85,7 +81,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 									onClick={() => calendarApi().today()}
 									className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 								>
-									<FuseSvgIcon>heroicons-outline:calendar</FuseSvgIcon>
+									<FuseSvgIcon>lucide:calendar</FuseSvgIcon>
 								</IconButton>
 							</motion.div>
 						</div>
@@ -110,7 +106,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 						})
 					}
 				>
-					<FuseSvgIcon>heroicons-outline:plus-circle</FuseSvgIcon>
+					<FuseSvgIcon>lucide:circle-plus</FuseSvgIcon>
 				</IconButton>
 
 				<CalendarViewMenu

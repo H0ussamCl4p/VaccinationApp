@@ -39,7 +39,7 @@ function DueMenu(props: DueMenuProps) {
 				onClick={handleMenuOpen}
 				size="large"
 			>
-				<FuseSvgIcon>heroicons-outline:calendar</FuseSvgIcon>
+				<FuseSvgIcon>lucide:calendar</FuseSvgIcon>
 			</IconButton>
 			<ToolbarMenu
 				state={anchorEl}

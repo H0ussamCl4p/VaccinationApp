@@ -43,7 +43,7 @@ function PreviousStatementWidget() {
 				</div>
 				<div className="">
 					<IconButton aria-label="more">
-						<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 				</div>
 			</div>
@@ -98,7 +98,7 @@ function PreviousStatementWidget() {
 						size={96}
 						className="text-green-500 opacity-25 dark:text-green-400"
 					>
-						heroicons-outline:check-circle
+						lucide:circle-check
 					</FuseSvgIcon>
 				)}
 
@@ -107,7 +107,7 @@ function PreviousStatementWidget() {
 						size={96}
 						className="text-red-500 opacity-25 dark:text-red-400"
 					>
-						heroicons-outline:exclamation-circle
+						lucide:circle-alert
 					</FuseSvgIcon>
 				)}
 			</div>

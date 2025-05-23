@@ -24,7 +24,7 @@ function FinanceDashboardAppHeader() {
 					<div className="flex items-center gap-2">
 						<Button
 							className="whitespace-nowrap"
-							startIcon={<FuseSvgIcon>heroicons-solid:document-chart-bar</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon>lucide:chart-area</FuseSvgIcon>}
 							variant="contained"
 							color="primary"
 						>
@@ -32,7 +32,7 @@ function FinanceDashboardAppHeader() {
 						</Button>
 						<Button
 							className="whitespace-nowrap"
-							startIcon={<FuseSvgIcon>heroicons-solid:cog-6-tooth</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon>lucide:settings</FuseSvgIcon>}
 							variant="contained"
 							color="primary"
 						>
@@ -42,7 +42,7 @@ function FinanceDashboardAppHeader() {
 							className="whitespace-nowrap"
 							variant="contained"
 							color="secondary"
-							startIcon={<FuseSvgIcon>heroicons-solid:arrow-up-tray</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon>lucide:upload</FuseSvgIcon>}
 						>
 							Export
 						</Button>

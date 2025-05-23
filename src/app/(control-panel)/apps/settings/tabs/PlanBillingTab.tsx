@@ -128,7 +128,7 @@ function PlanBillingTab() {
 													className="absolute top-0 right-0 mt-3 mr-3"
 													color="secondary"
 												>
-													heroicons-solid:check-circle
+													lucide:circle-check
 												</FuseSvgIcon>
 											)}
 											<Typography className="font-semibold uppercase">{plan.label}</Typography>
@@ -182,7 +182,7 @@ function PlanBillingTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:user-circle</FuseSvgIcon>
+														<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -209,7 +209,7 @@ function PlanBillingTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:credit-card</FuseSvgIcon>
+														<FuseSvgIcon>lucide:credit-card</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -236,7 +236,7 @@ function PlanBillingTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:credit-card</FuseSvgIcon>
+														<FuseSvgIcon>lucide:credit-card</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -263,7 +263,7 @@ function PlanBillingTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:lock-closed</FuseSvgIcon>
+														<FuseSvgIcon>lucide:lock</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -290,7 +290,7 @@ function PlanBillingTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:map</FuseSvgIcon>
+														<FuseSvgIcon>lucide:map</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -317,7 +317,7 @@ function PlanBillingTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:hashtag</FuseSvgIcon>
+														<FuseSvgIcon>lucide:hash</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}

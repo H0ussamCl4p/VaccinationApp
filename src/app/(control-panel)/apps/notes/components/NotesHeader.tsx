@@ -41,7 +41,7 @@ function NotesHeader(props: NotesHeaderProps) {
 								aria-label="open left sidebar"
 								className="border-divider border"
 							>
-								<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+								<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 							</IconButton>
 						)}
 
@@ -51,7 +51,7 @@ function NotesHeader(props: NotesHeaderProps) {
 								onClick={() => toggleVariateDescSize()}
 							>
 								<FuseSvgIcon color={variateDesc ? 'action' : 'disabled'}>
-									heroicons-solid:arrows-up-down
+									lucide:arrow-down-up
 								</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>

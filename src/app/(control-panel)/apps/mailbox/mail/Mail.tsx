@@ -84,7 +84,7 @@ function Mail() {
 					{mail.attachments && mail.attachments?.length > 0 && (
 						<div className="flex w-full flex-col">
 							<div className="mt-12 mb-4 flex items-center">
-								<FuseSvgIcon>heroicons-solid:paper-clip</FuseSvgIcon>
+								<FuseSvgIcon>lucide:paperclip</FuseSvgIcon>
 								<div className="mx-2 font-semibold">{mail.attachments.length} Attachments</div>
 							</div>
 
@@ -102,7 +102,7 @@ function Mail() {
 					<div className="mt-6 flex w-full flex-wrap gap-2">
 						<Button
 							color="secondary"
-							startIcon={<FuseSvgIcon size={18}>heroicons-solid:arrow-uturn-left</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon size={18}>lucide:undo-2</FuseSvgIcon>}
 							variant="outlined"
 							size="small"
 						>
@@ -110,7 +110,7 @@ function Mail() {
 						</Button>
 						<Button
 							color="secondary"
-							startIcon={<FuseSvgIcon size={18}>heroicons-solid:arrow-uturn-left</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon size={18}>lucide:undo-2</FuseSvgIcon>}
 							variant="outlined"
 							size="small"
 						>
@@ -119,7 +119,7 @@ function Mail() {
 
 						<Button
 							color="secondary"
-							startIcon={<FuseSvgIcon size={18}>heroicons-solid:chevron-double-right</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon size={18}>lucide:chevrons-right</FuseSvgIcon>}
 							variant="outlined"
 							size="small"
 						>

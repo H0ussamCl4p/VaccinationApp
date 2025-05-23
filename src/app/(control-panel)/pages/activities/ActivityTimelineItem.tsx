@@ -27,7 +27,7 @@ function ActivityTimelineItem(props: ActivityTimelineItemProps) {
 					className="mt-2 flex h-9 w-9 items-center justify-center"
 				>
 					{item.image && <Avatar src={item.image} />}
-					{!item.image && <FuseSvgIcon>{item.icon ? item.icon : 'heroicons-solid:star'}</FuseSvgIcon>}
+					{!item.image && <FuseSvgIcon>{item.icon ? item.icon : 'lucide:star'}</FuseSvgIcon>}
 				</TimelineDot>
 
 				{!last && <TimelineConnector />}

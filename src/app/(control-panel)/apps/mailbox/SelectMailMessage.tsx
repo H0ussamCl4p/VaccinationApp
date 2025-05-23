@@ -6,15 +6,10 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
  */
 function SelectMailMessage() {
 	return (
-		<div className="flex flex-1 flex-col items-center justify-center p-6">
-			<FuseSvgIcon
-				className="icon-size-32 mb-4"
-				color="disabled"
-			>
-				heroicons-outline:envelope
-			</FuseSvgIcon>
+		<div className="flex flex-1 items-center justify-center gap-3 p-6">
+			<FuseSvgIcon size={40}>lucide:mailbox</FuseSvgIcon>
 			<Typography
-				className="mt-4 text-2xl font-semibold tracking-tight"
+				className="text-2xl font-semibold tracking-tight"
 				color="text.secondary"
 			>
 				Select a mail to read

@@ -75,7 +75,7 @@ function NotificationsAppHeader() {
 						variant="contained"
 						color="secondary"
 						onClick={handleDismissAll}
-						startIcon={<FuseSvgIcon>heroicons-solid:bell</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:bell</FuseSvgIcon>}
 					>
 						Dissmiss All
 					</Button>

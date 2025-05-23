@@ -23,7 +23,7 @@ function TiptapEditorDoc() {
 					href="https://tiptap.dev/introduction"
 					target="_blank"
 					role="button"
-					startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+					startIcon={<FuseSvgIcon>lucide:external-link</FuseSvgIcon>}
 					className="not-prose"
 				>
 					Reference

@@ -200,7 +200,7 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 								variant="contained"
 								component={Link}
 								to={options[selectedOption].link}
-								startIcon={<FuseSvgIcon>heroicons-solid:arrow-top-right-on-square</FuseSvgIcon>}
+								startIcon={<FuseSvgIcon>lucide:external-link</FuseSvgIcon>}
 							>
 								View
 							</Button>

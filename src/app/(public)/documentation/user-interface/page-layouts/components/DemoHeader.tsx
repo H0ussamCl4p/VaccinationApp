@@ -25,7 +25,7 @@ function DemoHeader(props: DemoHeaderProps) {
 						aria-label="toggle sidebar"
 						className="border-divider border"
 					>
-						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+						<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 					</IconButton>
 				)}
 
@@ -41,7 +41,7 @@ function DemoHeader(props: DemoHeaderProps) {
 						aria-label="toggle sidebar"
 						className="border-divider border"
 					>
-						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+						<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 					</IconButton>
 				)}
 			</div>

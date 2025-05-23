@@ -54,7 +54,7 @@ function MailActionsMenu(props: MailActionsMenuProps) {
 				aria-expanded={open ? 'true' : undefined}
 				onClick={handleClick}
 			>
-				<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+				<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 			</IconButton>
 			<Menu
 				id="basic-menu"
@@ -72,7 +72,7 @@ function MailActionsMenu(props: MailActionsMenuProps) {
 					}}
 				>
 					<ListItemIcon className="min-w-9">
-						<FuseSvgIcon>heroicons-outline:envelope</FuseSvgIcon>
+						<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Mark as unread" />
 				</MenuItem>
@@ -84,7 +84,7 @@ function MailActionsMenu(props: MailActionsMenuProps) {
 					}}
 				>
 					<ListItemIcon className="min-w-9">
-						<FuseSvgIcon>heroicons-outline:exclamation-triangle</FuseSvgIcon>
+						<FuseSvgIcon>lucide:triangle-alert</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Spam" />
 				</MenuItem>
@@ -97,7 +97,7 @@ function MailActionsMenu(props: MailActionsMenuProps) {
 					}}
 				>
 					<ListItemIcon className="min-w-9">
-						<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+						<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Delete" />
 				</MenuItem>

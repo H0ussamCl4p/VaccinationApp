@@ -43,7 +43,7 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 						className="border-divider h-6 w-6 rounded-md border"
 						size="small"
 					>
-						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+						<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 					</IconButton>
 				)}
 
@@ -81,9 +81,7 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 								btc.trend.dir === 'down' && 'text-red-500'
 							)}
 						>
-							{btc.trend.dir === 'up'
-								? 'heroicons-solid:arrow-small-up'
-								: 'heroicons-solid:arrow-small-down'}
+							{btc.trend.dir === 'up' ? 'lucide:arrow-up' : 'lucide:arrow-down'}
 						</FuseSvgIcon>
 
 						<Typography

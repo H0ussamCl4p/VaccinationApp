@@ -28,7 +28,7 @@ function FolderItem(props: FolderItemProps) {
 				className="absolute top-0 right-0 z-20 m-1.5 h-4 min-h-4 w-4"
 				onClick={() => setSelectedItemId(item.id)}
 			>
-				<FuseSvgIcon>heroicons-solid:information-circle</FuseSvgIcon>
+				<FuseSvgIcon>lucide:info</FuseSvgIcon>
 			</IconButton>
 			<NavLinkAdapter
 				className="flex h-full w-full flex-col justify-end gap-0.5"

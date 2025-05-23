@@ -45,7 +45,7 @@ function MailInfo(props: MailInfoProps) {
 				aria-expanded={open ? 'true' : undefined}
 				onClick={handleClick}
 			>
-				<FuseSvgIcon size={18}>heroicons-solid:chevron-down</FuseSvgIcon>
+				<FuseSvgIcon size={18}>lucide:chevron-down</FuseSvgIcon>
 			</IconButton>
 			<Menu
 				id="info-menu"

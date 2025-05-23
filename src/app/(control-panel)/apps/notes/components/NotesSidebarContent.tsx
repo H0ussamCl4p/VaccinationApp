@@ -60,7 +60,7 @@ function NotesSidebarContent() {
 						to="/apps/notes/all"
 						activeClassName="active"
 					>
-						<FuseSvgIcon className="list-item-icon">heroicons-outline:pencil-square</FuseSvgIcon>
+						<FuseSvgIcon className="list-item-icon">lucide:square-pen</FuseSvgIcon>
 						<ListItemText
 							className="truncate"
 							primary="Notes"
@@ -72,7 +72,7 @@ function NotesSidebarContent() {
 						to="/apps/notes/reminders"
 						activeClassName="active"
 					>
-						<FuseSvgIcon className="list-item-icon">heroicons-outline:bell</FuseSvgIcon>
+						<FuseSvgIcon className="list-item-icon">lucide:bell</FuseSvgIcon>
 						<ListItemText
 							className="truncate"
 							primary="Reminders"
@@ -85,7 +85,7 @@ function NotesSidebarContent() {
 						to="/apps/notes/archive"
 						activeClassName="active"
 					>
-						<FuseSvgIcon className="list-item-icon">heroicons-outline:archive-box</FuseSvgIcon>
+						<FuseSvgIcon className="list-item-icon">lucide:archive</FuseSvgIcon>
 						<ListItemText
 							className="truncate"
 							primary="Archive"
@@ -100,7 +100,7 @@ function NotesSidebarContent() {
 							to={`/apps/notes/labels/${label.id}`}
 							activeClassName="active"
 						>
-							<FuseSvgIcon className="list-item-icon">heroicons-outline:tag</FuseSvgIcon>
+							<FuseSvgIcon className="list-item-icon">lucide:tag</FuseSvgIcon>
 							<ListItemText
 								className="truncate"
 								primary={label.title}
@@ -109,7 +109,7 @@ function NotesSidebarContent() {
 						</StyledListItemButton>
 					))}
 					<StyledListItemButton onClick={() => openLabelsDialog()}>
-						<FuseSvgIcon className="list-item-icon">heroicons-outline:pencil</FuseSvgIcon>
+						<FuseSvgIcon className="list-item-icon">lucide:pencil</FuseSvgIcon>
 						<ListItemText
 							className="truncate"
 							primary="Edit Labels"

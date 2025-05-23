@@ -50,13 +50,13 @@ function TeamTab() {
 					input: {
 						startAdornment: (
 							<InputAdornment position="start">
-								<FuseSvgIcon>heroicons-outline:user</FuseSvgIcon>
+								<FuseSvgIcon>lucide:user</FuseSvgIcon>
 							</InputAdornment>
 						),
 						endAdornment: (
 							<InputAdornment position="end">
 								<IconButton>
-									<FuseSvgIcon>heroicons-outline:plus-circle</FuseSvgIcon>
+									<FuseSvgIcon>lucide:circle-plus</FuseSvgIcon>
 								</IconButton>
 							</InputAdornment>
 						)
@@ -118,7 +118,7 @@ function TeamTab() {
 								</Select>
 							</div>
 							<IconButton onClick={() => handleRemoveMember(member.email)}>
-								<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+								<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 							</IconButton>
 						</div>
 					</ListItem>

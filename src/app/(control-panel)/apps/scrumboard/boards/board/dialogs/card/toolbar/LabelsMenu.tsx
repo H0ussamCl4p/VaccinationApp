@@ -42,7 +42,7 @@ function LabelsMenu(props: LabelsMenuProps) {
 				onClick={handleMenuOpen}
 				size="large"
 			>
-				<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
+				<FuseSvgIcon>lucide:tag</FuseSvgIcon>
 			</IconButton>
 			<ToolbarMenu
 				state={anchorEl}
@@ -61,7 +61,7 @@ function LabelsMenu(props: LabelsMenuProps) {
 								<Checkbox checked={labels.includes(label.id)} />
 								<ListItemText className="mx-2">{label.title}</ListItemText>
 								<ListItemIcon className="min-w-6">
-									<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
+									<FuseSvgIcon>lucide:tag</FuseSvgIcon>
 								</ListItemIcon>
 							</MenuItem>
 						);

@@ -25,7 +25,7 @@ function SettingsAppSidebarContent(props: SettingsAppSidebarContentProps) {
 						aria-label="close left sidebar"
 						size="small"
 					>
-						<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+						<FuseSvgIcon>lucide:x</FuseSvgIcon>
 					</IconButton>
 				)}
 			</div>

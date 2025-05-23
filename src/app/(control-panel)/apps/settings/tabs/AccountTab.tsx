@@ -99,7 +99,7 @@ function AccountTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:user-circle</FuseSvgIcon>
+														<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -160,7 +160,7 @@ function AccountTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:briefcase</FuseSvgIcon>
+														<FuseSvgIcon>lucide:briefcase</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -188,7 +188,7 @@ function AccountTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:building-office-2</FuseSvgIcon>
+														<FuseSvgIcon>lucide:building-2</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -222,7 +222,7 @@ function AccountTab() {
 														className="mt-4"
 														position="start"
 													>
-														<FuseSvgIcon>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
+														<FuseSvgIcon>lucide:align-left</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -268,7 +268,7 @@ function AccountTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:envelope</FuseSvgIcon>
+														<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -294,7 +294,7 @@ function AccountTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:phone</FuseSvgIcon>
+														<FuseSvgIcon>lucide:phone</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -320,7 +320,7 @@ function AccountTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:flag</FuseSvgIcon>
+														<FuseSvgIcon>lucide:flag</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -346,7 +346,7 @@ function AccountTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:globe-alt</FuseSvgIcon>
+														<FuseSvgIcon>lucide:globe</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}

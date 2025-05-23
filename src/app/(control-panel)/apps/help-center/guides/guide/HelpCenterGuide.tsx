@@ -55,10 +55,10 @@ function HelpCenterGuide() {
 							Was this page helpful?
 						</Typography>
 						<IconButton>
-							<FuseSvgIcon>heroicons-outline:thumb-up</FuseSvgIcon>
+							<FuseSvgIcon>lucide:thumbs-up</FuseSvgIcon>
 						</IconButton>
 						<IconButton>
-							<FuseSvgIcon>heroicons-outline:thumb-down</FuseSvgIcon>
+							<FuseSvgIcon>lucide:thumbs-down</FuseSvgIcon>
 						</IconButton>
 					</div>
 				</div>
@@ -68,7 +68,7 @@ function HelpCenterGuide() {
 						<Typography color="text.secondary">Next</Typography>
 						<Typography className="text-lg font-semibold">Removing a media from a project</Typography>
 					</div>
-					<FuseSvgIcon className="ml-3">heroicons-outline:arrow-right</FuseSvgIcon>
+					<FuseSvgIcon className="ml-3">lucide:arrow-right</FuseSvgIcon>
 				</Card>
 			</div>
 		</div>

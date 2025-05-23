@@ -40,7 +40,7 @@ function ContactSidebar() {
 						onClick={() => setContactSidebarOpen(null)}
 						color="inherit"
 					>
-						<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+						<FuseSvgIcon>lucide:x</FuseSvgIcon>
 					</IconButton>
 					<Typography
 						className="px-1 text-lg font-medium"

@@ -10,7 +10,7 @@ type ChatPanelToggleButtonProps = {
  * The chat panel toggle button.
  */
 function MessengerPanelToggleButton(props: ChatPanelToggleButtonProps) {
-	const { children = <FuseSvgIcon>heroicons-outline:chat-bubble-left-right</FuseSvgIcon> } = props;
+	const { children = <FuseSvgIcon>lucide:message-square-text</FuseSvgIcon> } = props;
 	const { toggleChatPanel } = useMessengerPanel();
 
 	return <IconButton onClick={() => toggleChatPanel()}>{children}</IconButton>;

@@ -159,7 +159,7 @@ function EventDialog() {
 						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
-						heroicons-outline:pencil-square
+						lucide:square-pen
 					</FuseSvgIcon>
 					<Controller
 						name="title"
@@ -189,7 +189,7 @@ function EventDialog() {
 						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
-						heroicons-outline:calendar
+						lucide:calendar
 					</FuseSvgIcon>
 					<div className="flex-column flex w-full min-w-0 flex-auto items-center gap-3 sm:flex-row">
 						<Controller
@@ -264,7 +264,7 @@ function EventDialog() {
 						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
-						heroicons-outline:tag
+						lucide:tag
 					</FuseSvgIcon>
 
 					<Controller
@@ -284,7 +284,7 @@ function EventDialog() {
 						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
-						heroicons-outline:bars-3-bottom-left
+						lucide:align-left
 					</FuseSvgIcon>
 
 					<Controller
@@ -322,7 +322,7 @@ function EventDialog() {
 					<div className="flex items-center gap-2">
 						<div className="flex flex-1" />
 						<IconButton onClick={handleRemove}>
-							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+							<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 						</IconButton>
 						<Button
 							variant="contained"

@@ -73,7 +73,7 @@ function WeeklyExpensesWidget() {
 				</Typography>
 				<div className="">
 					<IconButton>
-						<FuseSvgIcon>heroicons-solid:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 				</div>
 			</div>
@@ -90,7 +90,7 @@ function WeeklyExpensesWidget() {
 							className="mr-1 text-green-500"
 							size={20}
 						>
-							heroicons-solid:arrow-trending-down
+							lucide:trending-down
 						</FuseSvgIcon>
 						<Typography className="text-secondary text-sm leading-none font-medium whitespace-nowrap">
 							<span className="text-green-500">2%</span>

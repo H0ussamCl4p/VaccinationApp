@@ -35,7 +35,7 @@ function AiImageGenHeader({ onSetSidebarOpen }: AiImageGenHeaderProps) {
 							aria-label="open left sidebar"
 							className="border-divider rounded-md border"
 						>
-							<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+							<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 						</IconButton>
 					)}
 					<ConfigDialog />

@@ -14,7 +14,7 @@ function BoardModel(data?: PartialDeep<ScrumboardBoard>): ScrumboardBoard {
 		id: _.uniqueId(),
 		title: 'Untitled Board',
 		description: '',
-		icon: 'heroicons-outline:rectangle-group',
+		icon: 'lucide:layout-grid',
 		lastActivity: new Date(),
 		members: [],
 		settings: {

@@ -21,6 +21,17 @@ const IconsUIRoute: FuseRouteItemType = {
 			element: <Navigate to="heroicons" />
 		},
 		{
+			path: 'lucide',
+			element: (
+				<IconListPage
+					pageTitle="Lucide"
+					referenceUrl="https://lucide.dev/"
+					iconSet="lucide"
+					apiUrl="mock/ui-icons/lucide"
+				/>
+			)
+		},
+		{
 			path: 'heroicons',
 			children: [
 				{

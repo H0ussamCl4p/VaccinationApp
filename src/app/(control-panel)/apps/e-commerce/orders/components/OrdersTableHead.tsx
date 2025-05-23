@@ -149,7 +149,7 @@ function OrdersTableHead(props: OrdersTableHeadProps) {
 								aria-haspopup="true"
 								onClick={openSelectedOrdersMenu}
 							>
-								<FuseSvgIcon>heroicons-outline:ellipsis-horizontal</FuseSvgIcon>
+								<FuseSvgIcon>lucide:align-center-horizontal</FuseSvgIcon>
 							</IconButton>
 							<Menu
 								id="selectedOrdersMenu"
@@ -166,7 +166,7 @@ function OrdersTableHead(props: OrdersTableHeadProps) {
 										}}
 									>
 										<ListItemIcon className="min-w-9">
-											<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+											<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 										</ListItemIcon>
 										<ListItemText primary="Remove" />
 									</MenuItem>

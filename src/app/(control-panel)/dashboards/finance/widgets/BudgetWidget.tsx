@@ -52,7 +52,7 @@ function BudgetWidget() {
 				</div>
 				<div className="-mt-2">
 					<IconButton aria-label="more">
-						<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 				</div>
 			</div>
@@ -66,7 +66,7 @@ function BudgetWidget() {
 				<div className="flex flex-col">
 					<div className="flex items-center gap-4">
 						<div className="flex h-14 w-14 items-center justify-center rounded-lg bg-red-100 text-red-800 dark:bg-red-600 dark:text-red-50">
-							<FuseSvgIcon className="text-current">heroicons-outline:credit-card</FuseSvgIcon>
+							<FuseSvgIcon className="text-current">lucide:credit-card</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
 							<Typography
@@ -94,7 +94,7 @@ function BudgetWidget() {
 								size={16}
 								className="text-green-600"
 							>
-								heroicons-solid:arrow-small-down
+								lucide:arrow-down
 							</FuseSvgIcon>
 						</div>
 					</div>
@@ -102,7 +102,7 @@ function BudgetWidget() {
 				<div className="flex flex-col">
 					<div className="flex items-center gap-4">
 						<div className="flex h-14 w-14 items-center justify-center rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-600 dark:text-indigo-50">
-							<FuseSvgIcon className="text-current">heroicons-outline:banknotes</FuseSvgIcon>
+							<FuseSvgIcon className="text-current">lucide:banknote</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
 							<Typography
@@ -130,7 +130,7 @@ function BudgetWidget() {
 								size={16}
 								className="ml-1 text-red-600"
 							>
-								heroicons-solid:arrow-small-up
+								lucide:arrow-up
 							</FuseSvgIcon>
 						</div>
 					</div>
@@ -138,7 +138,7 @@ function BudgetWidget() {
 				<div className="flex flex-col">
 					<div className="flex items-center gap-4">
 						<div className="flex h-14 w-14 items-center justify-center rounded-lg bg-teal-100 text-teal-800 dark:bg-teal-600 dark:text-teal-50">
-							<FuseSvgIcon className="text-current">heroicons-outline:light-bulb</FuseSvgIcon>
+							<FuseSvgIcon className="text-current">lucide:lightbulb</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
 							<Typography
@@ -166,7 +166,7 @@ function BudgetWidget() {
 								size={16}
 								className="ml-1 text-red-600"
 							>
-								heroicons-solid:arrow-small-up
+								lucide:arrow-up
 							</FuseSvgIcon>
 						</div>
 					</div>

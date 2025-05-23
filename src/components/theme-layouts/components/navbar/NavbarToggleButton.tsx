@@ -15,7 +15,7 @@ export type NavbarToggleButtonProps = IconButtonProps;
 function NavbarToggleButton(props: NavbarToggleButtonProps) {
 	const {
 		className = 'h-7 w-7 border border-divider',
-		children = <FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>,
+		children = <FuseSvgIcon>lucide:panel-left</FuseSvgIcon>,
 		...rest
 	} = props;
 

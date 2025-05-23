@@ -188,7 +188,7 @@ function Chat(props: ChatProps) {
 							onClick={() => setMainSidebarOpen(true)}
 							className="border-divider flex border lg:hidden"
 						>
-							<FuseSvgIcon>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
+							<FuseSvgIcon>lucide:message-square-text</FuseSvgIcon>
 						</IconButton>
 						<div
 							className="flex cursor-pointer items-center"
@@ -275,7 +275,7 @@ function Chat(props: ChatProps) {
 										className="text-3xl"
 										color="action"
 									>
-										heroicons-outline:face-smile
+										lucide:smile
 									</FuseSvgIcon>
 								</IconButton>
 
@@ -284,7 +284,7 @@ function Chat(props: ChatProps) {
 										className="text-3xl"
 										color="action"
 									>
-										heroicons-outline:paper-clip
+										lucide:paperclip
 									</FuseSvgIcon>
 								</IconButton>
 
@@ -298,7 +298,7 @@ function Chat(props: ChatProps) {
 									sx={{ backgroundColor: 'background.paper' }}
 								/>
 								<IconButton type="submit">
-									<FuseSvgIcon color="action">heroicons-outline:paper-airplane</FuseSvgIcon>
+									<FuseSvgIcon color="action">lucide:send</FuseSvgIcon>
 								</IconButton>
 							</div>
 						</Paper>

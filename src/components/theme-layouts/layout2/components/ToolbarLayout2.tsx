@@ -55,7 +55,7 @@ function ToolbarLayout2(props: ToolbarLayout2Props) {
 					{!isMobile && (
 						<UserMenu
 							className="border border-solid"
-							arrowIcon="heroicons-outline:chevron-down"
+							arrowIcon="lucide:chevron-down"
 							popoverProps={{
 								anchorOrigin: {
 									vertical: 'bottom',

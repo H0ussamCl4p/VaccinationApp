@@ -21,7 +21,7 @@ function AdminRoleExample() {
 						variant="contained"
 						color="secondary"
 						to="/sign-out"
-						startIcon={<FuseSvgIcon>heroicons-outline:arrow-right-on-rectangle</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:square-arrow-right</FuseSvgIcon>}
 					>
 						Sign out
 					</Button>

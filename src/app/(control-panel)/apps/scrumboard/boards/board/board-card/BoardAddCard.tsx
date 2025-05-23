@@ -126,7 +126,7 @@ function BoardAddCard(props: BoardAddCardProps) {
 														onClick={handleCloseForm}
 														size="small"
 													>
-														<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+														<FuseSvgIcon>lucide:x</FuseSvgIcon>
 													</IconButton>
 													<Button
 														className="mx-1 min-h-0 rounded-sm p-0.5"
@@ -153,7 +153,7 @@ function BoardAddCard(props: BoardAddCardProps) {
 					classes={{
 						root: 'w-full rounded-lg p-4 justify-start'
 					}}
-					startIcon={<FuseSvgIcon>heroicons-outline:plus-circle</FuseSvgIcon>}
+					startIcon={<FuseSvgIcon>lucide:circle-plus</FuseSvgIcon>}
 					sx={{
 						color: 'text.secondary'
 					}}

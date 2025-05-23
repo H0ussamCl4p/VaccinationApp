@@ -30,7 +30,7 @@ import { useDeleteContact } from '../api/hooks/contacts/useDeleteContact';
 import { useSnackbar } from 'notistack';
 
 function BirtdayIcon() {
-	return <FuseSvgIcon>heroicons-solid:cake</FuseSvgIcon>;
+	return <FuseSvgIcon>lucide:cake</FuseSvgIcon>;
 }
 
 /**
@@ -241,9 +241,7 @@ function ContactForm(props: ContactFormProps) {
 														onChange(newImage);
 													}}
 												/>
-												<FuseSvgIcon className="text-white">
-													heroicons-outline:camera
-												</FuseSvgIcon>
+												<FuseSvgIcon className="text-white">lucide:camera</FuseSvgIcon>
 											</label>
 										</div>
 										<div>
@@ -252,7 +250,7 @@ function ContactForm(props: ContactFormProps) {
 													onChange('');
 												}}
 											>
-												<FuseSvgIcon className="text-white">heroicons-solid:trash</FuseSvgIcon>
+												<FuseSvgIcon className="text-white">lucide:trash</FuseSvgIcon>
 											</IconButton>
 										</div>
 									</div>
@@ -290,7 +288,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon>heroicons-solid:user-circle</FuseSvgIcon>
+												<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -352,7 +350,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon>heroicons-solid:briefcase</FuseSvgIcon>
+												<FuseSvgIcon>lucide:briefcase</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -379,7 +377,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon>heroicons-solid:building-office-2</FuseSvgIcon>
+												<FuseSvgIcon>lucide:building-2</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -433,7 +431,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon>heroicons-solid:map-pin</FuseSvgIcon>
+												<FuseSvgIcon>lucide:map-pin</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -498,7 +496,7 @@ function ContactForm(props: ContactFormProps) {
 												className="mt-4"
 												position="start"
 											>
-												<FuseSvgIcon>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
+												<FuseSvgIcon>lucide:align-left</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}

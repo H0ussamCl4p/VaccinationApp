@@ -26,7 +26,7 @@ function CourseInfo(props: CourseInfoProps) {
 				<CourseCategory slug={course.category} />
 
 				{course.progress.completed > 0 && (
-					<FuseSvgIcon className="text-green-600">heroicons-solid:badge-check</FuseSvgIcon>
+					<FuseSvgIcon className="text-green-600">lucide:badge-check</FuseSvgIcon>
 				)}
 			</div>
 
@@ -49,14 +49,14 @@ function CourseInfo(props: CourseInfoProps) {
 				className="text-md flex items-center gap-1.5"
 				color="text.secondary"
 			>
-				<FuseSvgIcon color="disabled">heroicons-solid:clock</FuseSvgIcon>
+				<FuseSvgIcon color="disabled">lucide:clock</FuseSvgIcon>
 				<span className="leading-none whitespace-nowrap">{`${course.duration} minutes`}</span>
 			</Typography>
 			<Typography
 				className="text-md mt-2 flex items-center gap-1.5"
 				color="text.secondary"
 			>
-				<FuseSvgIcon color="disabled">heroicons-solid:academic-cap</FuseSvgIcon>
+				<FuseSvgIcon color="disabled">lucide:graduation-cap</FuseSvgIcon>
 				<span className="leading-none whitespace-nowrap">
 					{course.progress.completed === 1 && 'Completed once'}
 					{course.progress.completed === 2 && 'Completed twice'}

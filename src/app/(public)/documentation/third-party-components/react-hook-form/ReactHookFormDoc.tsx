@@ -22,7 +22,7 @@ function ReactHookFormDoc() {
 					href="http://react-hook-form.com"
 					target="_blank"
 					role="button"
-					startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+					startIcon={<FuseSvgIcon>lucide:external-link</FuseSvgIcon>}
 					className="not-prose"
 				>
 					Reference

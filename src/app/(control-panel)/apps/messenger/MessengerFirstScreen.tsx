@@ -12,10 +12,11 @@ function MessengerFirstScreen() {
 	return (
 		<div className="flex w-full flex-1 flex-col items-center justify-center p-6">
 			<FuseSvgIcon
-				className="icon-size-32 mb-4"
-				color="disabled"
+				className="mb-4"
+				color="action"
+				size={40}
 			>
-				heroicons-outline:chat-bubble-left-right
+				lucide:message-square-text
 			</FuseSvgIcon>
 			<Typography
 				className="text-secondary hidden text-xl font-medium tracking-tight lg:flex"

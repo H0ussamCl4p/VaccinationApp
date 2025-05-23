@@ -29,7 +29,7 @@ function TypographyUI() {
 						href="https://mui.com/components/typography"
 						target="_blank"
 						role="button"
-						startIcon={<FuseSvgIcon>heroicons-solid:arrow-top-right-on-square</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:external-link</FuseSvgIcon>}
 					>
 						Official docs
 					</Button>

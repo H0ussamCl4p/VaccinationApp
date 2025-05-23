@@ -12,19 +12,19 @@ const tableIcons: Partial<MRT_Icons> = {
 			size={20}
 			{...props}
 		>
-			heroicons-outline:arrow-down-circle
+			lucide:circle-arrow-down
 		</FuseSvgIcon>
 	),
-	ClearAllIcon: () => <FuseSvgIcon>heroicons-outline:adjustments-horizontal</FuseSvgIcon>,
-	DensityLargeIcon: () => <FuseSvgIcon>heroicons-outline:bars-3-bottom-left</FuseSvgIcon>,
-	DensityMediumIcon: () => <FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>,
-	DensitySmallIcon: () => <FuseSvgIcon>heroicons-outline:bars-2</FuseSvgIcon>,
+	ClearAllIcon: () => <FuseSvgIcon>lucide:settings-2</FuseSvgIcon>,
+	DensityLargeIcon: () => <FuseSvgIcon>lucide:align-left</FuseSvgIcon>,
+	DensityMediumIcon: () => <FuseSvgIcon>lucide:menu</FuseSvgIcon>,
+	DensitySmallIcon: () => <FuseSvgIcon>lucide:menu</FuseSvgIcon>,
 	DragHandleIcon: () => (
 		<FuseSvgIcon
 			className="rotate-45"
 			size={14}
 		>
-			heroicons-outline:arrows-pointing-out
+			lucide:log-out
 		</FuseSvgIcon>
 	),
 	FilterListIcon: (props) => (
@@ -32,31 +32,31 @@ const tableIcons: Partial<MRT_Icons> = {
 			size={16}
 			{...props}
 		>
-			heroicons-outline:funnel
+			lucide:funnel
 		</FuseSvgIcon>
 	),
-	FilterListOffIcon: () => <FuseSvgIcon>heroicons-outline:funnel</FuseSvgIcon>,
-	FullscreenExitIcon: () => <FuseSvgIcon>heroicons-outline:arrows-pointing-in</FuseSvgIcon>,
-	FullscreenIcon: () => <FuseSvgIcon>heroicons-outline:arrows-pointing-out</FuseSvgIcon>,
+	FilterListOffIcon: () => <FuseSvgIcon>lucide:funnel</FuseSvgIcon>,
+	FullscreenExitIcon: () => <FuseSvgIcon>lucide:log-in</FuseSvgIcon>,
+	FullscreenIcon: () => <FuseSvgIcon>lucide:log-out</FuseSvgIcon>,
 	SearchIcon: (props) => (
 		<FuseSvgIcon
 			color="action"
 			size={20}
 			{...props}
 		>
-			heroicons-outline:magnifying-glass
+			lucide:search
 		</FuseSvgIcon>
 	),
-	SearchOffIcon: () => <FuseSvgIcon>heroicons-outline:magnifying-glass</FuseSvgIcon>,
-	ViewColumnIcon: () => <FuseSvgIcon>heroicons-outline:view-columns</FuseSvgIcon>,
-	MoreVertIcon: () => <FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>,
-	MoreHorizIcon: () => <FuseSvgIcon>heroicons-outline:ellipsis-horizontal</FuseSvgIcon>,
+	SearchOffIcon: () => <FuseSvgIcon>lucide:search</FuseSvgIcon>,
+	ViewColumnIcon: () => <FuseSvgIcon>lucide:columns-3</FuseSvgIcon>,
+	MoreVertIcon: () => <FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>,
+	MoreHorizIcon: () => <FuseSvgIcon>lucide:align-center-horizontal</FuseSvgIcon>,
 	SortIcon: (props) => (
 		<FuseSvgIcon
 			size={20}
 			{...props}
 		>
-			heroicons-outline:arrows-up-down
+			lucide:arrow-down-up
 		</FuseSvgIcon>
 	),
 	PushPinIcon: (props) => (
@@ -64,10 +64,10 @@ const tableIcons: Partial<MRT_Icons> = {
 			size={20}
 			{...props}
 		>
-			heroicons-outline:bookmark
+			lucide:bookmark
 		</FuseSvgIcon>
 	),
-	VisibilityOffIcon: () => <FuseSvgIcon>heroicons-outline:eye-slash</FuseSvgIcon>
+	VisibilityOffIcon: () => <FuseSvgIcon>lucide:eye-off</FuseSvgIcon>
 };
 
 function DataTable<TData>(props: MaterialReactTableProps<TData>) {

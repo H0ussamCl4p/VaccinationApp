@@ -93,7 +93,7 @@ function BoardTitle() {
 														disabled={_.isEmpty(dirtyFields) || !isValid}
 														size="large"
 													>
-														<FuseSvgIcon>heroicons-outline:check</FuseSvgIcon>
+														<FuseSvgIcon>lucide:check</FuseSvgIcon>
 													</IconButton>
 												</InputAdornment>
 											)
@@ -113,7 +113,7 @@ function BoardTitle() {
 					>
 						{board?.title}
 					</Typography>
-					{board?.settings?.subscribed && <FuseSvgIcon>heroicons-outline:eye</FuseSvgIcon>}
+					{board?.settings?.subscribed && <FuseSvgIcon>lucide:eye</FuseSvgIcon>}
 				</div>
 			)}
 		</div>

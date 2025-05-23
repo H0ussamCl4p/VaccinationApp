@@ -100,7 +100,7 @@ function SecurityTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:key</FuseSvgIcon>
+														<FuseSvgIcon>lucide:key</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}
@@ -125,7 +125,7 @@ function SecurityTab() {
 											input: {
 												startAdornment: (
 													<InputAdornment position="start">
-														<FuseSvgIcon>heroicons-solid:key</FuseSvgIcon>
+														<FuseSvgIcon>lucide:key</FuseSvgIcon>
 													</InputAdornment>
 												)
 											}

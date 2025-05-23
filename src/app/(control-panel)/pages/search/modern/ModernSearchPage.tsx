@@ -58,7 +58,7 @@ function ModernSearchPage() {
 							className="mx-3"
 							color="action"
 						>
-							heroicons-outline:magnifying-glass
+							lucide:search
 						</FuseSvgIcon>
 					</Paper>
 				</div>

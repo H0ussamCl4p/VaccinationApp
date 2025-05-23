@@ -51,7 +51,7 @@ function DetailSidebarContent() {
 					</Typography>
 				</div>
 				<IconButton onClick={() => resetSelectedItemId()}>
-					<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+					<FuseSvgIcon>lucide:x</FuseSvgIcon>
 				</IconButton>
 			</div>
 			<div className="flex flex-col gap-2">
@@ -88,7 +88,7 @@ function DetailSidebarContent() {
 				)}
 				<div className="mt-4 flex w-full flex-wrap justify-end gap-2">
 					<IconButton color="error">
-						<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+						<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 					</IconButton>
 
 					<Button

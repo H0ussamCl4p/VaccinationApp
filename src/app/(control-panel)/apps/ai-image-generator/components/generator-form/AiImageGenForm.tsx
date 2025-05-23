@@ -174,7 +174,7 @@ function ImageGeneratorForm() {
 											size="small"
 											onClick={() => {}}
 										>
-											<FuseSvgIcon>heroicons-solid:sparkles</FuseSvgIcon>
+											<FuseSvgIcon>lucide:sparkles</FuseSvgIcon>
 										</IconButton>
 									</Tooltip>
 								</div>

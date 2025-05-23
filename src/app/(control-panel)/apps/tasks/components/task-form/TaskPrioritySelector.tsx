@@ -23,21 +23,21 @@ const priorityList: priorityListType[] = [
 	{
 		value: 0,
 		title: 'Low',
-		icon: 'heroicons-solid:arrow-small-down',
+		icon: 'lucide:arrow-down',
 		textColor: 'rgb(76 175 80)',
 		bgColor: 'rgba(76,175,80,0.3)'
 	},
 	{
 		value: 1,
 		title: 'Normal',
-		icon: 'heroicons-solid:minus',
+		icon: 'lucide:minus',
 		textColor: 'rgb(80,80,80)',
 		bgColor: 'rgba(80,80,80, 0.3)'
 	},
 	{
 		value: 2,
 		title: 'High',
-		icon: 'heroicons-solid:arrow-small-up',
+		icon: 'lucide:arrow-up',
 		textColor: 'rgb(244 67 54)',
 		bgColor: 'rgba(244,67,54,0.3)'
 	}

@@ -2,7 +2,7 @@ const MaterialUIComponentsNavigation = {
 	id: 'material-ui-components',
 	title: 'Material UI Components',
 	type: 'collapse',
-	icon: 'layers',
+	icon: 'lucide:layers',
 	children: [
 		{ id: 'accordion', title: 'Accordion', type: 'item', url: '/documentation/material-ui-components/accordion' },
 		{ id: 'alert', title: 'Alert', type: 'item', url: '/documentation/material-ui-components/alert' },

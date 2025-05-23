@@ -34,7 +34,7 @@ function MainSidebarMoreMenu(props: MainSidebarMoreMenuProps) {
 				aria-haspopup="true"
 				onClick={handleMoreMenuClick}
 			>
-				<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+				<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 			</IconButton>
 			<Menu
 				id="chats-more-menu"

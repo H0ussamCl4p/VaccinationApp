@@ -34,7 +34,7 @@ function CardsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>lucide:external-link</FuseSvgIcon>}
 			>
 				Reference
 			</Button>

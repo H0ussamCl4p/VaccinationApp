@@ -11,7 +11,7 @@ type QuickPanelToggleButtonProps = {
  * The quick panel toggle button.
  */
 function QuickPanelToggleButton(props: QuickPanelToggleButtonProps) {
-	const { className = '', children = <FuseSvgIcon>heroicons-outline:bookmark</FuseSvgIcon> } = props;
+	const { className = '', children = <FuseSvgIcon>lucide:bookmark</FuseSvgIcon> } = props;
 	const { toggleQuickPanel } = useQuickPanel();
 
 	return (

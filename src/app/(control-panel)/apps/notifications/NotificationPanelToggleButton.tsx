@@ -17,7 +17,7 @@ type NotificationPanelToggleButtonProps = {
  */
 
 function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps) {
-	const { className = '', children = <FuseSvgIcon>heroicons-outline:bell</FuseSvgIcon> } = props;
+	const { className = '', children = <FuseSvgIcon>lucide:bell</FuseSvgIcon> } = props;
 	const { toggle } = useNotificationPanel();
 
 	const { data: notifications } = useGetAllNotifications();

@@ -80,7 +80,7 @@ function OrdersTable() {
 						}}
 					>
 						<ListItemIcon>
-							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+							<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 						</ListItemIcon>
 						Delete
 					</MenuItem>
@@ -104,7 +104,7 @@ function OrdersTable() {
 							className="flex min-w-9 shrink ltr:mr-2 rtl:ml-2"
 							color="secondary"
 						>
-							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+							<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 							<span className="mx-2 hidden sm:flex">Delete selected items</span>
 						</Button>
 					);

@@ -34,7 +34,7 @@ function FeaturesWidget() {
 					{title}
 				</Typography>
 				<IconButton aria-label="more">
-					<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+					<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 				</IconButton>
 			</div>
 			<div className="mt-4 text-center">

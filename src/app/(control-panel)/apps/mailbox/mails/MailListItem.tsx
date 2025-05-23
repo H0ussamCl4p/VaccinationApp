@@ -97,7 +97,7 @@ function MailListItem(props: MailListItemProps) {
 									className="mr-3 text-red-500 dark:text-red-600"
 									size={16}
 								>
-									heroicons-solid:exclamation-circle
+									lucide:circle-alert
 								</FuseSvgIcon>
 							)}
 
@@ -112,14 +112,14 @@ function MailListItem(props: MailListItemProps) {
 							<span className="truncate leading-4">{mail.subject}</span>
 							{((mail.attachments && mail.attachments.length > 0) || mail.starred) && (
 								<div className="ml-auto flex pl-2">
-									<FuseSvgIcon>heroicons-solid:paper-clip</FuseSvgIcon>
+									<FuseSvgIcon>lucide:paperclip</FuseSvgIcon>
 
 									{mail.starred && (
 										<FuseSvgIcon
 											className="ml-1 flex justify-center text-orange-500 dark:text-orange-400"
 											size={16}
 										>
-											heroicons-solid:star
+											lucide:star
 										</FuseSvgIcon>
 									)}
 								</div>

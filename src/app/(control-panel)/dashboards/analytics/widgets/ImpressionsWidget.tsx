@@ -77,7 +77,7 @@ function Impressions() {
 						size={20}
 						className="text-red-500"
 					>
-						heroicons-solid:arrow-trending-down
+						lucide:trending-down
 					</FuseSvgIcon>
 					<Typography
 						className="text-md ml-1 flex items-center leading-none whitespace-nowrap lg:mt-0.5 lg:ml-0"

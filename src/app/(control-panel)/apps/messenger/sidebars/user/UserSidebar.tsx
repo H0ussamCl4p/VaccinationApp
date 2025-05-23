@@ -63,7 +63,7 @@ function UserSidebar() {
 			>
 				<Toolbar className="flex items-center border-b-1 px-6">
 					<IconButton onClick={() => setUserSidebarOpen(false)}>
-						<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>
+						<FuseSvgIcon>lucide:arrow-left</FuseSvgIcon>
 					</IconButton>
 					<Typography className="px-2 text-2xl font-semibold">Profile</Typography>
 				</Toolbar>
@@ -97,7 +97,7 @@ function UserSidebar() {
 								input: {
 									startAdornment: (
 										<InputAdornment position="start">
-											<FuseSvgIcon>heroicons-solid:user-circle</FuseSvgIcon>
+											<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}
@@ -123,7 +123,7 @@ function UserSidebar() {
 								input: {
 									startAdornment: (
 										<InputAdornment position="start">
-											<FuseSvgIcon>heroicons-solid:envelope</FuseSvgIcon>
+											<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}
@@ -147,7 +147,7 @@ function UserSidebar() {
 								input: {
 									startAdornment: (
 										<InputAdornment position="start">
-											<FuseSvgIcon>heroicons-solid:identification</FuseSvgIcon>
+											<FuseSvgIcon>lucide:id-card</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}

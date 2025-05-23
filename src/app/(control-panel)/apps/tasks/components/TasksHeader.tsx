@@ -61,7 +61,7 @@ function TasksHeader() {
 							color="primary"
 							variant="contained"
 						>
-							<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
+							<FuseSvgIcon>lucide:plus</FuseSvgIcon>
 							<span className="mx-2">Add Section</span>
 						</Button>
 						<Button
@@ -71,7 +71,7 @@ function TasksHeader() {
 							component={NavLinkAdapter}
 							to="/apps/tasks/new/task"
 						>
-							<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
+							<FuseSvgIcon>lucide:plus</FuseSvgIcon>
 							<span className="mx-2">Add Task</span>
 						</Button>
 					</div>

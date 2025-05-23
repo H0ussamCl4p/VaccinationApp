@@ -96,9 +96,7 @@ function ProductHeader() {
 								variant="contained"
 								color="secondary"
 								onClick={handleRemoveProduct}
-								startIcon={
-									<FuseSvgIcon className="hidden sm:flex">heroicons-outline:trash</FuseSvgIcon>
-								}
+								startIcon={<FuseSvgIcon className="hidden sm:flex">lucide:trash</FuseSvgIcon>}
 							>
 								Remove
 							</Button>

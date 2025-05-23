@@ -105,7 +105,7 @@ function ThemesPanel(props: ThemesPanelProps) {
 					onClick={onClose}
 					size="large"
 				>
-					<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+					<FuseSvgIcon>lucide:x</FuseSvgIcon>
 				</IconButton>
 
 				<Typography

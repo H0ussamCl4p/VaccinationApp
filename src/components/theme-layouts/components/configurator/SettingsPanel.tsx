@@ -105,7 +105,7 @@ function SettingsPanel(props: SettingsPanelProps) {
 					onClick={onClose}
 					size="large"
 				>
-					<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+					<FuseSvgIcon>lucide:x</FuseSvgIcon>
 				</IconButton>
 
 				<Typography

@@ -49,7 +49,7 @@ function NoteFormUploadImage(props: NoteFormUploadImageProps) {
 				component="span"
 				size="large"
 			>
-				<FuseSvgIcon>heroicons-outline:photo</FuseSvgIcon>
+				<FuseSvgIcon>lucide:image</FuseSvgIcon>
 			</IconButton>
 		</label>
 	);

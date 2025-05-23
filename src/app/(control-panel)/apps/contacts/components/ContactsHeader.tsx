@@ -58,7 +58,7 @@ function ContactsHeader() {
 						animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}
 						className="flex h-9 items-center gap-2 rounded-lg border-1 px-3 sm:w-auto"
 					>
-						<FuseSvgIcon color="action">heroicons-outline:magnifying-glass</FuseSvgIcon>
+						<FuseSvgIcon color="action">lucide:search</FuseSvgIcon>
 
 						<Input
 							placeholder="Search contacts"
@@ -81,7 +81,7 @@ function ContactsHeader() {
 						component={NavLinkAdapter}
 						to="/apps/contacts/new"
 					>
-						<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
+						<FuseSvgIcon>lucide:plus</FuseSvgIcon>
 						<span className="mx-2 hidden sm:flex">Add</span>
 					</Button>
 				</div>

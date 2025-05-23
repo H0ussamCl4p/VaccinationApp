@@ -77,7 +77,7 @@ function FuseExample(props: FuseExampleProps) {
 						onClick={handleCopy}
 						size="small"
 						className=""
-						startIcon={<FuseSvgIcon>heroicons-outline:document-duplicate</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:copy</FuseSvgIcon>}
 					>
 						Copy
 					</Button>
@@ -86,7 +86,7 @@ function FuseExample(props: FuseExampleProps) {
 					onClick={toggleShowCode}
 					variant="outlined"
 					size="small"
-					startIcon={<FuseSvgIcon>heroicons-outline:code-bracket</FuseSvgIcon>}
+					startIcon={<FuseSvgIcon>lucide:code-xml</FuseSvgIcon>}
 				>
 					{showCode ? 'Hide Code' : 'Show Code'}
 				</Button>

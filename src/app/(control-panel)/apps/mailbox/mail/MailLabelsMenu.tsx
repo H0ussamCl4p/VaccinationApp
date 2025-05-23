@@ -47,7 +47,7 @@ function MailLabelsMenu(props: MailLabelsMenuProps) {
 					onClick={handleMenuOpen}
 					className={className}
 				>
-					<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
+					<FuseSvgIcon>lucide:tag</FuseSvgIcon>
 				</IconButton>
 			</Tooltip>
 			<Menu
@@ -72,9 +72,7 @@ function MailLabelsMenu(props: MailLabelsMenuProps) {
 								<Checkbox checked={selectedLabels.includes(label.id)} />
 								<ListItemText className="mx-2">{label.title}</ListItemText>
 								<ListItemIcon className="min-w-6">
-									<FuseSvgIcon className={labelColorDefs[label.color].text}>
-										heroicons-outline:tag
-									</FuseSvgIcon>
+									<FuseSvgIcon className={labelColorDefs[label.color].text}>lucide:tag</FuseSvgIcon>
 								</ListItemIcon>
 							</MenuItem>
 						);

@@ -27,7 +27,7 @@ function BoardSettingsPopover() {
 				aria-describedby={id}
 				onClick={handleClick}
 			>
-				<FuseSvgIcon>heroicons-outline:cog-6-tooth</FuseSvgIcon>
+				<FuseSvgIcon>lucide:settings</FuseSvgIcon>
 				<span className="mx-2 hidden sm:flex">Settings</span>
 			</Button>
 

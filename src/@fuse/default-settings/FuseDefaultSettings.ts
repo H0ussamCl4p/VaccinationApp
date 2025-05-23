@@ -621,7 +621,8 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 		},
 		MuiSlider: {
 			defaultProps: {
-				color: 'secondary'
+				color: 'secondary',
+				size: 'small'
 			},
 			styleOverrides: {
 				root: {

@@ -22,7 +22,7 @@ function ContactsSidebarContent() {
 				component={NavLinkAdapter}
 				to="/apps/contacts"
 			>
-				<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+				<FuseSvgIcon>lucide:x</FuseSvgIcon>
 			</IconButton>
 
 			<Outlet />

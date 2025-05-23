@@ -30,7 +30,7 @@ function ItemIcon(props: ItemIconProps) {
 				size={size}
 				color="disabled"
 			>
-				heroicons-outline:folder
+				lucide:folder
 			</FuseSvgIcon>
 		);
 	}
@@ -41,7 +41,7 @@ function ItemIcon(props: ItemIconProps) {
 				size={size}
 				color="disabled"
 			>
-				heroicons-outline:document
+				lucide:file-text
 			</FuseSvgIcon>
 			<TypeBadge
 				color={type}

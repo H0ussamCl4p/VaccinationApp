@@ -41,7 +41,7 @@ function MockApiDoc() {
 						component={Link}
 						to="/documentation"
 						variant="contained"
-						startIcon={<FuseSvgIcon>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>lucide:corner-up-left</FuseSvgIcon>}
 						color="primary"
 						size="small"
 					>

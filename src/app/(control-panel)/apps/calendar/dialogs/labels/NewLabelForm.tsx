@@ -98,7 +98,7 @@ function NewLabelForm() {
 												type="submit"
 												size="small"
 											>
-												<FuseSvgIcon color="action">heroicons-outline:check</FuseSvgIcon>
+												<FuseSvgIcon color="action">lucide:check</FuseSvgIcon>
 											</IconButton>
 										</InputAdornment>
 									)

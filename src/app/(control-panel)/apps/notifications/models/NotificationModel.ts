@@ -11,7 +11,7 @@ function NotificationModel(data: Notification): Notification {
 
 	return _.defaults(data, {
 		id: FuseUtils.generateGUID(),
-		icon: 'heroicons-solid:star',
+		icon: 'lucide:star',
 		title: '',
 		description: '',
 		time: new Date().toISOString(),

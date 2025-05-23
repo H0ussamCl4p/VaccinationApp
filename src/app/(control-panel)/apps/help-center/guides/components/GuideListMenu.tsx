@@ -42,7 +42,7 @@ function GuideListMenu(props: GuideListMenuProps) {
 					component={Link}
 					to={`/apps/help-center/guides/${categorySlug}`}
 					className="text-md mt-5 h-6 min-h-0 px-3 py-0.5 font-medium"
-					endIcon={<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>}
+					endIcon={<FuseSvgIcon>lucide:arrow-right</FuseSvgIcon>}
 					variant="contained"
 					sx={{
 						color: 'text.secondary',

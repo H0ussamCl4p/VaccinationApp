@@ -67,9 +67,9 @@ function FaqList(props: FaqListProps) {
 							expanded={expanded === faq.id}
 							onChange={toggleAccordion(faq.id)}
 						>
-							<AccordionSummary expandIcon={<FuseSvgIcon>heroicons-outline:chevron-down</FuseSvgIcon>}>
+							<AccordionSummary expandIcon={<FuseSvgIcon>lucide:chevron-down</FuseSvgIcon>}>
 								<div className="flex items-center py-1">
-									<FuseSvgIcon color="action">heroicons-outline:question-mark-circle</FuseSvgIcon>
+									<FuseSvgIcon color="action">lucide:circle-help</FuseSvgIcon>
 									<Typography className="px-3 font-medium">{faq.question}</Typography>
 								</div>
 							</AccordionSummary>

@@ -104,7 +104,7 @@ function ProductImagesTab() {
 								size={32}
 								color="action"
 							>
-								heroicons-outline:arrow-up-on-square
+								lucide:square-arrow-up
 							</FuseSvgIcon>
 						</Box>
 					)}
@@ -134,9 +134,7 @@ function ProductImagesTab() {
 										)}
 										key={media.id}
 									>
-										<FuseSvgIcon className="productImageFeaturedStar">
-											heroicons-solid:star
-										</FuseSvgIcon>
+										<FuseSvgIcon className="productImageFeaturedStar">lucide:star</FuseSvgIcon>
 										<img
 											className="h-full w-auto max-w-none"
 											src={media.url}

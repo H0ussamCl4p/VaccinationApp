@@ -328,7 +328,7 @@ function SimpleFormExample() {
 									},
 									inputAdornment: {
 										position: 'start',
-										children: <FuseSvgIcon>heroicons-solid:cake</FuseSvgIcon>
+										children: <FuseSvgIcon>lucide:cake</FuseSvgIcon>
 									}
 								}}
 							/>

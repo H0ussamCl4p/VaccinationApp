@@ -77,7 +77,7 @@ function EmailInput(props: EmailInputProps) {
 							input: {
 								startAdornment: (
 									<InputAdornment position="start">
-										<FuseSvgIcon>heroicons-solid:envelope</FuseSvgIcon>
+										<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 									</InputAdornment>
 								)
 							}
@@ -101,7 +101,7 @@ function EmailInput(props: EmailInputProps) {
 							input: {
 								startAdornment: (
 									<InputAdornment position="start">
-										<FuseSvgIcon>heroicons-solid:tag</FuseSvgIcon>
+										<FuseSvgIcon>lucide:tag</FuseSvgIcon>
 									</InputAdornment>
 								)
 							}
@@ -115,7 +115,7 @@ function EmailInput(props: EmailInputProps) {
 						onRemove(value);
 					}}
 				>
-					<FuseSvgIcon>heroicons-solid:trash</FuseSvgIcon>
+					<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 				</IconButton>
 			)}
 		</form>

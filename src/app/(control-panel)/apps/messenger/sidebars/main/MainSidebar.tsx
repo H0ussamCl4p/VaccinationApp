@@ -60,7 +60,7 @@ function MainSidebar() {
 				{useMemo(
 					() => (
 						<Paper className="flex h-9 w-full items-center gap-2 rounded-lg border-1 p-1 px-2 py-1 shadow-none">
-							<FuseSvgIcon color="action">heroicons-solid:magnifying-glass</FuseSvgIcon>
+							<FuseSvgIcon color="action">lucide:search</FuseSvgIcon>
 							<Input
 								placeholder="Search or start new chat"
 								className="flex flex-1"

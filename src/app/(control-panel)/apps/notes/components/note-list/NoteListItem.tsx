@@ -74,7 +74,7 @@ function NoteListItem(props: NoteListItemProps) {
 									color={item.completed ? 'secondary' : 'disabled'}
 									size={16}
 								>
-									heroicons-solid:check-circle
+									lucide:circle-check
 								</FuseSvgIcon>
 								<Typography
 									className={clsx('text-md mx-2 truncate', item.completed && 'line-through')}

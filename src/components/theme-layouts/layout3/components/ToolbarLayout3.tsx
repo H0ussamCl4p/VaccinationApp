@@ -55,7 +55,7 @@ function ToolbarLayout3(props: ToolbarLayout3Props) {
 						<UserMenu
 							className="border border-solid"
 							dense
-							arrowIcon="heroicons-outline:chevron-down"
+							arrowIcon="lucide:chevron-down"
 							popoverProps={{
 								anchorOrigin: {
 									vertical: 'bottom',

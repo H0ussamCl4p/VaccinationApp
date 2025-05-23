@@ -46,7 +46,7 @@ function TaskListItem(props: TaskListItemProps) {
 								sx={{ color: 'text.disabled' }}
 								size={20}
 							>
-								heroicons-solid:bars-3
+								lucide:menu
 							</FuseSvgIcon>
 						</div>
 						<ListItemIcon className="mr-2 -ml-2.5 min-w-9">
@@ -58,7 +58,7 @@ function TaskListItem(props: TaskListItemProps) {
 									updateTask({ taskId: data.id, task: { completed: !data.completed } });
 								}}
 							>
-								<FuseSvgIcon>heroicons-outline:check-circle</FuseSvgIcon>
+								<FuseSvgIcon>lucide:circle-check</FuseSvgIcon>
 							</IconButton>
 						</ListItemIcon>
 						<ListItemText
@@ -69,13 +69,11 @@ function TaskListItem(props: TaskListItemProps) {
 							<div>
 								{data.priority === 0 && (
 									<FuseSvgIcon className="icon-size-4 mx-3 text-green-500">
-										heroicons-outline:arrow-small-down
+										lucide:arrow-down
 									</FuseSvgIcon>
 								)}
 								{data.priority === 2 && (
-									<FuseSvgIcon className="icon-size-4 mx-3 text-red-500">
-										heroicons-outline:arrow-small-up
-									</FuseSvgIcon>
+									<FuseSvgIcon className="icon-size-4 mx-3 text-red-500">lucide:arrow-up</FuseSvgIcon>
 								)}
 							</div>
 

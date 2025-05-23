@@ -207,7 +207,7 @@ function NoteForm(props: NoteFormProps) {
 										type="button"
 										onClick={() => onChange('')}
 									>
-										<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+										<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 									</Fab>
 								</div>
 							);
@@ -351,7 +351,7 @@ function NoteForm(props: NoteFormProps) {
 							onClick={() => setShowList(!showList)}
 							size="small"
 						>
-							<FuseSvgIcon>heroicons-outline:pencil-square</FuseSvgIcon>
+							<FuseSvgIcon>lucide:square-pen</FuseSvgIcon>
 						</IconButton>
 					</Tooltip>
 
@@ -390,9 +390,7 @@ function NoteForm(props: NoteFormProps) {
 									}}
 									size="small"
 								>
-									<FuseSvgIcon>
-										{value ? 'heroicons-solid:archive-box' : 'heroicons-outline:archive-box'}
-									</FuseSvgIcon>
+									<FuseSvgIcon>{value ? 'lucide:archive' : 'lucide:archive'}</FuseSvgIcon>
 								</IconButton>
 							</Tooltip>
 						)}
@@ -423,7 +421,7 @@ function NoteForm(props: NoteFormProps) {
 									onClick={handleOnRemove}
 									size="small"
 								>
-									<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+									<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 								</IconButton>
 							</Tooltip>
 							<Button

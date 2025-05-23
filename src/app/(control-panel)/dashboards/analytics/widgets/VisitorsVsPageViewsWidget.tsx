@@ -127,7 +127,7 @@ function VisitorsVsPageViewsWidget() {
 									size={16}
 									color="disabled"
 								>
-									heroicons-solid:information-circle
+									lucide:info
 								</FuseSvgIcon>
 							</Tooltip>
 						</div>
@@ -138,7 +138,7 @@ function VisitorsVsPageViewsWidget() {
 									className="text-green-500"
 									size={20}
 								>
-									heroicons-solid:arrow-trending-up
+									lucide:trending-up
 								</FuseSvgIcon>
 								<Typography className="text-md ml-1 font-medium text-green-500">42.9%</Typography>
 							</div>
@@ -153,7 +153,7 @@ function VisitorsVsPageViewsWidget() {
 									size={16}
 									color="disabled"
 								>
-									heroicons-solid:arrow-trending-up
+									lucide:trending-up
 								</FuseSvgIcon>
 							</Tooltip>
 						</div>
@@ -164,7 +164,7 @@ function VisitorsVsPageViewsWidget() {
 									className="text-red-500"
 									size={20}
 								>
-									heroicons-solid:arrow-trending-down
+									lucide:trending-down
 								</FuseSvgIcon>
 								<Typography className="text-md ml-1 font-medium text-red-500">13.1%</Typography>
 							</div>
@@ -179,7 +179,7 @@ function VisitorsVsPageViewsWidget() {
 									size={16}
 									color="disabled"
 								>
-									heroicons-solid:information-circle
+									lucide:info
 								</FuseSvgIcon>
 							</Tooltip>
 						</div>
@@ -190,7 +190,7 @@ function VisitorsVsPageViewsWidget() {
 									className="text-green-500"
 									size={20}
 								>
-									heroicons-solid:arrow-trending-up
+									lucide:trending-up
 								</FuseSvgIcon>
 								<Typography className="text-md ml-1 font-medium text-green-500">22.2%</Typography>
 							</div>

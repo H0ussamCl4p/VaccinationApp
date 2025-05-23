@@ -40,7 +40,7 @@ function ProductsHeader() {
 								to="/apps/e-commerce/products/new"
 								size={isMobile ? 'small' : 'medium'}
 							>
-								<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
+								<FuseSvgIcon>lucide:plus</FuseSvgIcon>
 								<span className="mx-1 sm:mx-2">Add</span>
 							</Button>
 						</motion.div>

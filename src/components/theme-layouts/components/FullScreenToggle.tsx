@@ -125,7 +125,7 @@ function HeaderFullScreenToggle(props: HeaderFullScreenToggleProps) {
 				onClick={toggleFullScreen}
 				className={clsx(className, isFullScreen && 'text-red-500')}
 			>
-				<FuseSvgIcon>heroicons-outline:arrows-pointing-out</FuseSvgIcon>
+				<FuseSvgIcon>fullscreen</FuseSvgIcon>
 			</IconButton>
 		</Tooltip>
 	);

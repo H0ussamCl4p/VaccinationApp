@@ -124,7 +124,7 @@ function NotificationCard(props: NotificationCardProps) {
 						className="opacity-75"
 						color="inherit"
 					>
-						heroicons-solid:x-mark
+						lucide:x
 					</FuseSvgIcon>
 				</IconButton>
 				{item.children}

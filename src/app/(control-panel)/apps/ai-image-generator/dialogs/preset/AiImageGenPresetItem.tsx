@@ -46,7 +46,7 @@ function AiImageGenPresetItem(props: AiImageGenPresetItemProps) {
 						size="small"
 						onClick={handleRemovePreset}
 					>
-						<FuseSvgIcon>heroicons-solid:trash</FuseSvgIcon>
+						<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 					</IconButton>
 				</div>
 			</div>

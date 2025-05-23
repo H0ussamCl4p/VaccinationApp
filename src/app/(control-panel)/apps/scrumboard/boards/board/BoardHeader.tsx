@@ -23,7 +23,7 @@ function BoardHeader() {
 							component={NavLinkAdapter}
 							to="/apps/scrumboard/boards/"
 						>
-							<FuseSvgIcon>heroicons-outline:view-columns</FuseSvgIcon>
+							<FuseSvgIcon>lucide:columns-3</FuseSvgIcon>
 							<span className="mx-2 hidden sm:flex">Boards</span>
 						</Button>
 

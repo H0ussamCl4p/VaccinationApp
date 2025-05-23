@@ -33,7 +33,7 @@ function PurchaseButton(props: PurchaseButtonProps) {
 			className={clsx('whitespace-nowrap', className)}
 			variant="contained"
 			color="secondary"
-			startIcon={<FuseSvgIcon>heroicons-outline:shopping-cart</FuseSvgIcon>}
+			startIcon={<FuseSvgIcon>lucide:shopping-cart</FuseSvgIcon>}
 			{...rest}
 		>
 			{children}

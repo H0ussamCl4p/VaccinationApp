@@ -89,7 +89,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 						className="flex items-center px-2 py-1"
 						style={{ color: selectedContrastTextColor }}
 					>
-						<FuseSvgIcon>heroicons-solid:chevron-down</FuseSvgIcon>
+						<FuseSvgIcon>lucide:chevron-down</FuseSvgIcon>
 					</div>
 				</Box>
 			</Paper>

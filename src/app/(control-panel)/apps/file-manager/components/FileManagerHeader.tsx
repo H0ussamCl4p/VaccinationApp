@@ -76,7 +76,7 @@ function FileManagerHeader() {
 							variant="contained"
 							color="secondary"
 						>
-							<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
+							<FuseSvgIcon>lucide:plus</FuseSvgIcon>
 							<span className="mx-2 hidden sm:flex">Upload file</span>
 						</Button>
 					</div>

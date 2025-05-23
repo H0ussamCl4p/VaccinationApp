@@ -28,7 +28,7 @@ function AiImageGenItemInfoDialog() {
 				className="absolute top-1 right-1"
 				onClick={() => setSelectedItem(null)}
 			>
-				<FuseSvgIcon>heroicons-solid:x-mark</FuseSvgIcon>
+				<FuseSvgIcon>lucide:x</FuseSvgIcon>
 			</IconButton>
 
 			<DialogTitle className="text-lg">Image Details</DialogTitle>

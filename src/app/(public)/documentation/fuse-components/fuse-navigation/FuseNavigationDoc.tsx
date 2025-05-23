@@ -137,13 +137,13 @@ function FuseNavigationDoc() {
                 title: 'Applications',
                 subtitle: 'Custom made application designs',
                 type: 'group',
-                icon: 'heroicons-outline:home',
+                icon: 'lucide:house',
                 children: [
                   {
                     id: 'apps.academy',
                     title: 'Academy',
                     type: 'item',
-                    icon: 'heroicons-outline:academic-cap',
+                    icon: 'lucide:graduation-cap',
                     url: '/apps/academy',
                   }
                 ]
@@ -166,7 +166,7 @@ function FuseNavigationDoc() {
                 id: 'apps.ecommerce',
                 title: 'ECommerce',
                 type: 'collapse',
-                icon: 'heroicons-outline:shopping-cart',
+                icon: 'lucide:shopping-cart',
                 children: [
                   {
                     id: 'e-commerce-products',
@@ -195,7 +195,7 @@ function FuseNavigationDoc() {
               id: 'dashboards.project',
               title: 'Project',
               type: 'item',
-              icon: 'heroicons-outline:clipboard-check',
+              icon: 'lucide:clipboard-check',
               url: '/dashboards/project',
             }
         `}
@@ -221,7 +221,7 @@ function FuseNavigationDoc() {
               id: 'dashboards.project',
               title: 'Project',
               type: 'item',
-              icon: 'heroicons-outline:clipboard-check',
+              icon: 'lucide:clipboard-check',
               url: '/dashboards/project',
               end: true
           }
@@ -314,20 +314,20 @@ function FuseNavigationDoc() {
                   title: 'Dashboards',
                   subtitle: 'Unique dashboard designs',
                   type: 'group',
-                    icon: 'heroicons-outline:home',
+                    icon: 'lucide:house',
                     children: [
                       {
                         id: 'dashboards.project',
                         title: 'Project',
                         type: 'item',
-                        icon: 'heroicons-outline:clipboard-check',
+                        icon: 'lucide:clipboard-check',
                         url: '/dashboards/project',
                       },
                       {
                         id: 'dashboards.analytics',
                         title: 'Analytics',
                         type: 'item',
-                        icon: 'heroicons-outline:chart-pie',
+                        icon: 'lucide:chart-pie',
                         url: '/dashboards/analytics',
                       },
                     ],

@@ -27,7 +27,7 @@ function SettingsAppHeader(props: SettingsAppHeaderProps) {
 					onClick={() => onSetSidebarOpen(true)}
 					aria-label="open left sidebar"
 				>
-					<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+					<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 				</IconButton>
 			)}
 

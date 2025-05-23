@@ -179,17 +179,15 @@ function Chat(props: ChatProps) {
 					}, [chat, user?.id])}
 				</div>
 				{chat?.length === 0 && (
-					<div className="flex flex-1 flex-col">
-						<div className="flex flex-1 flex-col items-center justify-center">
-							<FuseSvgIcon
-								size={128}
-								color="disabled"
-							>
-								heroicons-outline:chat-bubble-left-right
-							</FuseSvgIcon>
-						</div>
+					<div className="flex flex-1 flex-col items-center justify-center gap-2">
+						<FuseSvgIcon
+							size={64}
+							color="action"
+						>
+							lucide:message-square-text
+						</FuseSvgIcon>
 						<Typography
-							className="px-4 pb-6 text-center"
+							className="px-4 pb-6 text-center font-medium"
 							color="text.secondary"
 						>
 							Start a conversation by typing your message below.
@@ -234,7 +232,7 @@ function Chat(props: ChatProps) {
 										className=""
 										color="action"
 									>
-										heroicons-outline:paper-airplane
+										lucide:send
 									</FuseSvgIcon>
 								</IconButton>
 							</Paper>

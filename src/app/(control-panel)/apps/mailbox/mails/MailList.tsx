@@ -51,7 +51,7 @@ function MailList() {
 					className="mb-4"
 					color="disabled"
 				>
-					heroicons-outline:envelope
+					lucide:mail
 				</FuseSvgIcon>
 				<Typography
 					className="mt-4 text-2xl font-semibold tracking-tight"

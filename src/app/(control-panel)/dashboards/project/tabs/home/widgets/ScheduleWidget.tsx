@@ -55,7 +55,7 @@ function ScheduleWidget() {
 						key={index}
 						secondaryAction={
 							<IconButton aria-label="more">
-								<FuseSvgIcon>heroicons-solid:chevron-right</FuseSvgIcon>
+								<FuseSvgIcon>lucide:chevron-right</FuseSvgIcon>
 							</IconButton>
 						}
 						disableGutters
@@ -67,7 +67,7 @@ function ScheduleWidget() {
 								<span className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
 									{item.time && (
 										<span className="flex items-center gap-1">
-											<FuseSvgIcon color="disabled">heroicons-solid:clock</FuseSvgIcon>
+											<FuseSvgIcon color="disabled">lucide:clock</FuseSvgIcon>
 											<Typography
 												component="span"
 												className="text-md"
@@ -80,7 +80,7 @@ function ScheduleWidget() {
 
 									{item.location && (
 										<span className="flex items-center gap-1">
-											<FuseSvgIcon color="disabled">heroicons-solid:map-pin</FuseSvgIcon>
+											<FuseSvgIcon color="disabled">lucide:map-pin</FuseSvgIcon>
 											<Typography
 												component="span"
 												className="text-md"

@@ -31,7 +31,7 @@ function OptionsMenu(props: OptionsMenuProps) {
 				onClick={handleMenuOpen}
 				size="large"
 			>
-				<FuseSvgIcon>heroicons-outline:ellipsis-horizontal</FuseSvgIcon>
+				<FuseSvgIcon>lucide:align-center-horizontal</FuseSvgIcon>
 			</IconButton>
 			<ToolbarMenu
 				state={anchorEl}

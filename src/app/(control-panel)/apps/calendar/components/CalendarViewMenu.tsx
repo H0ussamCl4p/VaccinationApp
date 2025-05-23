@@ -57,7 +57,7 @@ function CalendarViewMenu(props: CalendarViewMenuProps) {
 				onClick={handleClick}
 				variant="outlined"
 				size="small"
-				endIcon={<FuseSvgIcon size={13}>heroicons-outline:chevron-down</FuseSvgIcon>}
+				endIcon={<FuseSvgIcon size={13}>lucide:chevron-down</FuseSvgIcon>}
 			>
 				{currentDate &&
 					currentDate.view &&

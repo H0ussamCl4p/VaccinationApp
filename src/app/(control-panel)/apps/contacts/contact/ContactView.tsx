@@ -97,7 +97,7 @@ function ContactView() {
 								component={NavLinkAdapter}
 								to={`/apps/contacts/${contactId}/edit`}
 							>
-								<FuseSvgIcon>heroicons-outline:pencil-square</FuseSvgIcon>
+								<FuseSvgIcon>lucide:square-pen</FuseSvgIcon>
 								<span className="mx-2">Edit</span>
 							</Button>
 						</div>
@@ -121,21 +121,21 @@ function ContactView() {
 					<div className="flex flex-col gap-8">
 						{contact.title && (
 							<div className="flex items-center">
-								<FuseSvgIcon>heroicons-outline:briefcase</FuseSvgIcon>
+								<FuseSvgIcon>lucide:briefcase</FuseSvgIcon>
 								<div className="ml-6 leading-6">{contact.title}</div>
 							</div>
 						)}
 
 						{contact.company && (
 							<div className="flex items-center">
-								<FuseSvgIcon>heroicons-outline:building-office-2</FuseSvgIcon>
+								<FuseSvgIcon>lucide:building-2</FuseSvgIcon>
 								<div className="ml-6 leading-6">{contact.company}</div>
 							</div>
 						)}
 
 						{contact?.emails?.length && contact.emails.some((item) => item.email?.length > 0) && (
 							<div className="flex">
-								<FuseSvgIcon>heroicons-outline:envelope</FuseSvgIcon>
+								<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 								<div className="ml-6 flex min-w-0 flex-col gap-1">
 									{contact.emails.map(
 										(item) =>
@@ -172,7 +172,7 @@ function ContactView() {
 							contact?.phoneNumbers?.length &&
 							contact.phoneNumbers.some((item) => item.phoneNumber?.length > 0) && (
 								<div className="flex">
-									<FuseSvgIcon>heroicons-outline:phone</FuseSvgIcon>
+									<FuseSvgIcon>lucide:phone</FuseSvgIcon>
 									<div className="ml-6 flex min-w-0 flex-col gap-1">
 										{contact.phoneNumbers.map(
 											(item, index) =>
@@ -216,21 +216,21 @@ function ContactView() {
 
 						{contact.address && (
 							<div className="flex items-center">
-								<FuseSvgIcon>heroicons-outline:map-pin</FuseSvgIcon>
+								<FuseSvgIcon>lucide:map-pin</FuseSvgIcon>
 								<div className="ml-6 leading-6">{contact.address}</div>
 							</div>
 						)}
 
 						{contact.birthday && (
 							<div className="flex items-center">
-								<FuseSvgIcon>heroicons-outline:cake</FuseSvgIcon>
+								<FuseSvgIcon>lucide:cake</FuseSvgIcon>
 								<div className="ml-6 leading-6">{format(new Date(contact.birthday), 'MMMM d, y')}</div>
 							</div>
 						)}
 
 						{contact.notes && (
 							<div className="flex">
-								<FuseSvgIcon>heroicons-outline:bars-3-bottom-left</FuseSvgIcon>
+								<FuseSvgIcon>lucide:align-left</FuseSvgIcon>
 								<div
 									className="prose dark:prose-invert ml-6 max-w-none"
 									dangerouslySetInnerHTML={{ __html: contact.notes }}

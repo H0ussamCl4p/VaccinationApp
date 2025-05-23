@@ -41,7 +41,7 @@ function TimelinePostItem(props: PostProps) {
 						aria-label="more"
 						size="large"
 					>
-						<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 				}
 				title={
@@ -108,7 +108,7 @@ function TimelinePostItem(props: PostProps) {
 						size={16}
 						color="action"
 					>
-						heroicons-outline:heart
+						lucide:heart
 					</FuseSvgIcon>
 					<Typography className="mx-1">Like</Typography>
 					<Typography>({item.like})</Typography>
@@ -118,7 +118,7 @@ function TimelinePostItem(props: PostProps) {
 						size={16}
 						color="action"
 					>
-						heroicons-outline:share
+						lucide:share
 					</FuseSvgIcon>
 					<Typography className="mx-1">Share</Typography>
 					<Typography>({item.share})</Typography>
@@ -142,7 +142,7 @@ function TimelinePostItem(props: PostProps) {
 								className="mx-1"
 								color="action"
 							>
-								heroicons-outline:chevron-down
+								lucide:chevron-down
 							</FuseSvgIcon>
 						</div>
 						<List>
@@ -172,11 +172,7 @@ function TimelinePostItem(props: PostProps) {
 										/>
 									</ListItem>
 									<div className="mx-13 mb-2 flex items-center">
-										<Button
-											endIcon={
-												<FuseSvgIcon size={14}>heroicons-outline:arrow-uturn-left</FuseSvgIcon>
-											}
-										>
+										<Button endIcon={<FuseSvgIcon size={14}>lucide:undo-2</FuseSvgIcon>}>
 											Reply
 										</Button>
 									</div>

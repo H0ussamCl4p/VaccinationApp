@@ -163,9 +163,7 @@ function Course() {
 									component={Link}
 								>
 									<FuseSvgIcon>
-										{theme.direction === 'ltr'
-											? 'heroicons-outline:arrow-left'
-											: 'heroicons-outline:arrow-right'}
+										{theme.direction === 'ltr' ? 'lucide:arrow-left' : 'lucide:arrow-right'}
 									</FuseSvgIcon>
 								</IconButton>
 
@@ -197,14 +195,14 @@ function Course() {
 										color="secondary"
 									>
 										<Button
-											startIcon={<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>}
+											startIcon={<FuseSvgIcon>lucide:arrow-left</FuseSvgIcon>}
 											onClick={handleBack}
 										>
 											Prev
 										</Button>
 										<Button className="pointer-events-none">{`${activeStep}/${course.totalSteps}`}</Button>
 										<Button
-											endIcon={<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>}
+											endIcon={<FuseSvgIcon>lucide:arrow-right</FuseSvgIcon>}
 											onClick={handleNext}
 										>
 											Next
@@ -223,7 +221,7 @@ function Course() {
 										aria-label="open left sidebar"
 										size="large"
 									>
-										<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+										<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 									</IconButton>
 
 									<Typography className="mx-2">{`${activeStep}/${course.totalSteps}`}</Typography>
@@ -234,11 +232,11 @@ function Course() {
 									/>
 
 									<IconButton onClick={handleBack}>
-										<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>
+										<FuseSvgIcon>lucide:arrow-left</FuseSvgIcon>
 									</IconButton>
 
 									<IconButton onClick={handleNext}>
-										<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>
+										<FuseSvgIcon>lucide:arrow-right</FuseSvgIcon>
 									</IconButton>
 								</Paper>
 							)}
@@ -263,9 +261,7 @@ function Course() {
 								variant="text"
 								startIcon={
 									<FuseSvgIcon>
-										{theme.direction === 'ltr'
-											? 'heroicons-outline:arrow-small-left'
-											: 'heroicons-outline:arrow-small-right'}
+										{theme.direction === 'ltr' ? 'lucide:arrow-left' : 'lucide:arrow-right'}
 									</FuseSvgIcon>
 								}
 							>

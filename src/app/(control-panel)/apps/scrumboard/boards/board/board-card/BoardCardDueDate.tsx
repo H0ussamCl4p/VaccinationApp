@@ -37,7 +37,7 @@ function BoardCardDueDate(props: BoardCardDueDateProps) {
 					size={16}
 					color="inherit"
 				>
-					heroicons-outline:clock
+					lucide:clock
 				</FuseSvgIcon>
 			}
 		/>

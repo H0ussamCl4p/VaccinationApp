@@ -8,10 +8,11 @@ function SelectMailMessage() {
 	return (
 		<div className="flex flex-1 flex-col items-center justify-center p-6">
 			<FuseSvgIcon
-				className="icon-size-32 mb-4"
+				className="mb-4"
 				color="disabled"
+				size={24}
 			>
-				heroicons-outline:envelope
+				lucide:mail
 			</FuseSvgIcon>
 			<Typography
 				className="mt-4 text-2xl font-semibold tracking-tight"

@@ -108,7 +108,7 @@ function HelpCenterHome() {
 						</div>
 						<Box className="mt-3 flex items-center justify-center gap-2">
 							<Typography color="secondary">Go to FAQs</Typography>
-							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
+							<FuseSvgIcon color="secondary">lucide:arrow-right</FuseSvgIcon>
 						</Box>
 					</Card>
 					<Card
@@ -128,7 +128,7 @@ function HelpCenterHome() {
 						</div>
 						<Box className="mt-3 flex items-center justify-center gap-2">
 							<Typography color="secondary">Check guides</Typography>
-							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
+							<FuseSvgIcon color="secondary">lucide:arrow-right</FuseSvgIcon>
 						</Box>
 					</Card>
 					<Card
@@ -148,7 +148,7 @@ function HelpCenterHome() {
 						</div>
 						<Box className="mt-3 flex items-center justify-center gap-2">
 							<Typography color="secondary">Contact us</Typography>
-							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
+							<FuseSvgIcon color="secondary">lucide:arrow-right</FuseSvgIcon>
 						</Box>
 					</Card>
 				</div>

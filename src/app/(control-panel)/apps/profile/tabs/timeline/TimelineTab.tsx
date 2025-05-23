@@ -85,13 +85,13 @@ function TimelineTab() {
 						>
 							<div className="flex flex-1 items-center">
 								<IconButton aria-label="Add photo">
-									<FuseSvgIcon>heroicons-solid:photo</FuseSvgIcon>
+									<FuseSvgIcon>lucide:image</FuseSvgIcon>
 								</IconButton>
 								<IconButton aria-label="Mention somebody">
-									<FuseSvgIcon>heroicons-solid:user</FuseSvgIcon>
+									<FuseSvgIcon>lucide:user</FuseSvgIcon>
 								</IconButton>
 								<IconButton aria-label="Add location">
-									<FuseSvgIcon>heroicons-solid:map-pin</FuseSvgIcon>
+									<FuseSvgIcon>lucide:map-pin</FuseSvgIcon>
 								</IconButton>
 							</div>
 							<div>

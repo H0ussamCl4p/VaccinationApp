@@ -19,7 +19,7 @@ function NotesSearch() {
 				className="flex w-full flex-1 items-center rounded-lg sm:max-w-64"
 				placeholder="Search note"
 				fullWidth
-				startAdornment={<FuseSvgIcon color="disabled">heroicons-solid:magnifying-glass</FuseSvgIcon>}
+				startAdornment={<FuseSvgIcon color="disabled">lucide:search</FuseSvgIcon>}
 				slotProps={{
 					input: {
 						'aria-label': 'Search'

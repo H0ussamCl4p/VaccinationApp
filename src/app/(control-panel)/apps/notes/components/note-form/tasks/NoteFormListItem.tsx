@@ -64,7 +64,7 @@ function NoteFormListItem(props: NoteFormListItemProps) {
 				onClick={() => onListItemRemove(item.id)}
 				size="small"
 			>
-				<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+				<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 			</IconButton>
 		</ListItem>
 	);

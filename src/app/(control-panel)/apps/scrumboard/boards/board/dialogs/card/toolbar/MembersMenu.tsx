@@ -38,7 +38,7 @@ function MembersMenu(props: MembersMenuProps) {
 				onClick={handleMenuOpen}
 				size="large"
 			>
-				<FuseSvgIcon>heroicons-outline:user-circle</FuseSvgIcon>
+				<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
 			</IconButton>
 			<ToolbarMenu
 				state={anchorEl}

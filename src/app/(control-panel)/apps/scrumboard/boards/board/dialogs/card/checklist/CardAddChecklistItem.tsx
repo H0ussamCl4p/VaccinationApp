@@ -72,7 +72,7 @@ function CardAddChecklistItem(props: CardAddChecklistItemProps) {
 					type="submit"
 					disabled={_.isEmpty(dirtyFields) || !isValid}
 				>
-					<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
+					<FuseSvgIcon>lucide:plus</FuseSvgIcon>
 				</Fab>
 			</ListItem>
 		</form>

@@ -38,7 +38,7 @@ function MailboxAppSidebarContent() {
 					...item,
 					type: 'item',
 					url: `/apps/mailbox/labels/${item.slug}`,
-					icon: 'heroicons-outline:tag',
+					icon: 'lucide:tag',
 					sx: {
 						'& > .fuse-list-item-icon': {
 							color: `${item.color}!important`,

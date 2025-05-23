@@ -280,10 +280,10 @@ function TableCell(props: TableCellProps) {
 					size={20}
 					className="text-green-600"
 				>
-					heroicons-solid:check
+					lucide:check
 				</FuseSvgIcon>
 			) : (
-				<FuseSvgIcon>heroicons-solid:minus</FuseSvgIcon>
+				<FuseSvgIcon>lucide:minus</FuseSvgIcon>
 			)}
 		</div>
 	);

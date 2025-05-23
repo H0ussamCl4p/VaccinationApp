@@ -42,7 +42,7 @@ function SectionListItem(props: SectionListItemProps) {
 								sx={{ color: 'text.disabled' }}
 								size={20}
 							>
-								heroicons-solid:bars-3
+								lucide:menu
 							</FuseSvgIcon>
 						</div>
 						<ListItemText

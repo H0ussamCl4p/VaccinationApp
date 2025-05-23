@@ -112,7 +112,7 @@ function MailToolbar(props: MailToolbarProps) {
 							size="small"
 							className="border-divider border"
 						>
-							<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+							<FuseSvgIcon>lucide:menu</FuseSvgIcon>
 						</IconButton>
 					)}
 
@@ -127,7 +127,7 @@ function MailToolbar(props: MailToolbarProps) {
 					onChange={(ev: ChangeEvent<HTMLInputElement>) => setSearchText(ev)}
 					startAdornment={
 						<InputAdornment position="start">
-							<FuseSvgIcon color="disabled">heroicons-solid:magnifying-glass</FuseSvgIcon>
+							<FuseSvgIcon color="disabled">lucide:search</FuseSvgIcon>
 						</InputAdornment>
 					}
 					slotProps={{
@@ -156,7 +156,7 @@ function MailToolbar(props: MailToolbarProps) {
 					aria-haspopup="true"
 					onClick={(ev) => handleMenuOpen(ev, 'select')}
 				>
-					<FuseSvgIcon>heroicons-outline:chevron-down</FuseSvgIcon>
+					<FuseSvgIcon>lucide:chevron-down</FuseSvgIcon>
 				</IconButton>
 
 				<Menu
@@ -223,7 +223,7 @@ function MailToolbar(props: MailToolbarProps) {
 								aria-label="Delete"
 								size="small"
 							>
-								<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+								<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
 
@@ -234,7 +234,7 @@ function MailToolbar(props: MailToolbarProps) {
 								onClick={(ev) => handleMenuOpen(ev, 'folders')}
 								size="small"
 							>
-								<FuseSvgIcon>heroicons-outline:folder</FuseSvgIcon>
+								<FuseSvgIcon>lucide:folder</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
 
@@ -265,7 +265,7 @@ function MailToolbar(props: MailToolbarProps) {
 								onClick={(ev) => handleMenuOpen(ev, 'labels')}
 								size="small"
 							>
-								<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
+								<FuseSvgIcon>lucide:tag</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
 
@@ -297,7 +297,7 @@ function MailToolbar(props: MailToolbarProps) {
 								aria-label="Mark as unread"
 								size="small"
 							>
-								<FuseSvgIcon>heroicons-outline:envelope</FuseSvgIcon>
+								<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
 
@@ -310,7 +310,7 @@ function MailToolbar(props: MailToolbarProps) {
 								size="small"
 							>
 								<FuseSvgIcon className="text-red-600 dark:text-red-500">
-									heroicons-outline:exclamation-circle
+									lucide:circle-alert
 								</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
@@ -323,9 +323,7 @@ function MailToolbar(props: MailToolbarProps) {
 								aria-label="important"
 								size="small"
 							>
-								<FuseSvgIcon className="text-orange-500 dark:text-red-400">
-									heroicons-outline:star
-								</FuseSvgIcon>
+								<FuseSvgIcon className="text-orange-500 dark:text-red-400">lucide:star</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
 					</>

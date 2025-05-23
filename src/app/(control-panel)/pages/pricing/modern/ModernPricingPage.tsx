@@ -139,7 +139,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														<b>10</b> projects
@@ -150,7 +150,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														<b>5GB</b> storage
@@ -161,7 +161,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">Analytics</Typography>
 												</div>
@@ -170,7 +170,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														Free mobile app
@@ -181,7 +181,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														Access to forums
@@ -209,7 +209,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														<b>Unlimited</b> projects
@@ -220,7 +220,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														<b>Unlimited</b> storage
@@ -231,7 +231,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">Custom domains</Typography>
 												</div>
@@ -240,7 +240,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">Bulk editing</Typography>
 												</div>
@@ -249,7 +249,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">12 / 5 support</Typography>
 												</div>
@@ -276,7 +276,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														<b>Dedicated</b> hardware
@@ -287,7 +287,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														<b>%99.9</b> uptime
@@ -298,7 +298,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														Advanced analytics
@@ -309,7 +309,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">
 														3rd party integrations
@@ -320,7 +320,7 @@ function ModernPricingPage() {
 														className="text-green-600"
 														size={20}
 													>
-														heroicons-solid:check
+														lucide:check
 													</FuseSvgIcon>
 													<Typography className="ml-0.5 leading-5">24 / 7 support</Typography>
 												</div>

@@ -46,7 +46,7 @@ function BoardCardCheckItems(props: BoardCardCheckItemsProps) {
 					size={16}
 					color="inherit"
 				>
-					heroicons-outline:check
+					lucide:check
 				</FuseSvgIcon>
 			}
 			label={`${checkItemsChecked}/${checkItems}`}

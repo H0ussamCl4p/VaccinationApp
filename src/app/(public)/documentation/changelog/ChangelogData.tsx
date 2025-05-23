@@ -235,7 +235,7 @@ const changelogData: ChangelogItemType[] = [
 								/>
 							</div>
 						}
-						endIcon={<FuseSvgIcon>heroicons-outline:arrow-right</FuseSvgIcon>}
+						endIcon={<FuseSvgIcon>lucide:arrow-right</FuseSvgIcon>}
 					>
 						Go to the demo
 					</Button>

@@ -105,14 +105,14 @@ function ProductsTable() {
 								className="text-green-500"
 								size={20}
 							>
-								heroicons-outline:check-circle
+								lucide:circle-check
 							</FuseSvgIcon>
 						) : (
 							<FuseSvgIcon
 								className="text-red-500"
 								size={20}
 							>
-								heroicons-outline:minus-circle
+								lucide:circle-minus
 							</FuseSvgIcon>
 						)}
 					</div>
@@ -144,7 +144,7 @@ function ProductsTable() {
 						}}
 					>
 						<ListItemIcon>
-							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+							<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 						</ListItemIcon>
 						Delete
 					</MenuItem>
@@ -168,7 +168,7 @@ function ProductsTable() {
 							className="flex min-w-9 shrink ltr:mr-2 rtl:ml-2"
 							color="secondary"
 						>
-							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+							<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 							<span className="mx-2 hidden sm:flex">Delete selected items</span>
 						</Button>
 					);

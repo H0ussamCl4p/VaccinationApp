@@ -129,7 +129,7 @@ function BoardListHeader(props: BoardListHeaderProps) {
 																disabled={_.isEmpty(dirtyFields) || !isValid}
 																size="large"
 															>
-																<FuseSvgIcon>heroicons-outline:check</FuseSvgIcon>
+																<FuseSvgIcon>lucide:check</FuseSvgIcon>
 															</IconButton>
 														</InputAdornment>
 													)
@@ -165,7 +165,7 @@ function BoardListHeader(props: BoardListHeaderProps) {
 						onClick={handleMenuClick}
 						size="small"
 					>
-						<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 					<Menu
 						id="actions-menu"
@@ -185,13 +185,13 @@ function BoardListHeader(props: BoardListHeaderProps) {
 							}}
 						>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+								<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Remove List" />
 						</MenuItem>
 						<MenuItem onClick={handleOpenForm}>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>heroicons-outline:pencil</FuseSvgIcon>
+								<FuseSvgIcon>lucide:pencil</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Rename List" />
 						</MenuItem>

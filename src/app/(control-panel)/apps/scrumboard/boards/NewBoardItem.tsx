@@ -27,7 +27,7 @@ function NewBoardItem() {
 				size={48}
 				color="disabled"
 			>
-				heroicons-outline:plus
+				lucide:plus
 			</FuseSvgIcon>
 		</Box>
 	);

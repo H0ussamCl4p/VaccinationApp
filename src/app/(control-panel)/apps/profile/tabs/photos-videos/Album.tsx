@@ -45,9 +45,7 @@ function Album(props: AlbumProps) {
 					title={media.title}
 					actionIcon={
 						<IconButton size="large">
-							<FuseSvgIcon className="text-white opacity-75">
-								heroicons-outline:information-circle
-							</FuseSvgIcon>
+							<FuseSvgIcon className="text-white opacity-75">lucide:info</FuseSvgIcon>
 						</IconButton>
 					}
 				/>

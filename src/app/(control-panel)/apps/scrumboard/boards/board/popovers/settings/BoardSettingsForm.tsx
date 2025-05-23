@@ -78,13 +78,13 @@ function BoardSettingsForm(props: BoardSettingsFormProps) {
 				color="inherit"
 				size="small"
 			>
-				<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
+				<FuseSvgIcon>lucide:x</FuseSvgIcon>
 			</IconButton>
 
 			<List className="pt-8">
 				<ListItem>
 					<ListItemIcon className="min-w-9">
-						<FuseSvgIcon>heroicons-outline:photo</FuseSvgIcon>
+						<FuseSvgIcon>lucide:image</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Card Cover Images" />
 					<ListItemSecondaryAction>
@@ -109,9 +109,7 @@ function BoardSettingsForm(props: BoardSettingsFormProps) {
 					render={({ field: { onChange, value } }) => (
 						<ListItem>
 							<ListItemIcon className="min-w-9">
-								<FuseSvgIcon>
-									{value ? 'heroicons-outline:eye' : 'heroicons-outline:eye-slash'}
-								</FuseSvgIcon>
+								<FuseSvgIcon>{value ? 'lucide:eye' : 'lucide:eye-off'}</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Subscribe" />
 							<ListItemSecondaryAction>
@@ -134,7 +132,7 @@ function BoardSettingsForm(props: BoardSettingsFormProps) {
 					}}
 				>
 					<ListItemIcon className="min-w-9">
-						<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
+						<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Delete Board" />
 				</ListItemButton>

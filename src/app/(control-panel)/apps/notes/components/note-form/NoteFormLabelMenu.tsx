@@ -44,7 +44,7 @@ function NoteFormLabelMenu(props: NoteFormLabelMenuProps) {
 				size="small"
 				component="div"
 			>
-				<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
+				<FuseSvgIcon>lucide:tag</FuseSvgIcon>
 			</IconButton>
 			<Popover
 				hideBackdrop
@@ -77,9 +77,7 @@ function NoteFormLabelMenu(props: NoteFormLabelMenuProps) {
 									size={20}
 									color="action"
 								>
-									{note.labels.includes(label.id)
-										? 'heroicons-outline:check-circle'
-										: 'heroicons-outline:minus-circle'}
+									{note.labels.includes(label.id) ? 'lucide:circle-check' : 'lucide:circle-minus'}
 								</FuseSvgIcon>
 								<ListItemText
 									className="truncate px-2"

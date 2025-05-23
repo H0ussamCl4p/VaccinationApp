@@ -45,7 +45,7 @@ function FuseSettingsViewerDialog(props: FuseSettingsViewerDialogProps) {
 				color="secondary"
 				className="w-full"
 				onClick={handleOpenDialog}
-				startIcon={<FuseSvgIcon>heroicons-outline:code-bracket</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>lucide:code-xml</FuseSvgIcon>}
 			>
 				View settings as json/query params
 			</Button>

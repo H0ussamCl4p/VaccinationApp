@@ -18,7 +18,7 @@ function NotificationIcon(props: NotificationIconProps) {
 					color="inherit"
 					size={20}
 				>
-					heroicons-outline:minus-circle
+					lucide:circle-minus
 				</FuseSvgIcon>
 			);
 		}
@@ -29,7 +29,7 @@ function NotificationIcon(props: NotificationIconProps) {
 					color="inherit"
 					size={20}
 				>
-					heroicons-outline:check-circle
+					lucide:circle-check
 				</FuseSvgIcon>
 			);
 		}
@@ -40,7 +40,7 @@ function NotificationIcon(props: NotificationIconProps) {
 					color="inherit"
 					size={20}
 				>
-					heroicons-outline:exclamation-circle
+					lucide:circle-alert
 				</FuseSvgIcon>
 			);
 		}
@@ -51,7 +51,7 @@ function NotificationIcon(props: NotificationIconProps) {
 					color="inherit"
 					size={20}
 				>
-					heroicons-outline:information-circle
+					lucide:info
 				</FuseSvgIcon>
 			);
 		}

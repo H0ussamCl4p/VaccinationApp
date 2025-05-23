@@ -118,7 +118,7 @@ function QuickPanel() {
 						}
 					>
 						<ListItemIcon className="min-w-9">
-							<FuseSvgIcon>material-outline:notifications</FuseSvgIcon>
+							<FuseSvgIcon>lucide:bell</FuseSvgIcon>
 						</ListItemIcon>
 						<ListItemText primary="Notifications" />
 					</ListItem>
@@ -132,7 +132,7 @@ function QuickPanel() {
 						}
 					>
 						<ListItemIcon className="min-w-9">
-							<FuseSvgIcon>material-outline:cloud</FuseSvgIcon>
+							<FuseSvgIcon>lucide:cloud</FuseSvgIcon>
 						</ListItemIcon>
 						<ListItemText primary="Cloud Sync" />
 					</ListItem>
@@ -146,7 +146,7 @@ function QuickPanel() {
 						}
 					>
 						<ListItemIcon className="min-w-9">
-							<FuseSvgIcon>material-outline:brightness_high</FuseSvgIcon>
+							<FuseSvgIcon>lucide:sun</FuseSvgIcon>
 						</ListItemIcon>
 						<ListItemText primary="Retro Thrusters" />
 					</ListItem>

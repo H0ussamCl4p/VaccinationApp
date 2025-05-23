@@ -109,7 +109,7 @@ function NewLabelForm(props: LabelFormProps) {
 											color="action"
 											size={16}
 										>
-											heroicons-outline:tag
+											lucide:tag
 										</FuseSvgIcon>
 									</InputAdornment>
 								),
@@ -121,7 +121,7 @@ function NewLabelForm(props: LabelFormProps) {
 											aria-label="Delete"
 											size="small"
 										>
-											<FuseSvgIcon color="action">heroicons-outline:trash</FuseSvgIcon>
+											<FuseSvgIcon color="action">lucide:trash</FuseSvgIcon>
 										</IconButton>
 									</InputAdornment>
 								)
