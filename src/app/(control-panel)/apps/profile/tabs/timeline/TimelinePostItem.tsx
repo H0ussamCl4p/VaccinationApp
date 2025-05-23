@@ -45,11 +45,11 @@ function TimelinePostItem(props: PostProps) {
 					</IconButton>
 				}
 				title={
-					<span className="flex items-center space-x-2">
+					<span className="flex items-center gap-2">
 						<Typography
 							className="font-normal"
 							color="secondary.main"
-							paragraph={false}
+							component="span"
 						>
 							{item.user.name}
 						</Typography>
@@ -157,11 +157,11 @@ function TimelinePostItem(props: PostProps) {
 										<ListItemText
 											className="px-1"
 											primary={
-												<div className="flex items-center space-x-2">
+												<div className="flex items-center gap-2">
 													<Typography
 														className="font-normal"
 														color="secondary"
-														paragraph={false}
+														component="span"
 													>
 														{comment.user.name}
 													</Typography>

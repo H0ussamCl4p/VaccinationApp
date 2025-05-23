@@ -35,7 +35,7 @@ function TypographyUI() {
 					</Button>
 				</div>
 			</div>
-			<div className="flex-auto w-full space-y-12">
+			<div className="flex-auto w-full flex flex-col gap-12">
 				<div className="flex flex-wrap">
 					<div className="flex w-full sm:w-1/2">
 						<Typography variant="h1">Display 4</Typography>
@@ -46,8 +46,8 @@ function TypographyUI() {
 							className="language-html w-full"
 						>
 							{`
-                                           <Typography variant="h1">Display 4</Typography>
-                                        `}
+                <Typography variant="h1">Display 4</Typography>
+              `}
 						</FuseHighlight>
 					</div>
 				</div>

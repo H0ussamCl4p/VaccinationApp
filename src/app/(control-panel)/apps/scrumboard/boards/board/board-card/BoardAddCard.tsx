@@ -12,7 +12,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useCreateScrumboardBoardCard } from '../../../api/hooks/cards/useCreateScrumboardBoardCard';
 import { useUpdateScrumboardBoard } from '../../../api/hooks/boards/useUpdateScrumboardBoard';
 import { useGetScrumboardBoard } from '../../../api/hooks/boards/useGetScrumboardBoard';
-
+import Card from '@mui/material/Card';
 const defaultValues = {
 	title: ''
 };
@@ -30,13 +30,14 @@ type BoardAddCardProps = {
 	boardId: string;
 	listId: string;
 	onCardAdded: () => void;
+	className?: string;
 };
 
 /**
  * The board add card component.
  */
 function BoardAddCard(props: BoardAddCardProps) {
-	const { boardId, listId, onCardAdded } = props;
+	const { boardId, listId, onCardAdded, className } = props;
 	const [formOpen, setFormOpen] = useState(false);
 
 	const { data: board } = useGetScrumboardBoard(boardId);
@@ -86,10 +87,17 @@ function BoardAddCard(props: BoardAddCardProps) {
 	}
 
 	return (
-		<div className="w-full">
+		<Card
+			className={`w-full rounded-lg border-1 ${className}`}
+			square
+			elevation={0}
+		>
 			{formOpen ? (
 				<ClickAwayListener onClickAway={handleCloseForm}>
-					<form onSubmit={handleSubmit(onSubmit)}>
+					<form
+						// className="p-3"
+						onSubmit={handleSubmit(onSubmit)}
+					>
 						<Controller
 							name="title"
 							control={control}
@@ -97,9 +105,10 @@ function BoardAddCard(props: BoardAddCardProps) {
 								<TextField
 									sx={{
 										'& .MuiOutlinedInput-root': {
-											padding: 0
+											paddingRight: '2px'
 										}
 									}}
+									size="medium"
 									required
 									fullWidth
 									variant="outlined"
@@ -110,22 +119,21 @@ function BoardAddCard(props: BoardAddCardProps) {
 											...field,
 											endAdornment: (
 												<InputAdornment
-													className="space-x-2 px-1"
+													className="flex items-center min-h-full"
 													position="end"
 												>
 													<IconButton
 														onClick={handleCloseForm}
 														size="small"
 													>
-														<FuseSvgIcon size={16}>heroicons-outline:x-mark</FuseSvgIcon>
+														<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
 													</IconButton>
 													<Button
-														className="rounded-sm min-h-7 max-h-7 p-0"
+														className="rounded-sm min-h-0 p-0.5 mx-1"
 														variant="contained"
 														color="secondary"
 														type="submit"
 														disabled={_.isEmpty(dirtyFields) || !isValid}
-														size="small"
 													>
 														Add
 													</Button>
@@ -143,21 +151,17 @@ function BoardAddCard(props: BoardAddCardProps) {
 					variant="contained"
 					onClick={handleOpenForm}
 					classes={{
-						root: 'font-medium w-full rounded-lg p-6 justify-start'
+						root: 'w-full rounded-lg p-4 justify-start'
 					}}
 					startIcon={<FuseSvgIcon>heroicons-outline:plus-circle</FuseSvgIcon>}
 					sx={{
-						backgroundColor: 'divider',
-						'&:hover, &:focus': {
-							backgroundColor: (theme) => `rgba(${theme.vars.palette.dividerChannel} / 0.8)`
-						},
 						color: 'text.secondary'
 					}}
 				>
 					Add another card
 				</Button>
 			)}
-		</div>
+		</Card>
 	);
 }
 

@@ -40,15 +40,15 @@ function FinanceDashboardApp() {
 		<FusePageSimple
 			header={<FinanceDashboardAppHeader />}
 			content={
-				<div className="w-full px-6 md:px-8 pb-6">
+				<div className="w-full px-4 md:px-8 pb-6 pt-4">
 					<motion.div
 						className="w-full"
 						variants={container}
 						initial="hidden"
 						animate="show"
 					>
-						<div className="grid grid-cols-1 xl:grid-cols-2 gap-8 w-full mt-8">
-							<div className="grid gap-8 sm:grid-flow-col xl:grid-flow-row">
+						<div className="grid grid-cols-1 xl:grid-cols-2 gap-4 w-full">
+							<div className="grid gap-4 sm:grid-flow-col xl:grid-flow-row">
 								<motion.div
 									variants={item}
 									className="flex flex-col flex-auto"
@@ -70,7 +70,7 @@ function FinanceDashboardApp() {
 								<AccountBalanceWidget />
 							</motion.div>
 						</div>
-						<div className="grid grid-cols-1 xl:grid-cols-3 gap-8 w-full mt-8">
+						<div className="grid grid-cols-1 xl:grid-cols-3 gap-4 w-full mt-4">
 							<motion.div
 								variants={item}
 								className="xl:col-span-2 flex flex-col flex-auto"

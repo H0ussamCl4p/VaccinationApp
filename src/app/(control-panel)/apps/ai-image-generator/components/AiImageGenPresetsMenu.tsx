@@ -28,7 +28,7 @@ function AiImageGenPresetsMenu(props: AiImageGenPresetsMenuProps) {
 				variant="outlined"
 				size="small"
 				onClick={(e) => setPresetMenuAnchor(e.currentTarget)}
-				startIcon={<FuseSvgIcon size={16}>heroicons-solid:adjustments-horizontal</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-solid:adjustments-horizontal</FuseSvgIcon>}
 				classes={{
 					icon: 'm-0'
 				}}
@@ -50,7 +50,7 @@ function AiImageGenPresetsMenu(props: AiImageGenPresetsMenuProps) {
 					}}
 				>
 					<ListItemIcon>
-						<FuseSvgIcon size={16}>heroicons-solid:bookmark</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-solid:bookmark</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Save Current Settings" />
 				</MenuItem>
@@ -61,7 +61,7 @@ function AiImageGenPresetsMenu(props: AiImageGenPresetsMenuProps) {
 					}}
 				>
 					<ListItemIcon>
-						<FuseSvgIcon size={16}>heroicons-solid:folder-open</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-solid:folder-open</FuseSvgIcon>
 					</ListItemIcon>
 					<ListItemText primary="Load Preset" />
 				</MenuItem>

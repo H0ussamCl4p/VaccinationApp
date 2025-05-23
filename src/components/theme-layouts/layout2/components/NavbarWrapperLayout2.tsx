@@ -1,14 +1,14 @@
-import { styled, ThemeProvider } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import { useEffect } from 'react';
 import NavbarToggleFabLayout2 from 'src/components/theme-layouts/layout2/components/NavbarToggleFabLayout2';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import usePathname from '@fuse/hooks/usePathname';
-import { useNavbarTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import NavbarLayout2 from './NavbarLayout2';
 import NavbarMobileLayout2 from './NavbarMobileLayout2';
 import { useNavbar } from '../../components/navbar/contexts/NavbarContext';
+import NavbarTheme from '@/contexts/NavbarTheme';
 
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
 	'& > .MuiDrawer-paper': {
@@ -36,7 +36,6 @@ function NavbarWrapperLayout2(props: NavbarWrapperLayout2Props) {
 
 	const { config } = useFuseLayoutSettings();
 
-	const navbarTheme = useNavbarTheme();
 	const { mobileOpen: isNavbarMobileOpen, closeMobileNavbar } = useNavbar();
 	const pathname = usePathname();
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
@@ -49,7 +48,7 @@ function NavbarWrapperLayout2(props: NavbarWrapperLayout2Props) {
 
 	return (
 		<>
-			<ThemeProvider theme={navbarTheme}>
+			<NavbarTheme>
 				{!isMobile && <NavbarLayout2 />}
 
 				{isMobile && (
@@ -68,7 +67,7 @@ function NavbarWrapperLayout2(props: NavbarWrapperLayout2Props) {
 						<NavbarMobileLayout2 />
 					</StyledSwipeableDrawer>
 				)}
-			</ThemeProvider>
+			</NavbarTheme>
 			{config.navbar.display && !config.toolbar.display && isMobile && <NavbarToggleFabLayout2 />}
 		</>
 	);

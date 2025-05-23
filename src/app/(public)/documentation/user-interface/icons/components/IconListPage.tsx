@@ -61,15 +61,15 @@ function IconListPage(props: IconListPageProps) {
 	}
 
 	return (
-		<div>
-			<div className="flex flex-col sm:flex-row shrink-0 sm:items-center sm:justify-between mb-8">
+		<div className="flex flex-col gap-4">
+			<div className="flex flex-col sm:flex-row shrink-0 sm:items-center sm:justify-between gap-2">
 				<div className="flex-1 min-w-0">
-					<Typography className="text-4xl font-extrabold leading-none tracking-tight">{pageTitle}</Typography>
+					<Typography className="text-4xl font-extrabold not-prose">{pageTitle}</Typography>
 				</div>
 				<div>
 					{referenceUrl && (
 						<Button
-							className="mt-3 sm:mt-0"
+							className="not-prose"
 							variant="contained"
 							color="secondary"
 							component="a"
@@ -83,92 +83,97 @@ function IconListPage(props: IconListPageProps) {
 					)}
 				</div>
 			</div>
-			<div className="flex-auto">
-				<Typography className="text-2xl font-bold mb-4">Usage</Typography>
 
-				<FuseHighlight
-					component="pre"
-					className="language-jsx my-6"
-					copy
-				>
-					{`
+			<div className="flex flex-col gap-6">
+				<div className="flex flex-col gap-2">
+					<Typography className="text-2xl font-bold not-prose">Usage</Typography>
+
+					<FuseHighlight
+						component="pre"
+						className="language-jsx"
+						copy
+					>
+						{`
               <FuseSvgIcon className="text-7xl" size={${form.size}} color="action">${iconSet}:${selectedIcon}</FuseSvgIcon>
             `}
-				</FuseHighlight>
+					</FuseHighlight>
+				</div>
 
-				<Typography className="text-2xl font-bold mt-8 mb-4">Icons</Typography>
+				<div className="flex flex-col gap-2">
+					<Typography className="text-2xl font-bold not-prose">Icons</Typography>
 
-				<div className="flex flex-col md:flex-row justify-center md:items-end my-6 xs:flex-col md:space-x-4">
-					<div className="flex flex-1">
+					<div className="flex flex-col md:flex-row md:items-center gap-2">
+						<div className="flex flex-1">
+							<Controller
+								name="searchText"
+								control={control}
+								render={({ field }) => (
+									<TextField
+										{...field}
+										id="searchText"
+										label="Search an icon"
+										placeholder="Search.."
+										className="flex-auto"
+										slotProps={{
+											inputLabel: {
+												shrink: true
+											}
+										}}
+										variant="outlined"
+										fullWidth
+									/>
+								)}
+							/>
+						</div>
+
 						<Controller
-							name="searchText"
+							name="size"
 							control={control}
 							render={({ field }) => (
-								<TextField
-									{...field}
-									id="searchText"
-									label="Search an icon"
-									placeholder="Search.."
-									className="flex-auto"
-									slotProps={{
-										inputLabel: {
-											shrink: true
-										}
-									}}
-									variant="outlined"
-									fullWidth
-								/>
+								<FormControl sx={{ minWidth: 120 }}>
+									<InputLabel htmlFor="max-width">Size</InputLabel>
+									<Select
+										autoFocus
+										{...field}
+										label="Size"
+									>
+										<MenuItem value={16}>16</MenuItem>
+										<MenuItem value={20}>20</MenuItem>
+										<MenuItem value={24}>24</MenuItem>
+										<MenuItem value={32}>32</MenuItem>
+										<MenuItem value={40}>40</MenuItem>
+										<MenuItem value={48}>48</MenuItem>
+										<MenuItem value={64}>64</MenuItem>
+									</Select>
+								</FormControl>
 							)}
 						/>
 					</div>
+				</div>
+			</div>
 
-					<Controller
-						name="size"
-						control={control}
-						render={({ field }) => (
-							<FormControl sx={{ mt: 2, minWidth: 120 }}>
-								<InputLabel htmlFor="max-width">Size</InputLabel>
-								<Select
-									autoFocus
-									{...field}
-									label="Size"
-								>
-									<MenuItem value={16}>16</MenuItem>
-									<MenuItem value={20}>20</MenuItem>
-									<MenuItem value={24}>24</MenuItem>
-									<MenuItem value={32}>32</MenuItem>
-									<MenuItem value={40}>40</MenuItem>
-									<MenuItem value={48}>48</MenuItem>
-									<MenuItem value={64}>64</MenuItem>
-								</Select>
-							</FormControl>
-						)}
+			<div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-4">
+				{filteredData?.map((icon) => (
+					<IconListItem
+						key={icon}
+						icon={icon}
+						size={form.size}
+						iconSet={iconSet}
+						onIconSelect={handleSelect}
+						sx={{ borderColor: icon === selectedIcon && 'secondary.main' }}
 					/>
-				</div>
+				))}
 
-				<div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-					{filteredData?.map((icon) => (
-						<IconListItem
-							key={icon}
-							icon={icon}
-							size={form.size}
-							iconSet={iconSet}
-							onIconSelect={handleSelect}
-							sx={{ borderColor: icon === selectedIcon && 'secondary.main' }}
-						/>
-					))}
-
-					{filteredData?.length === 0 && (
-						<div className="col-span-6 flex flex-auto items-center justify-center w-full h-full p-8 md:p-32">
-							<Typography
-								color="text.secondary"
-								variant="h5"
-							>
-								No results!
-							</Typography>
-						</div>
-					)}
-				</div>
+				{filteredData?.length === 0 && (
+					<div className="col-span-6 flex flex-auto items-center justify-center w-full h-full p-8 md:p-32">
+						<Typography
+							color="text.secondary"
+							variant="h5"
+						>
+							No results!
+						</Typography>
+					</div>
+				)}
 			</div>
 		</div>
 	);

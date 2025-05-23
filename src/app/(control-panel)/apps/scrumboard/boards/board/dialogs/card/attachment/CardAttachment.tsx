@@ -72,7 +72,7 @@ function CardAttachment(props: CardAttachmentProps) {
 							onClick={handleMenuOpen}
 							variant="outlined"
 							size="small"
-							endIcon={<FuseSvgIcon size={16}>heroicons-outline:chevron-down</FuseSvgIcon>}
+							endIcon={<FuseSvgIcon>heroicons-outline:chevron-down</FuseSvgIcon>}
 						>
 							Actions
 						</Button>
@@ -136,7 +136,7 @@ function CardAttachment(props: CardAttachmentProps) {
 							onClick={handleMenuOpen}
 							variant="outlined"
 							size="small"
-							endIcon={<FuseSvgIcon size={16}>heroicons-outline:chevron-down</FuseSvgIcon>}
+							endIcon={<FuseSvgIcon>heroicons-outline:chevron-down</FuseSvgIcon>}
 						>
 							Actions
 						</Button>

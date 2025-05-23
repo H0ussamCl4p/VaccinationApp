@@ -20,7 +20,7 @@ function AuthenticationDoc() {
 				authentication services:
 			</Typography>
 
-			<ol className="list-disc pl-4 mb-6 space-y-0.5">
+			<ol className="list-disc pl-4 mb-6 flex flex-col gap-0.5">
 				<li>
 					<Typography variant="body1">Firebase Authentication</Typography>
 				</li>
@@ -92,7 +92,7 @@ function AuthenticationDoc() {
 				The <code>FuseAuthProvider</code> is a context provider component that manages the authentication state
 				across multiple authentication providers. It is responsible for:
 			</Typography>
-			<ul className="list-disc pl-4 mb-6 space-y-0.5">
+			<ul className="list-disc pl-4 mb-6 flex flex-col gap-0.5">
 				<li>
 					Managing the authentication state (<code>authState</code>) and the current provider.
 				</li>
@@ -108,7 +108,7 @@ function AuthenticationDoc() {
 				Key Features of FuseAuthProvider
 			</Typography>
 
-			<ol className="list-decimal pl-4 mb-6 space-y-0.5">
+			<ol className="list-decimal pl-4 mb-6 flex flex-col gap-0.5">
 				<li>
 					<Typography variant="body1">
 						State Management: It maintains the authentication state, including whether the user is
@@ -204,7 +204,7 @@ export default Authentication;
 				Explanation
 			</Typography>
 
-			<ul className="list-disc px-0 mb-6 space-y-0.5">
+			<ul className="list-disc px-0 mb-6 flex flex-col gap-0.5">
 				<li>
 					<Typography variant="body1">
 						Providers Array: The <code>authProviders</code> array defines the available authentication

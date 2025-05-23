@@ -199,14 +199,14 @@ function MessengerPanel() {
 				>
 					<Toolbar className="px-1">
 						{(!open || selectedChatId === '') && (
-							<div className="flex flex-1 items-center px-0.75 space-x-3">
+							<div className="flex flex-1 items-center px-0.75 gap-3">
 								<IconButton
 									className="w-14 h-14"
 									color="inherit"
 									onClick={() => openChatPanel()}
 									size="large"
 								>
-									<FuseSvgIcon size={24}>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
+									<FuseSvgIcon size={20}>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
 								</IconButton>
 								{selectedChatId === '' && (
 									<Typography

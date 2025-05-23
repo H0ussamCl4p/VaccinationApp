@@ -36,7 +36,7 @@ function PoweredByLinks() {
 				placement="top"
 			>
 				<IconButton
-					className="min-h-10 w-11 flex justify-center items-center rounded-none"
+					className="w-8 flex justify-center items-center rounded-none"
 					component={motion.a}
 					variants={item}
 					href="https://reactjs.org/"
@@ -56,7 +56,7 @@ function PoweredByLinks() {
 				placement="top"
 			>
 				<IconButton
-					className="min-h-10 w-11 flex justify-center items-center rounded-none"
+					className="w-8 flex justify-center items-center rounded-none"
 					component={motion.a}
 					variants={item}
 					href="https://tanstack.com/query/latest/docs/framework/react/overview"
@@ -76,7 +76,7 @@ function PoweredByLinks() {
 				placement="top"
 			>
 				<IconButton
-					className="min-h-10 w-11 flex justify-center items-center rounded-none"
+					className="w-8 flex justify-center items-center rounded-none"
 					component={motion.a}
 					variants={item}
 					href="https://tailwindcss.com"
@@ -106,7 +106,7 @@ function PoweredByLinks() {
 				placement="top"
 			>
 				<IconButton
-					className="min-h-10 w-11 flex justify-center items-center rounded-none"
+					className="w-8 flex justify-center items-center rounded-none"
 					component={motion.a}
 					variants={item}
 					href="https://vitejs.dev/"
@@ -126,7 +126,7 @@ function PoweredByLinks() {
 				placement="top"
 			>
 				<IconButton
-					className="min-h-10 w-11 flex justify-center items-center rounded-none"
+					className="w-8 flex justify-center items-center rounded-none"
 					component={motion.a}
 					variants={item}
 					href="https://mswjs.io/"
@@ -146,7 +146,7 @@ function PoweredByLinks() {
 				placement="top"
 			>
 				<IconButton
-					className="min-h-10 w-11 flex justify-center items-center rounded-none"
+					className="w-8 flex justify-center items-center"
 					component={motion.a}
 					variants={item}
 					href="https://www.typescriptlang.org/"
@@ -155,10 +155,10 @@ function PoweredByLinks() {
 					role="button"
 				>
 					<Box
-						className="min-w-7 w-7 h-7 rounded-2 px-1 py-0.25 flex items-end justify-end"
+						className="min-w-6 w-6 h-6 rounded-sm overflow-hidden px-1 py-0.25 flex items-end justify-end"
 						sx={{ backgroundColor: '#2e79c7!important', color: '#ffffff!important' }}
 					>
-						<span className="react-text text-sm font-semibold">TS</span>
+						<span className="react-text text-sm font-semibold text-xs">TS</span>
 					</Box>
 				</IconButton>
 			</Tooltip>

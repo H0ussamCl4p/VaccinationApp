@@ -7,7 +7,6 @@ import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
-import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
@@ -44,20 +43,20 @@ function TeamTab() {
 	return (
 		<div>
 			<TextField
-				className="w-full mb-6"
+				className="w-full mb-2"
 				label="Add team member"
 				placeholder="Enter email"
 				slotProps={{
 					input: {
 						startAdornment: (
 							<InputAdornment position="start">
-								<FuseSvgIcon size={20}>heroicons-outline:user</FuseSvgIcon>
+								<FuseSvgIcon>heroicons-outline:user</FuseSvgIcon>
 							</InputAdornment>
 						),
 						endAdornment: (
 							<InputAdornment position="end">
 								<IconButton>
-									<FuseSvgIcon size={20}>heroicons-outline:plus-circle</FuseSvgIcon>
+									<FuseSvgIcon>heroicons-outline:plus-circle</FuseSvgIcon>
 								</IconButton>
 							</InputAdornment>
 						)
@@ -67,7 +66,6 @@ function TeamTab() {
 					}
 				}}
 			/>
-			<Divider />
 			{teamMembers?.length === 0 && (
 				<Typography
 					className="text-center my-8"
@@ -82,7 +80,7 @@ function TeamTab() {
 						divider
 						key={member.email}
 						disablePadding
-						className="py-3 flex flex-col items-start sm:items-center sm:flex-row space-y-4 sm:space-y-0"
+						className="py-3"
 					>
 						<div className="flex flex-1 items-center">
 							<ListItemAvatar>
@@ -98,7 +96,7 @@ function TeamTab() {
 							/>
 						</div>
 
-						<div className="flex items-center space-x-1">
+						<div className="flex items-center gap-1">
 							<div>
 								<Select
 									sx={{

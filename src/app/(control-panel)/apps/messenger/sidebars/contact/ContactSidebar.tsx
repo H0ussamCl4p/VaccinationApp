@@ -8,6 +8,7 @@ import Box from '@mui/material/Box';
 import UserAvatar from '../../components/UserAvatar';
 import { useContact } from '../../api/hooks/contacts/useContact';
 import { useMessengerAppContext } from '../../contexts/MessengerAppContext';
+import Paper from '@mui/material/Paper';
 
 /**
  * The contact sidebar.
@@ -24,7 +25,7 @@ function ContactSidebar() {
 	}
 
 	return (
-		<div className="flex flex-col flex-auto h-full">
+		<Paper className="flex flex-col flex-auto h-full border-l-1">
 			<Box
 				className="border-b-1"
 				sx={(theme) => ({
@@ -180,7 +181,7 @@ function ContactSidebar() {
 					<Typography>{contact.details.address}</Typography>
 				</div>
 			</div>
-		</div>
+		</Paper>
 	);
 }
 

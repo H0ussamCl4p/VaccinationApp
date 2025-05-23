@@ -35,7 +35,7 @@ function BoardItem(props: BoardItemProps) {
 			<div className="flex flex-col flex-auto justify-start items-start w-full">
 				<Box
 					sx={{
-						backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.08)`,
+						backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.2)`,
 						color: 'secondary.main'
 					}}
 					className="flex items-center justify-center p-4 rounded-full"
@@ -50,19 +50,17 @@ function BoardItem(props: BoardItemProps) {
 				<Divider className="w-12 mt-6 h-0.5" />
 			</div>
 
-			<div className="flex flex-col flex-auto justify-end w-full">
+			<div className="flex flex-col flex-auto justify-end items-start w-full">
 				{Boolean(boardMembers?.length) && (
-					<div className="flex items-center mt-6 -space-x-1.5">
-						<AvatarGroup max={4}>
-							{boardMembers.map((member, index) => (
-								<Avatar
-									key={index}
-									alt="member"
-									src={member?.avatar}
-								/>
-							))}
-						</AvatarGroup>
-					</div>
+					<AvatarGroup max={4}>
+						{boardMembers.map((member, index) => (
+							<Avatar
+								key={index}
+								alt="member"
+								src={member?.avatar}
+							/>
+						))}
+					</AvatarGroup>
 				)}
 
 				<div className="flex items-center mt-6 text-md font-md">

@@ -15,10 +15,10 @@ const tableIcons: Partial<MRT_Icons> = {
 			heroicons-outline:arrow-down-circle
 		</FuseSvgIcon>
 	),
-	ClearAllIcon: () => <FuseSvgIcon size={20}>heroicons-outline:adjustments-horizontal</FuseSvgIcon>,
-	DensityLargeIcon: () => <FuseSvgIcon size={20}>heroicons-outline:bars-3-bottom-left</FuseSvgIcon>,
-	DensityMediumIcon: () => <FuseSvgIcon size={20}>heroicons-outline:bars-3</FuseSvgIcon>,
-	DensitySmallIcon: () => <FuseSvgIcon size={20}>heroicons-outline:bars-2</FuseSvgIcon>,
+	ClearAllIcon: () => <FuseSvgIcon>heroicons-outline:adjustments-horizontal</FuseSvgIcon>,
+	DensityLargeIcon: () => <FuseSvgIcon>heroicons-outline:bars-3-bottom-left</FuseSvgIcon>,
+	DensityMediumIcon: () => <FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>,
+	DensitySmallIcon: () => <FuseSvgIcon>heroicons-outline:bars-2</FuseSvgIcon>,
 	DragHandleIcon: () => (
 		<FuseSvgIcon
 			className="rotate-45"
@@ -35,9 +35,9 @@ const tableIcons: Partial<MRT_Icons> = {
 			heroicons-outline:funnel
 		</FuseSvgIcon>
 	),
-	FilterListOffIcon: () => <FuseSvgIcon size={20}>heroicons-outline:funnel</FuseSvgIcon>,
-	FullscreenExitIcon: () => <FuseSvgIcon size={20}>heroicons-outline:arrows-pointing-in</FuseSvgIcon>,
-	FullscreenIcon: () => <FuseSvgIcon size={20}>heroicons-outline:arrows-pointing-out</FuseSvgIcon>,
+	FilterListOffIcon: () => <FuseSvgIcon>heroicons-outline:funnel</FuseSvgIcon>,
+	FullscreenExitIcon: () => <FuseSvgIcon>heroicons-outline:arrows-pointing-in</FuseSvgIcon>,
+	FullscreenIcon: () => <FuseSvgIcon>heroicons-outline:arrows-pointing-out</FuseSvgIcon>,
 	SearchIcon: (props) => (
 		<FuseSvgIcon
 			color="action"
@@ -47,10 +47,10 @@ const tableIcons: Partial<MRT_Icons> = {
 			heroicons-outline:magnifying-glass
 		</FuseSvgIcon>
 	),
-	SearchOffIcon: () => <FuseSvgIcon size={20}>heroicons-outline:magnifying-glass</FuseSvgIcon>,
-	ViewColumnIcon: () => <FuseSvgIcon size={20}>heroicons-outline:view-columns</FuseSvgIcon>,
-	MoreVertIcon: () => <FuseSvgIcon size={20}>heroicons-outline:ellipsis-vertical</FuseSvgIcon>,
-	MoreHorizIcon: () => <FuseSvgIcon size={20}>heroicons-outline:ellipsis-horizontal</FuseSvgIcon>,
+	SearchOffIcon: () => <FuseSvgIcon>heroicons-outline:magnifying-glass</FuseSvgIcon>,
+	ViewColumnIcon: () => <FuseSvgIcon>heroicons-outline:view-columns</FuseSvgIcon>,
+	MoreVertIcon: () => <FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>,
+	MoreHorizIcon: () => <FuseSvgIcon>heroicons-outline:ellipsis-horizontal</FuseSvgIcon>,
 	SortIcon: (props) => (
 		<FuseSvgIcon
 			size={20}
@@ -67,7 +67,7 @@ const tableIcons: Partial<MRT_Icons> = {
 			heroicons-outline:bookmark
 		</FuseSvgIcon>
 	),
-	VisibilityOffIcon: () => <FuseSvgIcon size={20}>heroicons-outline:eye-slash</FuseSvgIcon>
+	VisibilityOffIcon: () => <FuseSvgIcon>heroicons-outline:eye-slash</FuseSvgIcon>
 };
 
 function DataTable<TData>(props: MaterialReactTableProps<TData>) {

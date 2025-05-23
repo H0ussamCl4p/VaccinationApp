@@ -27,7 +27,7 @@ function PopperDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -47,15 +47,16 @@ function PopperDoc(props) {
 			>
 				Some important features of the Popper component:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					🕷 Popper relies on the 3rd party library (<a href="https://popper.js.org/docs/v2/">Popper.js</a>)
 					for perfect positioning.
 				</li>
 				<li>💄 It&#39;s an alternative API to react-popper. It aims for simplicity.</li>
 				<li>
-					Its child element is a <a href="/base-ui/react-portal/">MUI Base Portal</a> on the body of the
-					document to avoid rendering problems. You can disable this behavior with <code>disablePortal</code>.
+					Its child element is a <a href="https://v6.mui.com/base-ui/react-portal/">MUI Base Portal</a> on the
+					body of the document to avoid rendering problems. You can disable this behavior with{' '}
+					<code>disablePortal</code>.
 				</li>
 				<li>
 					The scroll isn&#39;t blocked like with the <a href="/material-ui/react-popover/">Popover</a>{' '}
@@ -63,8 +64,9 @@ function PopperDoc(props) {
 				</li>
 				<li>
 					Clicking away does not hide the Popper component. If you need this behavior, you can use the{' '}
-					<a href="/base-ui/react-click-away-listener/">MUI Base Click-Away Listener</a> - see the example in
-					the <a href="/material-ui/react-menu/#composition-with-menu-list">menu documentation section</a>.
+					<a href="https://v6.mui.com/base-ui/react-click-away-listener/">MUI Base Click-Away Listener</a> -
+					see the example in the{' '}
+					<a href="/material-ui/react-menu/#composition-with-menu-list">menu documentation section</a>.
 				</li>
 				<li>
 					The <code>anchorEl</code> is passed as the reference object to create a new <code>Popper.js</code>{' '}
@@ -102,7 +104,7 @@ function PopperDoc(props) {
 				The open/close state of the popper can be animated with a render prop child and a transition component.
 				This component should respect the following conditions:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Be a direct child descendent of the popper.</li>
 				<li>
 					Call the <code>onEnter</code> callback prop when the enter transition starts.

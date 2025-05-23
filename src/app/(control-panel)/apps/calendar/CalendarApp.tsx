@@ -24,6 +24,7 @@ import CalendarAppEventContent from './components/CalendarAppEventContent';
 import { useEvents } from './api/hooks/events/useEvents';
 import { useUpdateEvent } from './api/hooks/events/useUpdateEvent';
 import { CalendarAppProvider, useCalendarApp } from './contexts/CalendarAppContext';
+import Paper from '@mui/material/Paper';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .container': {
@@ -33,7 +34,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 		color: `${theme.vars.palette.text.primary}!important`,
 		textDecoration: 'none!important'
 	},
-	'&  .fc-media-screen': {
+	'& .fc-media-screen': {
 		minHeight: '100%',
 		width: '100%'
 	},
@@ -49,7 +50,8 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 		}
 	},
 	'& .fc-col-header-cell': {
-		borderWidth: '0 1px 0 1px',
+		borderLeftWidth: '0px!important',
+		borderRightWidth: '0px!important',
 		padding: '8px 0 0 0',
 		'& .fc-col-header-cell-cushion': {
 			color: theme.vars.palette.text.secondary,
@@ -60,7 +62,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	},
 	'& .fc-view ': {
 		'& > .fc-scrollgrid': {
-			border: 0
+			border: '0!important'
 		}
 	},
 	'& .fc-daygrid-day.fc-day-today': {
@@ -97,6 +99,21 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 		padding: '0 ',
 		fontSize: 12,
 		margin: '0 6px 4px 6px!important'
+	},
+	'& .FusePageSimple-contentWrapper': {
+		paddingTop: 2,
+		paddingLeft: 2
+	},
+	'& .FusePageSimple-content': {
+		boxShadow: theme.vars.shadows[2],
+		borderRadius: '12px 0 0 0',
+		backgroundColor: theme.vars.palette.background.paper
+	},
+	'& .FusePageSimple-sidebarWrapper': {
+		border: 'none'
+	},
+	'& .FusePageSimple-sidebarContent': {
+		backgroundColor: theme.vars.palette.background.default
 	}
 }));
 
@@ -179,38 +196,38 @@ function CalendarApp() {
 	return (
 		<>
 			<Root
-				header={
-					<CalendarHeader
-						calendarRef={calendarRef}
-						currentDate={currentDate}
-						onToggleLeftSidebar={handleToggleLeftSidebar}
-					/>
-				}
 				content={
-					<FullCalendar
-						plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-						headerToolbar={false}
-						initialView="dayGridMonth"
-						editable
-						selectable
-						selectMirror
-						dayMaxEvents
-						weekends
-						datesSet={handleDates}
-						select={handleDateSelect}
-						events={events}
-						eventContent={(eventInfo: EventContentArg & { event: Event }) => (
-							<CalendarAppEventContent eventInfo={eventInfo} />
-						)}
-						eventClick={handleEventClick}
-						eventAdd={handleEventAdd}
-						eventChange={handleEventChange}
-						eventRemove={handleEventRemove}
-						eventDrop={handleEventDrop}
-						initialDate={new Date(2022, 3, 1)}
-						ref={calendarRef}
-						// longPressDelay={500} //if you want to use this for mobile - default is 1000
-					/>
+					<Paper className="flex flex-col flex-auto overflow-hidden min-h-0">
+						<CalendarHeader
+							calendarRef={calendarRef}
+							currentDate={currentDate}
+							onToggleLeftSidebar={handleToggleLeftSidebar}
+						/>
+						<FullCalendar
+							plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+							headerToolbar={false}
+							initialView="dayGridMonth"
+							editable
+							selectable
+							selectMirror
+							dayMaxEvents
+							weekends
+							datesSet={handleDates}
+							select={handleDateSelect}
+							events={events}
+							eventContent={(eventInfo: EventContentArg & { event: Event }) => (
+								<CalendarAppEventContent eventInfo={eventInfo} />
+							)}
+							eventClick={handleEventClick}
+							eventAdd={handleEventAdd}
+							eventChange={handleEventChange}
+							eventRemove={handleEventRemove}
+							eventDrop={handleEventDrop}
+							initialDate={new Date(2022, 3, 1)}
+							ref={calendarRef}
+							// longPressDelay={500} //if you want to use this for mobile - default is 1000
+						/>
+					</Paper>
 				}
 				leftSidebarProps={{
 					content: <CalendarAppSidebar />,

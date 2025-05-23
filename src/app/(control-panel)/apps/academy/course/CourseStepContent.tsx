@@ -1,5 +1,4 @@
 import { useTheme } from '@mui/material/styles';
-import Paper from '@mui/material/Paper';
 import { Typography } from '@mui/material';
 import FuseLoading from '@fuse/core/FuseLoading';
 import { useCourseStepContent } from '../api/hooks/steps/useCourseStepContent';
@@ -19,7 +18,7 @@ function CourseStepContent(props: CourseStepContentProps) {
 	}
 
 	return (
-		<Paper className="w-full mx-auto sm:my-2 lg:mt-4 p-6 sm:p-10 sm:py-12 rounded-xl shadow-sm overflow-hidden">
+		<div className="w-full mx-auto sm:my-2 lg:mt-4 p-6 sm:p-10 sm:py-12 rounded-xl overflow-hidden">
 			<Typography
 				variant="h4"
 				className="mb-4 font-medium"
@@ -39,7 +38,7 @@ function CourseStepContent(props: CourseStepContentProps) {
 				dangerouslySetInnerHTML={{ __html: stepContent?.html || '' }}
 				dir={theme.direction}
 			/>
-		</Paper>
+		</div>
 	);
 }
 

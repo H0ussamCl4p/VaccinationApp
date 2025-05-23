@@ -5,10 +5,8 @@ import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
-import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
-import { lighten } from '@mui/material/styles';
 import ContactListItem from './ContactListItem';
 import UserAvatar from '../../components/UserAvatar';
 import MainSidebarMoreMenu from './MainSidebarMoreMenu';
@@ -36,12 +34,9 @@ function MainSidebar() {
 	return (
 		<div className="flex flex-col flex-auto">
 			<Box
-				className="py-4 px-6 border-b-1 flex flex-col shrink-0 sticky top-0 z-10"
+				className="pt-4 px-6 flex flex-col shrink-0 sticky top-0 z-10"
 				sx={(theme) => ({
-					backgroundColor: lighten(theme.palette.background.default, 0.02),
-					...theme.applyStyles('light', {
-						backgroundColor: lighten(theme.palette.background.default, 0.4)
-					})
+					backgroundColor: theme.palette.background.default
 				})}
 			>
 				<div className="flex justify-between items-center mb-4">
@@ -64,7 +59,7 @@ function MainSidebar() {
 				</div>
 				{useMemo(
 					() => (
-						<Paper className="flex p-1 items-center w-full px-2 py-1 border-1 rounded-lg h-9 shadow-none">
+						<Paper className="flex p-1 items-center w-full px-2 py-1 border-1 rounded-lg h-9 shadow-none gap-2">
 							<FuseSvgIcon color="action">heroicons-solid:magnifying-glass</FuseSvgIcon>
 							<Input
 								placeholder="Search or start new chat"
@@ -141,9 +136,7 @@ function MainSidebar() {
 										variants={item}
 										key={chat.id}
 									>
-										<div className={clsx(filteredChatList.length !== index + 1 && 'border-b-1')}>
-											<ChatListItem item={chat} />
-										</div>
+										<ChatListItem item={chat} />
 									</motion.div>
 								))}
 
@@ -163,9 +156,7 @@ function MainSidebar() {
 										variants={item}
 										key={contact.id}
 									>
-										<div className={clsx(filteredContacts.length !== index + 1 && 'border-b-1')}>
-											<ContactListItem item={contact} />
-										</div>
+										<ContactListItem item={contact} />
 									</motion.div>
 								))}
 							</motion.div>

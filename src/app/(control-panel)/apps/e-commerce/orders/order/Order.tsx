@@ -8,12 +8,11 @@ import Link from '@fuse/core/Link';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import FuseLoading from '@fuse/core/FuseLoading';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
-import FuseTabs from 'src/components/tabs/FuseTabs';
-import FuseTab from 'src/components/tabs/FuseTab';
 import InvoiceTab from './tabs/invoice/InvoiceTab';
 import DetailsTab from './tabs/details/DetailsTab';
 import ProductsTab from './tabs/products/ProductsTab';
 import { useOrder } from '../../api/hooks/orders/useOrder';
+import { Tabs, Tab } from '@mui/material';
 
 /**
  * The order.
@@ -69,7 +68,7 @@ function Order() {
 		<FusePageCarded
 			header={
 				order && (
-					<div className="flex flex-1 flex-col py-8">
+					<div className="flex flex-1 flex-col py-4">
 						<motion.div
 							initial={{ x: 20, opacity: 0 }}
 							animate={{ x: 0, opacity: 1, transition: { delay: 0.3 } }}
@@ -97,24 +96,24 @@ function Order() {
 			}
 			content={
 				<div className="p-4 sm:p-6 w-full">
-					<FuseTabs
-						className="mb-8"
+					<Tabs
+						className="mb-4"
 						value={tabValue}
 						onChange={handleTabChange}
 					>
-						<FuseTab
+						<Tab
 							value="details"
 							label="Order Details"
 						/>
-						<FuseTab
+						<Tab
 							value="products"
 							label="Products"
 						/>
-						<FuseTab
+						<Tab
 							value="invoice"
 							label="Invoice"
 						/>
-					</FuseTabs>
+					</Tabs>
 					{order && (
 						<>
 							{tabValue === 'details' && <DetailsTab />}

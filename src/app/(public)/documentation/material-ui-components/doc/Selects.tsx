@@ -48,7 +48,7 @@ function SelectsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -441,7 +441,7 @@ function SelectsDoc(props) {
 				prop.
 			</Typography>
 			<div className="border-1 p-4 rounded-xl my-3">
-				<ul className="space-y-4">
+				<ul className="flex flex-col gap-4">
 					<li>
 						A component is <strong>controlled</strong> when it&#39;s managed by its parent using props.
 					</li>

@@ -153,10 +153,10 @@ function EventDialog() {
 			onClose={closeComposeDialog}
 			component="form"
 		>
-			<div className="flex flex-col max-w-full p-6 pt-8 sm:pt-10 sm:p-8 w-120">
-				<div className="flex sm:space-x-6 mb-4">
+			<div className="flex flex-col max-w-full p-6 pt-8 sm:pt-10 sm:p-8 w-120 gap-6">
+				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-4"
+						className="hidden sm:inline-flex mt-2"
 						color="action"
 					>
 						heroicons-outline:pencil-square
@@ -184,65 +184,66 @@ function EventDialog() {
 					/>
 				</div>
 
-				<div className="flex sm:space-x-6 mb-4">
+				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-4"
+						className="hidden sm:inline-flex mt-2"
 						color="action"
 					>
 						heroicons-outline:calendar
 					</FuseSvgIcon>
-					<div className="w-full">
-						<div className="flex flex-column sm:flex-row w-full items-center space-x-4">
-							<Controller
-								name="start"
-								control={control}
-								render={({ field: { onChange, value } }) => (
-									<DateTimePicker
-										className="mt-2 mb-4 w-full"
-										value={new Date(value)}
-										onChange={(val) => {
-											onChange(val.toISOString());
-										}}
-										slotProps={{
-											textField: {
-												label: 'Start',
-												variant: 'outlined'
-											}
-										}}
-										maxDate={new Date(end)}
-									/>
-								)}
-							/>
+					<div className="flex flex-auto flex-column sm:flex-row min-w-0 items-center gap-3 w-full">
+						<Controller
+							name="start"
+							control={control}
+							render={({ field: { onChange, value } }) => (
+								<DateTimePicker
+									className="flex flex-auto min-w-0"
+									value={new Date(value)}
+									onChange={(val) => {
+										onChange(val.toISOString());
+									}}
+									slotProps={{
+										textField: {
+											label: 'Start',
+											variant: 'outlined',
+											size: 'small'
+										}
+									}}
+									maxDate={new Date(end)}
+								/>
+							)}
+						/>
 
-							<Controller
-								name="end"
-								control={control}
-								render={({ field: { onChange, value } }) => (
-									<DateTimePicker
-										className="mt-2 mb-4 w-full"
-										value={new Date(value)}
-										onChange={(val) => {
-											onChange(val.toISOString());
-										}}
-										slotProps={{
-											textField: {
-												label: 'End',
-												variant: 'outlined'
-											}
-										}}
-										minDate={new Date(start)}
-									/>
-								)}
-							/>
-						</div>
+						<Controller
+							name="end"
+							control={control}
+							render={({ field: { onChange, value } }) => (
+								<DateTimePicker
+									className="flex flex-auto min-w-0"
+									value={new Date(value)}
+									onChange={(val) => {
+										onChange(val.toISOString());
+									}}
+									slotProps={{
+										textField: {
+											label: 'End',
+											variant: 'outlined',
+											size: 'small'
+										}
+									}}
+									minDate={new Date(start)}
+								/>
+							)}
+						/>
 
 						<Controller
 							name="allDay"
 							control={control}
 							render={({ field: { onChange, value } }) => (
 								<FormControlLabel
-									className="mt-2"
+									className="flex-auto min-w-0 whitespace-nowrap flex flex-shrink-0 m-0"
 									label="All Day"
+									labelPlacement="start"
 									control={
 										<Switch
 											onChange={(ev) => {
@@ -258,9 +259,9 @@ function EventDialog() {
 					</div>
 				</div>
 
-				<div className="flex sm:space-x-6 mb-4">
+				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-4"
+						className="hidden sm:inline-flex mt-2"
 						color="action"
 					>
 						heroicons-outline:tag
@@ -271,16 +272,16 @@ function EventDialog() {
 						control={control}
 						render={({ field }) => (
 							<EventLabelSelect
-								className="mt-2 mb-4"
+								className=""
 								{...(field as unknown as EventLabelSelectProps)}
 							/>
 						)}
 					/>
 				</div>
 
-				<div className="flex sm:space-x-6 mb-4">
+				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-4"
+						className="hidden sm:inline-flex mt-2"
 						color="action"
 					>
 						heroicons-outline:bars-3-bottom-left
@@ -292,7 +293,7 @@ function EventDialog() {
 						render={({ field }) => (
 							<TextField
 								{...field}
-								className="mt-2 mb-4"
+								className=""
 								id="desc"
 								label="Description"
 								type="text"
@@ -306,7 +307,7 @@ function EventDialog() {
 				</div>
 
 				{eventDialog.type === 'new' ? (
-					<div className="flex items-center space-x-2">
+					<div className="flex items-center gap-2">
 						<div className="flex flex-1" />
 						<Button
 							variant="contained"
@@ -318,7 +319,7 @@ function EventDialog() {
 						</Button>
 					</div>
 				) : (
-					<div className="flex items-center space-x-2">
+					<div className="flex items-center gap-2">
 						<div className="flex flex-1" />
 						<IconButton onClick={handleRemove}>
 							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>

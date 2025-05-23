@@ -4,11 +4,10 @@ import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
 import { SyntheticEvent, useState } from 'react';
-import FuseTabs from 'src/components/tabs/FuseTabs';
-import FuseTab from 'src/components/tabs/FuseTab';
 import AboutTab from './tabs/about/AboutTab';
 import PhotosVideosTab from './tabs/photos-videos/PhotosVideosTab';
 import TimelineTab from './tabs/timeline/TimelineTab';
+import { Tabs, Tab } from '@mui/material';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-header': {
@@ -64,7 +63,7 @@ function ProfileApp() {
 
 						<div className="hidden lg:flex h-8 mx-8 border-l-2" />
 
-						<div className="flex items-center mt-6 lg:mt-0 space-x-6">
+						<div className="flex items-center mt-6 lg:mt-0 gap-6">
 							<div className="flex flex-col items-center">
 								<Typography className="font-bold">200k</Typography>
 								<Typography
@@ -86,23 +85,23 @@ function ProfileApp() {
 						</div>
 
 						<div className="flex flex-1 justify-end my-4 lg:my-0">
-							<FuseTabs
+							<Tabs
 								value={selectedTab}
 								onChange={handleTabChange}
 							>
-								<FuseTab
+								<Tab
 									label="Timeline"
 									value="timeline"
 								/>
-								<FuseTab
+								<Tab
 									label="About"
 									value="about"
 								/>
-								<FuseTab
+								<Tab
 									label="Photos & Videos"
 									value="photos-videos"
 								/>
-							</FuseTabs>
+							</Tabs>
 						</div>
 					</div>
 				</div>

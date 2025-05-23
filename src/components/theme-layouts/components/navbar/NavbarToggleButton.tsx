@@ -2,7 +2,6 @@ import IconButton from '@mui/material/IconButton';
 import _ from 'lodash';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import clsx from 'clsx';
 import { IconButtonProps } from '@mui/material/IconButton';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import useFuseSettings from '@fuse/core/FuseSettings/hooks/useFuseSettings';
@@ -15,15 +14,8 @@ export type NavbarToggleButtonProps = IconButtonProps;
  */
 function NavbarToggleButton(props: NavbarToggleButtonProps) {
 	const {
-		className = '',
-		children = (
-			<FuseSvgIcon
-				size={20}
-				color="action"
-			>
-				heroicons-outline:bars-3
-			</FuseSvgIcon>
-		),
+		className = 'h-7 w-7 border border-divider',
+		children = <FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>,
 		...rest
 	} = props;
 
@@ -34,6 +26,7 @@ function NavbarToggleButton(props: NavbarToggleButtonProps) {
 
 	return (
 		<IconButton
+			size="small"
 			onClick={() => {
 				if (isMobile) {
 					toggleMobileNavbar();
@@ -44,7 +37,7 @@ function NavbarToggleButton(props: NavbarToggleButtonProps) {
 				}
 			}}
 			{...rest}
-			className={clsx('border border-divider', className)}
+			className={className}
 		>
 			{children}
 		</IconButton>

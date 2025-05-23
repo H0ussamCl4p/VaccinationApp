@@ -68,7 +68,7 @@ function AutocompleteDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -255,7 +255,7 @@ const options = ['The Godfather', 'Pulp Fiction'];
 				These two states are isolated, and should be controlled independently.
 			</Typography>
 			<div className="border-1 p-4 rounded-xl my-3">
-				<ul className="space-y-4">
+				<ul className="flex flex-col gap-4">
 					<li>
 						A component is <strong>controlled</strong> when it&#39;s managed by its parent using props.
 					</li>
@@ -388,7 +388,7 @@ return <Autocomplete multiple value={selectedValues} />;
 				If you intend to use this mode for a <a href="#combo-box">combo box</a> like experience (an enhanced
 				version of a select element) we recommend setting:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>selectOnFocus</code> to help the user clear the selected value.
 				</li>
@@ -466,7 +466,7 @@ return <Autocomplete multiple value={selectedValues} />;
 				To control how the groups are rendered, provide a custom <code>renderGroup</code> prop. This is a
 				function that accepts an object with two fields:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>group</code>—a string representing a group name
 				</li>
@@ -550,7 +550,7 @@ import { useAutocomplete } from '@mui/base/useAutocomplete';
 import useAutocomplete from '@mui/material/useAutocomplete';
 `}
 			</FuseHighlight>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					📦 <a href="https://bundlephobia.com/package/@mui/material">4.6 kB gzipped</a>.
 				</li>
@@ -604,7 +604,7 @@ import useAutocomplete from '@mui/material/useAutocomplete';
 			>
 				The component supports two different asynchronous use-cases:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="#load-on-open">Load on open</a>: it waits for the component to be interacted with to load
 					the options.
@@ -732,7 +732,7 @@ import useAutocomplete from '@mui/material/useAutocomplete';
 				rendered. This can be useful for adding custom styles, displaying additional information, or formatting
 				the value differently.
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					The <code>getItemProps</code> callback provides props like <code>data-item-index</code>,{' '}
 					<code>disabled</code>, <code>tabIndex</code> and others. These props should be spread onto the
@@ -768,7 +768,7 @@ import useAutocomplete from '@mui/material/useAutocomplete';
 				When <code>{`multiple={true}`}</code>, the user can select multiple values. These selected values,
 				referred to as &quot;items&quot; can be customized using the <code>renderValue</code> prop.
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					The <code>getItemProps</code> callback supplies essential props like <code>data-item-index</code>,{' '}
 					<code>disabled</code>, <code>tabIndex</code> and others. Make sure to spread them on each rendered
@@ -1071,7 +1071,7 @@ import { createFilterOptions } from '@mui/material/Autocomplete';
 					<code>config</code> (<em>object</em> [optional]):
 				</li>
 			</ol>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>config.ignoreAccents</code> (<em>bool</em> [optional]): Defaults to <code>true</code>. Remove
 					diacritics.
@@ -1263,7 +1263,7 @@ const filterOptions = (options, { inputValue }) => matchSorter(options, inputVal
 				suggestions (saved login, address, or payment details). In the event you want the avoid autofill, you
 				can try the following:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<Typography
 						className="text-base mb-8"

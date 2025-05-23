@@ -15,18 +15,19 @@ const TypeBadge = styled(Box)(({ ...props }) => ({
 
 type ItemIconProps = {
 	type: string;
+	size?: number;
 };
 
 /**
  * The item icon component.
  */
 function ItemIcon(props: ItemIconProps) {
-	const { type } = props;
+	const { type, size = 40 } = props;
 
 	if (type === 'folder') {
 		return (
 			<FuseSvgIcon
-				size={56}
+				size={size}
 				color="disabled"
 			>
 				heroicons-outline:folder
@@ -37,14 +38,14 @@ function ItemIcon(props: ItemIconProps) {
 	return (
 		<div className="relative">
 			<FuseSvgIcon
-				size={56}
+				size={size}
 				color="disabled"
 			>
 				heroicons-outline:document
 			</FuseSvgIcon>
 			<TypeBadge
 				color={type}
-				className="absolute left-0 bottom-0 px-1.5 rounded-sm text-md font-semibold leading-normal text-white"
+				className="absolute left-0 bottom-0 px-1 rounded-sm text-xs font-semibold leading-normal text-white"
 			>
 				{type}
 			</TypeBadge>

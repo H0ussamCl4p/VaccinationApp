@@ -43,7 +43,7 @@ function OverdueWidget() {
 				<Typography className="text-lg font-medium text-red-600">{data.name}</Typography>
 			</div>
 			<Typography
-				className="flex items-baseline justify-center w-full mt-5 mb-6 space-x-2"
+				className="flex items-baseline justify-center w-full mt-5 mb-6 gap-2"
 				color="text.secondary"
 			>
 				<span className="truncate">{data.extra.name}:</span>

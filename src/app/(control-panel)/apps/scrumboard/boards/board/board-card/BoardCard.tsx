@@ -82,7 +82,7 @@ function BoardCard(props: BoardCardProps) {
 					<StyledCard
 						className={clsx(
 							snapshot.isDragging ? 'shadow-lg' : 'shadow-sm',
-							'w-full mb-3 rounded-lg cursor-pointer'
+							'w-full rounded-lg cursor-pointer border-1'
 						)}
 						onClick={(ev) => handleCardClick(ev, card)}
 					>
@@ -118,7 +118,7 @@ function BoardCard(props: BoardCardProps) {
 						</div>
 
 						<div className="flex justify-between h-12 px-4">
-							<div className="flex items-center space-x-1.5">
+							<div className="flex items-center gap-1.5">
 								{card?.subscribed && (
 									<FuseSvgIcon
 										size={16}
@@ -138,7 +138,7 @@ function BoardCard(props: BoardCardProps) {
 								)}
 
 								{card.attachments && (
-									<span className="flex items-center space-x-0.5">
+									<span className="flex items-center gap-0.5">
 										<FuseSvgIcon
 											size={16}
 											color="action"
@@ -149,7 +149,7 @@ function BoardCard(props: BoardCardProps) {
 									</span>
 								)}
 								{commentsCount > 0 && (
-									<span className="flex items-center space-x-0.5">
+									<span className="flex items-center gap-0.5">
 										<FuseSvgIcon
 											size={16}
 											color="action"
@@ -162,7 +162,7 @@ function BoardCard(props: BoardCardProps) {
 								)}
 							</div>
 
-							<div className="flex items-center justify-end space-x-3">
+							<div className="flex items-center justify-end gap-3">
 								{card.memberIds.length > 0 && (
 									<div className="flex justify-start">
 										<AvatarGroup

@@ -1,7 +1,6 @@
 import { motion } from 'motion/react';
 import Typography from '@mui/material/Typography';
 import List from '@mui/material/List';
-import Divider from '@mui/material/Divider';
 import ContactListItem from './ContactListItem';
 import { useFilteredContacts } from '../../hooks/useFilteredContacts';
 import { useGroupedContacts } from '../../hooks/useGroupedContacts';
@@ -31,7 +30,7 @@ function ContactsList() {
 		<motion.div
 			initial={{ y: 20, opacity: 0 }}
 			animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}
-			className="flex flex-col flex-auto w-full max-h-full border-x-1"
+			className="flex flex-col flex-auto w-full max-h-full"
 		>
 			{Object?.entries(groupedFilteredContacts)?.map(([key, group]: [string, GroupedContacts]) => {
 				return (
@@ -41,11 +40,13 @@ function ContactsList() {
 					>
 						<Typography
 							color="text.secondary"
-							className="px-8 py-1 text-base font-medium"
+							className="px-8 py-1 text-base font-semibold sticky top-0 z-10 border-b-1 border-divider"
+							sx={{
+								backgroundColor: 'background.paper'
+							}}
 						>
 							{key}
 						</Typography>
-						<Divider />
 						<List className="w-full m-0 p-0">
 							{group?.children?.map((item: Contact) => (
 								<ContactListItem

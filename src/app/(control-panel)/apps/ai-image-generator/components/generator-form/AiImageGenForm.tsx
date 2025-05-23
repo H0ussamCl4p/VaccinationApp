@@ -174,7 +174,7 @@ function ImageGeneratorForm() {
 											size="small"
 											onClick={() => {}}
 										>
-											<FuseSvgIcon size={16}>heroicons-solid:sparkles</FuseSvgIcon>
+											<FuseSvgIcon>heroicons-solid:sparkles</FuseSvgIcon>
 										</IconButton>
 									</Tooltip>
 								</div>
@@ -185,7 +185,6 @@ function ImageGeneratorForm() {
 								control={control}
 								render={({ field }) => (
 									<OutlinedInput
-										className="px-0 py-2 text-sm"
 										fullWidth
 										multiline
 										rows={4}
@@ -209,7 +208,6 @@ function ImageGeneratorForm() {
 								control={control}
 								render={({ field }) => (
 									<OutlinedInput
-										className="px-0 py-2 text-sm"
 										fullWidth
 										multiline
 										rows={2}
@@ -223,7 +221,7 @@ function ImageGeneratorForm() {
 				</FormSection>
 
 				<FormSection>
-					<div className="space-y-6">
+					<div className="flex flex-col gap-6">
 						<Controller
 							name="style"
 							control={control}
@@ -296,7 +294,7 @@ function ImageGeneratorForm() {
 						</Box>
 					</div>
 
-					<div className="space-y-6">
+					<div className="flex flex-col gap-6">
 						<Controller
 							name="size"
 							control={control}
@@ -306,7 +304,7 @@ function ImageGeneratorForm() {
 							control={control}
 							name="quality"
 							render={({ field }) => (
-								<div className="flex space-x-3 items-center justify-between">
+								<div className="flex gap-2 items-center justify-between">
 									<Typography
 										className="text-md font-medium"
 										color="text.secondary"

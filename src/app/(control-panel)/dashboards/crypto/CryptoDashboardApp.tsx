@@ -3,20 +3,24 @@ import FusePageSimple from '@fuse/core/FusePageSimple';
 import { styled } from '@mui/material/styles';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import FuseLoading from '@fuse/core/FuseLoading';
-import CryptoDashboardAppHeader from './CryptoDashboardAppHeader';
 import CryptoDashboardAppSidebar from './CryptoDashboardAppSidebar';
 import CryptoDashboardAppContent from './CryptoDashboardAppContent';
 import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
+import CryptoDashboardAppHeader from './CryptoDashboardAppHeader';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
-	'& .FusePageSimple-header': {
-		backgroundColor: theme.vars.palette.background.paper,
-		borderBottomWidth: 1,
-		borderBottomColor: theme.vars.palette.divider
+	'& .FusePageSimple-contentWrapper': {
+		paddingTop: 2,
+		paddingLeft: 2
 	},
-	'& .FusePageSimple-toolbar': {},
-	'& .FusePageSimple-content': {},
-	'& .FusePageSimple-sidebarHeader': {},
+	'& .FusePageSimple-content': {
+		boxShadow: theme.vars.shadows[2],
+		borderRadius: '12px 0 0 0',
+		backgroundColor: theme.vars.palette.background.paper
+	},
+	'& .FusePageSimple-sidebarWrapper': {
+		border: 'none'
+	},
 	'& .FusePageSimple-sidebarContent': {
 		backgroundColor: theme.vars.palette.background.default
 	}
@@ -45,14 +49,18 @@ function CryptoDashboardApp() {
 
 	return (
 		<Root
-			header={<CryptoDashboardAppHeader onToggleLeftSidebar={() => setLeftSidebarOpen(!leftSidebarOpen)} />}
 			leftSidebarProps={{
 				content: <CryptoDashboardAppSidebar />,
 				open: leftSidebarOpen,
 				onClose: () => setLeftSidebarOpen(false),
 				width: 320
 			}}
-			content={<CryptoDashboardAppContent />}
+			content={
+				<>
+					<CryptoDashboardAppHeader onToggleLeftSidebar={() => setLeftSidebarOpen(!leftSidebarOpen)} />
+					<CryptoDashboardAppContent />
+				</>
+			}
 		/>
 	);
 }

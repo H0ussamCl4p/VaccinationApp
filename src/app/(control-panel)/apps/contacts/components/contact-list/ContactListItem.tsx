@@ -2,7 +2,6 @@ import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
-import Divider from '@mui/material/Divider';
 import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
 import ListItemButton from '@mui/material/ListItemButton';
 import { Contact } from '../../api/types';
@@ -20,7 +19,7 @@ function ContactListItem(props: ContactListItemPropsType) {
 	return (
 		<>
 			<ListItemButton
-				className="px-8 py-4"
+				className="px-8 py-4 border-b-1 border-divider"
 				sx={{ bgcolor: 'background.paper' }}
 				component={NavLinkAdapter}
 				to={`/apps/contacts/${contact.id}`}
@@ -46,7 +45,6 @@ function ContactListItem(props: ContactListItemPropsType) {
 					}
 				/>
 			</ListItemButton>
-			<Divider />
 		</>
 	);
 }

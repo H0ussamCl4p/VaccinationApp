@@ -1,5 +1,4 @@
 import { Controller, useForm } from 'react-hook-form';
-import { darken } from '@mui/material/styles';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
@@ -91,12 +90,9 @@ function BoardAddList() {
 	return (
 		<div>
 			<Card
-				className="w-80 mx-2 sm:mx-3 rounded-lg shadow-0"
+				className="w-80 rounded-lg border-1"
 				square
-				sx={{
-					backgroundColor: (theme) =>
-						darken(theme.palette.background.default, theme.palette.mode === 'light' ? 0.03 : 0.25)
-				}}
+				elevation={0}
 			>
 				{formOpen ? (
 					<ClickAwayListener onClickAway={handleCloseForm}>
@@ -153,14 +149,11 @@ function BoardAddList() {
 					<Button
 						onClick={handleOpenForm}
 						classes={{
-							root: 'font-medium w-full rounded-lg p-6 justify-start'
+							root: 'w-full p-4 justify-start'
 						}}
+						variant="contained"
 						startIcon={<FuseSvgIcon>heroicons-outline:plus-circle</FuseSvgIcon>}
 						sx={{
-							backgroundColor: 'divider',
-							'&:hover, &:focus': {
-								backgroundColor: (theme) => `rgba(${theme.vars.palette.dividerChannel} / 0.8)`
-							},
 							color: 'text.secondary'
 						}}
 					>

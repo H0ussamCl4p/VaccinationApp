@@ -25,7 +25,7 @@ function SpeedDialDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -188,7 +188,7 @@ function SpeedDialDoc(props) {
 			>
 				Required
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					You should provide an <code>ariaLabel</code> for the speed dial component.
 				</li>
@@ -202,7 +202,7 @@ function SpeedDialDoc(props) {
 			>
 				Provided
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					The Fab has <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>{' '}
 					attributes.
@@ -222,7 +222,7 @@ function SpeedDialDoc(props) {
 			>
 				Keyboard
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>The speed dial opens on focus.</li>
 				<li>
 					The Space and Enter keys trigger the selected speed dial action, and toggle the speed dial open

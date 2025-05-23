@@ -3,6 +3,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
 import ListItem from '@mui/material/ListItem';
 import { ProfileActivity } from '../../api/types';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
 
 type ActivityItemProps = {
 	item: ProfileActivity;
@@ -17,12 +18,14 @@ function TimelineActivityItem(props: ActivityItemProps) {
 	return (
 		<ListItem
 			key={item.id}
-			className="px-0 space-x-3"
+			disableGutters
 		>
-			<Avatar
-				alt={item.user.name}
-				src={item.user.avatar}
-			/>
+			<ListItemAvatar>
+				<Avatar
+					alt={item.user.name}
+					src={item.user.avatar}
+				/>
+			</ListItemAvatar>
 			<ListItemText
 				className="flex-1"
 				primary={

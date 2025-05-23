@@ -26,8 +26,7 @@ interface LinkTabProps {
 }
 
 function LinkTab(props: LinkTabProps) {
-    return (
-  // @ts-ignore
+  return (
     <Tab
       component="a"
       onClick={(event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {

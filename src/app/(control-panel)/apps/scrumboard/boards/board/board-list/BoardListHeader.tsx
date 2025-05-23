@@ -165,7 +165,7 @@ function BoardListHeader(props: BoardListHeaderProps) {
 						onClick={handleMenuClick}
 						size="small"
 					>
-						<FuseSvgIcon size={20}>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 					<Menu
 						id="actions-menu"

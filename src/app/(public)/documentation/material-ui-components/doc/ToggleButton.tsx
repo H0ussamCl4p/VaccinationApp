@@ -32,7 +32,7 @@ function ToggleButtonDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -281,7 +281,7 @@ const handleDevices = (event, newDevices) => {
 			>
 				ARIA
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					ToggleButtonGroup has <code>{`role="group"`}</code>. You should provide an accessible label with{' '}
 					<code>{`aria-label="label"`}</code>, <code>{`aria-labelledby="id"`}</code> or{' '}

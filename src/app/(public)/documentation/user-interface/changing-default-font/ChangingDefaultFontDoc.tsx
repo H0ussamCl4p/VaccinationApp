@@ -88,7 +88,7 @@ function ChangingDefaultFontDoc() {
 				{`
 					html {
 						font-size: 62.5%;
-            font-family: 'Inter var', Roboto, Helvetica Neue, Arial, sans-serif;
+            font-family: 'Geist', Roboto, Helvetica Neue, Arial, sans-serif;
             background-color: #121212;
             -webkit-font-smoothing: antialiased;
             text-size-adjust: 100%;

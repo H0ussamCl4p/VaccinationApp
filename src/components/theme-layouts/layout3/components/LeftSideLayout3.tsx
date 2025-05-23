@@ -7,10 +7,10 @@ import NavigationShortcuts from '../../components/navigation/NavigationShortcuts
  */
 function LeftSideLayout3() {
 	return (
-		<FuseSidePanel className="flex flex-col justify-star items-center py-3 space-y-2">
+		<FuseSidePanel className="flex flex-col justify-star items-center p-2 gap-2">
 			<div>
 				<NavigationShortcuts
-					className="flex shrink"
+					className="flex shrink m-1"
 					variant="vertical"
 				/>
 			</div>

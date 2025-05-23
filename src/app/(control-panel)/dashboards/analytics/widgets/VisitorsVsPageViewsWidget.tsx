@@ -112,12 +112,12 @@ function VisitorsVsPageViewsWidget() {
 					<Chip
 						size="small"
 						className="font-medium text-sm"
-						label=" 30 days"
+						label="30 days"
 					/>
 				</div>
 			</div>
 			<div className="flex items-start mt-6 mx-6">
-				<div className="grid grid-cols-1 sm:grid-cols-3 gap-10.5 sm:gap-12">
+				<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 					<div className="flex flex-col">
 						<div className="flex items-center">
 							<div className="font-medium text-secondary leading-5">Overall Score</div>
@@ -138,7 +138,7 @@ function VisitorsVsPageViewsWidget() {
 									className="text-green-500"
 									size={20}
 								>
-									heroicons-solid:arrow-circle-up
+									heroicons-solid:arrow-trending-up
 								</FuseSvgIcon>
 								<Typography className="ml-1 text-md font-medium text-green-500">42.9%</Typography>
 							</div>
@@ -153,7 +153,7 @@ function VisitorsVsPageViewsWidget() {
 									size={16}
 									color="disabled"
 								>
-									heroicons-solid:arrow-circle-up
+									heroicons-solid:arrow-trending-up
 								</FuseSvgIcon>
 							</Tooltip>
 						</div>
@@ -164,7 +164,7 @@ function VisitorsVsPageViewsWidget() {
 									className="text-red-500"
 									size={20}
 								>
-									heroicons-solid:arrow-circle-down
+									heroicons-solid:arrow-trending-down
 								</FuseSvgIcon>
 								<Typography className="ml-1 text-md font-medium text-red-500">13.1%</Typography>
 							</div>
@@ -190,7 +190,7 @@ function VisitorsVsPageViewsWidget() {
 									className="text-green-500"
 									size={20}
 								>
-									heroicons-solid:arrow-circle-up
+									heroicons-solid:arrow-trending-up
 								</FuseSvgIcon>
 								<Typography className="ml-1 text-md font-medium text-green-500">22.2%</Typography>
 							</div>

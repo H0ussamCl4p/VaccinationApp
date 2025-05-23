@@ -33,8 +33,6 @@ import CircularUnderLoadComponent from '../components/progress/CircularUnderLoad
 import CircularUnderLoadRaw from '../components/progress/CircularUnderLoad.tsx?raw';
 
 function ProgressDoc(props) {
-	// @ts-ignore
-	// @ts-ignore
 	return (
 		<>
 			<Button
@@ -46,7 +44,7 @@ function ProgressDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -68,7 +66,7 @@ function ProgressDoc(props) {
 				Progress indicators inform users about the status of ongoing processes, such as loading an app,
 				submitting a form, or saving updates.
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<strong>Determinate</strong> indicators display how long an operation will take.
 				</li>

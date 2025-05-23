@@ -113,7 +113,7 @@ function TaskPrioritySelector(props: TaskPrioritySelectorProps) {
 							className="min-w-9 justify-end"
 							sx={{ color: item.textColor }}
 						>
-							<FuseSvgIcon size={16}>{item.icon}</FuseSvgIcon>
+							<FuseSvgIcon>{item.icon}</FuseSvgIcon>
 						</ListItemIcon>
 					</MenuItem>
 				))}

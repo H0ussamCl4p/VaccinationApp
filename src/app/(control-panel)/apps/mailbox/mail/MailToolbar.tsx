@@ -30,10 +30,7 @@ function MailToolbar() {
 	}
 
 	return (
-		<Box
-			sx={{ backgroundColor: 'background.default' }}
-			className="flex items-center justify-between w-full min-h-16 px-2 border-b"
-		>
+		<Box className="flex items-center justify-between w-full min-h-16 px-2 border-b">
 			<IconButton
 				onClick={handleGoBack}
 				className="lg:hidden md:-mx-1"

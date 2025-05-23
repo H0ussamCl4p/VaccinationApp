@@ -29,7 +29,7 @@ function RatingDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -204,7 +204,7 @@ function RatingDoc(props) {
 			>
 				The accessibility of this component relies on:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					A radio group with its fields visually hidden. It contains six radio buttons, one for each star, and
 					another for 0 stars that is checked by default. Be sure to provide a value for the <code>name</code>{' '}

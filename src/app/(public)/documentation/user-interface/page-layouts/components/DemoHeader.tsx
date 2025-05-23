@@ -15,8 +15,10 @@ function DemoHeader(props: DemoHeaderProps) {
 	const { leftSidebarToggle, rightSidebarToggle } = props;
 
 	return (
-		<div className="flex flex-col w-full p-6">
-			<div className="flex w-full space-x-3 items-center">
+		<div className="flex flex-col w-full py-4 gap-4 not-prose">
+			<PageBreadcrumb maxItems={3} />
+
+			<div className="flex w-full gap-3 items-center">
 				{leftSidebarToggle && (
 					<IconButton
 						onClick={leftSidebarToggle}
@@ -27,7 +29,11 @@ function DemoHeader(props: DemoHeaderProps) {
 					</IconButton>
 				)}
 
-				<PageBreadcrumb maxItems={3} />
+				<div className="flex-auto">
+					<Typography className="text-4xl font-extrabold leading-none tracking-tight">
+						Page heading
+					</Typography>
+				</div>
 
 				{rightSidebarToggle && (
 					<IconButton
@@ -39,7 +45,6 @@ function DemoHeader(props: DemoHeaderProps) {
 					</IconButton>
 				)}
 			</div>
-			<Typography className="text-4xl font-extrabold leading-none tracking-tight">Page heading</Typography>
 		</div>
 	);
 }

@@ -53,16 +53,14 @@ function MailboxAppSidebarContent() {
 
 	return (
 		<div className="flex-auto border-l-1">
-			<div className="mb-6 mt-10 mx-6">
-				<div className="h-6">
-					<PageBreadcrumb
-						maxItems={3}
-						className=""
-					/>
-				</div>
+			<div className="pb-4 pt-1 mx-6">
+				<PageBreadcrumb
+					maxItems={3}
+					className="mb-2"
+				/>
 
-				<Typography className="text-4xl font-extrabold tracking-tight leading-none">Mailbox</Typography>
-				<MailCompose className="mt-6" />
+				<Typography className="text-3xl font-extrabold tracking-tight leading-none mb-4">Mailbox</Typography>
+				<MailCompose />
 			</div>
 
 			{['FOLDERS', 'FILTERS', 'LABELS'].map((section, index) => (
@@ -74,7 +72,7 @@ function MailboxAppSidebarContent() {
 					transition={{ delay: 0.1 * (index + 1) }}
 				>
 					<Typography
-						className="px-7 py-2.5 uppercase text-md font-semibold"
+						className="px-5 py-2.5 uppercase text-md font-semibold"
 						color="secondary.main"
 					>
 						{t(section)}

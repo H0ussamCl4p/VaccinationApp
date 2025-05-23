@@ -12,19 +12,23 @@ function ActivitiesPage() {
 	return (
 		<FusePageSimple
 			content={
-				<div className="flex flex-col w-full p-6">
+				<div className="flex flex-col flex-1 flex-col py-2 sm:py-6 relative">
 					<PageBreadcrumb className="mb-2" />
-					<Typography className="text-4xl font-extrabold leading-none tracking-tight mb-1">
-						All Activities
-					</Typography>
-					<Typography
-						className="text-lg"
-						color="text.secondary"
-					>
-						Application wide activities are listed here as individual items, starting with the most recent.
-					</Typography>
+					<div className="flex flex-col">
+						<Typography className="text-3xl font-semibold leading-none tracking-tight mb-1">
+							All Activities
+						</Typography>
+						<Typography
+							className="text-lg"
+							color="text.secondary"
+						>
+							Application wide activities are listed here as individual items, starting with the most
+							recent.
+						</Typography>
+					</div>
+
 					<Timeline
-						className="py-12 px-0"
+						className="py-6 px-0"
 						position="right"
 						sx={{
 							'& .MuiTimelineItem-root:before': {

@@ -30,14 +30,14 @@ function Boards() {
 	}
 
 	return (
-		<div className="flex grow shrink-0 flex-col items-center container p-6 sm:p-10">
+		<div className="flex grow shrink-0 flex-col items-center container">
 			<motion.div
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1, transition: { delay: 0.1 } }}
 			>
-				<div className="flex flex-col mt-4 md:mt-24">
-					<PageBreadcrumb className="justify-center mb-2" />
-					<Typography className="text-3xl md:text-6xl font-extrabold tracking-tight leading-7 sm:leading-10 text-center">
+				<div className="flex flex-col mt-4">
+					<PageBreadcrumb className="justify-center mb-4" />
+					<Typography className="text-3xl font-extrabold tracking-tight leading-none text-center">
 						Scrumboard Boards
 					</Typography>
 				</div>
@@ -47,7 +47,7 @@ function Boards() {
 				variants={container}
 				initial="hidden"
 				animate="show"
-				className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8 md:mt-16"
+				className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8 md:mt-12"
 			>
 				{boards?.map((board) => (
 					<motion.div

@@ -42,7 +42,6 @@ pre[class*="language-"] {
     overflow: auto;
     position: relative;
     padding: 12px;
-    border-radius: 4px;;
 }
 
 .language-css > code,

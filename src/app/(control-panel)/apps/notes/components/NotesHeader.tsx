@@ -1,7 +1,6 @@
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import { motion } from 'motion/react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import NotesSearch from './NotesSearch';
@@ -22,42 +21,43 @@ function NotesHeader(props: NotesHeaderProps) {
 	const { variateDesc, toggleVariateDescSize } = useNotesApp();
 
 	return (
-		<div className="flex flex-1 flex-col sm:flex-row sm:items-center justify-between py-2 sm:py-6 relative">
-			<motion.span
-				initial={{ x: -20 }}
-				animate={{
-					x: 0,
-					transition: { delay: 0.2 }
-				}}
-			>
-				<div className="flex flex-col mb-3 sm:mb-0">
-					<PageBreadcrumb className="mb-1" />
-					<Typography className="text-4xl font-extrabold leading-none tracking-tight">Notes</Typography>
+		<div className="flex w-full container">
+			<div className="flex flex-col flex-auto py-4">
+				<PageBreadcrumb className="mb-2" />
+				<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 ">
+					<div className="flex flex-col flex-auto">
+						<Typography className="text-3xl font-extrabold tracking-tight leading-none">Notes</Typography>
+						<Typography
+							className="font-medium tracking-tight"
+							color="text.secondary"
+						>
+							Capture and organize your thoughts and ideas
+						</Typography>
+					</div>
+					<div className="flex items-center mt-6 sm:mt-0 sm:mx-2 gap-2">
+						{isMobile && (
+							<IconButton
+								onClick={() => onSetSidebarOpen(true)}
+								aria-label="open left sidebar"
+								className="border border-divider"
+							>
+								<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
+							</IconButton>
+						)}
+
+						<Tooltip title="Toggle Variate Description Size">
+							<IconButton
+								className="border border-divider"
+								onClick={() => toggleVariateDescSize()}
+							>
+								<FuseSvgIcon color={variateDesc ? 'action' : 'disabled'}>
+									heroicons-solid:arrows-up-down
+								</FuseSvgIcon>
+							</IconButton>
+						</Tooltip>
+						<NotesSearch />
+					</div>
 				</div>
-			</motion.span>
-
-			<div className="flex flex-1 w-full sm:w-auto items-center justify-end space-x-2">
-				{isMobile && (
-					<IconButton
-						onClick={() => onSetSidebarOpen(true)}
-						aria-label="open left sidebar"
-						className="border border-divider"
-					>
-						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
-					</IconButton>
-				)}
-
-				<Tooltip title="Toggle Variate Description Size">
-					<IconButton
-						className="border border-divider"
-						onClick={() => toggleVariateDescSize()}
-					>
-						<FuseSvgIcon color={variateDesc ? 'action' : 'disabled'}>
-							heroicons-solid:arrows-up-down
-						</FuseSvgIcon>
-					</IconButton>
-				</Tooltip>
-				<NotesSearch />
 			</div>
 		</div>
 	);

@@ -34,7 +34,7 @@ function SteppersDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -55,7 +55,7 @@ function SteppersDoc(props) {
 				Steppers display progress through a sequence of logical and numbered steps. They may also be used for
 				navigation. Steppers may display a transient feedback message after a step is saved.
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<strong>Types of Steps</strong>: Editable, Non-editable, Mobile, Optional
 				</li>
@@ -93,7 +93,7 @@ function SteppersDoc(props) {
 			>
 				Steppers are implemented using a collection of related components:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Stepper: the container for the steps.</li>
 				<li>Step: an individual step in the sequence.</li>
 				<li>Step Label: a label for a Step.</li>

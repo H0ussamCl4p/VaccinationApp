@@ -28,7 +28,7 @@ function ModalDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -50,7 +50,7 @@ function ModalDoc(props) {
 				The component renders its <code>children</code> node in front of a backdrop component. The{' '}
 				<code>Modal</code> offers important features:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>💄 Manages modal stacking when one-at-a-time just isn&#39;t enough.</li>
 				<li>🔐 Creates a backdrop, for disabling interaction below the modal.</li>
 				<li>🔐 It disables scrolling of the page content while open.</li>
@@ -82,7 +82,7 @@ function ModalDoc(props) {
 				<a href="/material-ui/react-dialog/">Dialog</a> component rather than directly using Modal. Modal is a
 				lower-level construct that is leveraged by the following components:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="/material-ui/react-dialog/">Dialog</a>
 				</li>
@@ -159,7 +159,7 @@ function ModalDoc(props) {
 				The open/close state of the modal can be animated with a transition component. This component should
 				respect the following conditions:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Be a direct child descendent of the modal.</li>
 				<li>
 					Have an <code>in</code> prop. This corresponds to the open/close state.
@@ -331,7 +331,7 @@ function ModalDoc(props) {
 				</a>
 				)
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<Typography
 						className="text-base mb-8"

@@ -76,7 +76,7 @@ function MailListItem(props: MailListItemProps) {
 				size="small"
 			/>
 			<div className="flex flex-col flex-auto min-w-0">
-				<div className="flex w-full space-x-1.5 items-center">
+				<div className="flex w-full gap-1.5 items-center">
 					<Avatar
 						sx={{
 							backgroundColor: (_theme) => _theme.vars.palette.primary.main
@@ -112,7 +112,7 @@ function MailListItem(props: MailListItemProps) {
 							<span className="leading-4 truncate">{mail.subject}</span>
 							{((mail.attachments && mail.attachments.length > 0) || mail.starred) && (
 								<div className="flex ml-auto pl-2">
-									<FuseSvgIcon size={16}>heroicons-solid:paper-clip</FuseSvgIcon>
+									<FuseSvgIcon>heroicons-solid:paper-clip</FuseSvgIcon>
 
 									{mail.starred && (
 										<FuseSvgIcon

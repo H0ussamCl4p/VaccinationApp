@@ -74,7 +74,7 @@ function FuseHighlight(props: FuseHighlightProps) {
 								backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 1)`
 							}
 						}}
-						startIcon={<FuseSvgIcon size={16}>heroicons-outline:clipboard</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>heroicons-outline:clipboard</FuseSvgIcon>}
 					>
 						Copy
 					</Button>

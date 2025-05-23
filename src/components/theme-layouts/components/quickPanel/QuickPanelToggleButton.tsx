@@ -1,6 +1,5 @@
 import IconButton from '@mui/material/IconButton';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import clsx from 'clsx';
 import { useQuickPanel } from './QuickPanelContext';
 
 type QuickPanelToggleButtonProps = {
@@ -12,13 +11,13 @@ type QuickPanelToggleButtonProps = {
  * The quick panel toggle button.
  */
 function QuickPanelToggleButton(props: QuickPanelToggleButtonProps) {
-	const { className = '', children = <FuseSvgIcon size={20}>heroicons-outline:bookmark</FuseSvgIcon> } = props;
+	const { className = '', children = <FuseSvgIcon>heroicons-outline:bookmark</FuseSvgIcon> } = props;
 	const { toggleQuickPanel } = useQuickPanel();
 
 	return (
 		<IconButton
 			onClick={() => toggleQuickPanel()}
-			className={clsx('border border-divider', className)}
+			className={className}
 		>
 			{children}
 		</IconButton>

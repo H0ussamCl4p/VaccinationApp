@@ -24,7 +24,7 @@ function PopoverDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -44,7 +44,7 @@ function PopoverDoc(props) {
 			>
 				Things to know when using the <code>Popover</code> component:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					The component is built on top of the{' '}
 					<a href="/material-ui/react-modal/">
@@ -168,7 +168,7 @@ interface PopoverVirtualElement {
 			>
 				For more information on the virtual element&#39;s properties, see the following resources:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect">
 						getBoundingClientRect

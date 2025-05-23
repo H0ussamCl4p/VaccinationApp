@@ -34,13 +34,13 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 	}
 
 	return (
-		<div className="flex flex-wrap w-full items-center px-2 py-4 md:px-4">
-			<div className="w-full flex items-center space-x-2 mb-1">
+		<div className="flex flex-wrap w-full items-center p-4 pb-0 md:pb-0 gap-4 md:gap-0">
+			<div className="w-full flex items-center gap-2">
 				{isMobile && (
 					<IconButton
 						onClick={(ev) => onToggleLeftSidebar(ev)}
 						aria-label="open left sidebar"
-						className="border border-divider"
+						className="border border-divider rounded-md w-6 h-6"
 						size="small"
 					>
 						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
@@ -50,8 +50,8 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 				<PageBreadcrumb />
 			</div>
 
-			<div className="flex flex-col flex-auto mb-3">
-				<div className="flex items-center space-x-2">
+			<div className="flex flex-col flex-auto">
+				<div className="flex items-center gap-2">
 					<Typography
 						className="font-medium text-2xl"
 						color="text.secondary"
@@ -65,7 +65,7 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 						(BTC)
 					</Typography>
 				</div>
-				<div className="flex items-end mt-1 space-x-1.5">
+				<div className="flex items-end mt-1 gap-1.5">
 					<Typography className="font-mono text-3xl leading-none tracking-tight">
 						{btc.amount.toLocaleString('en-US', {
 							style: 'currency',
@@ -103,7 +103,7 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 				</div>
 			</div>
 
-			<div className="hidden sm:flex items-center mx-2 rounded-lg border">
+			<div className="flex items-center rounded-lg border">
 				<ValueSectionSmall
 					title="Market Cap"
 					unit="B"

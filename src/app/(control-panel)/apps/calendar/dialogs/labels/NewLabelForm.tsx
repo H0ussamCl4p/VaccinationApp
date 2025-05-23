@@ -50,7 +50,7 @@ function NewLabelForm() {
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
 			<ListItem
-				className="p-0 mb-4"
+				className="p-0 mb-2"
 				dense
 			>
 				<Controller
@@ -73,7 +73,7 @@ function NewLabelForm() {
 												control={control}
 												render={({ field: { onChange: _onChange, value: _value } }) => (
 													<FormLabel
-														className="w-4 h-4 shrink-0 rounded-full"
+														className="w-3 h-3 shrink-0 rounded-full"
 														sx={{ backgroundColor: _value }}
 													>
 														<Input
@@ -98,12 +98,7 @@ function NewLabelForm() {
 												type="submit"
 												size="small"
 											>
-												<FuseSvgIcon
-													color="action"
-													size={20}
-												>
-													heroicons-outline:check
-												</FuseSvgIcon>
+												<FuseSvgIcon color="action">heroicons-outline:check</FuseSvgIcon>
 											</IconButton>
 										</InputAdornment>
 									)

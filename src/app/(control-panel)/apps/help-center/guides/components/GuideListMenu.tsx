@@ -28,7 +28,7 @@ function GuideListMenu(props: GuideListMenuProps) {
 			{list.slice(0, maxItems).map((item) => (
 				<Typography
 					component={Link}
-					className="flex mt-3 font-medium no-underline hover:underline"
+					className="flex mt-2 font-medium no-underline hover:underline"
 					key={item.id}
 					to={`/apps/help-center/guides/${categorySlug}/${item.id}`}
 					color="secondary"
@@ -42,7 +42,7 @@ function GuideListMenu(props: GuideListMenuProps) {
 					component={Link}
 					to={`/apps/help-center/guides/${categorySlug}`}
 					className="text-md font-medium py-0.5 px-3 min-h-0 h-6 mt-5"
-					endIcon={<FuseSvgIcon size={20}>heroicons-outline:arrow-small-right</FuseSvgIcon>}
+					endIcon={<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>}
 					variant="contained"
 					sx={{
 						color: 'text.secondary',

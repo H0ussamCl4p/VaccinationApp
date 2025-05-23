@@ -1,6 +1,5 @@
 import { OutlinedInput } from '@mui/material';
 import { motion } from 'motion/react';
-import InputAdornment from '@mui/material/InputAdornment';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useNotesApp } from '../contexts/NotesAppContext';
 
@@ -20,11 +19,7 @@ function NotesSearch() {
 				className="flex flex-1 items-center w-full sm:max-w-64 rounded-lg"
 				placeholder="Search note"
 				fullWidth
-				startAdornment={
-					<InputAdornment position="start">
-						<FuseSvgIcon color="disabled">heroicons-solid:magnifying-glass</FuseSvgIcon>
-					</InputAdornment>
-				}
+				startAdornment={<FuseSvgIcon color="disabled">heroicons-solid:magnifying-glass</FuseSvgIcon>}
 				slotProps={{
 					input: {
 						'aria-label': 'Search'

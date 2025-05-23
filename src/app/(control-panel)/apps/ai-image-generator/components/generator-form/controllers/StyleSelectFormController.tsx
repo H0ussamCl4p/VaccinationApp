@@ -89,7 +89,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 						className="flex items-center px-2 py-1"
 						style={{ color: selectedContrastTextColor }}
 					>
-						<FuseSvgIcon size={16}>heroicons-solid:chevron-down</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-solid:chevron-down</FuseSvgIcon>
 					</div>
 				</Box>
 			</Paper>
@@ -102,7 +102,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 					paper: { sx: { width: '400px', maxHeight: '80vh' } }
 				}}
 				classes={{
-					list: 'flex flex-col space-y-3 p-2'
+					list: 'flex flex-col gap-3 p-2'
 				}}
 			>
 				{options.map((option) => {

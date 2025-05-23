@@ -42,7 +42,7 @@ function AppBarDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -418,7 +418,7 @@ function App() {
 					>
 						<code>options</code> (<em>object</em> [optional]):
 					</Typography>
-					<ul className="space-y-4">
+					<ul className="flex flex-col gap-4">
 						<li>
 							<code>options.disableHysteresis</code> (<em>bool</em> [optional]): Defaults to{' '}
 							<code>false</code>. Disable the hysteresis. Ignore the scroll direction when determining the{' '}

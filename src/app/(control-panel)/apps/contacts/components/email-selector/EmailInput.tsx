@@ -58,7 +58,7 @@ function EmailInput(props: EmailInputProps) {
 
 	return (
 		<form
-			className="flex space-x-4 mb-4"
+			className="flex gap-2 mb-4"
 			onChange={handleSubmit(handleFormSubmit)}
 		>
 			<Controller
@@ -77,7 +77,7 @@ function EmailInput(props: EmailInputProps) {
 							input: {
 								startAdornment: (
 									<InputAdornment position="start">
-										<FuseSvgIcon size={20}>heroicons-solid:envelope</FuseSvgIcon>
+										<FuseSvgIcon>heroicons-solid:envelope</FuseSvgIcon>
 									</InputAdornment>
 								)
 							}
@@ -101,7 +101,7 @@ function EmailInput(props: EmailInputProps) {
 							input: {
 								startAdornment: (
 									<InputAdornment position="start">
-										<FuseSvgIcon size={20}>heroicons-solid:tag</FuseSvgIcon>
+										<FuseSvgIcon>heroicons-solid:tag</FuseSvgIcon>
 									</InputAdornment>
 								)
 							}
@@ -115,7 +115,7 @@ function EmailInput(props: EmailInputProps) {
 						onRemove(value);
 					}}
 				>
-					<FuseSvgIcon size={20}>heroicons-solid:trash</FuseSvgIcon>
+					<FuseSvgIcon>heroicons-solid:trash</FuseSvgIcon>
 				</IconButton>
 			)}
 		</form>

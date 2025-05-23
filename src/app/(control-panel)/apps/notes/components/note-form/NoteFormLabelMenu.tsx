@@ -44,7 +44,7 @@ function NoteFormLabelMenu(props: NoteFormLabelMenuProps) {
 				size="small"
 				component="div"
 			>
-				<FuseSvgIcon size={20}>heroicons-outline:tag</FuseSvgIcon>
+				<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
 			</IconButton>
 			<Popover
 				hideBackdrop

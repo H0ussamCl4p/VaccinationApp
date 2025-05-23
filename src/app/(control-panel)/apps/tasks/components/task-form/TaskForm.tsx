@@ -174,8 +174,8 @@ function TaskForm() {
 
 	return (
 		<>
-			<div className="relative flex flex-col flex-auto items-center px-6 sm:px-12">
-				<div className="flex items-center justify-between border-b-1 w-full py-6 mt-4 mb-8">
+			<div className="relative flex flex-col flex-auto items-center p-6 sm:p-12 gap-6">
+				<div className="flex items-center justify-between w-full">
 					<Controller
 						control={control}
 						name="completed"
@@ -219,7 +219,7 @@ function TaskForm() {
 					name="title"
 					render={({ field }) => (
 						<TextField
-							className="mt-8 max-h-auto"
+							className="max-h-auto"
 							{...field}
 							label={`${_.upperFirst(form.type)} title`}
 							placeholder="Job title"
@@ -241,7 +241,6 @@ function TaskForm() {
 						<Autocomplete
 							multiple
 							id="tags"
-							className="mt-8"
 							options={tags || []}
 							disableCloseOnSelect
 							getOptionLabel={(option: Tag) => option?.title}
@@ -269,12 +268,7 @@ function TaskForm() {
 						/>
 					)}
 				/>
-				<div className="flex w-full space-x-4 mt-8 mb-4 items-center">
-					<Controller
-						control={control}
-						name="priority"
-						render={({ field }) => <TaskPrioritySelector {...field} />}
-					/>
+				<div className="flex w-full gap-4 items-center">
 					<Controller
 						control={control}
 						name="dueDate"
@@ -293,7 +287,8 @@ function TaskForm() {
 											shrink: true
 										},
 										fullWidth: true,
-										variant: 'outlined'
+										variant: 'outlined',
+										size: 'small'
 									},
 									actionBar: {
 										actions: ['clear', 'today']
@@ -302,6 +297,11 @@ function TaskForm() {
 							/>
 						)}
 					/>
+					<Controller
+						control={control}
+						name="priority"
+						render={({ field }) => <TaskPrioritySelector {...field} />}
+					/>
 				</div>
 
 				<Controller
@@ -309,7 +309,6 @@ function TaskForm() {
 					name="notes"
 					render={({ field }) => (
 						<TextField
-							className="mt-8"
 							{...field}
 							label="Notes"
 							placeholder="Notes"
@@ -329,7 +328,7 @@ function TaskForm() {
 											className="mt-4"
 											position="start"
 										>
-											<FuseSvgIcon size={20}>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
+											<FuseSvgIcon>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}

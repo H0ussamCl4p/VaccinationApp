@@ -1,6 +1,5 @@
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import { lighten } from '@mui/material/styles';
 import { motion } from 'motion/react';
 import FuseLoading from '@fuse/core/FuseLoading';
 import FolderItem from './FolderItem';
@@ -35,19 +34,11 @@ function FileManagerList() {
 	}
 
 	return (
-		<div className="p-4 md:p-8">
+		<div className="flex flex-col gap-8 p-4 md:p-8">
 			{folders?.length > 0 && (
-				<Box
-					className="p-4 w-full rounded-xl mb-6 border"
-					sx={(theme) => ({
-						backgroundColor: lighten(theme.palette.background.default, 0.02),
-						...theme.applyStyles('light', {
-							backgroundColor: lighten(theme.palette.background.default, 0.4)
-						})
-					})}
-				>
-					<Typography className="font-medium">Folders</Typography>
-					<div className="flex flex-wrap -m-2 mt-2">
+				<Box className="flex flex-col gap-2">
+					<Typography className="font-semibold">Folders</Typography>
+					<div className="flex flex-wrap gap-3">
 						{folders.map((item) => (
 							<FolderItem
 								key={item.id}
@@ -58,17 +49,9 @@ function FileManagerList() {
 				</Box>
 			)}
 			{files.length > 0 && (
-				<Box
-					className="p-4 w-full rounded-xl mb-6 border"
-					sx={(theme) => ({
-						backgroundColor: lighten(theme.palette.background.default, 0.02),
-						...theme.applyStyles('light', {
-							backgroundColor: lighten(theme.palette.background.default, 0.4)
-						})
-					})}
-				>
-					<Typography className="font-medium">Files</Typography>
-					<div className="flex flex-wrap -m-2 mt-2">
+				<Box className="flex flex-col gap-2">
+					<Typography className="font-semibold">Files</Typography>
+					<div className="flex flex-wrap gap-3">
 						{files.map((item) => (
 							<FileItem
 								key={item.id}

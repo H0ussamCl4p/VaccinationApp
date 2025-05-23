@@ -44,7 +44,7 @@ function ListsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -82,9 +82,9 @@ function ListsDoc(props) {
 			>
 				Material UI Lists are implemented using a collection of related components:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
-					List: a wrapper for list items. Renders as a <code>{`<ul className="space-y-4">`}</code> by default.
+					List: a wrapper for list items. Renders as a <code>{`<ul className="flex flex-col gap-4">`}</code> by default.
 				</li>
 				<li>
 					List Item: a common list item. Renders as an <code>{`<li>`}</code> by default.

@@ -40,7 +40,7 @@ function ChatListItem(props: ChatListItemProps) {
 	return (
 		<StyledListItem
 			component={NavLinkAdapter}
-			className="px-6 py-3 min-h-20"
+			className="px-6 min-h-9"
 			to={`/apps/messenger/${item.id}`}
 			activeClassName="active"
 		>

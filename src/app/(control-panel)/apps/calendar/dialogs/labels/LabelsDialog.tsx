@@ -29,12 +29,7 @@ function LabelsDialog() {
 				onClick={handleOpenDialog}
 				size="small"
 			>
-				<FuseSvgIcon
-					color="secondary"
-					size={20}
-				>
-					heroicons-solid:pencil-square
-				</FuseSvgIcon>
+				<FuseSvgIcon color="secondary">heroicons-solid:pencil-square</FuseSvgIcon>
 			</IconButton>
 			<Dialog
 				classes={{

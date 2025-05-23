@@ -110,7 +110,7 @@ function BoardCardForm() {
 					<div className="mb-4 sm:mb-0 flex items-center">
 						<Typography>{board.title}</Typography>
 
-						<FuseSvgIcon size={20}>heroicons-outline:chevron-right</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-outline:chevron-right</FuseSvgIcon>
 
 						<Typography>{list && list.title}</Typography>
 					</div>
@@ -128,6 +128,7 @@ function BoardCardForm() {
 									InputLabelProps: {
 										shrink: true
 									},
+									size: 'small',
 									fullWidth: true,
 									variant: 'outlined'
 								}
@@ -189,7 +190,7 @@ function BoardCardForm() {
 				{cardForm.labels && cardForm.labels.length > 0 && (
 					<div className="flex-1 mb-6 mx-2">
 						<div className="flex items-center mt-4 mb-3">
-							<FuseSvgIcon size={20}>heroicons-outline:tag</FuseSvgIcon>
+							<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
 							<Typography className="font-semibold text-lg mx-2">Labels</Typography>
 						</div>
 						<Autocomplete
@@ -242,7 +243,7 @@ function BoardCardForm() {
 				{cardForm.memberIds && cardForm.memberIds.length > 0 && (
 					<div className="flex-1 mb-6 mx-2">
 						<div className="flex items-center mt-4 mb-3">
-							<FuseSvgIcon size={20}>heroicons-outline:users</FuseSvgIcon>
+							<FuseSvgIcon>heroicons-outline:users</FuseSvgIcon>
 							<Typography className="font-semibold text-lg mx-2">Members</Typography>
 						</div>
 						<Autocomplete
@@ -304,7 +305,7 @@ function BoardCardForm() {
 				{cardForm.attachments && cardForm.attachments.length > 0 && (
 					<div className="mb-6">
 						<div className="flex items-center mt-4 mb-3">
-							<FuseSvgIcon size={20}>heroicons-outline:paper-clip</FuseSvgIcon>
+							<FuseSvgIcon>heroicons-outline:paper-clip</FuseSvgIcon>
 							<Typography className="font-semibold text-lg mx-2">Attachments</Typography>
 						</div>
 						<div className="flex flex-col sm:flex-row flex-wrap -mx-4">
@@ -348,7 +349,7 @@ function BoardCardForm() {
 
 				<div className="mb-6">
 					<div className="flex items-center mt-4 mb-3">
-						<FuseSvgIcon size={20}>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
 						<Typography className="font-semibold text-lg mx-2">Comment</Typography>
 					</div>
 					<div>
@@ -369,7 +370,7 @@ function BoardCardForm() {
 							{value.length > 0 && (
 								<div className="mb-6">
 									<div className="flex items-center mt-4">
-										<FuseSvgIcon size={20}>heroicons-outline:clipboard-document-list</FuseSvgIcon>
+										<FuseSvgIcon>heroicons-outline:clipboard-document-list</FuseSvgIcon>
 										<Typography className="font-semibold text-lg mx-2">Activity</Typography>
 									</div>
 									<List>
@@ -389,7 +390,7 @@ function BoardCardForm() {
 
 			<div className="flex order-first sm:order-last items-start sticky top-0">
 				<Box
-					className="flex flex-row sm:flex-col items-center rounded-lg w-full overflow-hidden"
+					className="flex flex-row sm:flex-col items-center rounded-lg w-full overflow-hidden border-1"
 					sx={{ backgroundColor: 'background.default' }}
 				>
 					<IconButton

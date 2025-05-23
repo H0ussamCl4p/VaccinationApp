@@ -48,9 +48,8 @@ function MailList() {
 				className="flex flex-col flex-1 items-center justify-center p-6 min-h-full"
 			>
 				<FuseSvgIcon
-					className="icon-size-32 mb-4"
+					className="mb-4"
 					color="disabled"
-					size={24}
 				>
 					heroicons-outline:envelope
 				</FuseSvgIcon>

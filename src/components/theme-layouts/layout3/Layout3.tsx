@@ -61,7 +61,7 @@ function Layout3(props: Layout3Props) {
 			<div className="flex min-w-0 flex-auto flex-col">
 				<main
 					id="fuse-main"
-					className="relative flex min-h-full min-w-0 flex-auto flex-col"
+					className="relative flex min-h-svh min-w-0 flex-auto flex-col"
 				>
 					{config.navbar.display && (
 						<NavbarWrapperLayout3

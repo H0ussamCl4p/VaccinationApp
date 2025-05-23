@@ -50,7 +50,7 @@ function NotificationsAppHeader() {
 				<div className="flex flex-col flex-auto">
 					<PageBreadcrumb className="mb-2" />
 
-					<Typography className="text-4xl font-extrabold leading-none tracking-tight mb-1">
+					<Typography className="text-3xl font-extrabold leading-none tracking-tight mb-1">
 						Notifications
 					</Typography>
 					<Typography
@@ -60,7 +60,7 @@ function NotificationsAppHeader() {
 						Lists all notifications
 					</Typography>
 				</div>
-				<div className="flex items-center mt-6 sm:mt-0 sm:mx-2 space-x-2">
+				<div className="flex items-center mt-6 sm:mt-0 sm:mx-2 gap-2">
 					<Button
 						className="whitespace-nowrap"
 						onClick={demoNotification}
@@ -75,7 +75,7 @@ function NotificationsAppHeader() {
 						variant="contained"
 						color="secondary"
 						onClick={handleDismissAll}
-						startIcon={<FuseSvgIcon size={20}>heroicons-solid:bell</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>heroicons-solid:bell</FuseSvgIcon>}
 					>
 						Dissmiss All
 					</Button>

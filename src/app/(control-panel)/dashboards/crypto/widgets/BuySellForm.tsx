@@ -31,7 +31,7 @@ const walletValues = [
 const defaultValues = {
 	action: 'buy',
 	wallet: 'btc',
-	amount: 0,
+	amount: 1,
 	amountType: 'usd'
 };
 
@@ -42,11 +42,7 @@ const defaultValues = {
 const schema = z.object({
 	action: z.string().min(1, 'You must select a value'),
 	wallet: z.string().min(1, 'You must select a value'),
-	amount: z
-		.number()
-		.nonnegative('You must specify a number value')
-		.positive('You must specify a number value greater than 0')
-		.or(z.number().min(0, 'Amount must be greater than or equal to 0')), // allows zero
+	amount: z.number().min(1, 'You must specify a number value greater than 0'),
 	amountType: z.string().min(1, 'You must select a value')
 });
 
@@ -86,7 +82,7 @@ function BuySellForm() {
 
 	return (
 		<form
-			className="w-full p-6 space-y-6"
+			className="w-full p-6 flex flex-col gap-4"
 			onSubmit={handleSubmit(onSubmit)}
 		>
 			<div>
@@ -160,7 +156,7 @@ function BuySellForm() {
 									</MenuItem>
 								))}
 							</Select>
-							<FormHelperText className="flex items-center space-x-1">
+							<FormHelperText className="flex items-center gap-1">
 								<Typography
 									component="span"
 									className="text-md"
@@ -189,170 +185,176 @@ function BuySellForm() {
 					name="amount"
 					control={control}
 					render={({ field: { onChange, value, ...fieldProps } }) => (
-						<TextField
-							{...fieldProps}
-							value={value || ''}
-							onChange={(e) => {
-								const number = parseFloat(e.target.value);
-								onChange(Number.isNaN(number) ? '' : number);
-							}}
-							label="Amount"
-							variant="outlined"
+						<FormControl
 							error={!!errors.amount}
-							helperText={
-								errors?.amount?.message || (
-									<>
-										{actionValue === 'buy' && amountTypeValue === 'usd' && (
-											<>
-												<Typography
-													component="span"
-													className="text-md"
-												>
-													You will receive:
-												</Typography>
-												<Typography
-													component="span"
-													className="font-mono font-medium text-md mx-1"
-												>
-													{(value / pricesWidget[walletValue as CoinTypes]).toLocaleString(
-														'en-US',
-														{
-															style: 'currency',
-															currency: walletValue,
-															maximumFractionDigits: 8
-														}
-													)}
-												</Typography>
-											</>
-										)}
-
-										{actionValue === 'buy' && amountTypeValue !== 'usd' && (
-											<>
-												<Typography
-													component="span"
-													className="text-md"
-												>
-													it will cost:
-												</Typography>
-												<Typography
-													component="span"
-													className="font-mono font-medium text-md mx-1"
-												>
-													{(value * pricesWidget[walletValue as CoinTypes]).toLocaleString(
-														'en-US',
-														{
-															style: 'currency',
-															currency: 'USD'
-														}
-													)}
-												</Typography>
-											</>
-										)}
-
-										{actionValue === 'sell' && amountTypeValue === 'usd' && (
-											<>
-												<Typography
-													component="span"
-													className="text-md"
-												>
-													You will sell:
-												</Typography>
-												<Typography
-													component="span"
-													className="font-mono font-medium text-md mx-1"
-												>
-													{(value / pricesWidget[walletValue as CoinTypes]).toLocaleString(
-														'en-US',
-														{
-															style: 'currency',
-															currency: walletValue,
-															maximumFractionDigits: 8
-														}
-													)}
-												</Typography>
-											</>
-										)}
-
-										{actionValue === 'sell' && amountTypeValue !== 'usd' && (
-											<>
-												<Typography
-													component="span"
-													className="text-md"
-												>
-													You will receive:
-												</Typography>
-												<Typography
-													component="span"
-													className="font-mono font-medium text-md mx-1"
-												>
-													{(value * pricesWidget[walletValue as CoinTypes]).toLocaleString(
-														'en-US',
-														{
-															style: 'currency',
-															currency: 'USD'
-														}
-													)}
-												</Typography>
-											</>
-										)}
-									</>
-								)
-							}
 							required
 							fullWidth
-							type="number"
-							slotProps={{
-								input: {
-									endAdornment: (
-										<Controller
-											control={control}
-											name="amountType"
-											render={({ field: _field }) => (
-												<FormControl className="min-w-20">
-													<Select
-														{..._field}
-														variant="outlined"
-														size="small"
-														sx={{
-															'& .MuiSelect-select ': {
-																minHeight: '0!important',
-																paddingY: 0
-															},
-															'& fieldset': {
-																display: 'none'
-															}
-														}}
+						>
+							<FormLabel
+								className="font-medium text-base"
+								component="legend"
+							>
+								Amount
+							</FormLabel>
+							<TextField
+								{...fieldProps}
+								value={value || 1}
+								onChange={(e) => {
+									const number = parseFloat(e.target.value);
+									onChange(Number.isNaN(number) ? 1 : number);
+								}}
+								type="number"
+								variant="outlined"
+								error={!!errors.amount}
+								helperText={
+									errors?.amount?.message || (
+										<>
+											{actionValue === 'buy' && amountTypeValue === 'usd' && (
+												<>
+													<Typography
+														component="span"
+														className="text-md"
 													>
-														<MenuItem
-															key="usd"
-															value="usd"
-														>
-															USD
-														</MenuItem>
-														<MenuItem
-															key={walletValue}
-															value={walletValue}
-														>
-															{walletValue?.toUpperCase()}
-														</MenuItem>
-													</Select>
-												</FormControl>
+														You will receive:
+													</Typography>
+													<Typography
+														component="span"
+														className="font-mono font-medium text-md mx-1"
+													>
+														{(
+															value / pricesWidget[walletValue as CoinTypes]
+														).toLocaleString('en-US', {
+															style: 'currency',
+															currency: walletValue,
+															maximumFractionDigits: 8
+														})}
+													</Typography>
+												</>
 											)}
-										/>
+
+											{actionValue === 'buy' && amountTypeValue !== 'usd' && (
+												<>
+													<Typography
+														component="span"
+														className="text-md"
+													>
+														it will cost:
+													</Typography>
+													<Typography
+														component="span"
+														className="font-mono font-medium text-md mx-1"
+													>
+														{(
+															value * pricesWidget[walletValue as CoinTypes]
+														).toLocaleString('en-US', {
+															style: 'currency',
+															currency: 'USD'
+														})}
+													</Typography>
+												</>
+											)}
+
+											{actionValue === 'sell' && amountTypeValue === 'usd' && (
+												<>
+													<Typography
+														component="span"
+														className="text-md"
+													>
+														You will sell:
+													</Typography>
+													<Typography
+														component="span"
+														className="font-mono font-medium text-md mx-1"
+													>
+														{(
+															value / pricesWidget[walletValue as CoinTypes]
+														).toLocaleString('en-US', {
+															style: 'currency',
+															currency: walletValue,
+															maximumFractionDigits: 8
+														})}
+													</Typography>
+												</>
+											)}
+
+											{actionValue === 'sell' && amountTypeValue !== 'usd' && (
+												<>
+													<Typography
+														component="span"
+														className="text-md"
+													>
+														You will receive:
+													</Typography>
+													<Typography
+														component="span"
+														className="font-mono font-medium text-md mx-1"
+													>
+														{(
+															value * pricesWidget[walletValue as CoinTypes]
+														).toLocaleString('en-US', {
+															style: 'currency',
+															currency: 'USD'
+														})}
+													</Typography>
+												</>
+											)}
+										</>
 									)
 								}
-							}}
-						/>
+								required
+								fullWidth
+								slotProps={{
+									input: {
+										endAdornment: (
+											<Controller
+												control={control}
+												name="amountType"
+												render={({ field: _field }) => (
+													<FormControl className="min-w-20">
+														<Select
+															{..._field}
+															variant="outlined"
+															size="small"
+															sx={{
+																'& .MuiSelect-select ': {
+																	minHeight: '0!important',
+																	paddingY: 0
+																},
+																'& fieldset': {
+																	display: 'none'
+																}
+															}}
+														>
+															<MenuItem
+																key="usd"
+																value="usd"
+															>
+																USD
+															</MenuItem>
+															<MenuItem
+																key={walletValue}
+																value={walletValue}
+															>
+																{walletValue?.toUpperCase()}
+															</MenuItem>
+														</Select>
+													</FormControl>
+												)}
+											/>
+										)
+									}
+								}}
+							/>
+						</FormControl>
 					)}
 				/>
 			</div>
-			<div className="flex my-12 items-center">
+			<div className="flex mt-2 items-center">
 				<Button
-					className="uppercase"
 					variant="contained"
 					color="secondary"
 					type="submit"
-					disabled={_.isEmpty(dirtyFields) || !isValid}
+					disabled={!isValid}
 					fullWidth
 				>
 					{_.find(actionValues, { value: actionValue })?.title}

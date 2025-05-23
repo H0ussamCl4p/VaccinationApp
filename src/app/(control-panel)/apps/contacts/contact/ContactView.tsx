@@ -97,7 +97,7 @@ function ContactView() {
 								component={NavLinkAdapter}
 								to={`/apps/contacts/${contactId}/edit`}
 							>
-								<FuseSvgIcon size={20}>heroicons-outline:pencil-square</FuseSvgIcon>
+								<FuseSvgIcon>heroicons-outline:pencil-square</FuseSvgIcon>
 								<span className="mx-2">Edit</span>
 							</Button>
 						</div>
@@ -118,7 +118,7 @@ function ContactView() {
 
 					<Divider className="mt-4 mb-6" />
 
-					<div className="flex flex-col space-y-8">
+					<div className="flex flex-col gap-8">
 						{contact.title && (
 							<div className="flex items-center">
 								<FuseSvgIcon>heroicons-outline:briefcase</FuseSvgIcon>
@@ -136,7 +136,7 @@ function ContactView() {
 						{contact?.emails?.length && contact.emails.some((item) => item.email?.length > 0) && (
 							<div className="flex">
 								<FuseSvgIcon>heroicons-outline:envelope</FuseSvgIcon>
-								<div className="min-w-0 ml-6 space-y-1">
+								<div className="min-w-0 ml-6 flex flex-col gap-1">
 									{contact.emails.map(
 										(item) =>
 											item.email !== '' && (
@@ -173,7 +173,7 @@ function ContactView() {
 							contact.phoneNumbers.some((item) => item.phoneNumber?.length > 0) && (
 								<div className="flex">
 									<FuseSvgIcon>heroicons-outline:phone</FuseSvgIcon>
-									<div className="min-w-0 ml-6 space-y-1">
+									<div className="min-w-0 ml-6 flex flex-col gap-1">
 										{contact.phoneNumbers.map(
 											(item, index) =>
 												item.phoneNumber !== '' && (

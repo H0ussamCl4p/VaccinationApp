@@ -52,7 +52,7 @@ function SliderDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -578,7 +578,7 @@ function SliderDoc(props) {
 				The component handles most of the work necessary to make it accessible. However, you need to make sure
 				that:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					Each thumb has a user-friendly label (<code>aria-label</code>, <code>aria-labelledby</code> or{' '}
 					<code>getAriaLabel</code> prop).

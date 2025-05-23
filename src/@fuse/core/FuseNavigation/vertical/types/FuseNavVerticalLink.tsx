@@ -1,11 +1,8 @@
 import { styled } from '@mui/material/styles';
-import ListItemText from '@mui/material/ListItemText';
-import clsx from 'clsx';
 import { useMemo } from 'react';
 import { Link, ListItemButton, ListItemButtonProps } from '@mui/material';
-import FuseNavBadge from '../../FuseNavBadge';
-import FuseSvgIcon from '../../../FuseSvgIcon';
 import { FuseNavItemComponentProps } from '../../FuseNavItem';
+import FuseNavVerticalItemBase from '../shared/FuseNavVerticalItemBase';
 
 type ListItemButtonStyleProps = ListItemButtonProps & {
 	itempadding: number;
@@ -45,7 +42,6 @@ const Root = styled(ListItemButton)<ListItemButtonStyleProps>(({ theme, ...props
  */
 function FuseNavVerticalLink(props: FuseNavItemComponentProps) {
 	const { item, nestedLevel = 0, onItemClick, checkPermission } = props;
-	const itempadding = nestedLevel > 0 ? 38 + nestedLevel * 16 : 16;
 	const component = item.url ? Link : 'li';
 
 	const itemProps = useMemo(
@@ -63,37 +59,13 @@ function FuseNavVerticalLink(props: FuseNavItemComponentProps) {
 
 	const memoizedContent = useMemo(
 		() => (
-			<Root
-				component={component}
-				className="fuse-list-item"
-				onClick={() => onItemClick && onItemClick(item)}
-				itempadding={itempadding}
-				sx={item.sx}
-				{...itemProps}
-			>
-				{item.icon && (
-					<FuseSvgIcon
-						className={clsx('fuse-list-item-icon shrink-0', item.iconClass)}
-						color="action"
-					>
-						{item.icon}
-					</FuseSvgIcon>
-				)}
-
-				<ListItemText
-					className="fuse-list-item-text"
-					primary={item.title}
-					secondary={item.subtitle}
-					classes={{
-						primary: 'text-md font-medium fuse-list-item-text-primary truncate',
-						secondary: 'text-sm font-medium fuse-list-item-text-secondary leading-[1.5] truncate'
-					}}
-				/>
-
-				{item.badge && <FuseNavBadge badge={item.badge} />}
-			</Root>
+			<FuseNavVerticalItemBase
+				item={item}
+				nestedLevel={nestedLevel}
+				onItemClick={onItemClick}
+			/>
 		),
-		[component, itempadding, item, itemProps, onItemClick]
+		[item, nestedLevel, onItemClick]
 	);
 
 	if (checkPermission && !item?.hasPermission) {

@@ -21,7 +21,7 @@ function LinksDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -67,7 +67,7 @@ function LinksDoc(props) {
 			>
 				However, the Link component has some different default props than the Typography component:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>{`color="primary"`}</code> as the link needs to stand out.
 				</li>
@@ -116,7 +116,7 @@ function LinksDoc(props) {
 				set <code>{`rel="noopener"`}</code> or <code>{`rel="noreferrer"`}</code> when linking to third party
 				content.
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>{`rel="noopener"`}</code> prevents the new page from being able to access the{' '}
 					<code>window.opener</code> property and ensures it runs in a separate process. Without this, the
@@ -157,7 +157,7 @@ function LinksDoc(props) {
 				</a>
 				)
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					When providing the content for the link, avoid generic descriptions like &quot;click here&quot; or
 					&quot;go to&quot;. Instead, use{' '}
@@ -196,7 +196,7 @@ function LinksDoc(props) {
 			>
 				Keyboard accessibility
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					Interactive elements should receive focus in a coherent order when the user presses the{' '}
 					<kbd className="key">Tab</kbd> key.
@@ -211,7 +211,7 @@ function LinksDoc(props) {
 			>
 				Screen reader accessibility
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					When a link receives focus, screen readers should announce a descriptive link name. If the link
 					opens in a new window or browser tab, add an{' '}

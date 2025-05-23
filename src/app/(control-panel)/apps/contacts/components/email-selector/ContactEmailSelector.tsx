@@ -40,7 +40,7 @@ function ContactEmailSelector(props: ContactEmailSelectorProps) {
 				className="group inline-flex items-center mt-0.5 -ml-1 py-0.5 px-1 rounded-sm cursor-pointer"
 				onClick={() => value && onChange([...value, ContactEmailModel({})])}
 			>
-				<FuseSvgIcon size={20}>heroicons-solid:plus-circle</FuseSvgIcon>
+				<FuseSvgIcon>heroicons-solid:plus-circle</FuseSvgIcon>
 
 				<span className="ml-2 font-medium text-secondary group-hover:underline">Add an email address</span>
 			</Button>

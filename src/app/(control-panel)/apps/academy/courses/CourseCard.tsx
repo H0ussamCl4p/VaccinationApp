@@ -52,7 +52,7 @@ function CourseCard(props: CourseCardProps) {
 					color="secondary"
 					variant="contained"
 					size="small"
-					endIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-small-right</FuseSvgIcon>}
+					endIcon={<FuseSvgIcon>heroicons-outline:arrow-small-right</FuseSvgIcon>}
 				>
 					{buttonStatus()}
 				</Button>

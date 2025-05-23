@@ -34,7 +34,7 @@ function SnackbarsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -241,6 +241,37 @@ import SnackbarContent from '@mui/material/SnackbarContent';
 			>
 				Customization
 			</Typography>
+			<Typography
+				className="text-lg mt-5 mb-2.5 font-bold"
+				component="h3"
+			>
+				Preventing default click away event
+			</Typography>
+			<Typography
+				className="text-base mb-8"
+				component="div"
+			>
+				If you would like to prevent the default onClickAway behavior, you can set the event&#39;s{' '}
+				<code>defaultMuiPrevented</code> property to <code>true</code>:
+			</Typography>
+
+			<FuseHighlight
+				component="pre"
+				className="language-jsx"
+			>
+				{` 
+<Snackbar
+  slotProps={{
+    clickAwayListener: {
+      onClickAway: (event) => {
+        // Prevent's default 'onClickAway' behavior.
+        event.defaultMuiPrevented = true;
+      },
+    },
+  
+/>
+`}
+			</FuseHighlight>
 			<Typography
 				className="text-lg mt-5 mb-2.5 font-bold"
 				component="h3"

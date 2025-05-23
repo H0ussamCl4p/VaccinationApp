@@ -45,9 +45,9 @@ function WatchlistItem(props: WatchlistItemProps) {
 	};
 
 	return (
-		<div className="flex shrink-0 items-center p-5 border-b space-x-6">
+		<div className="flex shrink-0 items-center p-5 border-b gap-6">
 			<div className="flex flex-col flex-auto">
-				<div className="flex items-baseline space-x-1">
+				<div className="flex items-baseline gap-1">
 					<Typography
 						className=" font-medium text-md"
 						color="text.secondary"

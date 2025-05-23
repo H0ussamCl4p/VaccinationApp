@@ -68,7 +68,7 @@ function CardChecklist(props: CardChecklistProps) {
 		<div className="mb-6">
 			<div className="flex items-center justify-between mt-4 mb-3">
 				<div className="flex items-center">
-					<FuseSvgIcon size={20}>heroicons-outline:check-circle</FuseSvgIcon>
+					<FuseSvgIcon>heroicons-outline:check-circle</FuseSvgIcon>
 					<Controller
 						name="name"
 						control={control}
@@ -89,7 +89,7 @@ function CardChecklist(props: CardChecklistProps) {
 						onClick={handleMenuOpen}
 						size="small"
 					>
-						<FuseSvgIcon size={20}>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 					<Menu
 						id="actions-menu"

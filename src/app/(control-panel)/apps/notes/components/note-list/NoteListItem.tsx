@@ -30,6 +30,10 @@ function NoteListItem(props: NoteListItemProps) {
 			<Card
 				className={clsx('cursor-pointer', className)}
 				onClick={() => openNoteDialog(note.id)}
+				sx={{
+					backgroundColor: 'background.default'
+				}}
+				elevation={0}
 			>
 				{note.image && note.image !== '' && (
 					<img

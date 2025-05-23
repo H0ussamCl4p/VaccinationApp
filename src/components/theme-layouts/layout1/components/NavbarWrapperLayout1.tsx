@@ -1,14 +1,12 @@
-import { ThemeProvider } from '@mui/material/styles';
 import { useEffect } from 'react';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import usePathname from '@fuse/hooks/usePathname';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
-import { useNavbarTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
 import NavbarToggleFabLayout1 from './NavbarToggleFabLayout1';
 import NavbarStyle1 from './navbar/style-1/NavbarStyle1';
 import NavbarStyle2 from './navbar/style-2/NavbarStyle2';
-import NavbarStyle3 from './navbar/style-3/NavbarStyle3';
 import { useNavbar } from '../../components/navbar/contexts/NavbarContext';
+import NavbarTheme from '@/contexts/NavbarTheme';
 
 /**
  * The navbar wrapper layout 1.
@@ -27,18 +25,14 @@ function NavbarWrapperLayout1() {
 		}
 	}, [pathname, isMobile]);
 
-	const navbarTheme = useNavbarTheme();
-
 	return (
 		<>
-			<ThemeProvider theme={navbarTheme}>
+			<NavbarTheme>
 				<>
 					{config.navbar.style === 'style-1' && <NavbarStyle1 />}
 					{config.navbar.style === 'style-2' && <NavbarStyle2 />}
-					{config.navbar.style === 'style-3' && <NavbarStyle3 />}
-					{config.navbar.style === 'style-3-dense' && <NavbarStyle3 dense />}
 				</>
-			</ThemeProvider>
+			</NavbarTheme>
 			{config.navbar.display && !config.toolbar.display && !isNavbarOpen && <NavbarToggleFabLayout1 />}
 		</>
 	);

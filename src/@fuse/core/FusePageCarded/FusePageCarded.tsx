@@ -47,7 +47,9 @@ const Root = styled('div')<FusePageCardedProps>(({ theme, ...props }) => ({
 		minWidth: 0,
 		height: '100%',
 		backgroundColor: theme.vars.palette.background.paper,
-
+		boxShadow: theme.vars.shadows[2],
+		borderRadius: '12px 12px 0 0',
+		margin: '2px 2px 0 2px',
 		...(props.scroll === 'content' && {
 			position: 'absolute',
 			top: 0,
@@ -234,7 +236,7 @@ function FusePageCarded(props: FusePageCardedProps) {
 			>
 				{header && <FusePageCardedHeader header={header} />}
 
-				<div className="container relative z-10 flex h-full flex-auto flex-col overflow-hidden rounded-t-lg shadow-1">
+				<div className="container relative z-10 flex h-full flex-auto flex-col overflow-hidden">
 					<div className="FusePageCarded-wrapper">
 						<FusePageCardedSidebar
 							position="left"

@@ -45,23 +45,10 @@ function ProductHeader() {
 	}
 
 	return (
-		<div className="flex flex-col sm:flex-row flex-1 w-full items-center justify-between space-y-2 sm:space-y-0 py-6 sm:py-8">
-			<div className="flex flex-col items-start space-y-2 sm:space-y-0 w-full sm:max-w-full min-w-0">
-				<motion.div
-					initial={{
-						x: 20,
-						opacity: 0
-					}}
-					animate={{
-						x: 0,
-						opacity: 1,
-						transition: { delay: 0.3 }
-					}}
-				>
-					<PageBreadcrumb className="mb-2" />
-				</motion.div>
-
-				<div className="flex items-center max-w-full space-x-3">
+		<div className="flex flex-col flex-auto py-4">
+			<PageBreadcrumb className="mb-2" />
+			<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 gap-2">
+				<div className="flex flex-auto items-center gap-2">
 					<motion.div
 						className="hidden sm:flex"
 						initial={{ scale: 0 }}
@@ -97,45 +84,47 @@ function ProductHeader() {
 						</Typography>
 					</motion.div>
 				</div>
-			</div>
-			<motion.div
-				className="flex flex-1 w-full"
-				initial={{ opacity: 0, x: 20 }}
-				animate={{ opacity: 1, x: 0, transition: { delay: 0.3 } }}
-			>
-				{productId !== 'new' ? (
-					<>
-						<Button
-							className="whitespace-nowrap mx-1"
-							variant="contained"
-							color="secondary"
-							onClick={handleRemoveProduct}
-							startIcon={<FuseSvgIcon className="hidden sm:flex">heroicons-outline:trash</FuseSvgIcon>}
-						>
-							Remove
-						</Button>
+				<motion.div
+					className="flex flex-1 w-full justify-end"
+					initial={{ opacity: 0, x: 20 }}
+					animate={{ opacity: 1, x: 0, transition: { delay: 0.3 } }}
+				>
+					{productId !== 'new' ? (
+						<>
+							<Button
+								className="whitespace-nowrap mx-1"
+								variant="contained"
+								color="secondary"
+								onClick={handleRemoveProduct}
+								startIcon={
+									<FuseSvgIcon className="hidden sm:flex">heroicons-outline:trash</FuseSvgIcon>
+								}
+							>
+								Remove
+							</Button>
+							<Button
+								className="whitespace-nowrap mx-1"
+								variant="contained"
+								color="secondary"
+								disabled={_.isEmpty(dirtyFields) || !isValid}
+								onClick={handleSaveProduct}
+							>
+								Save
+							</Button>
+						</>
+					) : (
 						<Button
 							className="whitespace-nowrap mx-1"
 							variant="contained"
 							color="secondary"
 							disabled={_.isEmpty(dirtyFields) || !isValid}
-							onClick={handleSaveProduct}
+							onClick={handleCreateProduct}
 						>
-							Save
+							Add
 						</Button>
-					</>
-				) : (
-					<Button
-						className="whitespace-nowrap mx-1"
-						variant="contained"
-						color="secondary"
-						disabled={_.isEmpty(dirtyFields) || !isValid}
-						onClick={handleCreateProduct}
-					>
-						Add
-					</Button>
-				)}
-			</motion.div>
+					)}
+				</motion.div>
+			</div>
 		</div>
 	);
 }

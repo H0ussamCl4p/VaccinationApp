@@ -20,7 +20,7 @@ function TypographyDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -47,7 +47,7 @@ function TypographyDoc(props) {
 				Material UI uses the <a href="https://fonts.google.com/specimen/Roboto">Roboto</a> font by default. Add
 				it to your project via Fontsource, or with the Google Fonts CDN.
 			</Typography>
-			<div className="space-y-3">
+			<div className="flex flex-col gap-3">
 				<FuseHighlight
 					component="pre"
 					className="language-bash npm"
@@ -320,7 +320,7 @@ const theme = createTheme({
 			>
 				Key factors to follow for an accessible typography:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<strong>Color</strong>. Provide enough contrast between text and its background, check out the
 					minimum recommended{' '}

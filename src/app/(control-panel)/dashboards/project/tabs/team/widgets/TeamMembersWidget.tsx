@@ -40,7 +40,7 @@ function TeamMembersWidget() {
 			variants={container}
 			initial="hidden"
 			animate="show"
-			className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full min-w-0"
+			className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full min-w-0"
 		>
 			{members.map((member) => (
 				<Paper
@@ -66,12 +66,7 @@ function TeamMembersWidget() {
 							href={`mailto:${member.email}`}
 							role="button"
 						>
-							<FuseSvgIcon
-								size={20}
-								color="action"
-							>
-								heroicons-solid:envelope
-							</FuseSvgIcon>
+							<FuseSvgIcon color="action">heroicons-solid:envelope</FuseSvgIcon>
 							<Typography className="ml-2">Email</Typography>
 						</a>
 						<a
@@ -79,12 +74,7 @@ function TeamMembersWidget() {
 							href={`tel${member.phone}`}
 							role="button"
 						>
-							<FuseSvgIcon
-								size={20}
-								color="action"
-							>
-								heroicons-solid:phone
-							</FuseSvgIcon>
+							<FuseSvgIcon color="action">heroicons-solid:phone</FuseSvgIcon>
 							<Typography className="ml-2">Call</Typography>
 						</a>
 					</div>

@@ -108,6 +108,7 @@ const navigationConfig: FuseNavItemType[] = [
 				type: 'collapse',
 				icon: 'heroicons-outline:shopping-cart',
 				translate: 'ECOMMERCE',
+				url: '/apps/e-commerce/products',
 				children: [
 					{
 						id: 'e-commerce-products',

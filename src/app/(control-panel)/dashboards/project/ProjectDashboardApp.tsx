@@ -3,18 +3,18 @@ import { useState } from 'react';
 import { styled } from '@mui/material/styles';
 import * as React from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
-import FuseTabs from 'src/components/tabs/FuseTabs';
-import FuseTab from 'src/components/tabs/FuseTab';
-import ProjectDashboardAppHeader from './ProjectDashboardAppHeader';
+import { Tabs, Tab } from '@mui/material';
+import ProjectDashboardAppHeader from './components/ProjectDashboardAppHeader';
 import HomeTab from './tabs/home/HomeTab';
 import TeamTab from './tabs/team/TeamTab';
 import BudgetTab from './tabs/budget/BudgetTab';
 import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
+import ProjectSelector from './components/ProjectSelector';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-header': {
-		backgroundColor: theme.vars.palette.background.paper,
-		boxShadow: `inset 0 -1px 0 0px  ${theme.vars.palette.divider}`
+		// backgroundColor: theme.vars.palette.background.paper,
+		// boxShadow: `inset 0 -1px 0 0px  ${theme.vars.palette.divider}`
 	}
 }));
 
@@ -39,25 +39,27 @@ function ProjectDashboardApp() {
 			header={<ProjectDashboardAppHeader />}
 			content={
 				<div className="w-full pt-4 sm:pt-6">
-					<div className="w-full px-6 md:px-8">
-						<FuseTabs
+					<div className="flex flex-col sm:flex-row gap-2 w-full px-6 md:px-8 flex sm:items-center justify-between">
+						<Tabs
 							value={tabValue}
 							onChange={handleTabChange}
 							aria-label="New user tabs"
 						>
-							<FuseTab
+							<Tab
 								value="home"
 								label="Home"
 							/>
-							<FuseTab
+							<Tab
 								value="budget"
 								label="Budget"
 							/>
-							<FuseTab
+							<Tab
 								value="team"
 								label="Team"
 							/>
-						</FuseTabs>
+						</Tabs>
+
+						<ProjectSelector />
 					</div>
 					{tabValue === 'home' && <HomeTab />}
 					{tabValue === 'budget' && <BudgetTab />}

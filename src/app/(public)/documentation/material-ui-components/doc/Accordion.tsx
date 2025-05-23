@@ -30,7 +30,7 @@ function AccordionDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -57,7 +57,7 @@ function AccordionDoc(props) {
 				The Material UI Accordion component includes several complementary utility components to handle various
 				use cases:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Accordion: the wrapper for grouping related components.</li>
 				<li>
 					Accordion Summary: the wrapper for the Accordion header, which expands or collapses the content when
@@ -229,7 +229,7 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 				/>
 			</Typography>
 			<div className="border-1 p-4 rounded-xl my-3">
-				<ul className="space-y-4">
+				<ul className="flex flex-col gap-4">
 					<li>
 						A component is <strong>controlled</strong> when it&#39;s managed by its parent using props.
 					</li>

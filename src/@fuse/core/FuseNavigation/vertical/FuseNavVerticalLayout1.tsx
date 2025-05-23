@@ -1,11 +1,11 @@
-import List from '@mui/material/List';
 import { styled } from '@mui/material/styles';
 import clsx from 'clsx';
-import FuseNavItem from '../FuseNavItem';
 import { FuseNavigationProps } from '../FuseNavigation';
 import { FuseNavItemType } from '../types/FuseNavItemType';
+import { Box } from '@mui/material';
+import FuseNavVerticalItemBase from './shared/FuseNavVerticalItemBase';
 
-const StyledList = styled(List)(({ theme }) => ({
+const StyledNav = styled(Box)(({ theme }) => ({
 	'& .fuse-list-item': {
 		'&:hover': {
 			backgroundColor: 'rgba(0,0,0,.04)',
@@ -55,25 +55,18 @@ function FuseNavVerticalLayout1(props: FuseNavigationProps) {
 	}
 
 	return (
-		<StyledList
-			className={clsx(
-				'navigation whitespace-nowrap px-3 py-0',
-				`active-${active}-list`,
-				dense && 'dense',
-				className
-			)}
-		>
+		<div className={clsx('navigation px-3', `active-${active}-list`, dense && 'dense', className)}>
 			{navigation.map((_item) => (
-				<FuseNavItem
+				<FuseNavVerticalItemBase
 					key={_item.id}
-					type={`vertical-${_item.type}`}
 					item={_item}
 					nestedLevel={0}
 					onItemClick={handleItemClick}
 					checkPermission={checkPermission}
+					dense={dense}
 				/>
 			))}
-		</StyledList>
+		</div>
 	);
 }
 

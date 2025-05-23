@@ -35,13 +35,13 @@ function MockApiDoc() {
 						Mock API Definitions (OpenAPI 3.0)
 					</Typography>
 				</div>
-				<div className="flex shrink justify-end items-center space-x-1">
+				<div className="flex shrink justify-end items-center gap-1">
 					<Button
 						className="whitespace-nowrap"
 						component={Link}
 						to="/documentation"
 						variant="contained"
-						startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
+						startIcon={<FuseSvgIcon>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
 						color="primary"
 						size="small"
 					>

@@ -1,4 +1,3 @@
-import Paper from '@mui/material/Paper';
 import FuseLoading from '@fuse/core/FuseLoading';
 import WatchlistItem from './widgets/WatchlistItem';
 import BuySellForm from './widgets/BuySellForm';
@@ -23,17 +22,12 @@ function CryptoDashboardAppSidebar() {
 
 	return (
 		<>
-			<Paper
-				elevation={0}
-				square
-			>
-				{watchlist?.map((item) => (
-					<WatchlistItem
-						key={item.iso}
-						item={item}
-					/>
-				))}
-			</Paper>
+			{watchlist?.map((item) => (
+				<WatchlistItem
+					key={item.iso}
+					item={item}
+				/>
+			))}
 			<BuySellForm />
 		</>
 	);

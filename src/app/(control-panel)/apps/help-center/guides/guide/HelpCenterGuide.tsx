@@ -21,25 +21,20 @@ function HelpCenterGuide() {
 	}
 
 	return (
-		<div className="flex flex-col items-center p-6 sm:p-10 container">
+		<div className="flex flex-col items-center container p-4">
 			<div className="flex flex-col w-full max-w-6xl">
-				<div className="sm:mt-8">
-					<PageBreadcrumb />
-				</div>
-
-				<Typography className="mt-2 text-4xl sm:text-7xl font-extrabold tracking-tight leading-[1.25]">
-					{guide.title}
-				</Typography>
+				<PageBreadcrumb className="mb-2" />
+				<div className="text-3xl font-semibold tracking-tight leading-[1.25]">{guide.title}</div>
 
 				<Typography
-					className="mt-2 sm:text-2xl tracking-tight"
+					className="text-xl tracking-tight"
 					color="text.secondary"
 				>
 					{guide.subtitle}
 				</Typography>
 
 				<div
-					className="mt-8 sm:mt-12 max-w-none prose dark:prose-invert"
+					className="mt-8 max-w-none prose dark:prose-invert"
 					dangerouslySetInnerHTML={{ __html: guide.content }}
 				/>
 

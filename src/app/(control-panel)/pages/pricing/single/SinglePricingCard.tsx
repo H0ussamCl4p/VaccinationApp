@@ -74,11 +74,11 @@ function SinglePricingCard() {
 
 			<Box
 				sx={{ backgroundColor: 'primary.dark', color: 'primary.contrastText' }}
-				className="flex flex-col items-center p-2 lg:min-w-80 lg:px-10 lg:py-12"
+				className="flex flex-col items-center justify-center p-2 lg:min-w-80 lg:px-10 lg:py-12"
 			>
 				<div className="flex items-center whitespace-nowrap">
 					<Typography
-						className="text-10xl font-extrabold tracking-tight"
+						className="text-7xl font-extrabold tracking-tight"
 						color="primary.contrastText"
 					>
 						$599
@@ -91,7 +91,7 @@ function SinglePricingCard() {
 					</Typography>
 				</div>
 				<Typography
-					className="text-center font-medium"
+					className="text-center font-medium mt-2"
 					color="primary.contrastText"
 				>
 					No monthly subscription,
@@ -101,7 +101,7 @@ function SinglePricingCard() {
 				<Button
 					variant="contained"
 					color="secondary"
-					className="mt-8 w-full lg:mt-auto"
+					className="mt-8 w-full"
 				>
 					Get Started
 				</Button>

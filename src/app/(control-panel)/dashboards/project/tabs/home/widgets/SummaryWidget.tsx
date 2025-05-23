@@ -46,7 +46,6 @@ function SummaryWidget() {
 							name: 'currentRange'
 						}
 					}}
-					variant="filled"
 				>
 					{Object.entries(ranges).map(([key, n]) => {
 						return (
@@ -70,7 +69,7 @@ function SummaryWidget() {
 				<Typography className="text-lg font-medium text-blue-600 dark:text-blue-500">{data.name}</Typography>
 			</div>
 			<Typography
-				className="flex items-baseline justify-center w-full mt-5 mb-6 space-x-2"
+				className="flex items-baseline justify-center w-full mt-5 mb-6 gap-2"
 				color="text.secondary"
 			>
 				<span className="truncate">{data.extra.name}:</span>

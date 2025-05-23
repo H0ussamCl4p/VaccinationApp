@@ -101,8 +101,8 @@ function MailToolbar(props: MailToolbarProps) {
 	return (
 		<div className="sticky top-0 z-10">
 			<Box
-				sx={{ backgroundColor: 'background.default' }}
-				className="flex items-center w-full min-h-16 py-3 sm:py-0 space-x-2 px-2 border-b "
+				className="flex items-center w-full min-h-16 py-3 sm:py-0 gap-2 px-2 border-b"
+				sx={{ backgroundColor: 'background.paper' }}
 			>
 				<div className="flex items-center">
 					{isMobile && (
@@ -140,7 +140,7 @@ function MailToolbar(props: MailToolbarProps) {
 			</Box>
 
 			<Box
-				className="flex items-center w-full min-h-14 px-2 border-b space-x-2"
+				className="flex items-center w-full min-h-14 px-2 border-b"
 				sx={{ backgroundColor: 'background.paper' }}
 			>
 				<Checkbox
@@ -156,7 +156,7 @@ function MailToolbar(props: MailToolbarProps) {
 					aria-haspopup="true"
 					onClick={(ev) => handleMenuOpen(ev, 'select')}
 				>
-					<FuseSvgIcon size={16}>heroicons-outline:chevron-down</FuseSvgIcon>
+					<FuseSvgIcon>heroicons-outline:chevron-down</FuseSvgIcon>
 				</IconButton>
 
 				<Menu

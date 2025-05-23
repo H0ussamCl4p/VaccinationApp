@@ -21,18 +21,15 @@ function FileItem(props: FileItemProps) {
 
 	return (
 		<Box
-			sx={{ backgroundColor: 'background.paper' }}
-			className="flex flex-col relative w-full sm:w-40 h-40 m-2 p-4 shadow-sm rounded-xl cursor-pointer"
+			className="relative w-full sm:w-28 h-28 p-2 shadow-xs border-1 rounded-xl flex flex-col items-center justify-center gap-1"
 			onClick={() => setSelectedItemId(item.id)}
 		>
-			<div className="flex flex-auto w-full items-center justify-center">
-				<ItemIcon type={item.type} />
-			</div>
-			<div className="flex shrink flex-col justify-center text-center">
+			<ItemIcon type={item.type} />
+			<div className="flex shrink flex-col justify-center text-center w-full">
 				<Typography className="truncate text-md font-medium">{item.name}</Typography>
 				{item.contents && (
 					<Typography
-						className="truncate text-md font-medium"
+						className="truncate text-md font-medium w-full"
 						color="text.secondary"
 					>
 						{item.contents}

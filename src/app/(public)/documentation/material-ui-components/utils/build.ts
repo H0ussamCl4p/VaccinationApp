@@ -297,10 +297,10 @@ function getHtmlCode(markdownSource: string, fileDir: string) {
 		.replace(/<br>/g, '<br/>')
 		.replace(/\/static\//g, '/material-ui-static/')
 		.replace(/<!-- #default-branch-switch -->/g, '')
-		.replace(/<ul>/g, '<ul className="space-y-4">')
-		.replace(/<ul start="(\d+)">/g, '<ul className="space-y-4" start={$1}>')
+		.replace(/<ul>/g, '<ul className="flex flex-col gap-4">')
+		.replace(/<ul start="(\d+)">/g, '<ul className="flex flex-col gap-4" start={$1}>')
 		.replace(/<ol start="(\d+)">/g, '<ol start={$1}>')
-		.replace(/<codeblock[\s\S]*?>/g, '<div className="space-y-3">')
+		.replace(/<codeblock[\s\S]*?>/g, '<div className="flex flex-col gap-3">')
 		.replace(/<\/codeblock>/g, '</div>')
 		.replace(/<!--[\s\S]*?-->/g, '');
 
@@ -372,7 +372,7 @@ function writePage(fileDir: string) {
 							target="_blank"
 							role="button"
 							size="small"
-							startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 							>
 							Reference
 						</Button>
@@ -582,7 +582,8 @@ async function removeExcludedComponents() {
 		path.resolve(examplesDirectory, './portal'),
 		path.resolve(examplesDirectory, './textarea-autosize'),
 		path.resolve(examplesDirectory, './no-ssr'),
-		path.resolve(examplesDirectory, './click-away-listener')
+		path.resolve(examplesDirectory, './click-away-listener'),
+		path.resolve(examplesDirectory, './init-color-scheme-script')
 	];
 
 	try {

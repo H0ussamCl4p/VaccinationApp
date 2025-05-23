@@ -40,7 +40,7 @@ function DialogsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -81,7 +81,7 @@ function DialogsDoc(props) {
 			>
 				Dialogs are implemented using a collection of related components:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Dialog: the parent component that renders the modal.</li>
 				<li>Dialog Title: a wrapper used for the title of a Dialog.</li>
 				<li>Dialog Actions: an optional container for a Dialog&#39;s Buttons.</li>
@@ -140,7 +140,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 			>
 				Most alerts don&#39;t need titles. They summarize a decision in a sentence or two by either:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Asking a question (for example &quot;Delete this conversation?&quot;)</li>
 				<li>Making a statement related to the action buttons</li>
 			</ul>
@@ -157,7 +157,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 			>
 				If a title is required:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					Use a clear question or statement with an explanation in the content area, such as &quot;Erase USB
 					storage?&quot;.
@@ -451,7 +451,7 @@ function MyComponent() {
 			>
 				When dialogs become too long for the user&#39;s viewport or device, they scroll.
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>scroll=paper</code> the content of the dialog scrolls within the paper element.
 				</li>

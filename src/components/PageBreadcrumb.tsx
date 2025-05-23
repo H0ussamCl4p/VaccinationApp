@@ -10,6 +10,7 @@ import useNavigationItems from './theme-layouts/components/navigation/hooks/useN
 type PageBreadcrumbProps = BreadcrumbsProps & {
 	className?: string;
 	skipHome?: boolean;
+	borderColor?: string;
 };
 
 // Function to get the navigation item based on URL
@@ -31,7 +32,7 @@ function getNavigationItem(url: string, navigationItems: FuseNavItemType[]): Fus
 }
 
 function PageBreadcrumb(props: PageBreadcrumbProps) {
-	const { className, skipHome = false, ...rest } = props;
+	const { className, skipHome = false, color = 'action.active', borderColor = 'divider', ...rest } = props;
 	const pathname = usePathname();
 	const { data: navigation } = useNavigationItems();
 
@@ -53,9 +54,10 @@ function PageBreadcrumb(props: PageBreadcrumbProps) {
 	return (
 		<Breadcrumbs
 			classes={{ ol: 'list-none m-0 p-0' }}
-			className={clsx('flex w-full', className)}
+			className={clsx('flex w-fit rounded-sm px-2 border-1', className)}
+			sx={{ borderColor: borderColor + '!important' }}
 			aria-label="breadcrumb"
-			color="primary"
+			color={color}
 			{...rest}
 		>
 			{crumbs.map((item, index) => (
@@ -63,8 +65,9 @@ function PageBreadcrumb(props: PageBreadcrumbProps) {
 					component={item.url ? Link : 'span'}
 					to={item.url}
 					key={index}
-					className="block font-medium tracking-tight capitalize max-w-32 truncate"
+					className="block font-medium tracking-tight capitalize max-w-32 truncate text-md"
 					role="button"
+					color="inherit"
 				>
 					{item.title}
 				</Typography>

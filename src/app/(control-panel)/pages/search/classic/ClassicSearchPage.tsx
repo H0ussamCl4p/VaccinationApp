@@ -40,10 +40,11 @@ function ClassicSearchPage() {
 		<FusePageSimple
 			header={
 				<div className="flex flex-col w-full max-w-xl flex-1 px-6 pt-6 sm:pt-8 sm:px-8">
-					<PageBreadcrumb className="mb-3" />
+					<PageBreadcrumb className="mb-2" />
 
 					<Paper className="flex h-11 w-full items-center rounded-lg shadow-sm">
 						<Input
+							className="px-4"
 							placeholder="Search..."
 							disableUnderline
 							fullWidth
@@ -74,7 +75,7 @@ function ClassicSearchPage() {
 								<motion.div variants={item}>
 									<Typography
 										color="text.secondary"
-										className="mx-3 my-3 text-md"
+										className="my-3 text-md"
 									>
 										{data.length} results
 									</Typography>

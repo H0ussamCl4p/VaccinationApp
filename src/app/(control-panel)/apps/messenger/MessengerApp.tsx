@@ -7,18 +7,28 @@ import MainSidebar from './sidebars/main/MainSidebar';
 import ContactSidebar from './sidebars/contact/ContactSidebar';
 import UserSidebar from './sidebars/user/UserSidebar';
 import { MessengerAppContextProvider, useMessengerAppContext } from './contexts/MessengerAppContext';
+import Paper from '@mui/material/Paper';
 
 const drawerWidth = 400;
 
-const Root = styled(FusePageSimple)(() => ({
+const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .container': {
 		maxWidth: '100%!important'
 	},
+	'& .FusePageSimple-contentWrapper': {
+		paddingTop: 2,
+		paddingLeft: 2
+	},
 	'& .FusePageSimple-content': {
-		display: 'flex',
-		flexDirection: 'column',
-		flex: '1 1 100%',
-		height: '100%'
+		boxShadow: theme.vars.shadows[2],
+		borderRadius: '12px 0 0 0',
+		backgroundColor: theme.vars.palette.background.paper
+	},
+	'& .FusePageSimple-sidebarWrapper': {
+		border: 'none'
+	},
+	'& .FusePageSimple-sidebarContent': {
+		backgroundColor: theme.vars.palette.background.default
 	}
 }));
 
@@ -49,7 +59,11 @@ function MessengerApp() {
 	return (
 		<>
 			<Root
-				content={<Outlet />}
+				content={
+					<Paper className="flex flex-col flex-auto overflow-hidden min-h-0 rounded-tr-none">
+						<Outlet />
+					</Paper>
+				}
 				leftSidebarProps={{
 					content: <MainSidebar />,
 					open: mainSidebarOpen,

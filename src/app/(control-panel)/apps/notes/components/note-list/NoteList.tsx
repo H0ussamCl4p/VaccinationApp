@@ -73,7 +73,7 @@ function NoteList() {
 					<NoteListItem
 						key={note.id}
 						note={note}
-						className="w-full rounded-lg shadow-sm"
+						className="w-full rounded-lg border"
 					/>
 				))}
 			</Masonry>

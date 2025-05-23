@@ -105,7 +105,7 @@ function BoardTitle() {
 					</form>
 				</ClickAwayListener>
 			) : (
-				<div className="flex items-center justify-center space-x-3">
+				<div className="flex items-center justify-center gap-3">
 					<Typography
 						className="text-xl sm:text-4xl font-extrabold leading-none tracking-tight cursor-pointer"
 						onClick={handleOpenForm}

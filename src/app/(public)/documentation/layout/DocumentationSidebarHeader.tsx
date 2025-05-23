@@ -10,19 +10,19 @@ function DocumentationSidebarHeader(props: DocumentationSidebarHeaderProps) {
 	const { className = '' } = props;
 
 	return (
-		<div className={clsx('flex items-center space-x-2', className)}>
+		<div className={clsx('flex items-center gap-2', className)}>
 			<img
-				className="logo-icon h-8 w-8"
+				className="logo-icon h-6 w-6"
 				src="/assets/images/logo/logo.svg"
 				alt="logo"
 			/>
-			<div className="logo-text flex flex-col flex-auto">
-				<Typography className="text-2xl tracking-light font-semibold leading-none">FUSE</Typography>
+			<div className="logo-text flex flex-col flex-auto gap-0.5">
+				<Typography className="text-lg tracking-light font-semibold leading-none">FUSE</Typography>
 				<Typography
-					className="text-xl tracking-light font-bold leading-none"
+					className="text-[12px] tracking-light font-semibold leading-none"
 					color="primary"
 				>
-					DOCS
+					Documentation
 				</Typography>
 			</div>
 			<MainProjectSelection />

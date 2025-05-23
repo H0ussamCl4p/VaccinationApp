@@ -34,7 +34,7 @@ function AlertDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -422,7 +422,7 @@ import AlertTitle from '@mui/material/AlertTitle';
 			>
 				Here are some factors to consider to ensure that your Alert is accessible:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					Because alerts are not intended to interfere with the use of the app, your Alert component should{' '}
 					<em>never</em> affect the keyboard focus.

@@ -59,7 +59,7 @@ const exampleActivitiesData: ActivityItemType[] = [
 		icon: 'heroicons-solid:envelope',
 		description: 'You have 3 new mails',
 		date: sub(new Date(), { days: 1 }),
-		extraContent: `<ol class="list-decimal list-inside space-y-2">
+		extraContent: `<ol class="list-decimal list-inside flex flex-col gap-2">
                             <li class="font-medium">Please review and sign the attached agreement</li>
                             <li class="font-medium">Delivery address confirmation</li>
                             <li class="font-medium">Previous clients and their invoices</li>

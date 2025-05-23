@@ -283,7 +283,7 @@ function TableCell(props: TableCellProps) {
 					heroicons-solid:check
 				</FuseSvgIcon>
 			) : (
-				<FuseSvgIcon size={20}>heroicons-solid:minus</FuseSvgIcon>
+				<FuseSvgIcon>heroicons-solid:minus</FuseSvgIcon>
 			)}
 		</div>
 	);

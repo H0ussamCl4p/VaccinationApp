@@ -46,7 +46,7 @@ function FuseNavVerticalLayout2(props: FuseNavigationProps) {
 	return (
 		<StyledList
 			className={clsx(
-				'navigation flex flex-col items-center whitespace-nowrap',
+				'navigation flex flex-col items-center whitespace-nowrap gap-1',
 				`active-${active}-list`,
 				dense && 'dense',
 				className

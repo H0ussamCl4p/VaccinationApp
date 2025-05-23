@@ -21,7 +21,7 @@ function AiImageGenPresetItem(props: AiImageGenPresetItemProps) {
 
 	return (
 		<Box
-			className="flex flex-col items-start border border-divider w-full overflow-hidden rounded-md hover:shadow-xs transition-shadow duration-200 space-y-2 min-h-0 h-auto max-h-none p-4 cursor-pointer"
+			className="flex flex-col items-start border border-divider w-full overflow-hidden rounded-md hover:shadow-xs transition-shadow duration-200 gap-2 min-h-0 h-auto max-h-none p-4 cursor-pointer"
 			sx={(theme) => ({
 				backgroundColor: lighten(theme.palette.background.default, 0.02),
 				...theme.applyStyles('light', {
@@ -46,7 +46,7 @@ function AiImageGenPresetItem(props: AiImageGenPresetItemProps) {
 						size="small"
 						onClick={handleRemovePreset}
 					>
-						<FuseSvgIcon size={16}>heroicons-solid:trash</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-solid:trash</FuseSvgIcon>
 					</IconButton>
 				</div>
 			</div>

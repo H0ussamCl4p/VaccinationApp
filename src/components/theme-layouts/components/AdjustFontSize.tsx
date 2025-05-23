@@ -4,7 +4,6 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import clsx from 'clsx';
 
 const marks = [
 	{ value: 16 * 0.7, label: '70%' },
@@ -45,12 +44,12 @@ function AdjustFontSize(props: AdjustFontSizeProps) {
 	return (
 		<div>
 			<IconButton
-				className={clsx('border border-divider', className)}
+				className={className}
 				aria-controls="font-size-menu"
 				aria-haspopup="true"
 				onClick={handleClick}
 			>
-				<FuseSvgIcon size={20}>material-outline:format_size</FuseSvgIcon>
+				<FuseSvgIcon>material-outline:format_size</FuseSvgIcon>
 			</IconButton>
 			<Menu
 				classes={{ paper: 'w-80' }}

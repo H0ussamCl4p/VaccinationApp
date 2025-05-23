@@ -40,7 +40,7 @@ function TableDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -59,7 +59,7 @@ function TableDoc(props) {
 				Tables display information in a way that&#39;s easy to scan, so that users can look for patterns and
 				insights. They can be embedded in primary content, such as cards. They can include:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>A corresponding visualization</li>
 				<li>Navigation</li>
 				<li>Tools to query and manipulate data</li>
@@ -76,7 +76,7 @@ function TableDoc(props) {
 			>
 				Tables are implemented using a collection of related components:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>{`<TableContainer />`}</code>: A wrapper that provides horizontally scrolling behavior for the{' '}
 					<code>{`<Table />`}</code> component.
@@ -275,7 +275,7 @@ function TableDoc(props) {
 				It&#39;s possible to customize the options shown in the &quot;Rows per page&quot; select using the{' '}
 				<code>rowsPerPageOptions</code> prop. You should either provide an array of:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<Typography
 						className="text-base mb-8"
@@ -528,7 +528,7 @@ function TableDoc(props) {
 			>
 				If you would like to use an unstyled Table, you can use the primitive HTML elements and enhance the
 				table with the TablePaginationUnstyled component. See the demos in the{' '}
-				<a href="/base-ui/react-table-pagination/">unstyled table pagination docs</a>
+				<a href="https://v6.mui.com/base-ui/react-table-pagination/">unstyled table pagination docs</a>
 			</Typography>
 		</>
 	);

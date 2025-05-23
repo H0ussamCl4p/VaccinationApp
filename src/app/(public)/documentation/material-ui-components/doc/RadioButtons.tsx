@@ -36,7 +36,7 @@ function RadioButtonsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -319,7 +319,7 @@ import { useRadioGroup } from '@mui/material/RadioGroup';
 			>
 				<code>value</code> (<em>object</em>):
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>value.name</code> (<em>string</em> [optional]): The name used to reference the value of the
 					control.
@@ -356,7 +356,7 @@ import { useRadioGroup } from '@mui/material/RadioGroup';
 			>
 				When to use
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/">
 						Checkboxes vs. Radio Buttons
@@ -379,7 +379,7 @@ import { useRadioGroup } from '@mui/material/RadioGroup';
 				</a>
 				)
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<Typography
 						className="text-base mb-8"

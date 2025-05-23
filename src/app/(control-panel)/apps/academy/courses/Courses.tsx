@@ -105,7 +105,11 @@ function Courses() {
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1, transition: { delay: 0 } }}
 						>
-							<PageBreadcrumb color="secondary" />
+							<PageBreadcrumb
+								color="inherit"
+								borderColor="inherit"
+								className="mb-4"
+							/>
 						</motion.div>
 						<motion.div
 							initial={{ opacity: 0 }}
@@ -161,9 +165,9 @@ function Courses() {
 				</Box>
 			}
 			content={
-				<div className="flex flex-col flex-1 w-full mx-auto px-6 pt-6 sm:p-10">
-					<div className="flex flex-col shrink-0 sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
-						<div className="flex flex-col sm:flex-row w-full sm:w-auto items-center space-y-4 sm:space-y-0 sm:space-x-4">
+				<div className="flex flex-col flex-1 w-full mx-auto p-4">
+					<div className="flex flex-col shrink-0 sm:flex-row items-center justify-between gap-4 sm:gap-0">
+						<div className="flex flex-col sm:flex-row w-full sm:w-auto items-center gap-4 sm:gap-2">
 							<FormControl
 								className="flex w-full sm:w-34"
 								variant="outlined"
@@ -192,7 +196,7 @@ function Courses() {
 							<TextField
 								label="Search for a course"
 								placeholder="Enter a keyword..."
-								className="flex w-full sm:w-64 mx-2"
+								className="flex w-full sm:w-64"
 								value={searchText}
 								slotProps={{
 									input: {
@@ -223,7 +227,7 @@ function Courses() {
 					{filteredData &&
 						(filteredData.length > 0 ? (
 							<motion.div
-								className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 sm:mt-10"
+								className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-3 sm:mt-4"
 								variants={container}
 								initial="hidden"
 								animate="show"

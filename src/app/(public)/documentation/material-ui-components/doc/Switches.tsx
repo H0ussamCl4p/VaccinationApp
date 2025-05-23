@@ -32,7 +32,7 @@ function SwitchesDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -251,7 +251,7 @@ function SwitchesDoc(props) {
 			>
 				When to use
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="https://uxplanet.org/checkbox-vs-toggle-switch-7fc6e83f10b8">Checkboxes vs. Switches</a>
 				</li>
@@ -262,7 +262,7 @@ function SwitchesDoc(props) {
 			>
 				Accessibility
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					It will render an element with the <code>checkbox</code> role not <code>switch</code> role since
 					this role isn&#39;t widely supported yet. Please test first if assistive technology of your target

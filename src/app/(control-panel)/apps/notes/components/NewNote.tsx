@@ -43,7 +43,10 @@ function NewNote() {
 	}
 
 	return (
-		<Paper className="flex items-center w-full max-w-128 min-h-10 shadow-sm shrink-0 cursor-text rounded-lg">
+		<Paper
+			className="flex items-center w-full max-w-128 min-h-10  shrink-0 cursor-text rounded-lg border"
+			elevation={0}
+		>
 			{formOpen ? (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<div className="w-full">

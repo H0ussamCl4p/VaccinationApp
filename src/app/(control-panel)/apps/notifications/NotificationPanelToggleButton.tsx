@@ -4,7 +4,6 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { motion, useAnimation } from 'motion/react';
 import { useTheme } from '@mui/material';
-import clsx from 'clsx';
 import { useGetAllNotifications } from './api/hooks/useGetAllNotifications';
 import { useNotificationPanel } from './contexts/NotificationPanelContext';
 
@@ -18,22 +17,7 @@ type NotificationPanelToggleButtonProps = {
  */
 
 function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps) {
-	const {
-		className = '',
-		children = (
-			<FuseSvgIcon
-				size={20}
-				sx={(theme) => ({
-					color: theme.vars.palette.text.secondary,
-					...theme.applyStyles('dark', {
-						color: theme.vars.palette.text.primary
-					})
-				})}
-			>
-				heroicons-outline:bell
-			</FuseSvgIcon>
-		)
-	} = props;
+	const { className = '', children = <FuseSvgIcon>heroicons-outline:bell</FuseSvgIcon> } = props;
 	const { toggle } = useNotificationPanel();
 
 	const { data: notifications } = useGetAllNotifications();
@@ -53,18 +37,10 @@ function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps
 			controls.start({
 				rotate: 0,
 				scale: 1,
-				color:
-					theme.palette.mode === 'dark' ? theme.vars.palette.text.primary : theme.vars.palette.text.secondary
+				color: theme.vars.palette.action.active
 			});
 		}
-	}, [
-		animate,
-		controls,
-		theme.palette.mode,
-		theme.vars.palette.secondary.main,
-		theme.vars.palette.text.primary,
-		theme.vars.palette.text.secondary
-	]);
+	}, [animate, controls, theme.vars.palette.secondary.main, theme.vars.palette.action.active]);
 
 	useEffect(() => {
 		if (notifications?.length > prevNotificationCount.current) {
@@ -80,7 +56,7 @@ function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps
 	return (
 		<IconButton
 			onClick={() => toggle()}
-			className={clsx('border border-divider', className)}
+			className={className}
 		>
 			<Badge
 				color="secondary"

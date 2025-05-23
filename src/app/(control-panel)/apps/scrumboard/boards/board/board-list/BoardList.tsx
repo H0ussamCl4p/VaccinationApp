@@ -91,7 +91,7 @@ function BoardList(props: BoardListProps) {
 								{(_provided) => (
 									<div
 										ref={_provided.innerRef}
-										className="flex flex-col w-full h-full p-3 min-h-0.25"
+										className="flex flex-col w-full h-full min-h-0.25 p-3 gap-3"
 									>
 										{cardIds.map((cardId, index) => (
 											<BoardCard
@@ -106,8 +106,7 @@ function BoardList(props: BoardListProps) {
 								)}
 							</Droppable>
 						</CardContent>
-
-						<div className="p-3">
+						<div className="px-3 pb-3">
 							<BoardAddCard
 								boardId={boardId}
 								listId={listId}

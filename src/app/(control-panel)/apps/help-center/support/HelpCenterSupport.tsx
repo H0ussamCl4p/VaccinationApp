@@ -44,17 +44,13 @@ function HelpCenterSupport() {
 	return (
 		<div className="flex flex-col items-center p-6 sm:p-10 container">
 			<div className="flex flex-col w-full max-w-6xl">
-				<div className="sm:mt-8">
-					<PageBreadcrumb />
-				</div>
-				<div className="mt-2 text-4xl sm:text-7xl font-extrabold tracking-tight leading-[1.25]">
-					Contact support
-				</div>
+				<PageBreadcrumb className="mb-2" />
+				<div className="text-3xl font-bold tracking-tight leading-[1.25]">Contact support</div>
 
-				<Paper className="mt-8 sm:mt-12 p-6 pb-7 sm:p-10 sm:pb-7 rounded-xl">
+				<Paper className="mt-6 rounded-xl max-w-2xl">
 					<form
 						onSubmit={handleSubmit(onSubmit)}
-						className="px-0 sm:px-6"
+						className="p-6"
 					>
 						<div className="mb-6">
 							<Typography className="text-2xl font-bold tracking-tight">Submit your request</Typography>
@@ -62,7 +58,7 @@ function HelpCenterSupport() {
 								Your request will be processed and our support staff will get back to you in 24 hours.
 							</Typography>
 						</div>
-						<div className="space-y-8">
+						<div className="flex flex-col gap-4">
 							<Controller
 								control={control}
 								name="name"

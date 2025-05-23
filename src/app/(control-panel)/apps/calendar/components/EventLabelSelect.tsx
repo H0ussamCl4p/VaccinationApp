@@ -36,13 +36,13 @@ function EventLabelSelect(props: EventLabelSelectProps) {
 				label="Label"
 				onChange={handleChange}
 				ref={ref}
-				classes={{ select: 'flex items-center space-x-3' }}
+				classes={{ select: 'flex items-center gap-3' }}
 			>
 				{labels?.map((label) => (
 					<MenuItem
 						value={label.id}
 						key={label.id}
-						className="space-x-3"
+						className="gap-3"
 					>
 						<Box
 							className="w-3 h-3 shrink-0 rounded-full"

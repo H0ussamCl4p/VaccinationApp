@@ -62,10 +62,10 @@ function BudgetWidget() {
 				<strong>4</strong> bills.
 			</Typography>
 
-			<div className="my-8 space-y-8">
+			<div className="flex flex-col gap-8 my-8">
 				<div className="flex flex-col">
-					<div className="flex items-center space-x-4">
-						<div className="flex items-center justify-center w-14 h-14 rounded-sm bg-red-100 text-red-800 dark:bg-red-600 dark:text-red-50">
+					<div className="flex items-center gap-4">
+						<div className="flex items-center justify-center w-14 h-14 rounded-lg bg-red-100 text-red-800 dark:bg-red-600 dark:text-red-50">
 							<FuseSvgIcon className="text-current">heroicons-outline:credit-card</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
@@ -100,8 +100,8 @@ function BudgetWidget() {
 					</div>
 				</div>
 				<div className="flex flex-col">
-					<div className="flex items-center space-x-4">
-						<div className="flex items-center justify-center w-14 h-14 rounded-sm bg-indigo-100 text-indigo-800 dark:bg-indigo-600 dark:text-indigo-50">
+					<div className="flex items-center gap-4">
+						<div className="flex items-center justify-center w-14 h-14 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-600 dark:text-indigo-50">
 							<FuseSvgIcon className="text-current">heroicons-outline:banknotes</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
@@ -136,8 +136,8 @@ function BudgetWidget() {
 					</div>
 				</div>
 				<div className="flex flex-col">
-					<div className="flex items-center space-x-4">
-						<div className="flex items-center justify-center w-14 h-14 rounded-sm bg-teal-100 text-teal-800 dark:bg-teal-600 dark:text-teal-50">
+					<div className="flex items-center gap-4">
+						<div className="flex items-center justify-center w-14 h-14 rounded-lg bg-teal-100 text-teal-800 dark:bg-teal-600 dark:text-teal-50">
 							<FuseSvgIcon className="text-current">heroicons-outline:light-bulb</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">

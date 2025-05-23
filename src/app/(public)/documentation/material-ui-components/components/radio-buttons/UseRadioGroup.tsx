@@ -18,7 +18,7 @@ const StyledFormControlLabel = styled((props: StyledFormControlLabelProps) => (
       props: { checked: true },
       style: {
         '.MuiFormControlLabel-label': {
-          color: theme.vars.palette.primary.main,
+          color: theme.palette.primary.main,
         },
       },
     },

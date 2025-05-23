@@ -5,8 +5,7 @@ import { memo, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import { ApexOptions } from 'apexcharts';
 import FuseLoading from '@fuse/core/FuseLoading';
-import FuseTab from 'src/components/tabs/FuseTab';
-import FuseTabs from 'src/components/tabs/FuseTabs';
+import { Tabs, Tab } from '@mui/material';
 import TaskDistributionDataType from '../../../api/types/home/TaskDistributionDataType';
 import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
@@ -108,18 +107,18 @@ function TaskDistributionWidget() {
 					Task Distribution
 				</Typography>
 				<div className="mt-0.75 sm:mt-0">
-					<FuseTabs
+					<Tabs
 						value={tabValue}
 						onChange={(ev, value: number) => setTabValue(value)}
 					>
 						{Object.entries(ranges).map(([key, label], index) => (
-							<FuseTab
+							<Tab
 								key={key}
 								value={index}
 								label={label}
 							/>
 						))}
-					</FuseTabs>
+					</Tabs>
 				</div>
 			</div>
 			<div className="flex flex-col flex-auto mt-1.5">

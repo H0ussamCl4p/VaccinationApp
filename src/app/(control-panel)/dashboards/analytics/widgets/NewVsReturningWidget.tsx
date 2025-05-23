@@ -105,7 +105,7 @@ function NewVsReturningWidget() {
 					<Chip
 						size="small"
 						className="font-medium text-sm"
-						label=" 30 days"
+						label="30 days"
 					/>
 				</div>
 			</div>

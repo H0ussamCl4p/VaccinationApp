@@ -36,7 +36,7 @@ function CheckboxesDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -319,7 +319,7 @@ function CheckboxesDoc(props) {
 			>
 				When to use
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/">
 						Checkboxes vs. Radio Buttons
@@ -345,7 +345,7 @@ function CheckboxesDoc(props) {
 				</a>
 				)
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					All form controls should have labels, and this includes radio buttons, checkboxes, and switches. In
 					most cases, this is done by using the <code>{`<label>`}</code> element (

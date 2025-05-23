@@ -4,7 +4,6 @@ import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { FuseThemeOption } from '@fuse/core/FuseThemeSelector/ThemePreview';
-import clsx from 'clsx';
 import { useMainTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
 import useFuseSettings from '@fuse/core/FuseSettings/hooks/useFuseSettings';
 import { FuseSettingsConfigType } from '@fuse/core/FuseSettings/FuseSettings';
@@ -63,7 +62,7 @@ function LightDarkModeToggle(props: LightDarkModeToggleProps) {
 				aria-controls="light-dark-toggle-menu"
 				aria-haspopup="true"
 				onClick={handleClick}
-				className={clsx('border border-divider', className)}
+				className={className}
 			>
 				{mainTheme.palette.mode === 'light' && <FuseSvgIcon>heroicons-outline:sun</FuseSvgIcon>}
 				{mainTheme.palette.mode === 'dark' && <FuseSvgIcon>heroicons-outline:moon</FuseSvgIcon>}

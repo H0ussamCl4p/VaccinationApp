@@ -235,7 +235,7 @@ const changelogData: ChangelogItemType[] = [
 								/>
 							</div>
 						}
-						endIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-right</FuseSvgIcon>}
+						endIcon={<FuseSvgIcon>heroicons-outline:arrow-right</FuseSvgIcon>}
 					>
 						Go to the demo
 					</Button>
@@ -548,7 +548,7 @@ const changelogData: ChangelogItemType[] = [
 			'Chat App, custom scrollbars of messages are disabled due to scroll Bottom not works.'
 		],
 		breakingChanges: [
-			<span className="flex flex-col space-y-2">
+			<span className="flex flex-col gap-2">
 				<Typography component="span">DateTimePicker migrated to v6</Typography>
 				<Typography component="span">
 					Please follow the migration guide at{' '}

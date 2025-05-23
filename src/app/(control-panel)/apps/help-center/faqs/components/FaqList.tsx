@@ -53,16 +53,16 @@ function FaqList(props: FaqListProps) {
 				variants={container}
 				initial="hidden"
 				animate="show"
-				className={clsx('space-y-6', className)}
+				className={clsx('flex flex-col gap-3', className)}
 			>
 				{list.map((faq) => (
 					<motion.div
 						variants={item}
 						key={faq.id}
 					>
-						<StyledAccordion
+						<Accordion
 							classes={{
-								root: 'FaqPage-panel shadow-sm'
+								root: 'FaqPage-panel'
 							}}
 							expanded={expanded === faq.id}
 							onChange={toggleAccordion(faq.id)}
@@ -77,7 +77,7 @@ function FaqList(props: FaqListProps) {
 							<AccordionDetails>
 								<Typography className="text-base px-8 pb-2 -mt-2">{faq.answer}</Typography>
 							</AccordionDetails>
-						</StyledAccordion>
+						</Accordion>
 					</motion.div>
 				))}
 			</motion.div>

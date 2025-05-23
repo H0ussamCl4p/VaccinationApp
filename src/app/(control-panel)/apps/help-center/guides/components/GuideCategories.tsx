@@ -22,21 +22,17 @@ function GuideCategories() {
 	}, [categories, guides]);
 
 	return (
-		<div className="flex flex-col items-center p-6 sm:p-10 container">
+		<div className="flex flex-col items-center container p-4">
 			<div className="flex flex-col w-full max-w-6xl">
-				<div className="sm:mt-8">
-					<PageBreadcrumb />
-				</div>
-				<div className="mt-2 text-4xl sm:text-7xl font-extrabold tracking-tight leading-[1.25]">
-					Guides & Resources
-				</div>
-				<div className="grid grid-cols-1 sm:grid-cols-2 grid-flow-row gap-y-12 sm:gap-x-4 mt-8 sm:mt-12">
+				<PageBreadcrumb className="mb-2" />
+				<div className="text-3xl font-bold tracking-tight leading-[1.25]">Guides & Resources</div>
+				<div className="grid grid-cols-1 sm:grid-cols-2 grid-flow-row gap-4 mt-8">
 					{groupedGuides?.map((category) => (
 						<div key={category.id}>
 							<Typography
 								component={Link}
 								to={`/apps/help-center/guides/${category.slug}`}
-								className="mb-1 text-2xl font-semibold"
+								className="mb-1 text-xl font-semibold"
 								role="button"
 							>
 								{category.title}

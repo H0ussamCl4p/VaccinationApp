@@ -42,7 +42,7 @@ function DocumentationLayout() {
 	return (
 		<Root
 			header={
-				<div className="flex flex-col items-start sm:items-center sm:flex-row justify-center py-1 px-3 max-w-full h-full">
+				<div className="flex flex-col items-start sm:items-center sm:flex-row justify-center px-3 max-w-full h-16">
 					<div className="flex flex-1 items-center">
 						<IconButton
 							onClick={() => setLeftSidebarOpen(!leftSidebarOpen)}
@@ -56,14 +56,14 @@ function DocumentationLayout() {
 							maxItems={isMobile ? 2 : 5}
 						/>
 					</div>
-					<div className="flex shrink justify-end items-center space-x-1">
+					<div className="flex shrink justify-end items-center gap-1">
 						<PurchaseButton size="small">Purchase</PurchaseButton>
 						<Button
 							className="whitespace-nowrap"
 							component={Link}
 							to="/"
 							variant="contained"
-							startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
+							startIcon={<FuseSvgIcon>heroicons-outline:arrow-turn-left-up</FuseSvgIcon>}
 							color="primary"
 							size="small"
 						>
@@ -81,8 +81,8 @@ function DocumentationLayout() {
 			}
 			leftSidebarProps={{
 				content: (
-					<div className="px-1 py-6">
-						<DocumentationSidebarHeader className="mb-8 px-4" />
+					<div className="px-1 py-4">
+						<DocumentationSidebarHeader className="mb-4 px-4" />
 						<FuseNavigation
 							className={clsx('navigation')}
 							navigation={DocumentationNavigation.children}

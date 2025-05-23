@@ -20,7 +20,17 @@ export type NavLinkAdapterPropsType = {
  * The component is memoized to prevent unnecessary re-renders.
  */
 function NavLinkAdapter(props: NavLinkAdapterPropsType) {
-	const { children, activeClassName = 'active', activeStyle, role = 'button', to, href, ref, ..._props } = props;
+	const {
+		children,
+		activeClassName = 'active',
+		activeStyle,
+		role = 'button',
+		to,
+		href,
+		ref,
+		exact,
+		..._props
+	} = props;
 
 	const targetUrl = to || href;
 

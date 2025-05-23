@@ -88,7 +88,7 @@ function Configurator() {
 					autoFocus={false}
 				>
 					<span>
-						<FuseSvgIcon size={20}>heroicons-solid:cog-6-tooth</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-solid:cog-6-tooth</FuseSvgIcon>
 					</span>
 				</Button>
 
@@ -100,7 +100,7 @@ function Configurator() {
 					disableRipple
 					autoFocus={false}
 				>
-					<FuseSvgIcon size={20}>heroicons-outline:swatch</FuseSvgIcon>
+					<FuseSvgIcon>heroicons-outline:swatch</FuseSvgIcon>
 				</Button>
 			</Root>
 

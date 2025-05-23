@@ -62,7 +62,7 @@ function TextFieldsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -234,9 +234,9 @@ function TextFieldsDoc(props) {
 				component="div"
 			>
 				The <code>multiline</code> prop transforms the Text Field into a{' '}
-				<a href="/base-ui/react-textarea-autosize/">MUI Base Textarea Autosize</a> element. Unless the{' '}
-				<code>rows</code> prop is set, the height of the text field dynamically matches its content. You can use
-				the <code>minRows</code> and <code>maxRows</code> props to bound it.
+				<a href="https://v6.mui.com/base-ui/react-textarea-autosize/">MUI Base Textarea Autosize</a> element.
+				Unless the <code>rows</code> prop is set, the height of the text field dynamically matches its content.
+				You can use the <code>minRows</code> and <code>maxRows</code> props to bound it.
 			</Typography>
 			<Typography
 				className="text-base mb-8"
@@ -456,7 +456,7 @@ function TextFieldsDoc(props) {
 				The component can be controlled or uncontrolled.
 			</Typography>
 			<div className="border-1 p-4 rounded-xl my-3">
-				<ul className="space-y-4">
+				<ul className="flex flex-col gap-4">
 					<li>
 						A component is <strong>controlled</strong> when it&#39;s managed by its parent using props.
 					</li>
@@ -719,7 +719,7 @@ import { useFormControl } from '@mui/material/FormControl';
 			>
 				<code>value</code> (<em>object</em>):
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>value.adornedStart</code> (<em>bool</em>): Indicate whether the child <code>Input</code> or{' '}
 					<code>Select</code> component has a start adornment.
@@ -936,7 +936,7 @@ export default function App() {
 				:::warning We do not recommend using <code>{`type="number"`}</code> with a Text Field due to potential
 				usability issues:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<Typography
 						className="text-base mb-8"
@@ -979,7 +979,7 @@ export default function App() {
 				component="div"
 			>
 				If you need a text field with number validation, you can use MUI Base&#39;s{' '}
-				<a href="/base-ui/react-number-input/">Number Input</a> instead.
+				<a href="https://mui.com/base-ui/react-number-input/">Number Input</a> instead.
 			</Typography>
 			<Typography
 				className="text-base mb-8"
@@ -1144,7 +1144,7 @@ const MyInputComponent = React.forwardRef((props, ref) => {
 </div>
 `}
 			</FuseHighlight>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					If you are using the <code>TextField</code> component, you just have to provide a unique{' '}
 					<code>id</code> unless you&#39;re using the <code>TextField</code> only client-side. Until the UI is
@@ -1178,7 +1178,7 @@ const MyInputComponent = React.forwardRef((props, ref) => {
 			>
 				For more advanced use cases, you might be able to take advantage of:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="https://github.com/dohomi/react-hook-form-mui">react-hook-form-mui</a>: Material UI and{' '}
 					<a href="https://react-hook-form.com/">react-hook-form</a> combined.

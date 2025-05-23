@@ -48,7 +48,7 @@ function GridDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -81,7 +81,7 @@ function GridDoc(props) {
 			>
 				The grid system is implemented with the <code>Grid</code> component:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					It uses <a href="https://www.w3.org/TR/css-flexbox-1/">CSS Flexbox</a> (rather than CSS Grid) for
 					high flexibility.
@@ -310,7 +310,7 @@ function GridDoc(props) {
 			>
 				Responsive values are supported by:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>size</code>
 				</li>
@@ -546,7 +546,7 @@ function GridDoc(props) {
 			>
 				The <code>offset</code> prop pushes an item to the right side of the grid. This props accepts:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					numbers—for example, <code>{`offset={{ md: 2 }}`}</code> pushes an item two columns to the right
 					when the viewport size is equal to or greater than the <code>md</code> breakpoint.

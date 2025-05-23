@@ -61,15 +61,13 @@ function ProductsTable() {
 			{
 				accessorKey: 'categories',
 				header: 'Category',
-				accessorFn: (row) => (
-					<div className="flex flex-wrap space-x-0.5">
-						{row.categories.map((item) => (
+				Cell: ({ row }) => (
+					<div className="flex flex-wrap gap-1">
+						{row.original.categories.map((item) => (
 							<Chip
 								key={item}
-								className="text-sm"
-								size="small"
-								color="default"
 								label={item}
+								size="small"
 							/>
 						))}
 					</div>
@@ -83,15 +81,15 @@ function ProductsTable() {
 			{
 				accessorKey: 'quantity',
 				header: 'Quantity',
-				accessorFn: (row) => (
-					<div className="flex items-center space-x-2">
-						<span>{row.quantity}</span>
+				Cell: ({ row }) => (
+					<div className="flex items-center gap-1">
+						<span>{row.original.quantity}</span>
 						<i
 							className={clsx(
 								'inline-block w-2 h-2 rounded-sm',
-								row.quantity <= 5 && 'bg-red-500',
-								row.quantity > 5 && row.quantity <= 25 && 'bg-orange-500',
-								row.quantity > 25 && 'bg-green-500'
+								row.original.quantity <= 5 && 'bg-red-500',
+								row.original.quantity > 5 && row.original.quantity <= 25 && 'bg-orange-500',
+								row.original.quantity > 25 && 'bg-green-500'
 							)}
 						/>
 					</div>
@@ -100,9 +98,9 @@ function ProductsTable() {
 			{
 				accessorKey: 'active',
 				header: 'Active',
-				accessorFn: (row) => (
+				Cell: ({ row }) => (
 					<div className="flex items-center">
-						{row.active ? (
+						{row.original.active ? (
 							<FuseSvgIcon
 								className="text-green-500"
 								size={20}
@@ -130,8 +128,8 @@ function ProductsTable() {
 
 	return (
 		<Paper
-			className="flex flex-col flex-auto shadow-1 rounded-t-lg overflow-hidden rounded-b-none w-full h-full"
-			elevation={0}
+			className="flex flex-col flex-auto rounded-b-none overflow-hidden w-full h-full"
+			elevation={2}
 		>
 			<DataTable
 				data={products}
@@ -170,7 +168,7 @@ function ProductsTable() {
 							className="flex shrink min-w-9 ltr:mr-2 rtl:ml-2"
 							color="secondary"
 						>
-							<FuseSvgIcon size={16}>heroicons-outline:trash</FuseSvgIcon>
+							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
 							<span className="hidden sm:flex mx-2">Delete selected items</span>
 						</Button>
 					);

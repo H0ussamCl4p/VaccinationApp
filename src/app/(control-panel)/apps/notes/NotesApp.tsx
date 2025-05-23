@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { lighten, styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 import FusePageCarded from '@fuse/core/FusePageCarded';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import LabelsDialog from './dialogs/labels/LabelsDialog';
@@ -42,20 +41,10 @@ function NotesApp() {
 				header={<NotesHeader onSetSidebarOpen={setLeftSidebarOpen} />}
 				content={
 					<div className="flex flex-col w-full items-center p-0 md:p-6">
-						<Box
-							className="w-full rounded-lg border p-3 flex flex-col items-center"
-							sx={(theme) => ({
-								backgroundColor: lighten(theme.palette.background.default, 0.02),
-								...theme.applyStyles('light', {
-									backgroundColor: lighten(theme.palette.background.default, 0.4)
-								})
-							})}
-						>
-							<div className="flex justify-center p-2 pb-4 w-full">
-								<NewNote />
-							</div>
-							<NoteList />
-						</Box>
+						<div className="flex justify-center p-2 pb-4 w-full">
+							<NewNote />
+						</div>
+						<NoteList />
 						<NoteDialog />
 						<LabelsDialog />
 					</div>

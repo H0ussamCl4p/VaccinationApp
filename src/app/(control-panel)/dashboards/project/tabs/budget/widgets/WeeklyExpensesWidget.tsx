@@ -36,7 +36,8 @@ function WeeklyExpensesWidget() {
 		},
 		colors: [theme.palette.secondary.main],
 		stroke: {
-			curve: 'smooth'
+			curve: 'smooth',
+			width: 2
 		},
 		tooltip: {
 			theme: 'dark'
@@ -64,14 +65,19 @@ function WeeklyExpensesWidget() {
 	return (
 		<Paper className="flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden">
 			<div className="flex items-center justify-between pt-2 px-2">
-				<div className="px-2 text-lg font-medium tracking-tight leading-6 truncate">Weekly Expenses</div>
+				<Typography
+					className="px-2 text-lg font-medium tracking-tight leading-6 truncate"
+					color="text.secondary"
+				>
+					Weekly Expenses
+				</Typography>
 				<div className="">
 					<IconButton>
-						<FuseSvgIcon size={20}>heroicons-solid:ellipsis-vertical</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-solid:ellipsis-vertical</FuseSvgIcon>
 					</IconButton>
 				</div>
 			</div>
-			<div className="flex items-center p-4">
+			<div className="flex items-center p-4 pt-0">
 				<div className="flex flex-col">
 					<div className="text-3xl font-semibold tracking-tight leading-[1.25]">
 						{amount.toLocaleString('en-US', {
@@ -84,7 +90,7 @@ function WeeklyExpensesWidget() {
 							className="mr-1 text-green-500"
 							size={20}
 						>
-							heroicons-solid:trending-down
+							heroicons-solid:arrow-trending-down
 						</FuseSvgIcon>
 						<Typography className="font-medium text-sm text-secondary leading-none whitespace-nowrap">
 							<span className="text-green-500">2%</span>

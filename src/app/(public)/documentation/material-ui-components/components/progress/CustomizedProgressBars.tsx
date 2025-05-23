@@ -12,9 +12,9 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
   height: 10,
   borderRadius: 5,
   [`&.${linearProgressClasses.colorPrimary}`]: {
-    backgroundColor: theme.vars.palette.grey[200],
+    backgroundColor: theme.palette.grey[200],
     ...theme.applyStyles('dark', {
-      backgroundColor: theme.vars.palette.grey[800],
+      backgroundColor: theme.palette.grey[800],
     }),
   },
   [`& .${linearProgressClasses.bar}`]: {
@@ -33,9 +33,9 @@ function FacebookCircularProgress(props: CircularProgressProps) {
       <CircularProgress
         variant="determinate"
         sx={(theme) => ({
-          color: theme.vars.palette.grey[200],
+          color: theme.palette.grey[200],
           ...theme.applyStyles('dark', {
-            color: theme.vars.palette.grey[800],
+            color: theme.palette.grey[800],
           }),
         })}
         size={40}

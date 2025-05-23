@@ -96,7 +96,7 @@ function DataTableTopToolbar<TData extends MRT_RowData>({ table }: MRT_TopToolba
 					<div className="flex flex-1">{renderTopToolbarCustomActions?.({ table }) ?? null}</div>
 
 					{enableToolbarInternalActions ? (
-						<Box className="flex items-center space-x-2">
+						<Box className="flex items-center gap-2">
 							{enableGlobalFilter && positionGlobalFilter === 'right' && (
 								<MRT_GlobalFilterTextField
 									{...globalFilterProps}

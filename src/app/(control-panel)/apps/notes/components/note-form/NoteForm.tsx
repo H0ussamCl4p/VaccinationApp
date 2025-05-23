@@ -207,14 +207,14 @@ function NoteForm(props: NoteFormProps) {
 										type="button"
 										onClick={() => onChange('')}
 									>
-										<FuseSvgIcon size={20}>heroicons-outline:trash</FuseSvgIcon>
+										<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
 									</Fab>
 								</div>
 							);
 						}}
 					/>
 
-					<div className="px-1 my-1.5">
+					<div className="px-4 mt-2">
 						<Controller
 							name="title"
 							control={control}
@@ -230,7 +230,7 @@ function NoteForm(props: NoteFormProps) {
 							)}
 						/>
 					</div>
-					<div className="px-1 my-1.5">
+					<div className="px-4">
 						<Controller
 							name="content"
 							control={control}
@@ -317,7 +317,7 @@ function NoteForm(props: NoteFormProps) {
 			</FuseScrollbars>
 
 			<div className="flex flex-auto justify-between items-center px-4 pb-3">
-				<div className="flex items-center space-x-1">
+				<div className="flex items-center">
 					<Controller
 						name="reminder"
 						control={control}
@@ -399,7 +399,7 @@ function NoteForm(props: NoteFormProps) {
 					/>
 				</div>
 
-				<div className="flex items-center space-x-1">
+				<div className="flex items-center">
 					{variant === 'new' ? (
 						<Button
 							className=""

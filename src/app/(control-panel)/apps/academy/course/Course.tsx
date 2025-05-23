@@ -22,6 +22,25 @@ import CourseStepContent from './CourseStepContent';
 import { useAcademyCourse } from '../api/hooks/courses/useAcademyCourse';
 import { useCourseSteps } from '../api/hooks/steps/useCourseSteps';
 import { useUpdateCourse } from '../api/hooks/courses/useUpdateCourse';
+import { styled } from '@mui/material/styles';
+
+const Root = styled(FusePageSimple)(({ theme }) => ({
+	'& .FusePageSimple-contentWrapper': {
+		paddingTop: 2,
+		paddingLeft: 2
+	},
+	'& .FusePageSimple-content': {
+		boxShadow: theme.vars.shadows[2],
+		borderRadius: '12px 0 0 0',
+		backgroundColor: theme.vars.palette.background.paper
+	},
+	'& .FusePageSimple-sidebarWrapper': {
+		border: 'none'
+	},
+	'& .FusePageSimple-sidebarContent': {
+		backgroundColor: theme.vars.palette.background.default
+	}
+}));
 
 interface TabPanelProps {
 	children?: React.ReactNode;
@@ -123,7 +142,7 @@ function Course() {
 	}
 
 	return (
-		<FusePageSimple
+		<Root
 			content={
 				<>
 					<div className="flex flex-col">
@@ -235,15 +254,15 @@ function Course() {
 				width: 300,
 				content: (
 					<>
-						<div className="p-8">
+						<div className="p-8 pt-2">
 							<Button
 								to="/apps/academy/courses"
 								component={Link}
-								className="mb-6"
+								className="mb-4"
 								color="secondary"
 								variant="text"
 								startIcon={
-									<FuseSvgIcon size={20}>
+									<FuseSvgIcon>
 										{theme.direction === 'ltr'
 											? 'heroicons-outline:arrow-small-left'
 											: 'heroicons-outline:arrow-small-right'}
@@ -270,8 +289,7 @@ function Course() {
 												cursor: 'pointer!important'
 											},
 											'& .MuiStepContent-root': {
-												color: 'text.secondary',
-												fontSize: 13
+												color: 'text.secondary'
 											}
 										}}
 										onClick={() => handleStepChange(step.order)}

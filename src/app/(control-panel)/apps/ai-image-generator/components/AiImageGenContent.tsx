@@ -2,8 +2,7 @@ import { useState, useMemo } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
 import _ from 'lodash';
-import FuseTabs from '@/components/tabs/FuseTabs';
-import FuseTab from '@/components/tabs/FuseTab';
+import { Tabs, Tab } from '@mui/material';
 import GeneratedImagesList from './AiImageGenList';
 import { useItems } from '../api/hooks/items/useItems';
 import AiImageGenItemInfoDialog from '../dialogs/item-info/AiImageGenItemInfoDialog';
@@ -32,21 +31,21 @@ function AiImageGenContent() {
 	}
 
 	return (
-		<div className="h-full w-full px-6 py-6">
-			<div className="w-full mb-6">
-				<FuseTabs
+		<div className="h-full w-full px-4 py-4">
+			<div className="w-full mb-4">
+				<Tabs
 					value={tabValue}
 					onChange={(_ev, value: number) => setTabValue(value)}
 				>
 					{tabValues.map((tab) => (
-						<FuseTab
+						<Tab
 							key={tab.value}
 							label={tab.label}
 							icon={<FuseSvgIcon>{tab.icon}</FuseSvgIcon>}
 							iconPosition="start"
 						/>
 					))}
-				</FuseTabs>
+				</Tabs>
 			</div>
 
 			<GeneratedImagesList items={items} />

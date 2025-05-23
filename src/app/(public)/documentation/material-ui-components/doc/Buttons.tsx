@@ -52,7 +52,7 @@ function ButtonsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -73,7 +73,7 @@ function ButtonsDoc(props) {
 				Buttons communicate actions that users can take. They are typically placed throughout your UI, in places
 				like:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Modal windows</li>
 				<li>Forms</li>
 				<li>Cards</li>
@@ -670,7 +670,7 @@ function ButtonsDoc(props) {
 			>
 				However:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					You should add <code>pointer-events: none;</code> back when you need to display{' '}
 					<a href="/material-ui/react-tooltip/#disabled-elements">tooltips on disabled elements</a>.

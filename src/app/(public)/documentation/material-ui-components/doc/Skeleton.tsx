@@ -30,7 +30,7 @@ function SkeletonDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -100,7 +100,7 @@ function SkeletonDoc(props) {
 			>
 				The component supports 4 shape variants:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>text</code> (default): represents a single line of text (you can adjust the height via font
 					size).

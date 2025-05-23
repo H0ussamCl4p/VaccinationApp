@@ -47,7 +47,7 @@ function PreviousStatementWidget() {
 					</IconButton>
 				</div>
 			</div>
-			<div className="flex flex-row flex-wrap p-4 space-x-3">
+			<div className="flex flex-row flex-wrap p-4 gap-3">
 				<div className="flex flex-col my-3">
 					<Typography
 						color="text.secondary"

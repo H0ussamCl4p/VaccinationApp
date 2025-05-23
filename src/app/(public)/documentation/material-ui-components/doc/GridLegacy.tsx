@@ -42,7 +42,7 @@ function GridLegacyDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -96,7 +96,7 @@ function GridLegacyDoc(props) {
 			>
 				The grid system is implemented with the <code>GridLegacy</code> component:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					It uses <a href="https://www.w3.org/TR/css-flexbox-1/">CSS&#39;s Flexible Box module</a> for high
 					flexibility.
@@ -290,7 +290,7 @@ function GridLegacyDoc(props) {
 			>
 				Responsive values is supported by:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>columns</code>
 				</li>

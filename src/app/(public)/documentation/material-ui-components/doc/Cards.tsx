@@ -34,7 +34,7 @@ function CardsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -59,7 +59,7 @@ function CardsDoc(props) {
 				Cards are surfaces that display content and actions on a single topic. The Material UI Card component
 				includes several complementary utility components to handle various use cases:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>Card: a surface-level container for grouping related components.</li>
 				<li>Card Content: the wrapper for the Card content.</li>
 				<li>Card Header: an optional wrapper for the Card header.</li>

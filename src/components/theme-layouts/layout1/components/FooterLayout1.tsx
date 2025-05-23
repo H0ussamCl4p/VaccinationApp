@@ -1,10 +1,9 @@
 import AppBar from '@mui/material/AppBar';
-import { ThemeProvider } from '@mui/material/styles';
 import Toolbar from '@mui/material/Toolbar';
 import { memo } from 'react';
 import clsx from 'clsx';
 import DemoLayoutFooterContent from 'src/components/theme-layouts/components/DemoLayoutFooterContent';
-import { useFooterTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
+import FooterTheme from '@/contexts/FooterTheme';
 
 type FooterLayout1Props = { className?: string };
 
@@ -14,19 +13,15 @@ type FooterLayout1Props = { className?: string };
 function FooterLayout1(props: FooterLayout1Props) {
 	const { className } = props;
 
-	const footerTheme = useFooterTheme();
-
 	return (
-		<ThemeProvider theme={footerTheme}>
+		<FooterTheme>
 			<AppBar
 				id="fuse-footer"
 				className={clsx('relative z-20 border-t', className)}
 				color="default"
 				sx={(theme) => ({
-					backgroundColor: footerTheme.palette.background.default,
-					...theme.applyStyles('light', {
-						backgroundColor: footerTheme.palette.background.paper
-					})
+					backgroundColor: theme.vars.palette.background.default,
+					color: theme.vars.palette.text.primary
 				})}
 				elevation={0}
 			>
@@ -34,7 +29,7 @@ function FooterLayout1(props: FooterLayout1Props) {
 					<DemoLayoutFooterContent />
 				</Toolbar>
 			</AppBar>
-		</ThemeProvider>
+		</FooterTheme>
 	);
 }
 

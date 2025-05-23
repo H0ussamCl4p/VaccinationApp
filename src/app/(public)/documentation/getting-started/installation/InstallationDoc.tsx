@@ -106,7 +106,7 @@ function InstallationDoc() {
 				<ul className="list-disc mx-4">
 					<li>
 						<Typography
-							className="mt-3 space-y-1"
+							className="mt-3 flex flex-col gap-1"
 							component="div"
 						>
 							<li>
@@ -136,7 +136,7 @@ function InstallationDoc() {
 
 					<li>
 						<Typography
-							className="mt-3 space-y-1"
+							className="mt-3 flex flex-col gap-1"
 							component="div"
 						>
 							<li>

@@ -30,7 +30,7 @@ import { useDeleteContact } from '../api/hooks/contacts/useDeleteContact';
 import { useSnackbar } from 'notistack';
 
 function BirtdayIcon() {
-	return <FuseSvgIcon size={20}>heroicons-solid:cake</FuseSvgIcon>;
+	return <FuseSvgIcon>heroicons-solid:cake</FuseSvgIcon>;
 }
 
 /**
@@ -290,7 +290,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon size={20}>heroicons-solid:user-circle</FuseSvgIcon>
+												<FuseSvgIcon>heroicons-solid:user-circle</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -352,7 +352,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon size={20}>heroicons-solid:briefcase</FuseSvgIcon>
+												<FuseSvgIcon>heroicons-solid:briefcase</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -379,7 +379,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon size={20}>heroicons-solid:building-office-2</FuseSvgIcon>
+												<FuseSvgIcon>heroicons-solid:building-office-2</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -433,7 +433,7 @@ function ContactForm(props: ContactFormProps) {
 									input: {
 										startAdornment: (
 											<InputAdornment position="start">
-												<FuseSvgIcon size={20}>heroicons-solid:map-pin</FuseSvgIcon>
+												<FuseSvgIcon>heroicons-solid:map-pin</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}
@@ -498,7 +498,7 @@ function ContactForm(props: ContactFormProps) {
 												className="mt-4"
 												position="start"
 											>
-												<FuseSvgIcon size={20}>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
+												<FuseSvgIcon>heroicons-solid:bars-3-bottom-left</FuseSvgIcon>
 											</InputAdornment>
 										)
 									}

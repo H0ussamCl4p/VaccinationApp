@@ -22,7 +22,7 @@ function GoToDocBox(props: GoToDocBoxProps) {
 				to="/documentation"
 				color="secondary"
 			>
-				View documentation <FuseSvgIcon size={16}>heroicons-outline:arrow-right</FuseSvgIcon>
+				View documentation <FuseSvgIcon>heroicons-outline:arrow-right</FuseSvgIcon>
 			</Typography>
 		</Box>
 	);

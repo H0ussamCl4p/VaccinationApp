@@ -5,8 +5,8 @@ import { Box, darken } from '@mui/material';
 
 function DemoContent() {
 	return (
-		<Box className="flex-auto p-6">
-			<Box className="space-y-12">
+		<Box className="flex-auto p-6 not-prose">
+			<Box className="flex flex-col gap-12">
 				{/* Header Section */}
 				<div>
 					<Box
@@ -15,7 +15,7 @@ function DemoContent() {
 							backgroundColor: (theme) => darken(theme.palette.background.default, 0.05)
 						}}
 					/>
-					<Box className="space-y-2">
+					<Box className="flex flex-col gap-2">
 						<Box
 							className="h-4 w-full rounded"
 							sx={{
@@ -41,7 +41,7 @@ function DemoContent() {
 									backgroundColor: (theme) => darken(theme.palette.background.default, 0.05)
 								}}
 							/>
-							<Box className="space-y-2">
+							<Box className="flex flex-col gap-2">
 								<Box
 									className="h-3 w-full rounded"
 									sx={{

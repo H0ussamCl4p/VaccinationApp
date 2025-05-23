@@ -30,32 +30,30 @@ function CalendarHeader(props: CalendarHeaderProps) {
 	}
 
 	return (
-		<div className="flex w-full p-3 justify-between z-10 container">
-			<div className="flex items-center justify-between space-x-2">
-				<div className="flex items-center space-x-2">
+		<div className="flex w-full p-3 pb-5 justify-between z-10 container">
+			<div className="flex items-center justify-between gap-2">
+				<div className="flex items-center gap-2">
 					<IconButton
 						onClick={() => onToggleLeftSidebar()}
 						aria-label="open left sidebar"
-						className="border border-divider"
-						size="small"
+						className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
 					>
-						<FuseSvgIcon size={16}>heroicons-outline:bars-3</FuseSvgIcon>
+						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
 					</IconButton>
 
-					<Typography className="hidden sm:flex text-2xl font-semibold tracking-tight whitespace-nowrap">
+					<Typography className="hidden sm:flex text-2xl font-semibold tracking-tight whitespace-nowrap px-2">
 						{currentDate?.view.title}
 					</Typography>
 				</div>
 
-				<div className="flex items-center space-x-2">
+				<div className="flex items-center gap-2">
 					<Tooltip title="Previous">
 						<IconButton
 							aria-label="Previous"
 							onClick={() => calendarApi().prev()}
-							className="border border-divider"
-							size="small"
+							className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
 						>
-							<FuseSvgIcon size={16}>
+							<FuseSvgIcon>
 								{mainTheme.direction === 'ltr'
 									? 'heroicons-solid:chevron-left'
 									: 'heroicons-solid:chevron-right'}
@@ -66,10 +64,9 @@ function CalendarHeader(props: CalendarHeaderProps) {
 						<IconButton
 							aria-label="Next"
 							onClick={() => calendarApi().next()}
-							className="border border-divider"
-							size="small"
+							className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
 						>
-							<FuseSvgIcon size={16}>
+							<FuseSvgIcon>
 								{mainTheme.direction === 'ltr'
 									? 'heroicons-solid:chevron-right'
 									: 'heroicons-solid:chevron-left'}
@@ -86,10 +83,9 @@ function CalendarHeader(props: CalendarHeaderProps) {
 								<IconButton
 									aria-label="today"
 									onClick={() => calendarApi().today()}
-									className="border border-divider"
-									size="small"
+									className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
 								>
-									<FuseSvgIcon size={16}>heroicons-outline:calendar</FuseSvgIcon>
+									<FuseSvgIcon>heroicons-outline:calendar</FuseSvgIcon>
 								</IconButton>
 							</motion.div>
 						</div>
@@ -98,12 +94,12 @@ function CalendarHeader(props: CalendarHeaderProps) {
 			</div>
 
 			<motion.div
-				className="flex items-center justify-end md:justify-center space-x-2"
+				className="flex items-center justify-end md:justify-center gap-2"
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1, transition: { delay: 0.3 } }}
 			>
 				<IconButton
-					className="border border-divider"
+					className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
 					size="small"
 					aria-label="add"
 					onClick={(ev) =>

@@ -97,7 +97,7 @@ function UserSidebar() {
 								input: {
 									startAdornment: (
 										<InputAdornment position="start">
-											<FuseSvgIcon size={20}>heroicons-solid:user-circle</FuseSvgIcon>
+											<FuseSvgIcon>heroicons-solid:user-circle</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}
@@ -123,7 +123,7 @@ function UserSidebar() {
 								input: {
 									startAdornment: (
 										<InputAdornment position="start">
-											<FuseSvgIcon size={20}>heroicons-solid:envelope</FuseSvgIcon>
+											<FuseSvgIcon>heroicons-solid:envelope</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}
@@ -147,7 +147,7 @@ function UserSidebar() {
 								input: {
 									startAdornment: (
 										<InputAdornment position="start">
-											<FuseSvgIcon size={20}>heroicons-solid:identification</FuseSvgIcon>
+											<FuseSvgIcon>heroicons-solid:identification</FuseSvgIcon>
 										</InputAdornment>
 									)
 								}

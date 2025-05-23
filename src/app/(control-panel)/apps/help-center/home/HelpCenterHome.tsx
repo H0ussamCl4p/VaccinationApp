@@ -1,9 +1,7 @@
 import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
 import Box from '@mui/material/Box';
-import { lighten, ThemeProvider } from '@mui/material/styles';
-import { OutlinedInput } from '@mui/material';
-import InputAdornment from '@mui/material/InputAdornment';
+import { ThemeProvider } from '@mui/material/styles';
 import Card from '@mui/material/Card';
 import Link from '@fuse/core/Link';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
@@ -26,24 +24,28 @@ function HelpCenterHome() {
 		<div className="flex flex-col flex-auto min-w-0">
 			<ThemeProvider theme={mainThemeDark}>
 				<Box
-					className="relative pt-8 pb-28 px-4 sm:pt-20 sm:pb-48 sm:px-16 overflow-hidden"
+					className="relative pt-8 pb-28 px-4 sm:pt-20 sm:pb-32 sm:px-16 overflow-hidden"
 					sx={(theme) => ({
 						backgroundColor: 'primary.dark',
 						color: theme.palette.getContrastText(theme.palette.primary.main)
 					})}
 				>
-					<div className="flex flex-col items-center justify-center mx-auto w-full">
+					<div className="flex flex-col items-center justify-center mx-auto w-full gap-2">
 						<motion.div
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1, transition: { delay: 0 } }}
 						>
-							<PageBreadcrumb color="secondary" />
+							<PageBreadcrumb
+								className="mb-2"
+								color="inherit"
+								borderColor="inherit"
+							/>
 						</motion.div>
 						<motion.div
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1, transition: { delay: 0 } }}
 						>
-							<Typography className="mt-1 text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.25] text-center">
+							<Typography className="text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.25] text-center">
 								How can we help you today?
 							</Typography>
 						</motion.div>
@@ -53,32 +55,10 @@ function HelpCenterHome() {
 						>
 							<Typography
 								color="text.secondary"
-								className="mt-3 sm:text-2xl text-center tracking-tight"
+								className="sm:text-2xl text-center tracking-tight"
 							>
-								Search for a topic or question, check out our FAQs and guides, contact us for detailed
-								support
+								Check out our FAQs and guides, or contact us for detailed support
 							</Typography>
-						</motion.div>
-						<motion.div
-							initial={{ y: -20, opacity: 0 }}
-							animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}
-						>
-							<OutlinedInput
-								sx={{ backgroundColor: 'transparent' }}
-								className="flex flex-1 items-center px-4 mx-2 rounded-full h-11 max-w-full w-80 sm:w-sm mt-10 sm:mt-20"
-								placeholder="Enter a question, topic or keyword"
-								fullWidth
-								startAdornment={
-									<InputAdornment position="start">
-										<FuseSvgIcon color="disabled">heroicons-solid:magnifying-glass</FuseSvgIcon>
-									</InputAdornment>
-								}
-								slotProps={{
-									input: {
-										'aria-label': 'Search'
-									}
-								}}
-							/>
 						</motion.div>
 					</div>
 					<svg
@@ -109,15 +89,15 @@ function HelpCenterHome() {
 					</svg>
 				</Box>
 			</ThemeProvider>
-			<div className="flex flex-col items-center px-6 sm:px-10">
-				<div className="grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-y-0 md:gap-x-6 w-full max-w-sm md:max-w-6xl -mt-16 sm:-mt-24">
+			<div className="flex flex-col items-center px-6">
+				<div className="grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-y-0 md:gap-x-6 w-full max-w-sm md:max-w-6xl -mt-12">
 					<Card
 						component={Link}
 						to="/apps/help-center/faqs"
 						role="button"
-						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150"
+						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150 p-4"
 					>
-						<div className="flex flex-col flex-auto items-center justify-center p-8 text-center">
+						<div className="flex flex-col flex-auto items-center justify-center text-center">
 							<div className="text-2xl font-semibold">FAQs</div>
 							<div
 								className="md:max-w-40 mt-1"
@@ -126,36 +106,18 @@ function HelpCenterHome() {
 								Frequently asked questions and answers
 							</div>
 						</div>
-						<Box
-							className="flex items-center justify-center py-4 px-8"
-							sx={(theme) => ({
-								backgroundColor: lighten(theme.palette.background.default, 0.02),
-								...theme.applyStyles('light', {
-									backgroundColor: lighten(theme.palette.background.default, 0.4)
-								})
-							})}
-						>
-							<Typography
-								color="secondary"
-								className="mx-2"
-							>
-								Go to FAQs
-							</Typography>
-							<FuseSvgIcon
-								size={20}
-								color="secondary"
-							>
-								heroicons-solid:arrow-small-right
-							</FuseSvgIcon>
+						<Box className="flex items-center justify-center mt-3 gap-2">
+							<Typography color="secondary">Go to FAQs</Typography>
+							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
 						</Box>
 					</Card>
 					<Card
 						component={Link}
 						to="/apps/help-center/guides"
 						role="button"
-						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150"
+						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150 p-4"
 					>
-						<div className="flex flex-col flex-auto items-center justify-center p-8 text-center">
+						<div className="flex flex-col flex-auto items-center justify-center text-center">
 							<div className="text-2xl font-semibold">Guides</div>
 							<div
 								className="md:max-w-40 mt-1"
@@ -164,36 +126,18 @@ function HelpCenterHome() {
 								Articles and resources to guide you
 							</div>
 						</div>
-						<Box
-							className="flex items-center justify-center py-4 px-8"
-							sx={(theme) => ({
-								backgroundColor: lighten(theme.palette.background.default, 0.02),
-								...theme.applyStyles('light', {
-									backgroundColor: lighten(theme.palette.background.default, 0.4)
-								})
-							})}
-						>
-							<Typography
-								color="secondary"
-								className="mx-2"
-							>
-								Check guides
-							</Typography>
-							<FuseSvgIcon
-								size={20}
-								color="secondary"
-							>
-								heroicons-solid:arrow-small-right
-							</FuseSvgIcon>
+						<Box className="flex items-center justify-center mt-3 gap-2">
+							<Typography color="secondary">Check guides</Typography>
+							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
 						</Box>
 					</Card>
 					<Card
 						component={Link}
 						to="/apps/help-center/support"
 						role="button"
-						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150"
+						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150 p-4"
 					>
-						<div className="flex flex-col flex-auto items-center justify-center p-8 text-center">
+						<div className="flex flex-col flex-auto items-center justify-center text-center">
 							<div className="text-2xl font-semibold">Support</div>
 							<div
 								className="md:max-w-40 mt-1"
@@ -202,32 +146,14 @@ function HelpCenterHome() {
 								Contact us for more detailed support
 							</div>
 						</div>
-						<Box
-							className="flex items-center justify-center py-4 px-8"
-							sx={(theme) => ({
-								backgroundColor: lighten(theme.palette.background.default, 0.02),
-								...theme.applyStyles('light', {
-									backgroundColor: lighten(theme.palette.background.default, 0.4)
-								})
-							})}
-						>
-							<Typography
-								color="secondary"
-								className="mx-2"
-							>
-								Contact us
-							</Typography>
-							<FuseSvgIcon
-								size={20}
-								color="secondary"
-							>
-								heroicons-solid:arrow-small-right
-							</FuseSvgIcon>
+						<Box className="flex items-center justify-center mt-3 gap-2">
+							<Typography color="secondary">Contact us</Typography>
+							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
 						</Box>
 					</Card>
 				</div>
 			</div>
-			<Typography className="mt-24 px-4 text-3xl sm:text-5xl font-extrabold leading-[1.25] tracking-tight text-center">
+			<Typography className="mt-12 px-4 text-3xl sm:text-5xl font-extrabold leading-[1.25] tracking-tight text-center">
 				Most frequently asked questions
 			</Typography>
 			<Typography
@@ -236,7 +162,7 @@ function HelpCenterHome() {
 			>
 				Here are the most frequently asked questions you may check before getting started
 			</Typography>
-			<div className="flex flex-col w-full px-4 items-center my-12">
+			<div className="flex flex-col w-full px-4 items-center mt-6">
 				<FaqList
 					className="w-full max-w-6xl"
 					list={faqsMost}

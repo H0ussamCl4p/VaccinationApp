@@ -19,7 +19,7 @@ function TransferListDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -95,7 +95,7 @@ function TransferListDoc(props) {
 			>
 				The component comes with a couple of limitations:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					It only works on desktop. If you have a limited amount of options to select, prefer the{' '}
 					<a href="/material-ui/react-autocomplete/#multiple-values">Autocomplete</a> component. If mobile

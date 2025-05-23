@@ -1,13 +1,12 @@
 import Paper from '@mui/material/Paper';
-import { lighten, useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import { memo, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import { ApexOptions } from 'apexcharts';
 import FuseLoading from '@fuse/core/FuseLoading';
 import _ from 'lodash';
-import FuseTabs from 'src/components/tabs/FuseTabs';
-import FuseTab from 'src/components/tabs/FuseTab';
+import { Tabs, Tab } from '@mui/material';
 import GithubIssuesDataType from '../../../api/types/home/GithubIssuesDataType';
 import ReactApexChart from 'react-apexcharts';
 import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
@@ -123,18 +122,18 @@ function GithubIssuesWidget() {
 					Github Issues Summary
 				</Typography>
 				<div className="mt-3 sm:mt-0">
-					<FuseTabs
+					<Tabs
 						value={tabValue}
 						onChange={(_ev, value: number) => setTabValue(value)}
 					>
 						{Object.entries(ranges).map(([key, label], index) => (
-							<FuseTab
+							<Tab
 								key={key}
 								value={index}
 								label={label}
 							/>
 						))}
-					</FuseTabs>
+					</Tabs>
 				</div>
 			</div>
 			<div className="grid grid-cols-1 lg:grid-cols-2 grid-flow-row gap-6 w-full mt-8 sm:mt-4">
@@ -161,90 +160,108 @@ function GithubIssuesWidget() {
 					>
 						Overview
 					</Typography>
-					<div className="flex-auto grid grid-cols-4 gap-4 mt-6">
-						<div className="col-span-2 flex flex-col items-center justify-center py-8 px-1 rounded-xl bg-indigo-50 text-indigo-800">
-							<Typography className="text-5xl sm:text-7xl font-semibold leading-none tracking-tight">
+					<div className="flex-auto grid grid-cols-4 gap-3 mt-6">
+						<Box
+							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
+							className="col-span-2 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+						>
+							<Typography
+								className="text-5xl sm:text-7xl font-semibold leading-none tracking-tight"
+								color="primary.dark"
+							>
 								{overview[currentRange]['new-issues']}
 							</Typography>
-							<Typography className="mt-1 text-sm sm:text-lg font-medium">New Issues</Typography>
-						</div>
-						<div className="col-span-2 flex flex-col items-center justify-center py-8 px-1 rounded-xl bg-green-50 text-green-800">
-							<Typography className="text-5xl sm:text-7xl font-semibold leading-none tracking-tight">
+							<Typography
+								className="mt-1 text-sm sm:text-lg font-medium"
+								color="primary.dark"
+							>
+								New Issues
+							</Typography>
+						</Box>
+						<Box
+							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
+							className="col-span-2 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+						>
+							<Typography
+								className="text-5xl sm:text-7xl font-semibold leading-none tracking-tight"
+								color="secondary.dark"
+							>
 								{overview[currentRange]['closed-issues']}
 							</Typography>
-							<Typography className="mt-1 text-sm sm:text-lg font-medium">Closed</Typography>
-						</div>
+							<Typography
+								className="mt-1 text-sm sm:text-lg font-medium"
+								color="secondary.dark"
+							>
+								Closed
+							</Typography>
+						</Box>
 						<Box
-							sx={[
-								(_theme) =>
-									_theme.palette.mode === 'light'
-										? {
-												backgroundColor: lighten(_theme.palette.background.default, 0.4)
-											}
-										: {
-												backgroundColor: lighten(_theme.palette.background.default, 0.02)
-											}
-							]}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl"
+							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
+							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
 						>
-							<Typography className="text-5xl font-semibold leading-none tracking-tight">
+							<Typography
+								className="text-5xl font-semibold leading-none tracking-tight"
+								color="text.secondary"
+							>
 								{overview[currentRange].fixed}
 							</Typography>
-							<Typography className="mt-1 text-sm font-medium text-center">Fixed</Typography>
+							<Typography
+								className="mt-1 text-sm font-medium text-center"
+								color="text.secondary"
+							>
+								Fixed
+							</Typography>
 						</Box>
 						<Box
-							sx={[
-								(theme) =>
-									theme.palette.mode === 'light'
-										? {
-												backgroundColor: lighten(theme.palette.background.default, 0.4)
-											}
-										: {
-												backgroundColor: lighten(theme.palette.background.default, 0.02)
-											}
-							]}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl"
+							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
+							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
 						>
-							<Typography className="text-5xl font-semibold leading-none tracking-tight">
+							<Typography
+								className="text-5xl font-semibold leading-none tracking-tight"
+								color="text.secondary"
+							>
 								{overview[currentRange]['wont-fix']}
 							</Typography>
-							<Typography className="mt-1 text-sm font-medium text-center">Won't Fix</Typography>
+							<Typography
+								className="mt-1 text-sm font-medium text-center"
+								color="text.secondary"
+							>
+								Won't Fix
+							</Typography>
 						</Box>
 						<Box
-							sx={[
-								(_theme) =>
-									_theme.palette.mode === 'light'
-										? {
-												backgroundColor: lighten(_theme.palette.background.default, 0.4)
-											}
-										: {
-												backgroundColor: lighten(_theme.palette.background.default, 0.02)
-											}
-							]}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl"
+							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
+							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
 						>
-							<Typography className="text-5xl font-semibold leading-none tracking-tight">
+							<Typography
+								className="text-5xl font-semibold leading-none tracking-tight"
+								color="text.secondary"
+							>
 								{overview[currentRange]['re-opened']}
 							</Typography>
-							<Typography className="mt-1 text-sm font-medium text-center">Re-opened</Typography>
+							<Typography
+								className="mt-1 text-sm font-medium text-center"
+								color="text.secondary"
+							>
+								Re-opened
+							</Typography>
 						</Box>
 						<Box
-							sx={[
-								(_theme) =>
-									_theme.palette.mode === 'light'
-										? {
-												backgroundColor: lighten(_theme.palette.background.default, 0.4)
-											}
-										: {
-												backgroundColor: lighten(_theme.palette.background.default, 0.02)
-											}
-							]}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl"
+							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
+							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
 						>
-							<Typography className="text-5xl font-semibold leading-none tracking-tight">
+							<Typography
+								className="text-5xl font-semibold leading-none tracking-tight"
+								color="text.secondary"
+							>
 								{overview[currentRange]['needs-triage']}
 							</Typography>
-							<Typography className="mt-1 text-sm font-medium text-center">Needs Triage</Typography>
+							<Typography
+								className="mt-1 text-sm font-medium text-center"
+								color="text.secondary"
+							>
+								Needs Triage
+							</Typography>
 						</Box>
 					</div>
 				</div>

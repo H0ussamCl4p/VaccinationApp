@@ -90,7 +90,6 @@ function renderInputComponent(props: RenderInputComponentProps) {
 					<FuseSvgIcon
 						className="pointer-events-none absolute top-0 h-9 w-9 p-2 ltr:right-0 rtl:left-0"
 						color="action"
-						size={20}
 					>
 						heroicons-outline:magnifying-glass
 					</FuseSvgIcon>
@@ -128,7 +127,7 @@ function renderSuggestion(suggestion: FuseFlatNavItemType, { query, isHighlighte
 			selected={Boolean(isHighlighted)}
 			component="div"
 		>
-			<ListItemIcon className="min-w-9">
+			<ListItemIcon>
 				{suggestion.icon ? (
 					<FuseSvgIcon>{suggestion.icon}</FuseSvgIcon>
 				) : (
@@ -282,8 +281,8 @@ function FuseSearch(props: FuseSearchProps) {
 		placeholder = 'Search',
 		noResults = 'No results..',
 		trigger = (
-			<IconButton className="border border-divider">
-				<FuseSvgIcon size={20}>heroicons-outline:magnifying-glass</FuseSvgIcon>
+			<IconButton>
+				<FuseSvgIcon>heroicons-outline:magnifying-glass</FuseSvgIcon>
 			</IconButton>
 		)
 	} = props;

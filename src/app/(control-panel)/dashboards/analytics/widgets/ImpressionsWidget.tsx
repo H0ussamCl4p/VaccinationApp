@@ -39,7 +39,8 @@ function Impressions() {
 			opacity: 0.5
 		},
 		stroke: {
-			curve: 'smooth'
+			curve: 'smooth',
+			width: 2
 		},
 		tooltip: {
 			followCursor: true,
@@ -63,20 +64,20 @@ function Impressions() {
 					<Chip
 						size="small"
 						className="font-medium text-sm"
-						label=" 30 days"
+						label="30 days"
 					/>
 				</div>
 			</div>
-			<div className="flex flex-col lg:flex-row lg:items-center mx-6 mt-3">
-				<Typography className="text-7xl font-bold tracking-tighter leading-[1.25]">
+			<div className="flex flex-col lg:flex-row lg:items-center mx-4 mt-3 gap-3">
+				<Typography className="text-6xl font-bold tracking-tighter leading-none">
 					{amount.toLocaleString('en-US')}
 				</Typography>
-				<div className="flex lg:flex-col lg:ml-3">
+				<div className="flex lg:flex-col">
 					<FuseSvgIcon
 						size={20}
 						className="text-red-500"
 					>
-						heroicons-solid:trending-down
+						heroicons-solid:arrow-trending-down
 					</FuseSvgIcon>
 					<Typography
 						className="flex items-center ml-1 lg:ml-0 lg:mt-0.5 text-md leading-none whitespace-nowrap"
@@ -87,7 +88,7 @@ function Impressions() {
 					</Typography>
 				</div>
 			</div>
-			<div className="flex flex-col flex-auto h-20">
+			<div className="flex flex-col flex-auto h-20 -mb-2">
 				<ReactApexChart
 					options={chartOptions}
 					series={_.cloneDeep(series)}

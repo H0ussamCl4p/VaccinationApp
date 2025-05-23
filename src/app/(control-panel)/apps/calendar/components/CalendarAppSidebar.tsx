@@ -15,18 +15,18 @@ function CalendarAppSidebar() {
 	const { data: labels } = useLabels();
 
 	return (
-		<div className="flex flex-col flex-auto min-h-full py-6 px-4">
+		<div className="flex flex-col flex-auto min-h-full py-2 px-4">
 			<PageBreadcrumb className="mb-2" />
 
 			<motion.span
 				initial={{ x: -20 }}
 				animate={{ x: 0, transition: { delay: 0.2 } }}
-				className="pb-6 text-4xl font-extrabold tracking-tight"
+				className="text-3xl font-semibold tracking-tight mb-4"
 			>
 				Calendar
 			</motion.span>
 
-			<div className="group flex items-center justify-between mb-3">
+			<div className="group flex items-center justify-between">
 				<Typography
 					className="text-lg font-semibold leading-none"
 					color="secondary.main"
@@ -41,7 +41,7 @@ function CalendarAppSidebar() {
 				<FormLabel
 					htmlFor={label.id}
 					key={label.id}
-					className="group flex items-center mt-2 space-x-2 h-6 w-full cursor-pointer"
+					className="group flex items-center mt-2 gap-2 h-6 w-full cursor-pointer"
 				>
 					<Checkbox
 						id={label.id}

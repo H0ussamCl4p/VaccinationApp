@@ -221,7 +221,7 @@ function Chat(props: ChatProps) {
 								<InputBase
 									autoFocus={false}
 									id="message-input"
-									className="flex flex-1 grow shrink-0 ltr:mr-12 rtl:ml-12"
+									className="flex flex-1 grow shrink-0 ltr:mr-12 rtl:ml-12 px-3"
 									placeholder="Type your message"
 									onChange={onInputChange}
 									value={messageText}

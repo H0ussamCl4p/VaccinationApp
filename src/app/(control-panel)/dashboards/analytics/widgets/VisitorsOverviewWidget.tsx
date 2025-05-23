@@ -6,8 +6,7 @@ import { ApexOptions } from 'apexcharts';
 
 import { private_safeDarken } from '@mui/system/colorManipulator';
 import _ from 'lodash';
-import FuseTabs from 'src/components/tabs/FuseTabs';
-import FuseTab from 'src/components/tabs/FuseTab';
+import { Tabs, Tab } from '@mui/material';
 import { useContrastMainTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
 import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 import ReactApexChart from 'react-apexcharts';
@@ -155,17 +154,17 @@ function VisitorsOverviewWidget() {
 						</Typography>
 					</div>
 					<div className="">
-						<FuseTabs
+						<Tabs
 							value={tabValue}
 							onChange={(_ev, value: number) => setTabValue(value)}
 						>
 							{Object.entries(ranges).map(([key, label]) => (
-								<FuseTab
+								<Tab
 									key={key}
 									label={label}
 								/>
 							))}
-						</FuseTabs>
+						</Tabs>
 					</div>
 				</div>
 

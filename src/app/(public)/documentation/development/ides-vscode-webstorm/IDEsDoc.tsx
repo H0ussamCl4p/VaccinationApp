@@ -91,7 +91,7 @@ function IDEsDoc() {
 				To configure ESLint and Prettier in VSCode further, refer to the official documentation:
 			</Typography>
 
-			<ul className="space-y-3">
+			<ul className="flex flex-col gap-3">
 				<li>
 					<a
 						href="https://eslint.org/docs/user-guide/getting-started"

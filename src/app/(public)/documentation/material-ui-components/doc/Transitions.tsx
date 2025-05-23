@@ -30,7 +30,7 @@ function TransitionsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -225,7 +225,7 @@ function TransitionsDoc(props) {
 			>
 				Child requirement
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<strong>Forward the style</strong>: To better support server rendering, Material UI provides a{' '}
 					<code>style</code> prop to the children of some transition components (Fade, Grow, Zoom, Slide). The{' '}
@@ -310,7 +310,7 @@ export default function Main() {
 				<code>TransitionComponent</code> prop to customize the default transition. You can use any of the above
 				components or your own. It should respect the following conditions:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					Accepts an <code>in</code> prop. This corresponds to the open/close state.
 				</li>
@@ -332,7 +332,7 @@ export default function Main() {
 				</a>
 				. You can also visit the dedicated sections of some of the components:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<a href="/material-ui/react-modal/#transitions">Modal</a>
 				</li>

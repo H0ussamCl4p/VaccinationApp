@@ -14,12 +14,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .container': {
 		maxWidth: '100%!important'
 	},
-	'& .FusePageSimple-header': {
-		backgroundColor: theme.vars.palette.background.paper,
-		borderBottomWidth: 1,
-		borderStyle: 'solid',
-		borderColor: theme.vars.palette.divider
-	}
+	'& .FusePageSimple-header': {}
 }));
 
 /**

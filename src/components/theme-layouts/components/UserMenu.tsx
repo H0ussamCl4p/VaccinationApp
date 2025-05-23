@@ -17,13 +17,21 @@ type UserMenuProps = {
 	className?: string;
 	popoverProps?: Partial<PopoverProps>;
 	arrowIcon?: string;
+	dense?: boolean;
+	onlyAvatar?: boolean;
 };
 
 /**
  * The user menu.
  */
 function UserMenu(props: UserMenuProps) {
-	const { className, popoverProps, arrowIcon = 'heroicons-outline:chevron-up' } = props;
+	const {
+		className,
+		popoverProps,
+		arrowIcon = 'heroicons-outline:chevron-up',
+		dense = false,
+		onlyAvatar = false
+	} = props;
 	const { data: user, signOut, isGuest } = useUser();
 	const [userMenu, setUserMenu] = useState<HTMLElement | null>(null);
 	const userMenuClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -42,7 +50,8 @@ function UserMenu(props: UserMenuProps) {
 		<>
 			<Button
 				className={clsx(
-					'user-menu flex justify-start shrink-0 min-h-14 h-14 rounded-lg p-2 space-x-3',
+					'user-menu flex justify-start shrink-0 rounded-lg',
+					onlyAvatar ? 'min-w-0 p-0' : dense ? 'min-h-9 h-9 gap-1.5' : 'min-h-14 h-14 gap-3',
 					className
 				)}
 				sx={(theme) => ({
@@ -63,7 +72,7 @@ function UserMenu(props: UserMenuProps) {
 							background: theme.vars.palette.background.default,
 							color: theme.vars.palette.text.secondary
 						})}
-						className="avatar w-10 h-10 rounded-lg"
+						className={clsx('avatar rounded-lg', dense ? 'w-7 h-7' : 'w-10 h-10')}
 						alt="user photo"
 						src={user?.photoURL}
 						variant="rounded"
@@ -74,48 +83,54 @@ function UserMenu(props: UserMenuProps) {
 							background: (theme) => darken(theme.palette.background.default, 0.05),
 							color: theme.vars.palette.text.secondary
 						})}
-						className="avatar md:mx-1"
+						className={clsx('avatar w-10 h-10', dense && 'w-8 h-8')}
 					>
 						{user?.displayName?.[0]}
 					</Avatar>
 				)}
-				<div className="flex flex-col flex-auto space-y-2">
-					<Typography
-						component="span"
-						className="title flex font-semibold text-base capitalize truncate tracking-tight leading-none"
-					>
-						{user?.displayName}
-					</Typography>
-					<Typography
-						className="subtitle flex text-md font-medium tracking-tighter leading-none"
-						color="text.secondary"
-					>
-						{user?.email}
-					</Typography>
-				</div>
-				<div className="flex shrink-0 items-center space-x-2">
-					<Tooltip
-						title={
-							<>
-								{user.role?.toString()}
-								{(!user.role || (Array.isArray(user.role) && user.role.length === 0)) && 'Guest'}
-							</>
-						}
-					>
-						<FuseSvgIcon
-							className="info-icon"
-							size={20}
-						>
-							heroicons-outline:information-circle
-						</FuseSvgIcon>
-					</Tooltip>
-					<FuseSvgIcon
-						className="arrow"
-						size={13}
-					>
-						{arrowIcon}
-					</FuseSvgIcon>
-				</div>
+				{!onlyAvatar && (
+					<>
+						<div className={clsx('flex flex-col flex-auto', dense ? '' : 'gap-2')}>
+							<Typography
+								component="span"
+								className={clsx(
+									'title flex font-semibold capitalize truncate tracking-tight leading-none',
+									dense ? 'text-md' : 'text-base'
+								)}
+							>
+								{user?.displayName}
+							</Typography>
+							<Typography
+								className={clsx(
+									'flex font-medium tracking-tighter leading-none',
+									dense ? 'text-sm' : 'text-md'
+								)}
+								color="text.secondary"
+							>
+								{user?.email}
+							</Typography>
+						</div>
+						<div className="flex shrink-0 items-center gap-2">
+							<Tooltip
+								title={
+									<>
+										{user.role?.toString()}
+										{(!user.role || (Array.isArray(user.role) && user.role.length === 0)) &&
+											'Guest'}
+									</>
+								}
+							>
+								<FuseSvgIcon className="info-icon">heroicons-outline:information-circle</FuseSvgIcon>
+							</Tooltip>
+							<FuseSvgIcon
+								className="arrow"
+								size={13}
+							>
+								{arrowIcon}
+							</FuseSvgIcon>
+						</div>
+					</>
+				)}
 			</Button>
 			<Popover
 				open={Boolean(userMenu)}

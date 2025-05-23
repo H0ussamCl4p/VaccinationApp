@@ -26,6 +26,8 @@ import SpacingComponent from '../components/avatars/Spacing';
 import SpacingRaw from '../components/avatars/Spacing.tsx?raw';
 import BadgeAvatarsComponent from '../components/avatars/BadgeAvatars';
 import BadgeAvatarsRaw from '../components/avatars/BadgeAvatars.tsx?raw';
+import UploadAvatarsComponent from '../components/avatars/UploadAvatars';
+import UploadAvatarsRaw from '../components/avatars/UploadAvatars.tsx?raw';
 
 function AvatarsDoc(props) {
 	return (
@@ -39,7 +41,7 @@ function AvatarsDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -207,7 +209,7 @@ function AvatarsDoc(props) {
 				If there is an error loading the avatar image, the component falls back to an alternative in the
 				following order:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>the provided children</li>
 				<li>
 					the first letter of the <code>alt</code> text
@@ -350,6 +352,24 @@ function AvatarsDoc(props) {
 					iframe={false}
 					component={BadgeAvatarsComponent}
 					raw={BadgeAvatarsRaw}
+				/>
+			</Typography>
+			<Typography
+				className="text-3xl mt-6 mb-2.5 font-bold"
+				component="h2"
+			>
+				Avatar upload
+			</Typography>
+			<Typography
+				className="text-base mb-8"
+				component="div"
+			>
+				<FuseExample
+					name="UploadAvatars.js"
+					className="my-4"
+					iframe={false}
+					component={UploadAvatarsComponent}
+					raw={UploadAvatarsRaw}
 				/>
 			</Typography>
 		</>

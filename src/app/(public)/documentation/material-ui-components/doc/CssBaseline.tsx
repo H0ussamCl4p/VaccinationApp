@@ -15,7 +15,7 @@ function CssBaselineDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -121,12 +121,12 @@ export default function MyApp() {
 				The <code>{`<html>`}</code> and <code>{`<body>`}</code> elements are updated to provide better page-wide
 				defaults. More specifically:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>The margin in all browsers is removed.</li>
 				<li>
 					The default Material Design background color is applied. It&#39;s using{' '}
 					<a href="/material-ui/customization/default-theme/?expand-path=$.palette.background">
-						<code>theme.vars.palette.background.default</code>
+						<code>theme.palette.background.default</code>
 					</a>{' '}
 					for standard devices and a white background for print devices.
 				</li>
@@ -146,7 +146,7 @@ export default function MyApp() {
 			>
 				Layout
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					<code>box-sizing</code> is set globally on the <code>{`<html>`}</code> element to{' '}
 					<code>border-box</code>. Every element—including <code>*::before</code> and <code>*::after</code>{' '}
@@ -235,7 +235,7 @@ const theme = createTheme({
 			>
 				Typography
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					No base font-size is declared on the <code>{`<html>`}</code>, but 16px is assumed (the browser
 					default). You can learn more about the implications of changing the <code>{`<html>`}</code> default

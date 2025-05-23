@@ -33,24 +33,24 @@ function DetailsTab() {
 	}
 
 	return (
-		<div className="w-full max-w-5xl space-y-12">
-			<div className="space-y-4">
-				<div className="flex items-center border-b-1 space-x-2 pb-2">
+		<div className="flex flex-col gap-8 md:gap-16 w-full max-w-5xl">
+			<div className="flex flex-col items-start gap-4">
+				<div className="flex items-center gap-1 w-full">
 					<FuseSvgIcon
 						color="action"
-						size={24}
+						size={20}
 					>
 						heroicons-outline:user-circle
 					</FuseSvgIcon>
 					<Typography
-						className="text-2xl"
+						className="text-xl"
 						color="text.secondary"
 					>
 						Customer
 					</Typography>
 				</div>
 
-				<div className="space-y-4">
+				<div className="flex flex-col gap-4 w-full">
 					<div className="table-responsive border rounded-md">
 						<table className="table dense simple">
 							<thead>
@@ -93,16 +93,12 @@ function DetailsTab() {
 						</table>
 					</div>
 
-					<div className="space-y-4">
+					<div className="">
 						<Accordion
-							className="border-0 shadow-0 overflow-hidden"
 							expanded={map === 'shipping'}
 							onChange={() => setMap(map !== 'shipping' ? 'shipping' : '')}
-							sx={{ backgroundColor: 'background.default', borderRadius: '8px!important' }}
 						>
-							<AccordionSummary expandIcon={<ExpandMoreIcon />}>
-								<Typography className="font-semibold">Shipping Address</Typography>
-							</AccordionSummary>
+							<AccordionSummary expandIcon={<ExpandMoreIcon />}>Shipping Address</AccordionSummary>
 							<AccordionDetails className="flex flex-col md:flex-row">
 								<Typography className="w-full md:max-w-64 mb-4 md:mb-0 mx-2 text-lg">
 									{order.customer.shippingAddress.address}
@@ -119,14 +115,10 @@ function DetailsTab() {
 						</Accordion>
 
 						<Accordion
-							className="border-0 shadow-0 overflow-hidden"
 							expanded={map === 'invoice'}
 							onChange={() => setMap(map !== 'invoice' ? 'invoice' : '')}
-							sx={{ backgroundColor: 'background.default', borderRadius: '8px!important' }}
 						>
-							<AccordionSummary expandIcon={<ExpandMoreIcon />}>
-								<Typography className="font-semibold">Invoice Address</Typography>
-							</AccordionSummary>
+							<AccordionSummary expandIcon={<ExpandMoreIcon />}>Invoice Address</AccordionSummary>
 							<AccordionDetails className="flex flex-col md:flex-row -mx-2">
 								<Typography className="w-full md:max-w-64 mb-4 md:mb-0 mx-2 text-lg">
 									{order.customer.invoiceAddress.address}
@@ -145,16 +137,16 @@ function DetailsTab() {
 				</div>
 			</div>
 
-			<div className="space-y-4">
-				<div className="flex items-center border-b-1 space-x-2 pb-2">
+			<div className="flex flex-col gap-4">
+				<div className="flex items-center gap-1 w-full">
 					<FuseSvgIcon
 						color="action"
-						size={24}
+						size={20}
 					>
 						heroicons-outline:clock
 					</FuseSvgIcon>
 					<Typography
-						className="text-2xl"
+						className="text-xl"
 						color="text.secondary"
 					>
 						Order Status
@@ -187,22 +179,21 @@ function DetailsTab() {
 				</div>
 			</div>
 
-			<div className="space-y-4">
-				<div className="flex items-center border-b-1 space-x-2 pb-2">
+			<div className="flex flex-col gap-4">
+				<div className="flex items-center gap-1 w-full">
 					<FuseSvgIcon
 						color="action"
-						size={24}
+						size={20}
 					>
 						heroicons-outline:currency-dollar
 					</FuseSvgIcon>
 					<Typography
-						className="text-2xl"
+						className="text-xl"
 						color="text.secondary"
 					>
 						Payment
 					</Typography>
 				</div>
-
 				<div className="table-responsive border rounded-md">
 					<table className="simple">
 						<thead>
@@ -241,16 +232,16 @@ function DetailsTab() {
 				</div>
 			</div>
 
-			<div className="space-y-4">
-				<div className="flex items-center border-b-1 space-x-2 pb-2">
+			<div className="flex flex-col gap-4">
+				<div className="flex items-center gap-1 w-full">
 					<FuseSvgIcon
 						color="action"
-						size={24}
+						size={20}
 					>
 						heroicons-outline:truck
 					</FuseSvgIcon>
 					<Typography
-						className="text-2xl"
+						className="text-xl"
 						color="text.secondary"
 					>
 						Shipping

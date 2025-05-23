@@ -34,7 +34,9 @@ function NoteDialog() {
 			classes={{
 				paper: 'w-full m-6'
 			}}
-			TransitionComponent={Transition}
+			slots={{
+				transition: Transition
+			}}
 			onClose={() => closeNoteDialog()}
 			open={Boolean(noteDialogId)}
 		>

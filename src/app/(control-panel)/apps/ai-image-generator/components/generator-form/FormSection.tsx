@@ -11,7 +11,7 @@ function FormSection(props: FormSectionProps) {
 
 	return (
 		<Box
-			className="p-3 w-full rounded-xs border space-y-2"
+			className="p-3 w-full rounded-xs border flex flex-col gap-2"
 			sx={(theme) => ({
 				backgroundColor: lighten(theme.palette.background.default, 0.02),
 				...theme.applyStyles('light', {

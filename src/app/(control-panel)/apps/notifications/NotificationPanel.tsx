@@ -120,8 +120,8 @@ function NotificationPanel() {
 			<FuseScrollbars className="flex flex-col p-4 h-full">
 				{notifications && notifications?.length > 0 ? (
 					<div className="flex flex-auto flex-col">
-						<div className="mb-9 flex items-end justify-between pt-34">
-							<Typography className="text-4xl font-semibold leading-none">Notifications</Typography>
+						<div className="mb-8 flex items-end justify-between pt-34">
+							<Typography className="text-2xl font-bold leading-none">Notifications</Typography>
 							<Typography
 								className="cursor-pointer text-md underline"
 								color="secondary"

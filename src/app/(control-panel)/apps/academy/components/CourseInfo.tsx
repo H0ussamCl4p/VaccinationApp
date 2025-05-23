@@ -26,12 +26,7 @@ function CourseInfo(props: CourseInfoProps) {
 				<CourseCategory slug={course.category} />
 
 				{course.progress.completed > 0 && (
-					<FuseSvgIcon
-						className="text-green-600"
-						size={20}
-					>
-						heroicons-solid:badge-check
-					</FuseSvgIcon>
+					<FuseSvgIcon className="text-green-600">heroicons-solid:badge-check</FuseSvgIcon>
 				)}
 			</div>
 
@@ -45,32 +40,23 @@ function CourseInfo(props: CourseInfoProps) {
 			</Typography>
 
 			<Divider
-				className="w-12 my-6 border-1"
-				light
+				className="w-12 my-6 mx-0"
+				sx={{ opacity: 0.6 }}
+				variant="middle"
 			/>
 
 			<Typography
-				className="flex items-center space-x-1.5 text-md"
+				className="flex items-center gap-1.5 text-md"
 				color="text.secondary"
 			>
-				<FuseSvgIcon
-					color="disabled"
-					size={20}
-				>
-					heroicons-solid:clock
-				</FuseSvgIcon>
+				<FuseSvgIcon color="disabled">heroicons-solid:clock</FuseSvgIcon>
 				<span className="whitespace-nowrap leading-none">{`${course.duration} minutes`}</span>
 			</Typography>
 			<Typography
-				className="flex items-center space-x-1.5 text-md mt-2"
+				className="flex items-center gap-1.5 text-md mt-2"
 				color="text.secondary"
 			>
-				<FuseSvgIcon
-					color="disabled"
-					size={20}
-				>
-					heroicons-solid:academic-cap
-				</FuseSvgIcon>
+				<FuseSvgIcon color="disabled">heroicons-solid:academic-cap</FuseSvgIcon>
 				<span className="whitespace-nowrap leading-none">
 					{course.progress.completed === 1 && 'Completed once'}
 					{course.progress.completed === 2 && 'Completed twice'}

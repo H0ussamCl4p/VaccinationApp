@@ -22,14 +22,14 @@ function NavbarLayout2(props: NavbarLayout2Props) {
 
 	return (
 		<Root className={clsx('h-16 max-h-16 min-h-16 w-full shadow-md', className)}>
-			<div className="container z-20 flex h-full w-full flex-auto items-center justify-between p-0 lg:px-6">
-				<div className="flex shrink-0 items-center px-2">
+			<div className="container z-20 flex h-full w-full flex-auto items-center justify-between p-0 lg:px-8 gap-2">
+				<div className="flex shrink-0 items-center">
 					<Logo />
 				</div>
 
-				<FuseScrollbars className="flex h-full items-center">
+				<FuseScrollbars className="flex flex-auto h-full items-center">
 					<Navigation
-						className="w-full"
+						className="justify-end"
 						layout="horizontal"
 					/>
 				</FuseScrollbars>

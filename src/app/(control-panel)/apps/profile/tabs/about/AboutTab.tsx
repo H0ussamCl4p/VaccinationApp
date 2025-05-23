@@ -5,7 +5,6 @@ import CardContent from '@mui/material/CardContent';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
-import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
 import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
@@ -247,7 +246,13 @@ function AboutTab() {
 								{groups.map((group) => (
 									<ListItem
 										key={group.id}
-										className="px-0 space-x-2"
+										className="px-0 gap-2"
+										secondaryAction={
+											<IconButton>
+												<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
+											</IconButton>
+										}
+										disableGutters
 									>
 										<Avatar alt={group.name}>{group.name[0]}</Avatar>
 										<ListItemText
@@ -256,14 +261,14 @@ function AboutTab() {
 													<Typography
 														className="font-medium"
 														color="secondary.main"
-														paragraph={false}
+														component="span"
 													>
 														{group.name}
 													</Typography>
 
 													<Typography
 														className="mx-1 font-normal"
-														paragraph={false}
+														component="span"
 													>
 														{group.category}
 													</Typography>
@@ -271,11 +276,6 @@ function AboutTab() {
 											}
 											secondary={group.members}
 										/>
-										<ListItemSecondaryAction>
-											<IconButton size="large">
-												<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
-											</IconButton>
-										</ListItemSecondaryAction>
 									</ListItem>
 								))}
 							</List>

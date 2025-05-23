@@ -38,7 +38,7 @@ function PaletteSelector(props: PaletteSelectorProps) {
 		value,
 		onChange,
 		triggerElement = (
-			<div className="m-2 flex w-32 flex-col items-center space-y-2">
+			<div className="m-2 flex w-32 flex-col items-center gap-2">
 				<SectionPreview />
 				<Typography className="mb-6 flex-1 text-lg font-bold">Edit Palette</Typography>
 			</div>

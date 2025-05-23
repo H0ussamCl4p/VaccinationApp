@@ -7,7 +7,6 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
 import FormHelperText from '@mui/material/FormHelperText';
-import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import _ from 'lodash';
@@ -72,139 +71,143 @@ function SecurityTab() {
 
 	return (
 		<div className="w-full max-w-5xl">
-			<form onSubmit={handleSubmit(onSubmit)}>
-				<div className="w-full">
-					<Typography className="text-xl">Change your password</Typography>
-					<Typography color="text.secondary">
-						You can only change your password twice within 24 hours!
-					</Typography>
-				</div>
-				<div className="mt-8 grid w-full gap-1.5 sm:grid-cols-4 space-y-8">
-					<div className="sm:col-span-4">
-						<Controller
-							name="currentPassword"
-							control={control}
-							render={({ field }) => (
-								<TextField
-									{...field}
-									label="Current password (default:changeme)"
-									type="password"
-									error={!!errors.currentPassword}
-									helperText={errors?.currentPassword?.message}
-									variant="outlined"
-									fullWidth
-									slotProps={{
-										input: {
-											startAdornment: (
-												<InputAdornment position="start">
-													<FuseSvgIcon size={20}>heroicons-solid:key</FuseSvgIcon>
-												</InputAdornment>
-											)
-										}
-									}}
-								/>
-							)}
-						/>
+			<form
+				onSubmit={handleSubmit(onSubmit)}
+				className="flex flex-col w-full gap-12"
+			>
+				<div>
+					<div className="w-full">
+						<Typography className="text-xl font-medium">Change your password</Typography>
+						<Typography color="text.secondary">
+							You can only change your password twice within 24 hours!
+						</Typography>
 					</div>
-					<div className="sm:col-span-4">
-						<Controller
-							name="newPassword"
-							control={control}
-							render={({ field }) => (
-								<TextField
-									{...field}
-									label="New password"
-									type="password"
-									error={!!errors.newPassword}
-									variant="outlined"
-									fullWidth
-									slotProps={{
-										input: {
-											startAdornment: (
-												<InputAdornment position="start">
-													<FuseSvgIcon size={20}>heroicons-solid:key</FuseSvgIcon>
-												</InputAdornment>
-											)
-										}
-									}}
-									helperText={errors?.newPassword?.message}
-								/>
-							)}
-						/>
-					</div>
-				</div>
-
-				<div className="my-10 border-t" />
-				<div className="w-full">
-					<Typography className="text-xl">Security preferences</Typography>
-					<Typography color="text.secondary">
-						Keep your account more secure with following preferences.
-					</Typography>
-				</div>
-				<div className="mt-8 grid w-full gap-1.5 sm:grid-cols-4 space-y-8">
-					<div className="flex items-center justify-between sm:col-span-4">
-						<Controller
-							name="twoStepVerification"
-							control={control}
-							render={({ field: { onChange, value } }) => (
-								<div className="flex flex-col w-full">
-									<FormControlLabel
-										classes={{ root: 'm-0', label: 'flex flex-1' }}
-										labelPlacement="start"
-										label="Enable 2-step authentication"
-										control={
-											<Switch
-												onChange={(ev) => {
-													onChange(ev.target.checked);
-												}}
-												checked={value}
-												name="twoStepVerification"
-											/>
-										}
-									/>
-									<FormHelperText>
-										Protects you against password theft by requesting an authentication code via SMS
-										on every login.
-									</FormHelperText>
-								</div>
-							)}
-						/>
-					</div>
-					<div className="flex items-center justify-between sm:col-span-4">
-						<Controller
-							name="askPasswordChange"
-							control={control}
-							render={({ field: { onChange, value } }) => (
-								<div className="flex flex-col w-full">
-									<FormControlLabel
-										classes={{
-											root: 'm-0',
-											label: 'flex flex-1'
+					<div className="mt-8 grid w-full gap-1.5 sm:grid-cols-4 gap-6">
+						<div className="sm:col-span-4">
+							<Controller
+								name="currentPassword"
+								control={control}
+								render={({ field }) => (
+									<TextField
+										{...field}
+										label="Current password (default:changeme)"
+										type="password"
+										error={!!errors.currentPassword}
+										helperText={errors?.currentPassword?.message}
+										variant="outlined"
+										fullWidth
+										slotProps={{
+											input: {
+												startAdornment: (
+													<InputAdornment position="start">
+														<FuseSvgIcon>heroicons-solid:key</FuseSvgIcon>
+													</InputAdornment>
+												)
+											}
 										}}
-										labelPlacement="start"
-										label="Ask to change password on every 6 months"
-										control={
-											<Switch
-												onChange={(ev) => {
-													onChange(ev.target.checked);
-												}}
-												checked={value}
-												name="askPasswordChange"
-											/>
-										}
 									/>
-									<FormHelperText>
-										A simple but an effective way to be protected against data leaks and password
-										theft.
-									</FormHelperText>
-								</div>
-							)}
-						/>
+								)}
+							/>
+						</div>
+						<div className="sm:col-span-4">
+							<Controller
+								name="newPassword"
+								control={control}
+								render={({ field }) => (
+									<TextField
+										{...field}
+										label="New password"
+										type="password"
+										error={!!errors.newPassword}
+										variant="outlined"
+										fullWidth
+										slotProps={{
+											input: {
+												startAdornment: (
+													<InputAdornment position="start">
+														<FuseSvgIcon>heroicons-solid:key</FuseSvgIcon>
+													</InputAdornment>
+												)
+											}
+										}}
+										helperText={errors?.newPassword?.message}
+									/>
+								)}
+							/>
+						</div>
+					</div>
+				</div>
+				<div>
+					<div className="w-full">
+						<Typography className="text-xl font-medium">Security preferences</Typography>
+						<Typography color="text.secondary">
+							Keep your account more secure with following preferences.
+						</Typography>
+					</div>
+					<div className="mt-8 grid w-full gap-1.5 sm:grid-cols-4 gap-4">
+						<div className="flex items-center justify-between sm:col-span-4">
+							<Controller
+								name="twoStepVerification"
+								control={control}
+								render={({ field: { onChange, value } }) => (
+									<div className="flex flex-col w-full">
+										<FormControlLabel
+											classes={{ root: 'm-0', label: 'flex flex-1' }}
+											labelPlacement="start"
+											label="Enable 2-step authentication"
+											control={
+												<Switch
+													onChange={(ev) => {
+														onChange(ev.target.checked);
+													}}
+													checked={value}
+													name="twoStepVerification"
+												/>
+											}
+										/>
+										<FormHelperText>
+											Protects you against password theft by requesting an authentication code via
+											SMS on every login.
+										</FormHelperText>
+									</div>
+								)}
+							/>
+						</div>
+						<div className="flex items-center justify-between sm:col-span-4">
+							<Controller
+								name="askPasswordChange"
+								control={control}
+								render={({ field: { onChange, value } }) => (
+									<div className="flex flex-col w-full">
+										<FormControlLabel
+											classes={{
+												root: 'm-0',
+												label: 'flex flex-1'
+											}}
+											labelPlacement="start"
+											label="Ask to change password on every 6 months"
+											control={
+												<Switch
+													onChange={(ev) => {
+														onChange(ev.target.checked);
+													}}
+													checked={value}
+													name="askPasswordChange"
+												/>
+											}
+										/>
+										<FormHelperText>
+											A simple but an effective way to be protected against data leaks and
+											password theft.
+										</FormHelperText>
+									</div>
+								)}
+							/>
+						</div>
 					</div>
 				</div>
 
-				<Divider className="mb-10 mt-11 border-t" />
-				<div className="flex items-center justify-end space-x-2">
+				<div className="flex items-center justify-end gap-2">
 					<Button
 						variant="outlined"
 						disabled={_.isEmpty(dirtyFields)}

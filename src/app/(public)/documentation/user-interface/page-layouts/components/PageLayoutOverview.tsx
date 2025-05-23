@@ -10,9 +10,8 @@ import Button from '@mui/material/Button';
 import Link from '@fuse/core/Link';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import GlobalStyles from '@mui/material/GlobalStyles';
-import FuseTabs from 'src/components/tabs/FuseTabs';
-import FuseTab from 'src/components/tabs/FuseTab';
 import { LayoutOptionType } from '../types/OverviewsType';
+import { Tabs, Tab } from '@mui/material';
 
 const Root = styled('div')(() => ({
 	'& .FusePageSimple-header': {},
@@ -91,23 +90,23 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 					</Typography>
 
 					<div className="mt-6">
-						<FuseTabs
+						<Tabs
 							value={availableOptions.indexOf(_.find(availableOptions, { value: selectedOption }))}
 							onChange={handleTabChange}
 						>
 							{availableOptions.map((option) => (
-								<FuseTab
+								<Tab
 									key={option.value}
 									label={option.title}
 								/>
 							))}
-						</FuseTabs>
+						</Tabs>
 					</div>
 				</div>
 				<div className="w-full">
 					<Paper className="preview-wrapper z-20 relative h-192 w-full rounded-xl shadow-xl flex flex-auto min-h-full border">
 						<Box
-							className="preview-navbar hidden md:block sticky top-0 shrink-0 min-w-56 h-192 border-r z-20"
+							className="preview-navbar hidden md:block sticky top-0 shrink-0 min-w-40 h-192 border-r z-20 p-4"
 							sx={(theme) => ({
 								backgroundColor: lighten(theme.palette.background.default, 0.02),
 								...theme.applyStyles('light', {
@@ -115,38 +114,38 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 								})
 							})}
 						>
-							<div className="h-4" />
+							<div className="flex flex-col gap-3">
+								<Box
+									className="w-2/3 h-3 rounded-sm"
+									sx={{
+										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
+									}}
+								/>
 
-							<Box
-								className="w-2/3 h-4 m-6 rounded-sm"
-								sx={{
-									backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
-								}}
-							/>
-
-							<Box
-								className="w-3/4 h-4 m-6 rounded-sm"
-								sx={{
-									backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
-								}}
-							/>
-							<Box
-								className="w-1/2 h-4 m-6 rounded-sm"
-								sx={{
-									backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
-								}}
-							/>
-							<Box
-								className="w-2/3 h-4 m-6 rounded-sm"
-								sx={{
-									backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
-								}}
-							/>
+								<Box
+									className="w-3/4 h-3 rounded-sm"
+									sx={{
+										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
+									}}
+								/>
+								<Box
+									className="w-1/2 h-3 rounded-sm"
+									sx={{
+										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
+									}}
+								/>
+								<Box
+									className="w-2/3 h-3 rounded-sm"
+									sx={{
+										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
+									}}
+								/>
+							</div>
 						</Box>
 
 						<div className="flex flex-col flex-auto">
 							<Box
-								className="preview-header relative z-20 flex shrink-0 items-center justify-end h-16 px-6 sm:px-10 border-b"
+								className="preview-header relative z-20 flex shrink-0 items-center justify-end h-12 px-4 border-b"
 								sx={(theme) => ({
 									backgroundColor: lighten(theme.palette.background.default, 0.02),
 									...theme.applyStyles('light', {
@@ -201,9 +200,7 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 								variant="contained"
 								component={Link}
 								to={options[selectedOption].link}
-								startIcon={
-									<FuseSvgIcon size={20}>heroicons-solid:arrow-top-right-on-square</FuseSvgIcon>
-								}
+								startIcon={<FuseSvgIcon>heroicons-solid:arrow-top-right-on-square</FuseSvgIcon>}
 							>
 								View
 							</Button>

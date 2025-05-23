@@ -15,8 +15,8 @@ const Root = styled('div')(({ theme }) => ({
 	},
 	'& [data-amplify-theme]': {
 		fontSize: '0.8125rem',
-		'--amplify-fonts-default-static': 'Inter var,Roboto,"Helvetica",Arial,sans-serif',
-		'--amplify-fonts-default-variable': 'Inter var,Roboto,"Helvetica",Arial,sans-serif',
+		'--amplify-fonts-default-static': 'Geist,Roboto,"Helvetica",Arial,sans-serif',
+		'--amplify-fonts-default-variable': 'Geist,Roboto,"Helvetica",Arial,sans-serif',
 		'--amplify-font-sizes-xxxs': '0.375rem',
 		'--amplify-font-sizes-xxs': '0.5rem',
 		'--amplify-font-sizes-xs': '0.75rem',
@@ -121,7 +121,7 @@ function AwsAuthenticator(props: AuthenticatorProps) {
 
 	if (authStatus === 'authenticated') {
 		return (
-			<div className="flex flex-col w-full items-center justify-center py-16 space-y-6">
+			<div className="flex flex-col w-full items-center justify-center py-16 gap-6">
 				<FuseLoading />
 			</div>
 		);

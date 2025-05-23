@@ -104,7 +104,7 @@ function OrdersTable() {
 							className="flex shrink min-w-9 ltr:mr-2 rtl:ml-2"
 							color="secondary"
 						>
-							<FuseSvgIcon size={16}>heroicons-outline:trash</FuseSvgIcon>
+							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
 							<span className="hidden sm:flex mx-2">Delete selected items</span>
 						</Button>
 					);

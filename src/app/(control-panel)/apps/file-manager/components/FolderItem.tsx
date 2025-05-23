@@ -23,29 +23,24 @@ function FolderItem(props: FolderItemProps) {
 	}
 
 	return (
-		<Box
-			sx={{ backgroundColor: 'background.paper' }}
-			className="relative w-full sm:w-40 h-40 m-2 p-4 shadow-sm rounded-xl"
-		>
+		<Box className="relative w-full sm:w-28 h-28 p-2 shadow-xs border-1 rounded-xl">
 			<IconButton
-				className="absolute z-20 top-0 right-0 m-1.5 w-8 h-8 min-h-8"
+				className="absolute z-20 top-0 right-0 w-4 h-4 min-h-4 m-1.5"
 				onClick={() => setSelectedItemId(item.id)}
 			>
-				<FuseSvgIcon size={20}>heroicons-solid:information-circle</FuseSvgIcon>
+				<FuseSvgIcon>heroicons-solid:information-circle</FuseSvgIcon>
 			</IconButton>
 			<NavLinkAdapter
-				className="flex flex-col h-full w-full"
+				className="flex flex-col h-full w-full justify-end gap-0.5"
 				to={`/apps/file-manager/${item.id}`}
 				role="button"
 			>
-				<div className="flex flex-auto w-full items-center justify-center">
-					<ItemIcon type={item.type} />
-				</div>
-				<div className="flex shrink flex-col justify-center text-center">
-					<Typography className="truncate text-md font-medium">{item.name}</Typography>
+				<ItemIcon type={item.type} />
+				<div className="flex shrink flex-col">
+					<Typography className="truncate text-md font-medium leading-none">{item.name}</Typography>
 					{item.contents && (
 						<Typography
-							className="truncate text-md font-medium"
+							className="truncate text-sm font-medium"
 							color="text.secondary"
 						>
 							{item.contents}

@@ -38,7 +38,7 @@ function DrawersDoc(props) {
 				target="_blank"
 				role="button"
 				size="small"
-				startIcon={<FuseSvgIcon size={16}>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
+				startIcon={<FuseSvgIcon>heroicons-outline:arrow-top-right-on-square</FuseSvgIcon>}
 			>
 				Reference
 			</Button>
@@ -165,7 +165,7 @@ function DrawersDoc(props) {
 			>
 				The following properties are used in this documentation website for optimal usability of the component:
 			</Typography>
-			<ul className="space-y-4">
+			<ul className="flex flex-col gap-4">
 				<li>
 					iOS is hosted on high-end devices. The backdrop transition can be enabled without dropping frames.
 					The performance will be good enough.
@@ -429,6 +429,26 @@ const iOS =
 					component={ClippedDrawerComponent}
 					raw={ClippedDrawerRaw}
 				/>
+			</Typography>
+			<Typography
+				className="text-3xl mt-6 mb-2.5 font-bold"
+				component="h2"
+			>
+				Experimental APIs - Toolpad
+			</Typography>
+			<Typography
+				className="text-lg mt-5 mb-2.5 font-bold"
+				component="h3"
+			>
+				Dashboard Layout
+			</Typography>
+			<Typography
+				className="text-base mb-8"
+				component="div"
+			>
+				The <a href="https://mui.com/toolpad/core/react-dashboard-layout/">DashboardLayout</a> component from{' '}
+				<code>@toolpad/core</code> is the starting point for dashboarding applications. It takes care of
+				application layout, theming, navigation, and more. An example usage of this component:
 			</Typography>
 		</>
 	);

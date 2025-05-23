@@ -19,7 +19,7 @@ function jwtSignInTab() {
 				<div className="mt-px flex-auto border-t" />
 			</div>
 
-			<div className="mt-8 flex items-center space-x-4">
+			<div className="mt-8 flex items-center gap-4">
 				<Button
 					variant="outlined"
 					className="flex-auto"

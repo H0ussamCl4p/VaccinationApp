@@ -11,8 +11,6 @@ import { FormProvider, useForm } from 'react-hook-form';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import FuseTabs from 'src/components/tabs/FuseTabs';
-import FuseTab from 'src/components/tabs/FuseTab';
 import ProductHeader from './ProductHeader';
 import BasicInfoTab from './tabs/BasicInfoTab';
 import InventoryTab from './tabs/InventoryTab';
@@ -21,6 +19,7 @@ import ProductImagesTab from './tabs/ProductImagesTab';
 import ShippingTab from './tabs/ShippingTab';
 import { useProduct } from '../../api/hooks/products/useProduct';
 import ProductModel from '../models/ProductModel';
+import { Tabs, Tab } from '@mui/material';
 
 /**
  * Form Validation Schema
@@ -117,32 +116,32 @@ function Product() {
 			<FusePageCarded
 				header={<ProductHeader />}
 				content={
-					<div className="p-4 sm:p-6 max-w-5xl space-y-6">
-						<FuseTabs
+					<div className="p-4 sm:p-6 max-w-5xl flex flex-col gap-6">
+						<Tabs
 							value={tabValue}
 							onChange={handleTabChange}
 						>
-							<FuseTab
+							<Tab
 								value="basic-info"
 								label="Basic Info"
 							/>
-							<FuseTab
+							<Tab
 								value="product-images"
 								label="Product Images"
 							/>
-							<FuseTab
+							<Tab
 								value="pricing"
 								label="Pricing"
 							/>
-							<FuseTab
+							<Tab
 								value="inventory"
 								label="Inventory"
 							/>
-							<FuseTab
+							<Tab
 								value="shipping"
 								label="Shipping"
 							/>
-						</FuseTabs>
+						</Tabs>
 						<div className="">
 							<div className={tabValue !== 'basic-info' ? 'hidden' : ''}>
 								<BasicInfoTab />
