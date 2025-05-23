@@ -22,7 +22,7 @@ function FooterLayout3(props: FooterLayout3Props) {
 		<ThemeProvider theme={footerTheme}>
 			<AppBar
 				id="fuse-footer"
-				className={clsx('relative z-20 shadow-md', className)}
+				className={clsx('relative z-20 border-t', className)}
 				color="default"
 				style={{ backgroundColor: footerTheme.palette.background.paper }}
 			>

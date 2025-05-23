@@ -26,10 +26,7 @@ function PoweredByLinks() {
 			variants={container}
 			initial="hidden"
 			animate="show"
-			className="flex items-center overflow-hidden rounded-lg"
-			sx={(theme) => ({
-				border: `1px solid ${theme.vars.palette.divider}!important`
-			})}
+			className="flex items-center overflow-hidden"
 		>
 			<Tooltip
 				title="React"

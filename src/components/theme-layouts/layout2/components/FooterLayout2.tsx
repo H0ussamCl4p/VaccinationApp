@@ -19,7 +19,7 @@ function FooterLayout2(props: FooterLayout2Props) {
 		<FooterTheme>
 			<AppBar
 				id="fuse-footer"
-				className={clsx('relative z-20 shadow-md', className)}
+				className={clsx('relative z-20 border-t', className)}
 				color="default"
 				sx={{ backgroundColor: (theme) => theme.vars.palette.background.paper }}
 			>
