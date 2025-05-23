@@ -39,10 +39,7 @@ function Logo(props: LogoProps) {
 					<Typography className="tracking-light text-lg leading-none font-semibold">FUSE</Typography>
 					<Typography
 						className="tracking-light text-[12px] leading-none font-semibold"
-						color="primary"
-						sx={{
-							color: '#82d7f7'
-						}}
+						color="text.secondary"
 					>
 						React
 					</Typography>

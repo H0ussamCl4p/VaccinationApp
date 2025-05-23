@@ -37,10 +37,15 @@ function IssuesWidget() {
 				</IconButton>
 			</div>
 			<div className="mt-4 text-center">
-				<Typography className="text-7xl leading-none font-bold tracking-tight text-amber-500 sm:text-8xl">
+				<Typography className="text-7xl leading-none font-bold tracking-tight sm:text-8xl">
 					{String(data.count)}
 				</Typography>
-				<Typography className="text-lg font-medium text-amber-600">{data.name}</Typography>
+				<Typography
+					className="text-lg font-medium"
+					color="text.secondary"
+				>
+					{data.name}
+				</Typography>
 			</div>
 			<Typography
 				className="mt-5 mb-6 flex w-full items-baseline justify-center gap-2"

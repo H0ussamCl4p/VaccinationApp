@@ -196,6 +196,7 @@ function MessengerPanel() {
 				<AppBar
 					position="static"
 					className="shadow-md"
+					color="secondary"
 				>
 					<Toolbar className="px-1">
 						{(!open || selectedChatId === '') && (

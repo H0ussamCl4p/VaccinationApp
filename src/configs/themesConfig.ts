@@ -37,20 +37,20 @@ export const themesConfig: FuseThemesType = {
 				white: '#FFFFFF'
 			},
 			primary: {
-				light: '#536D89',
-				main: '#0A74DA',
-				dark: '#00418A',
+				light: '#595967',
+				main: '#4b4b57',
+				dark: '#23232a',
 				contrastText: '#FFFFFF'
 			},
 			secondary: {
-				light: '#6BC9F7',
-				main: '#00A4EF',
-				dark: '#0078D7',
+				light: '#2f2f32',
+				main: '#18181b',
+				dark: '#101010',
 				contrastText: '#FFFFFF'
 			},
 			background: {
 				paper: '#FFFFFF',
-				default: '#F9FAFB'
+				default: '#f5f5f5'
 			},
 			error: {
 				light: '#FCA5A5',
@@ -98,16 +98,16 @@ export const themesConfig: FuseThemesType = {
 				white: '#FFFFFF'
 			},
 			primary: {
-				light: '#536D89',
-				main: '#0A74DA',
-				dark: '#00418A',
-				contrastText: '#FFFFFF'
+				light: '#e6e6e6',
+				main: '#d9d9d9',
+				dark: '#a6a6a6',
+				contrastText: '#18181b'
 			},
 			secondary: {
-				light: '#6BC9F7',
-				main: '#00A4EF',
-				dark: '#0078D7',
-				contrastText: '#FFFFFF'
+				light: '#afafaf',
+				main: '#fafafa',
+				dark: '#fdfdfd',
+				contrastText: '#18181b'
 			},
 			background: {
 				paper: '#18181B',
@@ -143,6 +143,67 @@ export const themesConfig: FuseThemesType = {
 				selected: 'rgba(237, 237, 238, 0.16)',
 				disabled: 'rgba(237, 237, 238, 0.3)',
 				disabledBackground: 'rgba(237, 237, 238, 0.12)'
+			}
+		}
+	},
+	defaultNavbar: {
+		palette: {
+			mode: 'light',
+			divider: 'rgba(0, 0, 0, 0.09)',
+			text: {
+				primary: 'rgb(24, 24, 27)',
+				secondary: 'rgb(82, 82, 91)'
+			},
+			common: {
+				black: '#000000',
+				white: '#FFFFFF'
+			},
+			primary: {
+				light: '#4d4d59',
+				main: '#303038',
+				dark: '#1e1e23',
+				contrastText: '#FFFFFF'
+			},
+			secondary: {
+				light: '#2f2f32',
+				main: '#18181b',
+				dark: '#101010',
+				contrastText: '#FFFFFF'
+			},
+			background: {
+				paper: '#FFFFFF',
+				default: '#e6e6e6'
+			},
+			error: {
+				light: '#FCA5A5',
+				main: '#EF4444',
+				dark: '#B91C1C',
+				contrastText: '#FFFFFF'
+			},
+			success: {
+				light: '#86EFAC',
+				main: '#22C55E',
+				dark: '#15803D',
+				contrastText: '#FFFFFF'
+			},
+			warning: {
+				light: '#FCD34D',
+				main: '#F59E0B',
+				dark: '#B45309',
+				contrastText: '#FFFFFF'
+			},
+			info: {
+				light: '#93C5FD',
+				main: '#3B82F6',
+				dark: '#1D4ED8',
+				contrastText: '#FFFFFF'
+			},
+			action: {
+				active: 'rgba(24, 24, 27, 0.54)',
+				hover: 'rgba(24, 24, 27, 0.04)',
+				selected: 'rgba(24, 24, 27, 0.08)',
+				disabled: 'rgba(24, 24, 27, 0.26)',
+				disabledBackground: 'rgba(24, 24, 27, 0.12)'
 			}
 		}
 	},

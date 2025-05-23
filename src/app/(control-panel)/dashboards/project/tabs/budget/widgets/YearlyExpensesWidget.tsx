@@ -34,7 +34,7 @@ function YearlyExpensesWidget() {
 				enabled: true
 			}
 		},
-		colors: [theme.palette.error.main],
+		colors: [theme.palette.secondary.main],
 		stroke: {
 			curve: 'smooth',
 			width: 2

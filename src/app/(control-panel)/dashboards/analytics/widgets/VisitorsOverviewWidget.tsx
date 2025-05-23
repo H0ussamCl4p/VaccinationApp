@@ -1,10 +1,9 @@
-import { alpha, ThemeProvider, useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ApexOptions } from 'apexcharts';
 
-import { private_safeDarken } from '@mui/system/colorManipulator';
 import _ from 'lodash';
 import { Tabs, Tab } from '@mui/material';
 import { useContrastMainTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
@@ -49,16 +48,16 @@ function VisitorsOverviewWidget() {
 				enabled: false
 			}
 		},
-		colors: [contrastTheme.palette.secondary.light],
+		colors: [contrastTheme.palette.secondary.main],
 		dataLabels: {
 			enabled: false
 		},
 		fill: {
-			colors: [contrastTheme.palette.secondary.dark]
+			colors: [contrastTheme.palette.secondary.light]
 		},
 		grid: {
 			show: true,
-			borderColor: alpha(contrastTheme.palette.primary.contrastText, 0.1),
+			borderColor: contrastTheme.palette.divider,
 			padding: {
 				top: 10,
 				bottom: -40,
@@ -94,7 +93,7 @@ function VisitorsOverviewWidget() {
 			},
 			crosshairs: {
 				stroke: {
-					color: contrastTheme.palette.secondary.main,
+					color: contrastTheme.palette.divider,
 					dashArray: 0,
 					width: 2
 				}
@@ -102,7 +101,7 @@ function VisitorsOverviewWidget() {
 			labels: {
 				offsetY: -20,
 				style: {
-					colors: contrastTheme.palette.primary.contrastText
+					colors: contrastTheme.palette.secondary.dark
 				}
 			},
 			tickAmount: 20,
@@ -126,58 +125,51 @@ function VisitorsOverviewWidget() {
 	};
 
 	return (
-		<ThemeProvider theme={contrastTheme}>
-			<Box
-				className="dark flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm sm:col-span-2 lg:col-span-3"
-				sx={{
-					background: private_safeDarken(contrastTheme.palette.primary.main, 0.1),
-					color: contrastTheme.palette.primary.contrastText
-				}}
-			>
-				<div className="mx-3 mt-3 flex justify-between md:mx-6 md:mt-6">
-					<div className="flex flex-col">
-						<Typography
-							sx={{
-								color: contrastTheme.palette.primary.contrastText
-							}}
-							className="mr-4 text-2xl leading-7 font-semibold tracking-tight md:text-3xl"
-						>
-							Visitors Overview
-						</Typography>
-						<Typography
-							className="font-medium"
-							sx={{
-								color: `rgba(${contrastTheme.palette.primary.contrastTextChannel} / 0.7)`
-							}}
-						>
-							Number of unique visitors
-						</Typography>
-					</div>
-					<div className="">
-						<Tabs
-							value={tabValue}
-							onChange={(_ev, value: number) => setTabValue(value)}
-						>
-							{Object.entries(ranges).map(([key, label]) => (
-								<Tab
-									key={key}
-									label={label}
-								/>
-							))}
-						</Tabs>
-					</div>
+		<Box
+			className="flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm sm:col-span-2 lg:col-span-3"
+			sx={{
+				background: theme.vars.palette.background.paper,
+				color: theme.vars.palette.text.primary
+			}}
+		>
+			<div className="mx-3 mt-3 flex justify-between md:mx-6 md:mt-6">
+				<div className="flex flex-col">
+					<Typography className="mr-4 text-2xl leading-7 font-semibold tracking-tight md:text-3xl">
+						Visitors Overview
+					</Typography>
+					<Typography
+						className="font-medium"
+						sx={{
+							color: `rgba(${contrastTheme.palette.primary.contrastTextChannel} / 0.7)`
+						}}
+					>
+						Number of unique visitors
+					</Typography>
 				</div>
+				<div className="">
+					<Tabs
+						value={tabValue}
+						onChange={(_ev, value: number) => setTabValue(value)}
+					>
+						{Object.entries(ranges).map(([key, label]) => (
+							<Tab
+								key={key}
+								label={label}
+							/>
+						))}
+					</Tabs>
+				</div>
+			</div>
 
-				<div className="flex h-80 flex-auto flex-col">
-					<ReactApexChart
-						options={chartOptions}
-						series={_.cloneDeep(series[currentRange])}
-						type={chartOptions?.chart?.type}
-						height={chartOptions?.chart?.height}
-					/>
-				</div>
-			</Box>
-		</ThemeProvider>
+			<div className="flex h-80 flex-auto flex-col">
+				<ReactApexChart
+					options={chartOptions}
+					series={_.cloneDeep(series[currentRange])}
+					type={chartOptions?.chart?.type}
+					height={chartOptions?.chart?.height}
+				/>
+			</div>
+		</Box>
 	);
 }
 

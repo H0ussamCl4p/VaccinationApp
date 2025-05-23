@@ -34,7 +34,7 @@ function MonthlyExpensesWidget() {
 				enabled: true
 			}
 		},
-		colors: [theme.palette.success.main],
+		colors: [theme.palette.secondary.main],
 		stroke: {
 			curve: 'smooth',
 			width: 2

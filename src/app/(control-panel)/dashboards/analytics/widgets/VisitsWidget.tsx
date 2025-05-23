@@ -33,9 +33,9 @@ function Impressions() {
 				enabled: true
 			}
 		},
-		colors: [theme.palette.error.main],
+		colors: [theme.palette.secondary.main],
 		fill: {
-			colors: [theme.palette.error.light],
+			colors: [theme.palette.secondary.light],
 			opacity: 0.5
 		},
 		stroke: {

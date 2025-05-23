@@ -96,7 +96,7 @@ function PreviousStatementWidget() {
 				{status === 'paid' && (
 					<FuseSvgIcon
 						size={96}
-						className="text-green-500 opacity-25 dark:text-green-400"
+						color="disabled"
 					>
 						lucide:circle-check
 					</FuseSvgIcon>
@@ -105,7 +105,7 @@ function PreviousStatementWidget() {
 				{status === 'pending' && (
 					<FuseSvgIcon
 						size={96}
-						className="text-red-500 opacity-25 dark:text-red-400"
+						color="disabled"
 					>
 						lucide:circle-alert
 					</FuseSvgIcon>

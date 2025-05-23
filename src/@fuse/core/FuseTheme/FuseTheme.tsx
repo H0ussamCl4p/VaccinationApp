@@ -113,7 +113,11 @@ function FuseTheme(props: FuseThemeProps) {
 						},
 						body: {
 							backgroundColor: theme.vars.palette.background.default,
-							color: theme.vars.palette.text.primary
+							color: theme.vars.palette.text.primary,
+
+							'& #spinner > div': {
+								backgroundColor: theme.vars.palette.secondary.main + '!important'
+							}
 						},
 						...baseStyles
 					})}
