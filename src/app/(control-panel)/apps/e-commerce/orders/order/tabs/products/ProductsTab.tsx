@@ -15,7 +15,7 @@ function ProductsTab() {
 	const { data: order } = useOrder(orderId);
 
 	return (
-		<div className="w-full max-w-5xl table-responsive border rounded-md">
+		<div className="table-responsive w-full max-w-5xl rounded-md border">
 			<table className="simple dense">
 				<thead>
 					<tr>

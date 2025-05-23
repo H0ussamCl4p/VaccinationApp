@@ -34,14 +34,14 @@ function AiImageGenItemInfoDialog() {
 			<DialogTitle className="text-lg">Image Details</DialogTitle>
 
 			<DialogContent>
-				<div className="grid md:grid-cols-3 gap-6 min-h-[70vh]">
-					<div className="grid col-span-2 items-start">
+				<div className="grid min-h-[70vh] gap-6 md:grid-cols-3">
+					<div className="col-span-2 grid items-start">
 						{/* Generated Image */}
 						{imageUrl && (
 							<>
 								<Typography
 									variant="subtitle1"
-									className="font-medium mb-2"
+									className="mb-2 font-medium"
 								>
 									{sourceImageUrl ? 'Generated Image (Result)' : 'Generated Image'}
 								</Typography>
@@ -61,7 +61,7 @@ function AiImageGenItemInfoDialog() {
 								<Divider className="my-4" />
 								<Typography
 									variant="subtitle1"
-									className="font-medium mb-2"
+									className="mb-2 font-medium"
 								>
 									Source Image
 								</Typography>
@@ -76,7 +76,7 @@ function AiImageGenItemInfoDialog() {
 						)}
 					</div>
 
-					<div className="flex flex-col col-span-1">
+					<div className="col-span-1 flex flex-col">
 						<div className="flex flex-col gap-6">
 							<div className="flex flex-col gap-2">
 								{prompt && (

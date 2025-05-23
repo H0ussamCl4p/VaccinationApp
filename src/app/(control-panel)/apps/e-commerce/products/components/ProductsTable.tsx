@@ -31,13 +31,13 @@ function ProductsTable() {
 					<div className="flex items-center justify-center">
 						{row.original?.images?.length > 0 && row.original.featuredImageId ? (
 							<img
-								className="w-full max-h-9 max-w-9 block rounded-sm"
+								className="block max-h-9 w-full max-w-9 rounded-sm"
 								src={_.find(row.original.images, { id: row.original.featuredImageId })?.url}
 								alt={row.original.name}
 							/>
 						) : (
 							<img
-								className="w-full max-h-9 max-w-9 block rounded-sm"
+								className="block max-h-9 w-full max-w-9 rounded-sm"
 								src="/assets/images/apps/ecommerce/product-image-placeholder.png"
 								alt={row.original.name}
 							/>
@@ -86,7 +86,7 @@ function ProductsTable() {
 						<span>{row.original.quantity}</span>
 						<i
 							className={clsx(
-								'inline-block w-2 h-2 rounded-sm',
+								'inline-block h-2 w-2 rounded-sm',
 								row.original.quantity <= 5 && 'bg-red-500',
 								row.original.quantity > 5 && row.original.quantity <= 25 && 'bg-orange-500',
 								row.original.quantity > 25 && 'bg-green-500'
@@ -128,7 +128,7 @@ function ProductsTable() {
 
 	return (
 		<Paper
-			className="flex flex-col flex-auto rounded-b-none overflow-hidden w-full h-full"
+			className="flex h-full w-full flex-auto flex-col overflow-hidden rounded-b-none"
 			elevation={2}
 		>
 			<DataTable
@@ -165,11 +165,11 @@ function ProductsTable() {
 								deleteProducts(selectedRows.map((row) => row.original.id));
 								table.resetRowSelection();
 							}}
-							className="flex shrink min-w-9 ltr:mr-2 rtl:ml-2"
+							className="flex min-w-9 shrink ltr:mr-2 rtl:ml-2"
 							color="secondary"
 						>
 							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
-							<span className="hidden sm:flex mx-2">Delete selected items</span>
+							<span className="mx-2 hidden sm:flex">Delete selected items</span>
 						</Button>
 					);
 				}}

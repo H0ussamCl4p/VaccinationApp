@@ -5,8 +5,8 @@ import Albums from './Albums';
  */
 function PhotosVideosTab() {
 	return (
-		<div className="md:flex w-full">
-			<div className="flex flex-col flex-1 md:ltr:pr-8 md:rtl:pl-8">
+		<div className="w-full md:flex">
+			<div className="flex flex-1 flex-col md:ltr:pr-8 md:rtl:pl-8">
 				<Albums />
 			</div>
 		</div>

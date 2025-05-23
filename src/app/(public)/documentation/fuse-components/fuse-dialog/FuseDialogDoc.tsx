@@ -32,7 +32,7 @@ function FuseDialogDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Usage
@@ -95,7 +95,7 @@ function FuseDialogDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Dialog Props
@@ -128,7 +128,7 @@ function FuseDialogDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Example

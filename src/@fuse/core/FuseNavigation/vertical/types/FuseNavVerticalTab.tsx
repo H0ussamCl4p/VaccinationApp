@@ -85,7 +85,7 @@ function FuseNavVerticalTab(props: FuseNavVerticalTabProps) {
 					className={clsx(
 						`type-${item.type}`,
 						selectedId === item.id && 'active',
-						'fuse-list-item flex flex-col items-center justify-center min-h-0 w-8 h-8 rounded-lg'
+						'fuse-list-item flex h-8 min-h-0 w-8 flex-col items-center justify-center rounded-lg'
 					)}
 					onClick={() => onItemClick && onItemClick(item)}
 					{...itemProps}

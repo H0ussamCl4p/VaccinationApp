@@ -22,7 +22,7 @@ function CourseInfo(props: CourseInfoProps) {
 
 	return (
 		<div className={clsx('w-full', className)}>
-			<div className="flex items-center justify-between mb-4">
+			<div className="mb-4 flex items-center justify-between">
 				<CourseCategory slug={course.category} />
 
 				{course.progress.completed > 0 && (
@@ -40,24 +40,24 @@ function CourseInfo(props: CourseInfoProps) {
 			</Typography>
 
 			<Divider
-				className="w-12 my-6 mx-0"
+				className="mx-0 my-6 w-12"
 				sx={{ opacity: 0.6 }}
 				variant="middle"
 			/>
 
 			<Typography
-				className="flex items-center gap-1.5 text-md"
+				className="text-md flex items-center gap-1.5"
 				color="text.secondary"
 			>
 				<FuseSvgIcon color="disabled">heroicons-solid:clock</FuseSvgIcon>
-				<span className="whitespace-nowrap leading-none">{`${course.duration} minutes`}</span>
+				<span className="leading-none whitespace-nowrap">{`${course.duration} minutes`}</span>
 			</Typography>
 			<Typography
-				className="flex items-center gap-1.5 text-md mt-2"
+				className="text-md mt-2 flex items-center gap-1.5"
 				color="text.secondary"
 			>
 				<FuseSvgIcon color="disabled">heroicons-solid:academic-cap</FuseSvgIcon>
-				<span className="whitespace-nowrap leading-none">
+				<span className="leading-none whitespace-nowrap">
 					{course.progress.completed === 1 && 'Completed once'}
 					{course.progress.completed === 2 && 'Completed twice'}
 					{course.progress.completed > 2 && `Completed ${course.progress.completed} times`}

@@ -96,21 +96,21 @@ function GenderWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden p-4">
-			<div className="flex flex-col sm:flex-row items-start justify-between">
-				<Typography className="text-lg font-medium tracking-tight leading-6 truncate">Gender</Typography>
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl p-4 shadow-sm">
+			<div className="flex flex-col items-start justify-between sm:flex-row">
+				<Typography className="truncate text-lg leading-6 font-medium tracking-tight">Gender</Typography>
 				<div className="ml-2">
 					<Chip
 						size="small"
-						className="font-medium text-sm"
+						className="text-sm font-medium"
 						label="30 days"
 					/>
 				</div>
 			</div>
 
-			<div className="flex flex-col flex-auto mt-6 h-48">
+			<div className="mt-6 flex h-48 flex-auto flex-col">
 				<ReactApexChart
-					className="flex flex-auto items-center justify-center w-full h-full"
+					className="flex h-full w-full flex-auto items-center justify-center"
 					options={chartOptions}
 					series={series}
 					type={chartOptions?.chart?.type}
@@ -126,12 +126,12 @@ function GenderWidget() {
 						>
 							<div className="flex items-center">
 								<Box
-									className="shrink-0 w-2 h-2 rounded-full"
+									className="h-2 w-2 shrink-0 rounded-full"
 									sx={{ backgroundColor: chartOptions?.colors?.[i] as string }}
 								/>
 								<Typography className="ml-3 truncate">{labels[i]}</Typography>
 							</div>
-							<Typography className="font-medium text-right">
+							<Typography className="text-right font-medium">
 								{((uniqueVisitors * dataset) / 100).toLocaleString('en-US')}
 							</Typography>
 							<Typography

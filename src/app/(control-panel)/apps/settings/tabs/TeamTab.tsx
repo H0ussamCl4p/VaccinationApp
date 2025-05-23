@@ -43,7 +43,7 @@ function TeamTab() {
 	return (
 		<div>
 			<TextField
-				className="w-full mb-2"
+				className="mb-2 w-full"
 				label="Add team member"
 				placeholder="Enter email"
 				slotProps={{
@@ -68,7 +68,7 @@ function TeamTab() {
 			/>
 			{teamMembers?.length === 0 && (
 				<Typography
-					className="text-center my-8"
+					className="my-8 text-center"
 					color="textSecondary"
 				>
 					No team members found.

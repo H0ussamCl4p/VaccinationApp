@@ -108,7 +108,7 @@ function CardChecklistName(props: CardChecklistNameProps) {
 		</ClickAwayListener>
 	) : (
 		<Typography
-			className="text-lg font-semibold cursor-pointer mx-2"
+			className="mx-2 cursor-pointer text-lg font-semibold"
 			onClick={handleOpenForm}
 		>
 			{name}

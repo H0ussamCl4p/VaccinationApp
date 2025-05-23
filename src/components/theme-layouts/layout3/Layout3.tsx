@@ -53,7 +53,7 @@ function Layout3(props: Layout3Props) {
 	return (
 		<Root
 			id="fuse-layout"
-			className="flex flex-auto w-full"
+			className="flex w-full flex-auto"
 			config={config}
 		>
 			{config.leftSidePanel.display && <LeftSideLayout3 />}

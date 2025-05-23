@@ -22,7 +22,7 @@ function ChangingDefaultFontDoc() {
 				There is two way to inject font-family.
 			</Typography>
 
-			<ul className="list-decimal ml-4">
+			<ul className="ml-4 list-decimal">
 				<li>
 					<Typography className="mb-6">
 						You can add the font link inside head of the public/index.html.

@@ -40,12 +40,12 @@ function IconListItem(props: IconItemProps) {
 			arrow
 		>
 			<Paper
-				className="flex flex-col items-center px-2 py-4 border-2 min-h-0 rounded-sm cursor-pointer"
+				className="flex min-h-0 cursor-pointer flex-col items-center rounded-sm border-2 px-2 py-4"
 				elevation={0}
 				onClick={handleSelect}
 				{...rest}
 			>
-				<div className="flex items-center justify-center my-4">
+				<div className="my-4 flex items-center justify-center">
 					<FuseSvgIcon
 						className="text-7xl"
 						size={size}
@@ -55,7 +55,7 @@ function IconListItem(props: IconItemProps) {
 					</FuseSvgIcon>
 				</div>
 				<Typography
-					className="text-sm text-center break-all m-0"
+					className="m-0 text-center text-sm break-all"
 					color="text.secondary"
 				>
 					{`${iconSet}:${icon}`}

@@ -89,7 +89,7 @@ function PlanBillingTab() {
 		<div className="w-full max-w-5xl">
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className="flex flex-col w-full gap-12"
+				className="flex w-full flex-col gap-12"
 			>
 				<div>
 					<div className="w-full">
@@ -117,7 +117,7 @@ function PlanBillingTab() {
 												}
 											})}
 											className={clsx(
-												' flex flex-1 cursor-pointer flex-col items-start justify-start rounded-md p-6 border-3 border-transparent relative',
+												'relative flex flex-1 cursor-pointer flex-col items-start justify-start rounded-md border-3 border-transparent p-6',
 												field.value === plan.value ? 'selected' : ''
 											)}
 											onClick={() => field.onChange(plan.value)}
@@ -125,7 +125,7 @@ function PlanBillingTab() {
 										>
 											{field.value === plan.value && (
 												<FuseSvgIcon
-													className="absolute right-0 top-0 mr-3 mt-3"
+													className="absolute top-0 right-0 mt-3 mr-3"
 													color="secondary"
 												>
 													heroicons-solid:check-circle
@@ -139,7 +139,7 @@ function PlanBillingTab() {
 												{plan.details}
 											</Typography>
 											<div className="flex-auto" />
-											<div className="flex items-end mt-2 text-lg">
+											<div className="mt-2 flex items-end text-lg">
 												<Typography>
 													{plan.price.toLocaleString('en-US', {
 														style: 'currency',

@@ -75,7 +75,7 @@ function FaqList(props: FaqListProps) {
 							</AccordionSummary>
 
 							<AccordionDetails>
-								<Typography className="text-base px-8 pb-2 -mt-2">{faq.answer}</Typography>
+								<Typography className="-mt-2 px-8 pb-2 text-base">{faq.answer}</Typography>
 							</AccordionDetails>
 						</Accordion>
 					</motion.div>

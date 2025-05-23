@@ -116,9 +116,9 @@ function GithubIssuesWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto p-6 shadow-sm rounded-xl overflow-hidden">
-			<div className="flex flex-col sm:flex-row items-start justify-between">
-				<Typography className="text-xl font-medium tracking-tight leading-6 truncate">
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl p-6 shadow-sm">
+			<div className="flex flex-col items-start justify-between sm:flex-row">
+				<Typography className="truncate text-xl leading-6 font-medium tracking-tight">
 					Github Issues Summary
 				</Typography>
 				<div className="mt-3 sm:mt-0">
@@ -136,17 +136,17 @@ function GithubIssuesWidget() {
 					</Tabs>
 				</div>
 			</div>
-			<div className="grid grid-cols-1 lg:grid-cols-2 grid-flow-row gap-6 w-full mt-8 sm:mt-4">
-				<div className="flex flex-col flex-auto">
+			<div className="mt-8 grid w-full grid-flow-row grid-cols-1 gap-6 sm:mt-4 lg:grid-cols-2">
+				<div className="flex flex-auto flex-col">
 					<Typography
 						className="font-medium"
 						color="text.secondary"
 					>
 						New vs. Closed
 					</Typography>
-					<div className="flex flex-col flex-auto">
+					<div className="flex flex-auto flex-col">
 						<ReactApexChart
-							className="flex-auto w-full"
+							className="w-full flex-auto"
 							options={chartOptions}
 							series={_.cloneDeep(series[currentRange])}
 							height={320}
@@ -160,19 +160,19 @@ function GithubIssuesWidget() {
 					>
 						Overview
 					</Typography>
-					<div className="flex-auto grid grid-cols-4 gap-3 mt-6">
+					<div className="mt-6 grid flex-auto grid-cols-4 gap-3">
 						<Box
 							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
-							className="col-span-2 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+							className="col-span-2 flex flex-col items-center justify-center rounded-xl border px-1 py-8"
 						>
 							<Typography
-								className="text-5xl sm:text-7xl font-semibold leading-none tracking-tight"
+								className="text-5xl leading-none font-semibold tracking-tight sm:text-7xl"
 								color="primary.dark"
 							>
 								{overview[currentRange]['new-issues']}
 							</Typography>
 							<Typography
-								className="mt-1 text-sm sm:text-lg font-medium"
+								className="mt-1 text-sm font-medium sm:text-lg"
 								color="primary.dark"
 							>
 								New Issues
@@ -180,16 +180,16 @@ function GithubIssuesWidget() {
 						</Box>
 						<Box
 							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
-							className="col-span-2 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+							className="col-span-2 flex flex-col items-center justify-center rounded-xl border px-1 py-8"
 						>
 							<Typography
-								className="text-5xl sm:text-7xl font-semibold leading-none tracking-tight"
+								className="text-5xl leading-none font-semibold tracking-tight sm:text-7xl"
 								color="secondary.dark"
 							>
 								{overview[currentRange]['closed-issues']}
 							</Typography>
 							<Typography
-								className="mt-1 text-sm sm:text-lg font-medium"
+								className="mt-1 text-sm font-medium sm:text-lg"
 								color="secondary.dark"
 							>
 								Closed
@@ -197,16 +197,16 @@ function GithubIssuesWidget() {
 						</Box>
 						<Box
 							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+							className="col-span-2 flex flex-col items-center justify-center rounded-xl border px-1 py-8 sm:col-span-1"
 						>
 							<Typography
-								className="text-5xl font-semibold leading-none tracking-tight"
+								className="text-5xl leading-none font-semibold tracking-tight"
 								color="text.secondary"
 							>
 								{overview[currentRange].fixed}
 							</Typography>
 							<Typography
-								className="mt-1 text-sm font-medium text-center"
+								className="mt-1 text-center text-sm font-medium"
 								color="text.secondary"
 							>
 								Fixed
@@ -214,16 +214,16 @@ function GithubIssuesWidget() {
 						</Box>
 						<Box
 							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+							className="col-span-2 flex flex-col items-center justify-center rounded-xl border px-1 py-8 sm:col-span-1"
 						>
 							<Typography
-								className="text-5xl font-semibold leading-none tracking-tight"
+								className="text-5xl leading-none font-semibold tracking-tight"
 								color="text.secondary"
 							>
 								{overview[currentRange]['wont-fix']}
 							</Typography>
 							<Typography
-								className="mt-1 text-sm font-medium text-center"
+								className="mt-1 text-center text-sm font-medium"
 								color="text.secondary"
 							>
 								Won't Fix
@@ -231,16 +231,16 @@ function GithubIssuesWidget() {
 						</Box>
 						<Box
 							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+							className="col-span-2 flex flex-col items-center justify-center rounded-xl border px-1 py-8 sm:col-span-1"
 						>
 							<Typography
-								className="text-5xl font-semibold leading-none tracking-tight"
+								className="text-5xl leading-none font-semibold tracking-tight"
 								color="text.secondary"
 							>
 								{overview[currentRange]['re-opened']}
 							</Typography>
 							<Typography
-								className="mt-1 text-sm font-medium text-center"
+								className="mt-1 text-center text-sm font-medium"
 								color="text.secondary"
 							>
 								Re-opened
@@ -248,16 +248,16 @@ function GithubIssuesWidget() {
 						</Box>
 						<Box
 							sx={{ backgroundColor: 'var(--mui-palette-background-default)' }}
-							className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center py-8 px-1 rounded-xl border"
+							className="col-span-2 flex flex-col items-center justify-center rounded-xl border px-1 py-8 sm:col-span-1"
 						>
 							<Typography
-								className="text-5xl font-semibold leading-none tracking-tight"
+								className="text-5xl leading-none font-semibold tracking-tight"
 								color="text.secondary"
 							>
 								{overview[currentRange]['needs-triage']}
 							</Typography>
 							<Typography
-								className="mt-1 text-sm font-medium text-center"
+								className="mt-1 text-center text-sm font-medium"
 								color="text.secondary"
 							>
 								Needs Triage

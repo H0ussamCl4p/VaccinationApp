@@ -90,14 +90,14 @@ function BudgetDistributionWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto p-6 shadow-sm rounded-xl overflow-hidden h-full">
-			<Typography className="text-lg font-medium tracking-tight leading-6 truncate">
+		<Paper className="flex h-full flex-auto flex-col overflow-hidden rounded-xl p-6 shadow-sm">
+			<Typography className="truncate text-lg leading-6 font-medium tracking-tight">
 				Budget Distribution
 			</Typography>
 
-			<div className="flex flex-col flex-auto">
+			<div className="flex flex-auto flex-col">
 				<ReactApexChart
-					className="flex-auto w-full h-80"
+					className="h-80 w-full flex-auto"
 					options={chartOptions}
 					series={_.cloneDeep(series)}
 					type={chartOptions?.chart?.type}

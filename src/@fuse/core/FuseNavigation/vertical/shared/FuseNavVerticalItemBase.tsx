@@ -114,7 +114,7 @@ function FuseNavVerticalItemBase(props: FuseNavVerticalBaseProps) {
 			<Button
 				component={buttonComponent}
 				className={clsx(
-					'flex justify-start items-center p-2 rounded-md mb-1 gap-2 w-full',
+					'mb-1 flex w-full items-center justify-start gap-2 rounded-md p-2',
 					item.active && 'active',
 					item.subtitle && 'items-start',
 					className,
@@ -140,7 +140,7 @@ function FuseNavVerticalItemBase(props: FuseNavVerticalBaseProps) {
 						{item.icon}
 					</FuseSvgIcon>
 				)}
-				<div className="flex flex-auto flex-col gap-1 items-start min-w-0">
+				<div className="flex min-w-0 flex-auto flex-col items-start gap-1">
 					{item.title && (
 						<Typography
 							{...{

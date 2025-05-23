@@ -35,7 +35,7 @@ function MultiLanguageDoc() {
 			</Typography>
 
 			<Typography
-				className="mb-4 p-4 border-1 bg-yellow-50 rounded-xl text-gray-800"
+				className="mb-4 rounded-xl border-1 bg-yellow-50 p-4 text-gray-800"
 				component="p"
 			>
 				Although most people don't require multi-language capabilities for their apps, we have chosen NOT to
@@ -46,7 +46,7 @@ function MultiLanguageDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Usage
@@ -113,7 +113,7 @@ function MultiLanguageDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Default Language
@@ -142,7 +142,7 @@ function MultiLanguageDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Changing Language
@@ -179,7 +179,7 @@ const handleLanguageChange = async (newLanguageId) => {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				I18n Provider
@@ -201,7 +201,7 @@ const handleLanguageChange = async (newLanguageId) => {
 				Key features of the I18nProvider:
 			</Typography>
 
-			<ul className="list-disc list-inside mb-4">
+			<ul className="mb-4 list-inside list-disc">
 				<li>Manages available languages</li>
 				<li>Provides current language and language direction</li>
 				<li>Offers a function to change the current language</li>

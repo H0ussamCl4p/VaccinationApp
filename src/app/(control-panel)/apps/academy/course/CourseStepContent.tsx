@@ -18,7 +18,7 @@ function CourseStepContent(props: CourseStepContentProps) {
 	}
 
 	return (
-		<div className="w-full mx-auto sm:my-2 lg:mt-4 p-6 sm:p-10 sm:py-12 rounded-xl overflow-hidden">
+		<div className="mx-auto w-full overflow-hidden rounded-xl p-6 sm:my-2 sm:p-10 sm:py-12 lg:mt-4">
 			<Typography
 				variant="h4"
 				className="mb-4 font-medium"
@@ -27,7 +27,7 @@ function CourseStepContent(props: CourseStepContentProps) {
 			</Typography>
 
 			<Typography
-				className="text-2xl mb-8"
+				className="mb-8 text-2xl"
 				variant="h5"
 			>
 				{step?.subtitle}

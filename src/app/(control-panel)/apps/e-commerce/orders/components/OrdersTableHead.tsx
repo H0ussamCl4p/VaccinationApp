@@ -124,7 +124,7 @@ function OrdersTableHead(props: OrdersTableHeadProps) {
 			<TableRow className="h-12 sm:h-16">
 				<TableCell
 					padding="none"
-					className="w-9 md:w-16 text-center z-99"
+					className="z-99 w-9 text-center md:w-16"
 					sx={{
 						backgroundColor: (theme) =>
 							darken(theme.palette.background.paper, theme.palette.mode === 'light' ? 0.02 : 0.2)
@@ -137,7 +137,7 @@ function OrdersTableHead(props: OrdersTableHeadProps) {
 					/>
 					{numSelected > 0 && (
 						<Box
-							className="flex items-center justify-center absolute w-16 top-0 ltr:left-0 rtl:right-0 mx-14 h-16 z-10 border-b-1"
+							className="absolute top-0 z-10 mx-14 flex h-16 w-16 items-center justify-center border-b-1 ltr:left-0 rtl:right-0"
 							sx={(theme) => ({
 								backgroundColor: lighten(theme.palette.background.default, 0.02),
 								...theme.applyStyles('light', {

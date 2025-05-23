@@ -27,10 +27,10 @@ function CalendarAppEventContent(props: CalendarAppEventContentProps) {
 				backgroundColor: label?.color,
 				color: label && theme.palette.getContrastText(label?.color)
 			}}
-			className={clsx('flex items-center w-full rounded-sm px-2 py-0.5 h-5.5 text-white')}
+			className={clsx('flex h-5.5 w-full items-center rounded-sm px-2 py-0.5 text-white')}
 		>
 			<Typography className="text-md font-semibold">{eventInfo.timeText}</Typography>
-			<Typography className="text-md px-1 truncate">{eventInfo.event.title}</Typography>
+			<Typography className="text-md truncate px-1">{eventInfo.event.title}</Typography>
 		</Box>
 	);
 }

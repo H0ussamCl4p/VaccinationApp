@@ -72,11 +72,11 @@ function AccountBalanceWidget() {
 	};
 
 	return (
-		<Paper className="flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden">
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm">
 			<div className="flex flex-col p-6 pb-4">
 				<div className="flex items-start justify-between">
 					<div className="flex flex-col">
-						<Typography className="text-lg font-medium tracking-tight leading-6 truncate">
+						<Typography className="truncate text-lg leading-6 font-medium tracking-tight">
 							Account Balance
 						</Typography>
 						<Typography
@@ -90,32 +90,32 @@ function AccountBalanceWidget() {
 					<div>
 						<Chip
 							size="small"
-							className="font-medium text-sm"
+							className="text-sm font-medium"
 							label="12 months"
 						/>
 					</div>
 				</div>
-				<div className="flex items-start mt-6 mr-2">
+				<div className="mt-6 mr-2 flex items-start">
 					<div className="flex flex-col">
-						<Typography className="font-semibold text-3xl md:text-5xl tracking-tighter">
+						<Typography className="text-3xl font-semibold tracking-tighter md:text-5xl">
 							{growRate}%
 						</Typography>
 						<Typography
-							className="font-medium text-sm leading-none"
+							className="text-sm leading-none font-medium"
 							color="text.secondary"
 						>
 							Average Monthly Growth
 						</Typography>
 					</div>
-					<div className="flex flex-col ml-8 md:ml-16">
-						<Typography className="font-semibold text-3xl md:text-5xl tracking-tighter">
+					<div className="ml-8 flex flex-col md:ml-16">
+						<Typography className="text-3xl font-semibold tracking-tighter md:text-5xl">
 							{ami.toLocaleString('en-US', {
 								style: 'currency',
 								currency: 'USD'
 							})}
 						</Typography>
 						<Typography
-							className="font-medium text-sm leading-none"
+							className="text-sm leading-none font-medium"
 							color="text.secondary"
 						>
 							Average Monthly Income
@@ -123,9 +123,9 @@ function AccountBalanceWidget() {
 					</div>
 				</div>
 			</div>
-			<div className="flex flex-col flex-auto">
+			<div className="flex flex-auto flex-col">
 				<ReactApexChart
-					className="flex-auto w-full h-full"
+					className="h-full w-full flex-auto"
 					options={chartOptions}
 					series={_.cloneDeep(series)}
 					type={chartOptions?.chart?.type}

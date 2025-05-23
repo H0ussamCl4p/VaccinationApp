@@ -33,7 +33,7 @@ function FuseHighlightDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Usage
@@ -53,7 +53,7 @@ function FuseHighlightDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Preview

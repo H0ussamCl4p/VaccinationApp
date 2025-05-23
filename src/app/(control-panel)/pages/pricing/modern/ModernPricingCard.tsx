@@ -45,11 +45,11 @@ function ModernPricingCard(props: ModernPricingCardProps) {
 					<Chip
 						label="POPULAR"
 						color="secondary"
-						className="flex h-8 items-center rounded-full px-8 text-center font-medium leading-none"
+						className="flex h-8 items-center rounded-full px-8 text-center leading-none font-medium"
 					/>
 				</div>
 			)}
-			<Typography className="text-4xl font-bold leading-[1.25] tracking-tight">{title}</Typography>
+			<Typography className="text-4xl leading-[1.25] font-bold tracking-tight">{title}</Typography>
 			<Typography
 				className="mt-2 text-lg font-medium tracking-tight"
 				color="text.secondary"
@@ -59,7 +59,7 @@ function ModernPricingCard(props: ModernPricingCardProps) {
 			<Divider className="bg-accent my-10 h-1 w-8 rounded-sm" />
 			<div className="flex items-baseline whitespace-nowrap">
 				<Typography className="mr-2 text-2xl">USD</Typography>
-				<Typography className="text-6xl font-semibold leading-[1.25] tracking-tight">
+				<Typography className="text-6xl leading-[1.25] font-semibold tracking-tight">
 					{period === 'month' && monthlyPrice}
 					{period === 'year' && yearlyPrice}
 				</Typography>

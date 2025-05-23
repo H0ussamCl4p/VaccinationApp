@@ -60,7 +60,7 @@ function NewLabelForm() {
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
 			<ListItem
-				className="p-0 mb-3"
+				className="mb-3 p-0"
 				dense
 			>
 				<Controller

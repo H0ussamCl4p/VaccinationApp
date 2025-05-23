@@ -16,7 +16,7 @@ function InstallationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mb-2.5 font-bold"
+				className="mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Prerequisites
@@ -30,7 +30,7 @@ function InstallationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Node.js
@@ -53,14 +53,14 @@ function InstallationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Installation
 			</Typography>
 
 			<Typography
-				className="text-lg mt-6 mb-2.5 font-bold"
+				className="mt-6 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				A. Installing Prerequisites
@@ -79,7 +79,7 @@ function InstallationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-6 mb-2.5 font-bold"
+				className="mt-6 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				B. Installing Fuse React
@@ -91,7 +91,7 @@ function InstallationDoc() {
 
 			<div className="mx-4 my-8">
 				<Typography
-					className="flex text-lg mb-2.5 font-bold"
+					className="mb-2.5 flex text-lg font-bold"
 					variant="h6"
 				>
 					B.1. Choose which version you want to install
@@ -103,7 +103,7 @@ function InstallationDoc() {
 					demo and skeleton options.
 				</Typography>
 
-				<ul className="list-disc mx-4">
+				<ul className="mx-4 list-disc">
 					<li>
 						<Typography
 							className="mt-3 flex flex-col gap-1"
@@ -158,7 +158,7 @@ function InstallationDoc() {
 				</ul>
 
 				<Typography
-					className="flex text-lg mt-8 mb-2.5 font-bold"
+					className="mt-8 mb-2.5 flex text-lg font-bold"
 					variant="h6"
 				>
 					B.2. Unzip
@@ -171,7 +171,7 @@ function InstallationDoc() {
 			</div>
 
 			<Typography
-				className="text-lg mt-6 mb-2.5 font-bold"
+				className="mt-6 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				C. Run the installation command

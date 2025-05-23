@@ -110,20 +110,20 @@ function NotificationPanel() {
 			disableSwipeToOpen
 		>
 			<IconButton
-				className="absolute right-0 top-0 z-999 m-1"
+				className="absolute top-0 right-0 z-999 m-1"
 				onClick={handleClose}
 				size="large"
 			>
 				<FuseSvgIcon color="action">heroicons-outline:x-mark</FuseSvgIcon>
 			</IconButton>
 
-			<FuseScrollbars className="flex flex-col p-4 h-full">
+			<FuseScrollbars className="flex h-full flex-col p-4">
 				{notifications && notifications?.length > 0 ? (
 					<div className="flex flex-auto flex-col">
 						<div className="mb-8 flex items-end justify-between pt-34">
-							<Typography className="text-2xl font-bold leading-none">Notifications</Typography>
+							<Typography className="text-2xl leading-none font-bold">Notifications</Typography>
 							<Typography
-								className="cursor-pointer text-md underline"
+								className="text-md cursor-pointer underline"
 								color="secondary"
 								onClick={handleDismissAll}
 							>

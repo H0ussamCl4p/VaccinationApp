@@ -67,7 +67,7 @@ function BoardList(props: BoardListProps) {
 						})}
 						className={clsx(
 							snapshot.isDragging ? 'shadow-lg' : 'shadow-0',
-							'w-64 sm:w-80 mx-2 max-h-full flex flex-col rounded-lg border'
+							'mx-2 flex max-h-full w-64 flex-col rounded-lg border sm:w-80'
 						)}
 						square
 					>
@@ -80,7 +80,7 @@ function BoardList(props: BoardListProps) {
 						/>
 
 						<CardContent
-							className="flex flex-col flex-auto h-full min-h-0 w-full p-0 overflow-auto"
+							className="flex h-full min-h-0 w-full flex-auto flex-col overflow-auto p-0"
 							ref={contentScrollEl}
 						>
 							<Droppable
@@ -91,7 +91,7 @@ function BoardList(props: BoardListProps) {
 								{(_provided) => (
 									<div
 										ref={_provided.innerRef}
-										className="flex flex-col w-full h-full min-h-0.25 p-3 gap-3"
+										className="flex h-full min-h-0.25 w-full flex-col gap-3 p-3"
 									>
 										{cardIds.map((cardId, index) => (
 											<BoardCard

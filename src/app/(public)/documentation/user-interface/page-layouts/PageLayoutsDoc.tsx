@@ -15,7 +15,7 @@ function PageLayoutsDoc() {
 				Page Layouts
 			</Typography>
 			<div className="prose prose-sm dark:prose-invert">
-				<Typography className="text-2xl font-bold mb-4">Introduction</Typography>
+				<Typography className="mb-4 text-2xl font-bold">Introduction</Typography>
 				<Typography>
 					Page layouts are set of pre-made layouts that can be used as the starter on any page/app design.
 					While they provide some styling by default, it's very minimal and can be easily modified from the
@@ -78,7 +78,7 @@ function PageLayoutsDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Page Layout Components

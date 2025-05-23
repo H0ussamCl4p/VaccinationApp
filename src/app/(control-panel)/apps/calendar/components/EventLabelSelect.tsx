@@ -45,7 +45,7 @@ function EventLabelSelect(props: EventLabelSelectProps) {
 						className="gap-3"
 					>
 						<Box
-							className="w-3 h-3 shrink-0 rounded-full"
+							className="h-3 w-3 shrink-0 rounded-full"
 							sx={{ backgroundColor: label.color }}
 						/>
 						<span>{label.title}</span>

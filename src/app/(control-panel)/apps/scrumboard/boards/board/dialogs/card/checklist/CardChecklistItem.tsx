@@ -56,7 +56,7 @@ function CardChecklistItem(props: CardChecklistItemProps) {
 				render={({ field }) => (
 					<TextField
 						{...field}
-						className="flex flex-1 mx-2"
+						className="mx-2 flex flex-1"
 						variant="outlined"
 					/>
 				)}

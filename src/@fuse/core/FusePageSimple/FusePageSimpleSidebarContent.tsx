@@ -22,7 +22,7 @@ function FusePageSimpleSidebarContent(props: FusePageSimpleSidebarContentProps) 
 
 	return (
 		<FuseScrollbars enable={innerScroll}>
-			<div className="FusePageSimple-sidebarContent flex flex-col min-h-full lg:min-w-0">
+			<div className="FusePageSimple-sidebarContent flex min-h-full flex-col lg:min-w-0">
 				{content || children}
 			</div>
 		</FuseScrollbars>

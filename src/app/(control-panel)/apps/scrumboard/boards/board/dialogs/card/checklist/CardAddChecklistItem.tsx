@@ -57,7 +57,7 @@ function CardAddChecklistItem(props: CardAddChecklistItemProps) {
 					render={({ field }) => (
 						<TextField
 							{...field}
-							className="flex flex-1 mx-2"
+							className="mx-2 flex flex-1"
 							name="name"
 							variant="outlined"
 							placeholder="Add an item"

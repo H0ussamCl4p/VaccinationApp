@@ -24,10 +24,10 @@ function IssuesWidget() {
 	const { data, title } = widget;
 
 	return (
-		<Paper className="flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden">
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm">
 			<div className="flex items-center justify-between px-2 pt-2">
 				<Typography
-					className="px-3 text-lg font-medium tracking-tight leading-6 truncate"
+					className="truncate px-3 text-lg leading-6 font-medium tracking-tight"
 					color="text.secondary"
 				>
 					{title}
@@ -36,14 +36,14 @@ function IssuesWidget() {
 					<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>
 				</IconButton>
 			</div>
-			<div className="text-center mt-4">
-				<Typography className="text-7xl sm:text-8xl font-bold tracking-tight leading-none text-amber-500">
+			<div className="mt-4 text-center">
+				<Typography className="text-7xl leading-none font-bold tracking-tight text-amber-500 sm:text-8xl">
 					{String(data.count)}
 				</Typography>
 				<Typography className="text-lg font-medium text-amber-600">{data.name}</Typography>
 			</div>
 			<Typography
-				className="flex items-baseline justify-center w-full mt-5 mb-6 gap-2"
+				className="mt-5 mb-6 flex w-full items-baseline justify-center gap-2"
 				color="text.secondary"
 			>
 				<span className="truncate">{data.extra.name}:</span>

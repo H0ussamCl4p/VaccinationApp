@@ -16,13 +16,13 @@ function ClassicSignOutPage() {
 						alt="logo"
 					/>
 
-					<Typography className="mt-8 text-center text-4xl font-extrabold leading-[1.25] tracking-tight">
+					<Typography className="mt-8 text-center text-4xl leading-[1.25] font-extrabold tracking-tight">
 						You have signed out!
 					</Typography>
 					<Typography className="mt-0.5 flex justify-center font-medium">Redirecting in 5 seconds</Typography>
 
 					<Typography
-						className="mt-8 text-center text-md font-medium"
+						className="text-md mt-8 text-center font-medium"
 						color="text.secondary"
 					>
 						<span>Go to</span>

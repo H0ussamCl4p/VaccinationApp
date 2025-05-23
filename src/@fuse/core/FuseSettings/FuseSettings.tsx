@@ -160,7 +160,7 @@ function FuseSettings(props: FuseSettingsProps) {
 				)}
 
 				<Typography
-					className="my-4 text-md italic"
+					className="text-md my-4 italic"
 					color="text.secondary"
 				>
 					*Not all option combinations are available

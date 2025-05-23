@@ -34,13 +34,13 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 	}
 
 	return (
-		<div className="flex flex-wrap w-full items-center p-4 pb-0 md:pb-0 gap-4 md:gap-0">
-			<div className="w-full flex items-center gap-2">
+		<div className="flex w-full flex-wrap items-center gap-4 p-4 pb-0 md:gap-0 md:pb-0">
+			<div className="flex w-full items-center gap-2">
 				{isMobile && (
 					<IconButton
 						onClick={(ev) => onToggleLeftSidebar(ev)}
 						aria-label="open left sidebar"
-						className="border border-divider rounded-md w-6 h-6"
+						className="border-divider h-6 w-6 rounded-md border"
 						size="small"
 					>
 						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
@@ -50,22 +50,22 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 				<PageBreadcrumb />
 			</div>
 
-			<div className="flex flex-col flex-auto">
+			<div className="flex flex-auto flex-col">
 				<div className="flex items-center gap-2">
 					<Typography
-						className="font-medium text-2xl"
+						className="text-2xl font-medium"
 						color="text.secondary"
 					>
 						Bitcoin
 					</Typography>
 					<Typography
-						className="font-medium text-lg tracking-wider"
+						className="text-lg font-medium tracking-wider"
 						color="text.secondary"
 					>
 						(BTC)
 					</Typography>
 				</div>
-				<div className="flex items-end mt-1 gap-1.5">
+				<div className="mt-1 flex items-end gap-1.5">
 					<Typography className="font-mono text-3xl leading-none tracking-tight">
 						{btc.amount.toLocaleString('en-US', {
 							style: 'currency',
@@ -76,7 +76,7 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 						<FuseSvgIcon
 							size={20}
 							className={clsx(
-								'text-green-500 mx-0.5 mb-px',
+								'mx-0.5 mb-px text-green-500',
 								btc.trend.dir === 'up' && 'text-green-500',
 								btc.trend.dir === 'down' && 'text-red-500'
 							)}
@@ -88,7 +88,7 @@ function CryptoDashboardAppHeader(props: CryptoDashboardAppHeaderProps) {
 
 						<Typography
 							className={clsx(
-								'font-mono font-medium text-lg leading-none mb-px',
+								'mb-px font-mono text-lg leading-none font-medium',
 								btc.trend.dir === 'up' && 'text-green-500',
 								btc.trend.dir === 'down' && 'text-red-500'
 							)}

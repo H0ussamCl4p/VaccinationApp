@@ -25,16 +25,16 @@ function ContactsHeader() {
 	}, [resetSearchText]);
 
 	return (
-		<div className="px-6 py-4 w-full">
+		<div className="w-full px-6 py-4">
 			<PageBreadcrumb className="mb-2" />
 
-			<div className="flex sm:flex-row gap-1 items-center md:items-start">
-				<div className="flex flex-col flex-auto gap-1">
+			<div className="flex items-center gap-1 sm:flex-row md:items-start">
+				<div className="flex flex-auto flex-col gap-1">
 					<motion.span
 						initial={{ x: -20 }}
 						animate={{ x: 0, transition: { delay: 0.2 } }}
 					>
-						<Typography className="text-4xl font-extrabold leading-none tracking-tight">
+						<Typography className="text-4xl leading-none font-extrabold tracking-tight">
 							Contacts
 						</Typography>
 					</motion.span>
@@ -44,7 +44,7 @@ function ContactsHeader() {
 					>
 						<Typography
 							component={motion.span}
-							className="text-base font-medium ml-0.5"
+							className="ml-0.5 text-base font-medium"
 							color="text.secondary"
 						>
 							{`${filteredData?.length} contacts`}
@@ -56,7 +56,7 @@ function ContactsHeader() {
 						component={motion.div}
 						initial={{ y: -20, opacity: 0 }}
 						animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}
-						className="flex sm:w-auto items-center px-3 border-1 rounded-lg h-9 gap-2"
+						className="flex h-9 items-center gap-2 rounded-lg border-1 px-3 sm:w-auto"
 					>
 						<FuseSvgIcon color="action">heroicons-outline:magnifying-glass</FuseSvgIcon>
 
@@ -82,7 +82,7 @@ function ContactsHeader() {
 						to="/apps/contacts/new"
 					>
 						<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
-						<span className="hidden sm:flex mx-2">Add</span>
+						<span className="mx-2 hidden sm:flex">Add</span>
 					</Button>
 				</div>
 			</div>

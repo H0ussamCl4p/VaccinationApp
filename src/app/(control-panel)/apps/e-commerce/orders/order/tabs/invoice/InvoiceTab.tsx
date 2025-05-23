@@ -54,10 +54,10 @@ function InvoiceTab(props: InvoiceTabProps) {
 	});
 
 	return (
-		<Root className="w-full max-w-7xl grow shrink-0 p-0">
+		<Root className="w-full max-w-7xl shrink-0 grow p-0">
 			{order && (
 				<Card
-					className="w-3xl mx-auto"
+					className="mx-auto w-3xl"
 					elevation={0}
 				>
 					<CardContent className="p-22 print:p-0">
@@ -82,7 +82,7 @@ function InvoiceTab(props: InvoiceTabProps) {
 													INVOICE
 												</Typography>
 											</td>
-											<td className="pb-1 px-2">
+											<td className="px-2 pb-1">
 												<Typography
 													className="font-light"
 													variant="h6"
@@ -266,7 +266,7 @@ function InvoiceTab(props: InvoiceTabProps) {
 								</div>
 
 								<Typography
-									className="font-normal mb-16 px-6"
+									className="mb-16 px-6 font-normal"
 									variant="caption"
 									color="text.secondary"
 								>

@@ -92,24 +92,24 @@ function SimpleFormExample() {
 	const data = watch();
 
 	return (
-		<div className="flex w-full max-w-screen-md justify-start items-start">
+		<div className="flex w-full max-w-screen-md items-start justify-start">
 			<form
 				className="w-1/2"
 				// eslint-disable-next-line no-console
 				onSubmit={handleSubmit((_data) => console.info(_data))}
 			>
 				<div className="mt-12 mb-4">
-					<Typography className="mb-6 font-medium text-base">Native Input:</Typography>
+					<Typography className="mb-6 text-base font-medium">Native Input:</Typography>
 
 					<input
-						className={clsx('border-1 outline-hidden rounded-lg p-2', !!errors.Native && 'border-red')}
+						className={clsx('rounded-lg border-1 p-2 outline-hidden', !!errors.Native && 'border-red')}
 						{...register('Native')}
 						required
 					/>
 
 					{!!errors.Native && (
 						<Typography
-							className="px-1 py-2 font-medium text-base"
+							className="px-1 py-2 text-base font-medium"
 							color="error"
 						>
 							{errors?.Native?.message}
@@ -127,7 +127,7 @@ function SimpleFormExample() {
 								required
 							>
 								<FormLabel
-									className="font-medium text-base"
+									className="text-base font-medium"
 									component="legend"
 								>
 									MUI Checkbox
@@ -158,7 +158,7 @@ function SimpleFormExample() {
 								required
 							>
 								<FormLabel
-									className="font-medium text-base"
+									className="text-base font-medium"
 									component="legend"
 								>
 									Radio Group
@@ -214,7 +214,7 @@ function SimpleFormExample() {
 								fullWidth
 							>
 								<FormLabel
-									className="font-medium text-base"
+									className="text-base font-medium"
 									component="legend"
 								>
 									MUI Select
@@ -246,7 +246,7 @@ function SimpleFormExample() {
 								error={!!errors.Switch}
 							>
 								<FormLabel
-									className="font-medium text-base"
+									className="text-base font-medium"
 									component="legend"
 								>
 									MUI Switch
@@ -265,7 +265,7 @@ function SimpleFormExample() {
 				</div>
 
 				<div className="mt-12 mb-4">
-					<Typography className="mb-6 font-medium text-base">Autocomplete</Typography>
+					<Typography className="mb-6 text-base font-medium">Autocomplete</Typography>
 					<Controller
 						name="Autocomplete"
 						control={control}
@@ -303,7 +303,7 @@ function SimpleFormExample() {
 				</div>
 
 				<div className="mt-12 mb-4">
-					<Typography className="mb-6 font-medium text-base">DateTimePicker</Typography>
+					<Typography className="mb-6 text-base font-medium">DateTimePicker</Typography>
 
 					<Controller
 						name="DateTimePicker"
@@ -336,7 +336,7 @@ function SimpleFormExample() {
 					/>
 				</div>
 
-				<div className="flex my-12 items-center">
+				<div className="my-12 flex items-center">
 					<Button
 						className="mx-2"
 						variant="contained"
@@ -359,7 +359,7 @@ function SimpleFormExample() {
 				</div>
 			</form>
 
-			<div className="w-1/2 my-12 p-6">
+			<div className="my-12 w-1/2 p-6">
 				<div className="mb-3">
 					<Typography>Is Valid: {isValid ? 'true' : 'false'}</Typography>
 				</div>
@@ -369,18 +369,18 @@ function SimpleFormExample() {
 				</div>
 
 				<div className="mb-3">
-					<pre className="language-js p-6 w-100">{JSON.stringify(data, null, 2)}</pre>
+					<pre className="language-js w-100 p-6">{JSON.stringify(data, null, 2)}</pre>
 				</div>
 
 				<div className="mb-3">
 					<Typography>Touched fields</Typography>
 
-					<pre className="language-js p-6 w-100">{JSON.stringify(touchedFields, null, 2)}</pre>
+					<pre className="language-js w-100 p-6">{JSON.stringify(touchedFields, null, 2)}</pre>
 				</div>
 
 				<div className="mb-3">
 					<Typography
-						className="mt-4 font-medium text-md italic"
+						className="text-md mt-4 font-medium italic"
 						color="text.secondary"
 					>
 						Render Count: {renderCount}

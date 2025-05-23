@@ -197,7 +197,7 @@ function CalendarApp() {
 		<>
 			<Root
 				content={
-					<Paper className="flex flex-col flex-auto overflow-hidden min-h-0">
+					<Paper className="flex min-h-0 flex-auto flex-col overflow-hidden">
 						<CalendarHeader
 							calendarRef={calendarRef}
 							currentDate={currentDate}

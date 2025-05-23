@@ -56,7 +56,7 @@ function MembersMenu(props: MembersMenuProps) {
 							>
 								<Checkbox checked={memberIds.includes(member.id)} />
 								<Avatar
-									className="w-8 h-8"
+									className="h-8 w-8"
 									src={member.avatar}
 								/>
 								<ListItemText className="mx-2">{member.name}</ListItemText>

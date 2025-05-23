@@ -36,18 +36,18 @@ function TimelineTab() {
 			className="w-full"
 		>
 			<div className="md:flex">
-				<div className="flex flex-col w-full md:w-80 md:ltr:mr-8 md:rtl:ml-8">
+				<div className="flex w-full flex-col md:w-80 md:ltr:mr-8 md:rtl:ml-8">
 					<Card
 						component={motion.div}
 						variants={item}
-						className="flex flex-col w-full px-8 pt-6"
+						className="flex w-full flex-col px-8 pt-6"
 					>
-						<div className="flex justify-between items-center pb-4">
-							<Typography className="text-2xl font-semibold leading-[1.25]">Latest Activity</Typography>
+						<div className="flex items-center justify-between pb-4">
+							<Typography className="text-2xl leading-[1.25] font-semibold">Latest Activity</Typography>
 							<Button
 								color="inherit"
 								size="small"
-								className="font-medium -mx-2"
+								className="-mx-2 font-medium"
 							>
 								See All
 							</Button>
@@ -59,14 +59,14 @@ function TimelineTab() {
 					</Card>
 				</div>
 
-				<div className="flex flex-col flex-1">
+				<div className="flex flex-1 flex-col">
 					<Card
 						component={motion.div}
 						variants={item}
-						className="w-full overflow-hidden w-full mb-8"
+						className="mb-8 w-full overflow-hidden"
 					>
 						<Input
-							className="p-6 w-full"
+							className="w-full p-6"
 							classes={{ root: 'text-base' }}
 							placeholder="Write something.."
 							multiline
@@ -75,7 +75,7 @@ function TimelineTab() {
 							disableUnderline
 						/>
 						<Box
-							className="card-footer flex items-center flex-row border-t-1 px-6 py-3"
+							className="card-footer flex flex-row items-center border-t-1 px-6 py-3"
 							sx={(theme) => ({
 								backgroundColor: lighten(theme.palette.background.default, 0.02),
 								...theme.applyStyles('light', {

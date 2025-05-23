@@ -29,7 +29,7 @@ import RadialBarRaw from './examples/RadialBar.tsx?raw';
 function ReactApexchartsDoc() {
 	return (
 		<>
-			<div className="flex w-full items-center justify-between mb-6">
+			<div className="mb-6 flex w-full items-center justify-between">
 				<Typography variant="h4">react-apexcharts</Typography>
 				<Button
 					variant="contained"
@@ -55,7 +55,7 @@ function ReactApexchartsDoc() {
 			<hr className="not-prose" />
 
 			<Typography
-				className="text-5xl mt-8 mb-2"
+				className="mt-8 mb-2 text-5xl"
 				component="h2"
 			>
 				Example Usages
@@ -98,7 +98,7 @@ function ReactApexchartsDoc() {
 			/>
 
 			<Typography
-				className="text-5xl mt-8 mb-2"
+				className="mt-8 mb-2 text-5xl"
 				component="h2"
 			>
 				Demos

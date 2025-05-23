@@ -190,7 +190,7 @@ function MessengerPanel() {
 			{...handlers}
 		>
 			<div
-				className="panel flex flex-col max-w-full"
+				className="panel flex max-w-full flex-col"
 				ref={ref}
 			>
 				<AppBar
@@ -199,9 +199,9 @@ function MessengerPanel() {
 				>
 					<Toolbar className="px-1">
 						{(!open || selectedChatId === '') && (
-							<div className="flex flex-1 items-center px-0.75 gap-3">
+							<div className="flex flex-1 items-center gap-3 px-0.75">
 								<IconButton
-									className="w-14 h-14"
+									className="h-14 w-14"
 									color="inherit"
 									onClick={() => openChatPanel()}
 									size="large"
@@ -240,13 +240,13 @@ function MessengerPanel() {
 						</div>
 					</Toolbar>
 				</AppBar>
-				<Paper className="flex flex-1 flex-row min-h-px shadow-0">
+				<Paper className="shadow-0 flex min-h-px flex-1 flex-row">
 					<ContactList className="flex shrink-0" />
 
 					{open && selectedChatId ? (
-						<Chat className="flex flex-1 z-10" />
+						<Chat className="z-10 flex flex-1" />
 					) : (
-						<div className="flex flex-col flex-1 items-center justify-center p-6">
+						<div className="flex flex-1 flex-col items-center justify-center p-6">
 							<FuseSvgIcon
 								size={128}
 								color="disabled"
@@ -254,7 +254,7 @@ function MessengerPanel() {
 								heroicons-outline:chat-bubble-left-right
 							</FuseSvgIcon>
 							<Typography
-								className="px-4 pb-6 mt-6 text-center"
+								className="mt-6 px-4 pb-6 text-center"
 								color="text.secondary"
 							>
 								Select a contact to start a conversation.

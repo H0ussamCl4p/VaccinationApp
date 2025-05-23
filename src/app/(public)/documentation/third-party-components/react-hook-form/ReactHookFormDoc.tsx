@@ -12,7 +12,7 @@ import SimpleFormExample from './examples/SimpleFormExample';
 function ReactHookFormDoc() {
 	return (
 		<>
-			<div className="flex w-full items-center justify-between mb-6">
+			<div className="mb-6 flex w-full items-center justify-between">
 				<Typography variant="h4">React Hook Form</Typography>
 
 				<Button
@@ -38,13 +38,13 @@ function ReactHookFormDoc() {
 			<hr className="not-prose" />
 
 			<Typography
-				className="text-5xl mt-8 mb-2"
+				className="mt-8 mb-2 text-5xl"
 				component="h2"
 			>
 				Example Usages
 			</Typography>
 			<Typography
-				className="text-lg mt-8 mb-4"
+				className="mt-8 mb-4 text-lg"
 				component="h4"
 			>
 				Example usage with Material-UI elements and form validation
@@ -57,7 +57,7 @@ function ReactHookFormDoc() {
 			/>
 
 			<Typography
-				className="text-5xl mt-8 mb-2"
+				className="mt-8 mb-2 text-5xl"
 				component="h2"
 			>
 				Demos

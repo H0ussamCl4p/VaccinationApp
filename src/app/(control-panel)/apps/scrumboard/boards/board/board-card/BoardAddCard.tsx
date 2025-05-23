@@ -119,7 +119,7 @@ function BoardAddCard(props: BoardAddCardProps) {
 											...field,
 											endAdornment: (
 												<InputAdornment
-													className="flex items-center min-h-full"
+													className="flex min-h-full items-center"
 													position="end"
 												>
 													<IconButton
@@ -129,7 +129,7 @@ function BoardAddCard(props: BoardAddCardProps) {
 														<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
 													</IconButton>
 													<Button
-														className="rounded-sm min-h-0 p-0.5 mx-1"
+														className="mx-1 min-h-0 rounded-sm p-0.5"
 														variant="contained"
 														color="secondary"
 														type="submit"

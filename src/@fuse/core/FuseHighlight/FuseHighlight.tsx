@@ -53,7 +53,7 @@ function FuseHighlight(props: FuseHighlightProps) {
 	}
 
 	return (
-		<div className={clsx('relative not-prose', className)}>
+		<div className={clsx('not-prose relative', className)}>
 			{copy && (
 				<Tooltip
 					title="Copied!"
@@ -66,7 +66,7 @@ function FuseHighlight(props: FuseHighlightProps) {
 						onClick={handleCopy}
 						size="small"
 						color="secondary"
-						className="absolute top-0 right-0 m-1.5 z-10 rounded-sm p-0 text-md min-h-0 h-auto w-auto min-w-0 px-2 py-1"
+						className="text-md absolute top-0 right-0 z-10 m-1.5 h-auto min-h-0 w-auto min-w-0 rounded-sm p-0 px-2 py-1"
 						classes={{ startIcon: 'mr-1' }}
 						sx={{
 							backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.6)`,

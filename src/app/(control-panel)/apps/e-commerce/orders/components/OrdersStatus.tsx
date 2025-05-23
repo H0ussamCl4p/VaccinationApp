@@ -18,7 +18,7 @@ function OrdersStatus(props: OrdersStatusProps) {
 	return (
 		<div
 			className={clsx(
-				'inline text-sm font-medium py-1 px-2 rounded-sm truncate',
+				'inline truncate rounded-sm px-2 py-1 text-sm font-medium',
 				_.find(orderStatuses, { name })?.color
 			)}
 		>

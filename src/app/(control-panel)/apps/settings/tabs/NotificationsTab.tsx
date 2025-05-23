@@ -65,7 +65,7 @@ function NotificationsTab() {
 		<div className="w-full max-w-5xl">
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className="flex flex-col w-full gap-12"
+				className="flex w-full flex-col gap-12"
 			>
 				<div>
 					<Typography className="w-full text-xl font-medium">Alerts</Typography>
@@ -75,7 +75,7 @@ function NotificationsTab() {
 								name="communication"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',
@@ -103,7 +103,7 @@ function NotificationsTab() {
 								name="security"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',
@@ -133,7 +133,7 @@ function NotificationsTab() {
 								name="meetups"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',
@@ -169,7 +169,7 @@ function NotificationsTab() {
 								name="comments"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',
@@ -196,7 +196,7 @@ function NotificationsTab() {
 								name="mention"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',
@@ -223,7 +223,7 @@ function NotificationsTab() {
 								name="follow"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',
@@ -250,7 +250,7 @@ function NotificationsTab() {
 								name="inquiry"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',

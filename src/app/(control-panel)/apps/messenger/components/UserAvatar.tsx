@@ -54,7 +54,7 @@ function UserAvatar(props: UserAvatarPropsType) {
 			<Avatar
 				src={user?.avatar}
 				alt={user?.name}
-				className="w-full h-full"
+				className="h-full w-full"
 			>
 				{user?.name && (!user?.avatar || user?.avatar === '') ? user?.name[0] : ''}
 			</Avatar>

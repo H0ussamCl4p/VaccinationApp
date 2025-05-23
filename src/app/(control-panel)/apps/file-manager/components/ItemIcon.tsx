@@ -45,7 +45,7 @@ function ItemIcon(props: ItemIconProps) {
 			</FuseSvgIcon>
 			<TypeBadge
 				color={type}
-				className="absolute left-0 bottom-0 px-1 rounded-sm text-xs font-semibold leading-normal text-white"
+				className="absolute bottom-0 left-0 rounded-sm px-1 text-xs leading-normal font-semibold text-white"
 			>
 				{type}
 			</TypeBadge>

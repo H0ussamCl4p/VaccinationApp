@@ -28,17 +28,17 @@ function CurrentStatementWidget() {
 	}
 
 	return (
-		<Paper className="relative flex flex-col flex-auto rounded-xl shadow-sm overflow-hidden">
+		<Paper className="relative flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm">
 			<div className="flex items-center justify-between px-2 pt-2">
-				<div className="px-2 flex flex-col">
-					<Typography className="text-lg font-medium tracking-tight leading-6 truncate">
+				<div className="flex flex-col px-2">
+					<Typography className="truncate text-lg leading-6 font-medium tracking-tight">
 						Current Statement
 					</Typography>
 					{status === 'paid' && (
-						<Typography className="text-green-600 font-medium text-sm">Paid on {date}</Typography>
+						<Typography className="text-sm font-medium text-green-600">Paid on {date}</Typography>
 					)}
 					{status === 'pending' && (
-						<Typography className="text-red-600 font-medium text-sm">Must be paid before {date}</Typography>
+						<Typography className="text-sm font-medium text-red-600">Must be paid before {date}</Typography>
 					)}
 				</div>
 				<div className="">
@@ -47,43 +47,43 @@ function CurrentStatementWidget() {
 					</IconButton>
 				</div>
 			</div>
-			<div className="flex flex-row flex-wrap p-4 gap-3">
-				<div className="flex flex-col my-3">
+			<div className="flex flex-row flex-wrap gap-3 p-4">
+				<div className="my-3 flex flex-col">
 					<Typography
 						color="text.secondary"
-						className="text-sm font-medium leading-none"
+						className="text-sm leading-none font-medium"
 					>
 						Card Limit
 					</Typography>
-					<Typography className="mt-2 font-medium text-3xl leading-none">
+					<Typography className="mt-2 text-3xl leading-none font-medium">
 						{limit.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
 						})}
 					</Typography>
 				</div>
-				<div className="flex flex-col my-3">
+				<div className="my-3 flex flex-col">
 					<Typography
 						color="text.secondary"
-						className="text-sm font-medium leading-none"
+						className="text-sm leading-none font-medium"
 					>
 						Spent
 					</Typography>
-					<Typography className="mt-2 font-medium text-3xl leading-none">
+					<Typography className="mt-2 text-3xl leading-none font-medium">
 						{spent.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
 						})}
 					</Typography>
 				</div>
-				<div className="flex flex-col my-3">
+				<div className="my-3 flex flex-col">
 					<Typography
 						color="text.secondary"
-						className="text-sm font-medium leading-none"
+						className="text-sm leading-none font-medium"
 					>
 						Minimum
 					</Typography>
-					<Typography className="mt-2 font-medium text-3xl leading-none">
+					<Typography className="mt-2 text-3xl leading-none font-medium">
 						{minimum.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
@@ -92,11 +92,11 @@ function CurrentStatementWidget() {
 				</div>
 			</div>
 
-			<div className="absolute bottom-0 ltr:right-0 rtl:left-0 w-24 h-24 -m-6">
+			<div className="absolute bottom-0 -m-6 h-24 w-24 ltr:right-0 rtl:left-0">
 				{status === 'paid' && (
 					<FuseSvgIcon
 						size={96}
-						className="opacity-25 text-green-500 dark:text-green-400"
+						className="text-green-500 opacity-25 dark:text-green-400"
 					>
 						heroicons-outline:check-circle
 					</FuseSvgIcon>
@@ -105,7 +105,7 @@ function CurrentStatementWidget() {
 				{status === 'pending' && (
 					<FuseSvgIcon
 						size={96}
-						className="opacity-25 text-red-500 dark:text-red-400"
+						className="text-red-500 opacity-25 dark:text-red-400"
 					>
 						heroicons-outline:exclamation-circle
 					</FuseSvgIcon>

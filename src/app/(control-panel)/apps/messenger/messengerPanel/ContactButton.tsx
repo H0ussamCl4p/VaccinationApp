@@ -74,7 +74,7 @@ function ContactButton(props: ContactButtonProps) {
 			<Button
 				onClick={() => onClick(contact.id)}
 				className={clsx(
-					'contactButton rounded-none py-1 h-auto min-h-auto max-h-none',
+					'contactButton h-auto max-h-none min-h-auto rounded-none py-1',
 					selectedChatId === contact.id && 'active'
 				)}
 			>

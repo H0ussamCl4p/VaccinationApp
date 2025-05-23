@@ -99,7 +99,7 @@ function SettingsPanel(props: SettingsPanelProps) {
 			}}
 			{...settingsHandlers}
 		>
-			<FuseScrollbars className="p-4 sm:p-6 flex flex-col gap-8">
+			<FuseScrollbars className="flex flex-col gap-8 p-4 sm:p-6">
 				<IconButton
 					className="fixed top-0 z-10 ltr:right-0 rtl:left-0"
 					onClick={onClose}

@@ -42,7 +42,7 @@ function DocumentationLayout() {
 	return (
 		<Root
 			header={
-				<div className="flex flex-col items-start sm:items-center sm:flex-row justify-center px-3 max-w-full h-16">
+				<div className="flex h-16 max-w-full flex-col items-start justify-center px-3 sm:flex-row sm:items-center">
 					<div className="flex flex-1 items-center">
 						<IconButton
 							onClick={() => setLeftSidebarOpen(!leftSidebarOpen)}
@@ -56,7 +56,7 @@ function DocumentationLayout() {
 							maxItems={isMobile ? 2 : 5}
 						/>
 					</div>
-					<div className="flex shrink justify-end items-center gap-1">
+					<div className="flex shrink items-center justify-end gap-1">
 						<PurchaseButton size="small">Purchase</PurchaseButton>
 						<Button
 							className="whitespace-nowrap"
@@ -73,8 +73,8 @@ function DocumentationLayout() {
 				</div>
 			}
 			content={
-				<div className="p-4 md:p-6 min-h-full flex flex-auto flex-col">
-					<div className="flex flex-col flex-1 relative pb-8 prose max-w-6xl dark:prose-invert">
+				<div className="flex min-h-full flex-auto flex-col p-4 md:p-6">
+					<div className="prose dark:prose-invert relative flex max-w-6xl flex-1 flex-col pb-8">
 						<Outlet />
 					</div>
 				</div>

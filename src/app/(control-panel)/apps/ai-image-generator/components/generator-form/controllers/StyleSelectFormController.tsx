@@ -58,7 +58,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 			</Typography>
 
 			<Paper
-				className="cursor-pointer rounded-md border shadow-none h-16 flex items-end relative overflow-hidden w-full"
+				className="relative flex h-16 w-full cursor-pointer items-end overflow-hidden rounded-md border shadow-none"
 				onClick={handleClick}
 				style={{
 					backgroundImage: selectedOption ? `url(${selectedOption.image})` : 'none',
@@ -68,7 +68,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 			>
 				{/* Preview of selected option */}
 				<Box
-					className="flex flex-1 items-end h-full"
+					className="flex h-full flex-1 items-end"
 					sx={{
 						background: `linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, ${alpha(selectedColor, 0.4)} 60%, ${alpha(selectedColor, 0.5)}  70%, ${alpha(selectedColor, 0.95)} 100%)`,
 						backgroundBlendMode: 'multiply'
@@ -77,7 +77,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 					<div className="flex flex-1">
 						{selectedOption && (
 							<Typography
-								className="text-md font-medium px-2 pb-1"
+								className="text-md px-2 pb-1 font-medium"
 								color={selectedContrastTextColor}
 							>
 								{selectedOption.label}
@@ -114,7 +114,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 							key={option.value}
 							onClick={() => handleSelect(option.value)}
 							selected={value === option.value}
-							className="flex flex-col items-end h-24 rounded-md overflow-hidden shadow-sm hover:shadow-md"
+							className="flex h-24 flex-col items-end overflow-hidden rounded-md shadow-sm hover:shadow-md"
 							sx={{
 								padding: 0,
 								backgroundImage: `url(${option.image})`,
@@ -123,7 +123,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 							}}
 						>
 							<Box
-								className="flex flex-col flex-1 justify-end h-full w-full px-1.5 py-1"
+								className="flex h-full w-full flex-1 flex-col justify-end px-1.5 py-1"
 								sx={{
 									background: `linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, ${alpha(color, 0.4)} 60%, ${alpha(color, 0.5)}  70%, ${alpha(color, 0.95)} 100%)`,
 									backgroundBlendMode: 'multiply'
@@ -136,7 +136,7 @@ function StyleSelectFormController(props: StyleSelectFormControllerProps) {
 									{option.label}
 								</Typography>
 								<Typography
-									className="text-sm opacity-80 truncate"
+									className="truncate text-sm opacity-80"
 									color={contrastTextColor}
 								>
 									{option.description}

@@ -21,16 +21,16 @@ function HelpCenterHome() {
 	const { data: faqsMost } = useFaqsByCategory(mostFaqCategoryId);
 
 	return (
-		<div className="flex flex-col flex-auto min-w-0">
+		<div className="flex min-w-0 flex-auto flex-col">
 			<ThemeProvider theme={mainThemeDark}>
 				<Box
-					className="relative pt-8 pb-28 px-4 sm:pt-20 sm:pb-32 sm:px-16 overflow-hidden"
+					className="relative overflow-hidden px-4 pt-8 pb-28 sm:px-16 sm:pt-20 sm:pb-32"
 					sx={(theme) => ({
 						backgroundColor: 'primary.dark',
 						color: theme.palette.getContrastText(theme.palette.primary.main)
 					})}
 				>
-					<div className="flex flex-col items-center justify-center mx-auto w-full gap-2">
+					<div className="mx-auto flex w-full flex-col items-center justify-center gap-2">
 						<motion.div
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1, transition: { delay: 0 } }}
@@ -45,7 +45,7 @@ function HelpCenterHome() {
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1, transition: { delay: 0 } }}
 						>
-							<Typography className="text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.25] text-center">
+							<Typography className="text-center text-5xl leading-[1.25] font-extrabold tracking-tight sm:text-7xl">
 								How can we help you today?
 							</Typography>
 						</motion.div>
@@ -55,14 +55,14 @@ function HelpCenterHome() {
 						>
 							<Typography
 								color="text.secondary"
-								className="sm:text-2xl text-center tracking-tight"
+								className="text-center tracking-tight sm:text-2xl"
 							>
 								Check out our FAQs and guides, or contact us for detailed support
 							</Typography>
 						</motion.div>
 					</div>
 					<svg
-						className="absolute inset-0 pointer-events-none"
+						className="pointer-events-none absolute inset-0"
 						viewBox="0 0 960 540"
 						width="100%"
 						height="100%"
@@ -90,23 +90,23 @@ function HelpCenterHome() {
 				</Box>
 			</ThemeProvider>
 			<div className="flex flex-col items-center px-6">
-				<div className="grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-y-0 md:gap-x-6 w-full max-w-sm md:max-w-6xl -mt-12">
+				<div className="-mt-12 grid w-full max-w-sm grid-cols-1 gap-y-8 md:max-w-6xl md:grid-cols-3 md:gap-x-6 md:gap-y-0">
 					<Card
 						component={Link}
 						to="/apps/help-center/faqs"
 						role="button"
-						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150 p-4"
+						className="relative flex flex-col overflow-hidden p-4 shadow-sm transition-shadow duration-150 ease-in-out hover:shadow-lg"
 					>
-						<div className="flex flex-col flex-auto items-center justify-center text-center">
+						<div className="flex flex-auto flex-col items-center justify-center text-center">
 							<div className="text-2xl font-semibold">FAQs</div>
 							<div
-								className="md:max-w-40 mt-1"
+								className="mt-1 md:max-w-40"
 								color="text.secondary"
 							>
 								Frequently asked questions and answers
 							</div>
 						</div>
-						<Box className="flex items-center justify-center mt-3 gap-2">
+						<Box className="mt-3 flex items-center justify-center gap-2">
 							<Typography color="secondary">Go to FAQs</Typography>
 							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
 						</Box>
@@ -115,18 +115,18 @@ function HelpCenterHome() {
 						component={Link}
 						to="/apps/help-center/guides"
 						role="button"
-						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150 p-4"
+						className="relative flex flex-col overflow-hidden p-4 shadow-sm transition-shadow duration-150 ease-in-out hover:shadow-lg"
 					>
-						<div className="flex flex-col flex-auto items-center justify-center text-center">
+						<div className="flex flex-auto flex-col items-center justify-center text-center">
 							<div className="text-2xl font-semibold">Guides</div>
 							<div
-								className="md:max-w-40 mt-1"
+								className="mt-1 md:max-w-40"
 								color="text.secondary"
 							>
 								Articles and resources to guide you
 							</div>
 						</div>
-						<Box className="flex items-center justify-center mt-3 gap-2">
+						<Box className="mt-3 flex items-center justify-center gap-2">
 							<Typography color="secondary">Check guides</Typography>
 							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
 						</Box>
@@ -135,34 +135,34 @@ function HelpCenterHome() {
 						component={Link}
 						to="/apps/help-center/support"
 						role="button"
-						className="relative flex flex-col shadow-sm hover:shadow-lg overflow-hidden transition-shadow ease-in-out duration-150 p-4"
+						className="relative flex flex-col overflow-hidden p-4 shadow-sm transition-shadow duration-150 ease-in-out hover:shadow-lg"
 					>
-						<div className="flex flex-col flex-auto items-center justify-center text-center">
+						<div className="flex flex-auto flex-col items-center justify-center text-center">
 							<div className="text-2xl font-semibold">Support</div>
 							<div
-								className="md:max-w-40 mt-1"
+								className="mt-1 md:max-w-40"
 								color="text.secondary"
 							>
 								Contact us for more detailed support
 							</div>
 						</div>
-						<Box className="flex items-center justify-center mt-3 gap-2">
+						<Box className="mt-3 flex items-center justify-center gap-2">
 							<Typography color="secondary">Contact us</Typography>
 							<FuseSvgIcon color="secondary">heroicons-solid:arrow-small-right</FuseSvgIcon>
 						</Box>
 					</Card>
 				</div>
 			</div>
-			<Typography className="mt-12 px-4 text-3xl sm:text-5xl font-extrabold leading-[1.25] tracking-tight text-center">
+			<Typography className="mt-12 px-4 text-center text-3xl leading-[1.25] font-extrabold tracking-tight sm:text-5xl">
 				Most frequently asked questions
 			</Typography>
 			<Typography
-				className="mt-2 px-4 text-xl text-center"
+				className="mt-2 px-4 text-center text-xl"
 				color="text.secondary"
 			>
 				Here are the most frequently asked questions you may check before getting started
 			</Typography>
-			<div className="flex flex-col w-full px-4 items-center mt-6">
+			<div className="mt-6 flex w-full flex-col items-center px-4">
 				<FaqList
 					className="w-full max-w-6xl"
 					list={faqsMost}

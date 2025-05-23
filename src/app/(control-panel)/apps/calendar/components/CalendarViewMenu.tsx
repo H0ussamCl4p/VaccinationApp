@@ -49,7 +49,7 @@ function CalendarViewMenu(props: CalendarViewMenuProps) {
 		<div className={className}>
 			<Button
 				sx={{ minWidth: 120 }}
-				className="border border-divider justify-between"
+				className="border-divider justify-between border"
 				id="view-select-button"
 				aria-controls="view-select-menu"
 				aria-haspopup="true"

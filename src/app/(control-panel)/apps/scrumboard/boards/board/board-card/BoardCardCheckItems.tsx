@@ -33,7 +33,7 @@ function BoardCardCheckItems(props: BoardCardCheckItemsProps) {
 		<Chip
 			size="small"
 			className={clsx(
-				'flex items-center font-semibold text-md mx-1 mb-1.5',
+				'text-md mx-1 mb-1.5 flex items-center font-semibold',
 				checkItemsChecked === checkItems ? 'bg-green-500 text-white' : 'bg-gray-500 text-white'
 			)}
 			sx={{

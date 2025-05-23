@@ -155,7 +155,7 @@ function Course() {
 
 						{isMobile && (
 							<Paper
-								className="flex sticky top-0 z-10 items-center w-full px-4 py-2 border-b-1 shadow-0"
+								className="shadow-0 sticky top-0 z-10 flex w-full items-center border-b-1 px-4 py-2"
 								square
 							>
 								<IconButton
@@ -169,13 +169,13 @@ function Course() {
 									</FuseSvgIcon>
 								</IconButton>
 
-								<Typography className="text-md font-medium tracking-tight mx-2.5">
+								<Typography className="text-md mx-2.5 font-medium tracking-tight">
 									{course.title}
 								</Typography>
 							</Paper>
 						)}
 
-						<div className="flex flex-col flex-auto w-full min-h-full">
+						<div className="flex min-h-full w-full flex-auto flex-col">
 							{courseSteps?.map((step, index) => (
 								<TabPanel
 									key={index}
@@ -183,14 +183,14 @@ function Course() {
 									index={index}
 									dir={theme.direction}
 								>
-									<div className="flex justify-center p-4 pb-16 sm:p-6 sm:pb-16 md:p-12 md:pb-24 min-h-full">
+									<div className="flex min-h-full justify-center p-4 pb-16 sm:p-6 sm:pb-16 md:p-12 md:pb-24">
 										<CourseStepContent step={step} />
 									</div>
 								</TabPanel>
 							))}
 
 							{!isMobile && (
-								<div className="flex sticky bottom-0 z-10 items-center justify-center w-full p-4 pb-8 z-10">
+								<div className="sticky bottom-0 z-10 flex w-full items-center justify-center p-4 pb-8">
 									<ButtonGroup
 										variant="contained"
 										aria-label="Next and previous buttons"
@@ -215,7 +215,7 @@ function Course() {
 
 							{isMobile && (
 								<Paper
-									className="flex sticky bottom-0 z-10 items-center w-full px-4 py-2 border-b-1 shadow-0"
+									className="shadow-0 sticky bottom-0 z-10 flex w-full items-center border-b-1 px-4 py-2"
 									square
 								>
 									<IconButton
@@ -229,7 +229,7 @@ function Course() {
 									<Typography className="mx-2">{`${activeStep}/${course.totalSteps}`}</Typography>
 
 									<CourseProgress
-										className="flex flex-1 mx-2"
+										className="mx-2 flex flex-1"
 										course={course}
 									/>
 

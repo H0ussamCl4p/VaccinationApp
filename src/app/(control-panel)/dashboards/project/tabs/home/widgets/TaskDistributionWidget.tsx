@@ -101,9 +101,9 @@ function TaskDistributionWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto p-6 shadow-sm rounded-xl overflow-hidden h-full">
-			<div className="flex flex-col sm:flex-row items-start justify-between">
-				<Typography className="text-lg font-medium tracking-tight leading-6 truncate">
+		<Paper className="flex h-full flex-auto flex-col overflow-hidden rounded-xl p-6 shadow-sm">
+			<div className="flex flex-col items-start justify-between sm:flex-row">
+				<Typography className="truncate text-lg leading-6 font-medium tracking-tight">
 					Task Distribution
 				</Typography>
 				<div className="mt-0.75 sm:mt-0">
@@ -121,9 +121,9 @@ function TaskDistributionWidget() {
 					</Tabs>
 				</div>
 			</div>
-			<div className="flex flex-col flex-auto mt-1.5">
+			<div className="mt-1.5 flex flex-auto flex-col">
 				<ReactApexChart
-					className="flex-auto w-full"
+					className="w-full flex-auto"
 					options={chartOptions}
 					series={series[currentRange]}
 					type={chartOptions?.chart?.type}
@@ -140,19 +140,19 @@ function TaskDistributionWidget() {
 									backgroundColor: lighten(theme.palette.background.default, 0.02)
 								}
 				]}
-				className="grid grid-cols-2 border-t divide-x -m-6 mt-4"
+				className="-m-6 mt-4 grid grid-cols-2 divide-x border-t"
 			>
 				<div className="flex flex-col items-center justify-center p-6 sm:p-8">
-					<div className="text-5xl font-semibold leading-none tracking-tighter">
+					<div className="text-5xl leading-none font-semibold tracking-tighter">
 						{overview[currentRange].new}
 					</div>
-					<Typography className="mt-1 text-center text-secondary">New tasks</Typography>
+					<Typography className="text-secondary mt-1 text-center">New tasks</Typography>
 				</div>
 				<div className="flex flex-col items-center justify-center p-1.5 sm:p-2">
-					<div className="text-5xl font-semibold leading-none tracking-tighter">
+					<div className="text-5xl leading-none font-semibold tracking-tighter">
 						{overview[currentRange].completed}
 					</div>
-					<Typography className="mt-1 text-center text-secondary">Completed tasks</Typography>
+					<Typography className="text-secondary mt-1 text-center">Completed tasks</Typography>
 				</div>
 			</Box>
 		</Paper>

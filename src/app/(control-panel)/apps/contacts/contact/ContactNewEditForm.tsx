@@ -161,16 +161,16 @@ function ContactForm(props: ContactFormProps) {
 
 	return (
 		<>
-			<div className="relative flex flex-col flex-auto items-center overflow-y-auto">
+			<div className="relative flex flex-auto flex-col items-center overflow-y-auto">
 				<Box
-					className="relative w-full min-h-40 sm:min-h-48 px-8 sm:px-12"
+					className="relative min-h-40 w-full px-8 sm:min-h-48 sm:px-12"
 					sx={{
 						backgroundColor: 'background.default'
 					}}
 				>
 					{background && (
 						<img
-							className="absolute inset-0 object-cover w-full h-full"
+							className="absolute inset-0 h-full w-full object-cover"
 							src={background}
 							alt="user background"
 						/>
@@ -178,7 +178,7 @@ function ContactForm(props: ContactFormProps) {
 				</Box>
 
 				<div className="px-6 sm:px-12">
-					<div className="flex flex-auto items-end -mt-16 w-full">
+					<div className="-mt-16 flex w-full flex-auto items-end">
 						<Controller
 							control={control}
 							name="avatar"
@@ -189,14 +189,14 @@ function ContactForm(props: ContactFormProps) {
 										borderStyle: 'solid',
 										borderColor: 'background.paper'
 									}}
-									className="relative flex items-center justify-center w-32 h-32 rounded-full overflow-hidden"
+									className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full"
 								>
-									<div className="absolute inset-0 bg-black/50 z-10" />
-									<div className="absolute inset-0 flex items-center justify-center z-20">
+									<div className="absolute inset-0 z-10 bg-black/50" />
+									<div className="absolute inset-0 z-20 flex items-center justify-center">
 										<div>
 											<label
 												htmlFor="button-avatar"
-												className="flex p-2 cursor-pointer"
+												className="flex cursor-pointer p-2"
 											>
 												<input
 													accept="image/*"
@@ -261,7 +261,7 @@ function ContactForm(props: ContactFormProps) {
 											backgroundColor: 'background.default',
 											color: 'text.secondary'
 										}}
-										className="object-cover w-full h-full text-16 font-bold"
+										className="text-16 h-full w-full object-cover font-bold"
 										src={value}
 										alt={name}
 									>
@@ -509,7 +509,7 @@ function ContactForm(props: ContactFormProps) {
 				</div>
 			</div>
 			<Box
-				className="flex items-center py-3.5 pr-4 pl-1 sm:pr-12 sm:pl-9 border-t"
+				className="flex items-center border-t py-3.5 pr-4 pl-1 sm:pr-12 sm:pl-9"
 				sx={{ backgroundColor: 'background.default' }}
 			>
 				{!isNew && (

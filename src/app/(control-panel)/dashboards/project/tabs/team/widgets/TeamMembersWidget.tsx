@@ -40,19 +40,19 @@ function TeamMembersWidget() {
 			variants={container}
 			initial="hidden"
 			animate="show"
-			className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full min-w-0"
+			className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
 		>
 			{members.map((member) => (
 				<Paper
 					component={motion.div}
 					variants={item}
-					className="flex flex-col flex-auto items-center shadow-sm rounded-xl overflow-hidden"
+					className="flex flex-auto flex-col items-center overflow-hidden rounded-xl shadow-sm"
 					key={member.id}
 				>
-					<div className="flex flex-col flex-auto w-full p-8 text-center">
-						<div className="w-32 h-32 mx-auto rounded-full overflow-hidden">
+					<div className="flex w-full flex-auto flex-col p-8 text-center">
+						<div className="mx-auto h-32 w-32 overflow-hidden rounded-full">
 							<img
-								className="w-full h-full object-cover"
+								className="h-full w-full object-cover"
 								src={member.avatar}
 								alt="member"
 							/>
@@ -60,9 +60,9 @@ function TeamMembersWidget() {
 						<Typography className="mt-6 font-medium">{member.name}</Typography>
 						<Typography color="text.secondary">{member.title}</Typography>
 					</div>
-					<div className="flex items-center w-full border-t divide-x">
+					<div className="flex w-full items-center divide-x border-t">
 						<a
-							className="flex flex-auto items-center justify-center py-4 hover:bg-hover"
+							className="hover:bg-hover flex flex-auto items-center justify-center py-4"
 							href={`mailto:${member.email}`}
 							role="button"
 						>
@@ -70,7 +70,7 @@ function TeamMembersWidget() {
 							<Typography className="ml-2">Email</Typography>
 						</a>
 						<a
-							className="flex flex-auto items-center justify-center py-4 hover:bg-hover"
+							className="hover:bg-hover flex flex-auto items-center justify-center py-4"
 							href={`tel${member.phone}`}
 							role="button"
 						>

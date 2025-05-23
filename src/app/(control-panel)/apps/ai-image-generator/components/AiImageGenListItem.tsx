@@ -42,7 +42,7 @@ function AiImageGenListItem(props: AiImageGenListItemProps) {
 
 	return (
 		<Paper
-			className={clsx('relative group min-h-30 lg:min-h-50', className)}
+			className={clsx('group relative min-h-30 lg:min-h-50', className)}
 			sx={{
 				aspectRatio: item.formData?.size.replace('x', '/'),
 				background: `url(${item.response?.data[0]?.url}) no-repeat center center / cover`
@@ -54,13 +54,13 @@ function AiImageGenListItem(props: AiImageGenListItemProps) {
 
 			{item.sourceImageUrl && (
 				<Tooltip title="Modified from source image">
-					<FuseSvgIcon className="absolute top-2 left-2 text-blue-500 bg-white/30 rounded-full p-1">
+					<FuseSvgIcon className="absolute top-2 left-2 rounded-full bg-white/30 p-1 text-blue-500">
 						heroicons-solid:photograph
 					</FuseSvgIcon>
 				</Tooltip>
 			)}
 
-			<div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-200 rounded-lg flex items-end sm:items-center pb-3 sm:pb-0 justify-center sm:opacity-0 group-hover:opacity-100">
+			<div className="absolute inset-0 flex items-end justify-center rounded-lg bg-black/0 pb-3 transition-all duration-200 group-hover:bg-black/40 group-hover:opacity-100 sm:items-center sm:pb-0 sm:opacity-0">
 				<ButtonGroup
 					variant="contained"
 					sx={{

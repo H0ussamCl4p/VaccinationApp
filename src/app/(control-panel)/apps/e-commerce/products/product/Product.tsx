@@ -83,7 +83,7 @@ function Product() {
 			<motion.div
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1, transition: { delay: 0.1 } }}
-				className="flex flex-col flex-1 items-center justify-center h-full"
+				className="flex h-full flex-1 flex-col items-center justify-center"
 			>
 				<Typography
 					color="text.secondary"
@@ -116,7 +116,7 @@ function Product() {
 			<FusePageCarded
 				header={<ProductHeader />}
 				content={
-					<div className="p-4 sm:p-6 max-w-5xl flex flex-col gap-6">
+					<div className="flex max-w-5xl flex-col gap-6 p-4 sm:p-6">
 						<Tabs
 							value={tabValue}
 							onChange={handleTabChange}

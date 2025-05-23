@@ -50,8 +50,8 @@ function UserMenu(props: UserMenuProps) {
 		<>
 			<Button
 				className={clsx(
-					'user-menu flex justify-start shrink-0 rounded-lg',
-					onlyAvatar ? 'min-w-0 p-0' : dense ? 'min-h-9 h-9 gap-1.5' : 'min-h-14 h-14 gap-3',
+					'user-menu flex shrink-0 justify-start rounded-lg',
+					onlyAvatar ? 'min-w-0 p-0' : dense ? 'h-9 min-h-9 gap-1.5' : 'h-14 min-h-14 gap-3',
 					className
 				)}
 				sx={(theme) => ({
@@ -72,7 +72,7 @@ function UserMenu(props: UserMenuProps) {
 							background: theme.vars.palette.background.default,
 							color: theme.vars.palette.text.secondary
 						})}
-						className={clsx('avatar rounded-lg', dense ? 'w-7 h-7' : 'w-10 h-10')}
+						className={clsx('avatar rounded-lg', dense ? 'h-7 w-7' : 'h-10 w-10')}
 						alt="user photo"
 						src={user?.photoURL}
 						variant="rounded"
@@ -83,18 +83,18 @@ function UserMenu(props: UserMenuProps) {
 							background: (theme) => darken(theme.palette.background.default, 0.05),
 							color: theme.vars.palette.text.secondary
 						})}
-						className={clsx('avatar w-10 h-10', dense && 'w-8 h-8')}
+						className={clsx('avatar h-10 w-10', dense && 'h-8 w-8')}
 					>
 						{user?.displayName?.[0]}
 					</Avatar>
 				)}
 				{!onlyAvatar && (
 					<>
-						<div className={clsx('flex flex-col flex-auto', dense ? '' : 'gap-2')}>
+						<div className={clsx('flex flex-auto flex-col', dense ? '' : 'gap-2')}>
 							<Typography
 								component="span"
 								className={clsx(
-									'title flex font-semibold capitalize truncate tracking-tight leading-none',
+									'title flex truncate leading-none font-semibold tracking-tight capitalize',
 									dense ? 'text-md' : 'text-base'
 								)}
 							>
@@ -102,7 +102,7 @@ function UserMenu(props: UserMenuProps) {
 							</Typography>
 							<Typography
 								className={clsx(
-									'flex font-medium tracking-tighter leading-none',
+									'flex leading-none font-medium tracking-tighter',
 									dense ? 'text-sm' : 'text-md'
 								)}
 								color="text.secondary"

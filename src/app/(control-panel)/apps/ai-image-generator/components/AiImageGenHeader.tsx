@@ -14,9 +14,9 @@ function AiImageGenHeader({ onSetSidebarOpen }: AiImageGenHeaderProps) {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	return (
-		<div className="flex flex-col flex-1 flex-col py-2 sm:py-4 relative">
+		<div className="relative flex flex-1 flex-col py-2 sm:py-4">
 			<PageBreadcrumb className="mb-2" />
-			<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+			<div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
 				<motion.span
 					initial={{ x: -20 }}
 					animate={{
@@ -28,12 +28,12 @@ function AiImageGenHeader({ onSetSidebarOpen }: AiImageGenHeaderProps) {
 						AI Image Generator (DALL-E 3)
 					</Typography>
 				</motion.span>
-				<div className="flex flex-1 w-full sm:w-auto items-center sm:justify-end gap-2">
+				<div className="flex w-full flex-1 items-center gap-2 sm:w-auto sm:justify-end">
 					{isMobile && (
 						<IconButton
 							onClick={() => onSetSidebarOpen(true)}
 							aria-label="open left sidebar"
-							className="border border-divider rounded-md"
+							className="border-divider rounded-md border"
 						>
 							<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
 						</IconButton>

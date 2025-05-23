@@ -16,7 +16,7 @@ function NotesSearch() {
 			animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}
 		>
 			<OutlinedInput
-				className="flex flex-1 items-center w-full sm:max-w-64 rounded-lg"
+				className="flex w-full flex-1 items-center rounded-lg sm:max-w-64"
 				placeholder="Search note"
 				fullWidth
 				startAdornment={<FuseSvgIcon color="disabled">heroicons-solid:magnifying-glass</FuseSvgIcon>}

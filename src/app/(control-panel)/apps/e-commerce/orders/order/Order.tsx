@@ -43,7 +43,7 @@ function Order() {
 			<motion.div
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1, transition: { delay: 0.1 } }}
-				className="flex flex-col flex-1 items-center justify-center h-full"
+				className="flex h-full flex-1 flex-col items-center justify-center"
 			>
 				<Typography
 					color="text.secondary"
@@ -79,9 +79,9 @@ function Order() {
 						<motion.div
 							initial={{ x: -20, opacity: 0 }}
 							animate={{ x: 0, opacity: 1, transition: { delay: 0.3 } }}
-							className="flex flex-col min-w-0"
+							className="flex min-w-0 flex-col"
 						>
-							<Typography className="text-2xl truncate font-semibold">
+							<Typography className="truncate text-2xl font-semibold">
 								{`Order ${order.reference}`}
 							</Typography>
 							<Typography
@@ -95,7 +95,7 @@ function Order() {
 				)
 			}
 			content={
-				<div className="p-4 sm:p-6 w-full">
+				<div className="w-full p-4 sm:p-6">
 					<Tabs
 						className="mb-4"
 						value={tabValue}

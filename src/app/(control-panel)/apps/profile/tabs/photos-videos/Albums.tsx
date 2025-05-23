@@ -40,18 +40,18 @@ function Albums() {
 					<ListSubheader
 						component={motion.div}
 						variants={item}
-						className="flex items-center px-0 mb-6 bg-transparent"
+						className="mb-6 flex items-center bg-transparent px-0"
 					>
-						<Typography className="text-2xl font-semibold leading-[1.25]">{album.name}</Typography>
+						<Typography className="text-2xl leading-[1.25] font-semibold">{album.name}</Typography>
 						<Typography
-							className="mx-3 font-medium leading-[1.25]"
+							className="mx-3 leading-[1.25] font-medium"
 							color="text.secondary"
 						>
 							{album.info}
 						</Typography>
 					</ListSubheader>
 
-					<div className="overflow-hidden flex flex-wrap -m-2">
+					<div className="-m-2 flex flex-wrap overflow-hidden">
 						<Album album={album} />
 					</div>
 				</div>

@@ -42,12 +42,12 @@ function PhoneNumberSelector(props: PhoneNumberSelectorProps) {
 				/>
 			))}
 			<Button
-				className="group inline-flex items-center mt-0.5 -ml-1 py-0.5 px-1 rounded-sm cursor-pointer"
+				className="group mt-0.5 -ml-1 inline-flex cursor-pointer items-center rounded-sm px-1 py-0.5"
 				onClick={() => onChange([...value, ContactPhoneModel({})])}
 			>
 				<FuseSvgIcon>heroicons-solid:plus-circle</FuseSvgIcon>
 
-				<span className="ml-2 font-medium text-secondary group-hover:underline">Add a phone number</span>
+				<span className="text-secondary ml-2 font-medium group-hover:underline">Add a phone number</span>
 			</Button>
 		</div>
 	);

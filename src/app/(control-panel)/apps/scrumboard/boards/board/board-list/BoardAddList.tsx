@@ -132,7 +132,7 @@ function BoardAddList() {
 								)}
 							/>
 
-							<div className="flex justify-between items-center">
+							<div className="flex items-center justify-between">
 								<Button
 									variant="contained"
 									color="secondary"

@@ -60,7 +60,7 @@ function MessengerApp() {
 		<>
 			<Root
 				content={
-					<Paper className="flex flex-col flex-auto overflow-hidden min-h-0 rounded-tr-none">
+					<Paper className="flex min-h-0 flex-auto flex-col overflow-hidden rounded-tr-none">
 						<Outlet />
 					</Paper>
 				}
@@ -83,7 +83,7 @@ function MessengerApp() {
 				scroll="content"
 			/>
 			<StyledSwipeableDrawer
-				className="h-full absolute z-9999"
+				className="absolute z-9999 h-full"
 				variant="temporary"
 				anchor="left"
 				open={userSidebarOpen}

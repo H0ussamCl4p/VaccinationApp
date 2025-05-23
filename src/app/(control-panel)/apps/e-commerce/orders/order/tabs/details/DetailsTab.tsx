@@ -33,9 +33,9 @@ function DetailsTab() {
 	}
 
 	return (
-		<div className="flex flex-col gap-8 md:gap-16 w-full max-w-5xl">
+		<div className="flex w-full max-w-5xl flex-col gap-8 md:gap-16">
 			<div className="flex flex-col items-start gap-4">
-				<div className="flex items-center gap-1 w-full">
+				<div className="flex w-full items-center gap-1">
 					<FuseSvgIcon
 						color="action"
 						size={20}
@@ -50,9 +50,9 @@ function DetailsTab() {
 					</Typography>
 				</div>
 
-				<div className="flex flex-col gap-4 w-full">
-					<div className="table-responsive border rounded-md">
-						<table className="table dense simple">
+				<div className="flex w-full flex-col gap-4">
+					<div className="table-responsive rounded-md border">
+						<table className="dense simple table">
 							<thead>
 								<tr>
 									<th>
@@ -74,7 +74,7 @@ function DetailsTab() {
 									<td>
 										<div className="flex items-center">
 											<Avatar src={order.customer.avatar} />
-											<Typography className="truncate mx-2">
+											<Typography className="mx-2 truncate">
 												{`${order.customer.firstName} ${order.customer.lastName}`}
 											</Typography>
 										</div>
@@ -100,10 +100,10 @@ function DetailsTab() {
 						>
 							<AccordionSummary expandIcon={<ExpandMoreIcon />}>Shipping Address</AccordionSummary>
 							<AccordionDetails className="flex flex-col md:flex-row">
-								<Typography className="w-full md:max-w-64 mb-4 md:mb-0 mx-2 text-lg">
+								<Typography className="mx-2 mb-4 w-full text-lg md:mb-0 md:max-w-64">
 									{order.customer.shippingAddress.address}
 								</Typography>
-								<div className="w-full h-80 rounded-xl overflow-hidden mx-2">
+								<div className="mx-2 h-80 w-full overflow-hidden rounded-xl">
 									<GoogleAddressMap
 										center={{
 											lng: order.customer.shippingAddress.lng,
@@ -119,11 +119,11 @@ function DetailsTab() {
 							onChange={() => setMap(map !== 'invoice' ? 'invoice' : '')}
 						>
 							<AccordionSummary expandIcon={<ExpandMoreIcon />}>Invoice Address</AccordionSummary>
-							<AccordionDetails className="flex flex-col md:flex-row -mx-2">
-								<Typography className="w-full md:max-w-64 mb-4 md:mb-0 mx-2 text-lg">
+							<AccordionDetails className="-mx-2 flex flex-col md:flex-row">
+								<Typography className="mx-2 mb-4 w-full text-lg md:mb-0 md:max-w-64">
 									{order.customer.invoiceAddress.address}
 								</Typography>
-								<div className="w-full h-80 rounded-xl overflow-hidden mx-2">
+								<div className="mx-2 h-80 w-full overflow-hidden rounded-xl">
 									<GoogleAddressMap
 										center={{
 											lng: order.customer.invoiceAddress.lng,
@@ -138,7 +138,7 @@ function DetailsTab() {
 			</div>
 
 			<div className="flex flex-col gap-4">
-				<div className="flex items-center gap-1 w-full">
+				<div className="flex w-full items-center gap-1">
 					<FuseSvgIcon
 						color="action"
 						size={20}
@@ -153,7 +153,7 @@ function DetailsTab() {
 					</Typography>
 				</div>
 
-				<div className="table-responsive border rounded-md">
+				<div className="table-responsive rounded-md border">
 					<Table className="simple">
 						<TableHead>
 							<TableRow>
@@ -180,7 +180,7 @@ function DetailsTab() {
 			</div>
 
 			<div className="flex flex-col gap-4">
-				<div className="flex items-center gap-1 w-full">
+				<div className="flex w-full items-center gap-1">
 					<FuseSvgIcon
 						color="action"
 						size={20}
@@ -194,7 +194,7 @@ function DetailsTab() {
 						Payment
 					</Typography>
 				</div>
-				<div className="table-responsive border rounded-md">
+				<div className="table-responsive rounded-md border">
 					<table className="simple">
 						<thead>
 							<tr>
@@ -233,7 +233,7 @@ function DetailsTab() {
 			</div>
 
 			<div className="flex flex-col gap-4">
-				<div className="flex items-center gap-1 w-full">
+				<div className="flex w-full items-center gap-1">
 					<FuseSvgIcon
 						color="action"
 						size={20}
@@ -248,7 +248,7 @@ function DetailsTab() {
 					</Typography>
 				</div>
 
-				<div className="table-responsive border rounded-md">
+				<div className="table-responsive rounded-md border">
 					<table className="simple dense">
 						<thead>
 							<tr>

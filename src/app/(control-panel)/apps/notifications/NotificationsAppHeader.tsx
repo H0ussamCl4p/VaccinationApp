@@ -45,12 +45,12 @@ function NotificationsAppHeader() {
 	}
 
 	return (
-		<div className="flex w-full container">
-			<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 p-6 pb-0">
-				<div className="flex flex-col flex-auto">
+		<div className="container flex w-full">
+			<div className="flex min-w-0 flex-auto flex-col p-6 pb-0 sm:flex-row sm:items-center">
+				<div className="flex flex-auto flex-col">
 					<PageBreadcrumb className="mb-2" />
 
-					<Typography className="text-3xl font-extrabold leading-none tracking-tight mb-1">
+					<Typography className="mb-1 text-3xl leading-none font-extrabold tracking-tight">
 						Notifications
 					</Typography>
 					<Typography
@@ -60,7 +60,7 @@ function NotificationsAppHeader() {
 						Lists all notifications
 					</Typography>
 				</div>
-				<div className="flex items-center mt-6 sm:mt-0 sm:mx-2 gap-2">
+				<div className="mt-6 flex items-center gap-2 sm:mx-2 sm:mt-0">
 					<Button
 						className="whitespace-nowrap"
 						onClick={demoNotification}

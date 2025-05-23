@@ -13,23 +13,23 @@ function ProjectDashboardAppHeader() {
 	const { data: user, isGuest } = useUser();
 
 	return (
-		<div className="flex flex-col flex-auto px-6 sm:px-8 pt-4">
+		<div className="flex flex-auto flex-col px-6 pt-4 sm:px-8">
 			<PageBreadcrumb className="mb-2" />
-			<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 gap-2">
+			<div className="flex min-w-0 flex-auto flex-col gap-2 sm:flex-row sm:items-center">
 				<div className="flex flex-auto items-center gap-2">
 					<Avatar
 						sx={(theme) => ({
 							background: (theme) => darken(theme.palette.background.default, 0.05),
 							color: theme.vars.palette.text.secondary
 						})}
-						className="shrink-0 w-12 h-12"
+						className="h-12 w-12 shrink-0"
 						alt="user photo"
 						src={user?.photoURL}
 					>
 						{user?.displayName?.[0]}
 					</Avatar>
-					<div className="flex flex-col min-w-0">
-						<Typography className="text-xl md:text-3xl font-semibold tracking-tight leading-7 md:leading-[1.375] truncate">
+					<div className="flex min-w-0 flex-col">
+						<Typography className="truncate text-xl leading-7 font-semibold tracking-tight md:text-3xl md:leading-[1.375]">
 							{isGuest ? 'Hi Guest!' : `Welcome back, ${user?.displayName || user?.email}!`}
 						</Typography>
 

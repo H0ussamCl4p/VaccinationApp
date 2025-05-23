@@ -24,7 +24,7 @@ function ActivityTimelineItem(props: ActivityTimelineItemProps) {
 			<TimelineSeparator>
 				<TimelineDot
 					color="primary"
-					className="flex h-9 w-9 items-center justify-center mt-2"
+					className="mt-2 flex h-9 w-9 items-center justify-center"
 				>
 					{item.image && <Avatar src={item.image} />}
 					{!item.image && <FuseSvgIcon>{item.icon ? item.icon : 'heroicons-solid:star'}</FuseSvgIcon>}
@@ -35,7 +35,7 @@ function ActivityTimelineItem(props: ActivityTimelineItemProps) {
 			<TimelineContent className="flex flex-col items-start pb-8">
 				{item.description && <div dangerouslySetInnerHTML={{ __html: item.description }} />}
 
-				<div className="flex flex-col text-md sm:flex-row sm:items-center gap-2">
+				<div className="text-md flex flex-col gap-2 sm:flex-row sm:items-center">
 					<Typography
 						className="text-md"
 						color="text.secondary"
@@ -67,7 +67,7 @@ function ActivityTimelineItem(props: ActivityTimelineItemProps) {
 
 				{item.extraContent && (
 					<Box
-						className="rounded-lg border px-3 py-2 mt-4"
+						className="mt-4 rounded-lg border px-3 py-2"
 						sx={(theme) => ({
 							backgroundColor: lighten(theme.palette.background.default, 0.02),
 							...theme.applyStyles('light', {

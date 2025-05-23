@@ -172,7 +172,7 @@ function MaintenancePage() {
 			>
 				<Typography
 					variant="h1"
-					className="mt-12 text-center text-4xl font-extrabold leading-[1.25] tracking-tight sm:mt-24 md:text-7xl md:leading-none"
+					className="mt-12 text-center text-4xl leading-[1.25] font-extrabold tracking-tight sm:mt-24 md:text-7xl md:leading-none"
 				>
 					We are under scheduled maintenance.
 				</Typography>

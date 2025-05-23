@@ -20,17 +20,17 @@ function HelpCenterFaqs() {
 	}, [faqs, categories]);
 
 	return (
-		<div className="flex flex-col items-center container p-4">
-			<div className="flex flex-col w-full max-w-6xl">
+		<div className="container flex flex-col items-center p-4">
+			<div className="flex w-full max-w-6xl flex-col">
 				<PageBreadcrumb className="mb-2" />
-				<div className="text-3xl font-bold tracking-tight leading-[1.25] mb-8">Frequently Asked Questions</div>
+				<div className="mb-8 text-3xl leading-[1.25] font-bold tracking-tight">Frequently Asked Questions</div>
 
 				{groupedFaqs?.map((category) => (
 					<div
 						key={category.id}
 						className="mb-10"
 					>
-						<Typography className="text-xl font-semibold leading-[1.25] tracking-tight mb-4">
+						<Typography className="mb-4 text-xl leading-[1.25] font-semibold tracking-tight">
 							{category.title}
 						</Typography>
 						<FaqList

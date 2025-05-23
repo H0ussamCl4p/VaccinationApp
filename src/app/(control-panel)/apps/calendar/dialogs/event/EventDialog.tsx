@@ -153,10 +153,10 @@ function EventDialog() {
 			onClose={closeComposeDialog}
 			component="form"
 		>
-			<div className="flex flex-col max-w-full p-6 pt-8 sm:pt-10 sm:p-8 w-120 gap-6">
+			<div className="flex w-120 max-w-full flex-col gap-6 p-6 pt-8 sm:p-8 sm:pt-10">
 				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-2"
+						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
 						heroicons-outline:pencil-square
@@ -186,18 +186,18 @@ function EventDialog() {
 
 				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-2"
+						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
 						heroicons-outline:calendar
 					</FuseSvgIcon>
-					<div className="flex flex-auto flex-column sm:flex-row min-w-0 items-center gap-3 w-full">
+					<div className="flex-column flex w-full min-w-0 flex-auto items-center gap-3 sm:flex-row">
 						<Controller
 							name="start"
 							control={control}
 							render={({ field: { onChange, value } }) => (
 								<DateTimePicker
-									className="flex flex-auto min-w-0"
+									className="flex min-w-0 flex-auto"
 									value={new Date(value)}
 									onChange={(val) => {
 										onChange(val.toISOString());
@@ -219,7 +219,7 @@ function EventDialog() {
 							control={control}
 							render={({ field: { onChange, value } }) => (
 								<DateTimePicker
-									className="flex flex-auto min-w-0"
+									className="flex min-w-0 flex-auto"
 									value={new Date(value)}
 									onChange={(val) => {
 										onChange(val.toISOString());
@@ -241,7 +241,7 @@ function EventDialog() {
 							control={control}
 							render={({ field: { onChange, value } }) => (
 								<FormControlLabel
-									className="flex-auto min-w-0 whitespace-nowrap flex flex-shrink-0 m-0"
+									className="m-0 flex min-w-0 flex-auto flex-shrink-0 whitespace-nowrap"
 									label="All Day"
 									labelPlacement="start"
 									control={
@@ -261,7 +261,7 @@ function EventDialog() {
 
 				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-2"
+						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
 						heroicons-outline:tag
@@ -281,7 +281,7 @@ function EventDialog() {
 
 				<div className="flex gap-2">
 					<FuseSvgIcon
-						className="hidden sm:inline-flex mt-2"
+						className="mt-2 hidden sm:inline-flex"
 						color="action"
 					>
 						heroicons-outline:bars-3-bottom-left

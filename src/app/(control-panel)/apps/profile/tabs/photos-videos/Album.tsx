@@ -29,13 +29,13 @@ function Album(props: AlbumProps) {
 
 	return mediaItems?.map((media) => (
 		<div
-			className="w-full sm:w-1/2 md:w-1/4 p-2"
+			className="w-full p-2 sm:w-1/2 md:w-1/4"
 			key={media.preview}
 		>
 			<ImageListItem
 				component={motion.div}
 				variants={item}
-				className="w-full rounded-xl shadow-sm overflow-hidden"
+				className="w-full overflow-hidden rounded-xl shadow-sm"
 			>
 				<img
 					src={media.preview}

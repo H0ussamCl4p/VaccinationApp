@@ -144,11 +144,11 @@ function ImageGeneratorForm() {
 
 	return (
 		<form
-			className="flex flex-col min-h-0"
+			className="flex min-h-0 flex-col"
 			onSubmit={handleSubmit(onSubmit)}
 		>
-			<div className="flex justify-between items-center px-4 py-3">
-				<Typography className="flex justify-between items-center text-md font-semibold">
+			<div className="flex items-center justify-between px-4 py-3">
+				<Typography className="text-md flex items-center justify-between font-semibold">
 					Generate New Image
 				</Typography>
 
@@ -157,11 +157,11 @@ function ImageGeneratorForm() {
 					onSavePreset={handleOnSavePreset}
 				/>
 			</div>
-			<div className="flex flex-col gap-4 overflow-y-auto px-4 py-2 min-h-0">
+			<div className="flex min-h-0 flex-col gap-4 overflow-y-auto px-4 py-2">
 				<FormSection>
 					<div className="flex flex-col gap-4">
 						<div className="flex flex-col gap-2">
-							<div className="flex justify-between items-center">
+							<div className="flex items-center justify-between">
 								<Typography
 									className="text-sm font-semibold"
 									color="text.secondary"
@@ -273,7 +273,7 @@ function ImageGeneratorForm() {
 				</FormSection>
 
 				<FormSection>
-					<div className="flex justify-center mb-8">
+					<div className="mb-8 flex justify-center">
 						<Box
 							sx={{
 								backgroundColor: (theme) =>
@@ -283,7 +283,7 @@ function ImageGeneratorForm() {
 								width: '150px',
 								aspectRatio: formData.size.replace('x', '/')
 							}}
-							className="rounded-sm flex items-center justify-center"
+							className="flex items-center justify-center rounded-sm"
 						>
 							<Typography
 								variant="caption"
@@ -304,7 +304,7 @@ function ImageGeneratorForm() {
 							control={control}
 							name="quality"
 							render={({ field }) => (
-								<div className="flex gap-2 items-center justify-between">
+								<div className="flex items-center justify-between gap-2">
 									<Typography
 										className="text-md font-medium"
 										color="text.secondary"

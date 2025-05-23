@@ -37,10 +37,10 @@ function BudgetWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto p-6 shadow-sm rounded-xl overflow-hidden">
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl p-6 shadow-sm">
 			<div className="flex items-center justify-between">
 				<div className="flex flex-col">
-					<Typography className="mr-4 text-lg font-medium tracking-tight leading-6 truncate">
+					<Typography className="mr-4 truncate text-lg leading-6 font-medium tracking-tight">
 						Budget
 					</Typography>
 					<Typography
@@ -62,10 +62,10 @@ function BudgetWidget() {
 				<strong>4</strong> bills.
 			</Typography>
 
-			<div className="flex flex-col gap-8 my-8">
+			<div className="my-8 flex flex-col gap-8">
 				<div className="flex flex-col">
 					<div className="flex items-center gap-4">
-						<div className="flex items-center justify-center w-14 h-14 rounded-lg bg-red-100 text-red-800 dark:bg-red-600 dark:text-red-50">
+						<div className="flex h-14 w-14 items-center justify-center rounded-lg bg-red-100 text-red-800 dark:bg-red-600 dark:text-red-50">
 							<FuseSvgIcon className="text-current">heroicons-outline:credit-card</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
@@ -75,7 +75,7 @@ function BudgetWidget() {
 							>
 								Expenses
 							</Typography>
-							<Typography className="font-medium text-2xl">
+							<Typography className="text-2xl font-medium">
 								{expenses.toLocaleString('en-US', {
 									style: 'currency',
 									currency: 'USD'
@@ -88,7 +88,7 @@ function BudgetWidget() {
 								value={calcProgressVal(expenses, expensesLimit)}
 							/>
 						</div>
-						<div className="flex items-end justify-end min-w-18 mt-auto ml-6">
+						<div className="mt-auto ml-6 flex min-w-18 items-end justify-end">
 							<div className="text-lg leading-none">2.6%</div>
 							<FuseSvgIcon
 								size={16}
@@ -101,7 +101,7 @@ function BudgetWidget() {
 				</div>
 				<div className="flex flex-col">
 					<div className="flex items-center gap-4">
-						<div className="flex items-center justify-center w-14 h-14 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-600 dark:text-indigo-50">
+						<div className="flex h-14 w-14 items-center justify-center rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-600 dark:text-indigo-50">
 							<FuseSvgIcon className="text-current">heroicons-outline:banknotes</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
@@ -111,7 +111,7 @@ function BudgetWidget() {
 							>
 								Savings
 							</Typography>
-							<Typography className="font-medium text-2xl">
+							<Typography className="text-2xl font-medium">
 								{savings.toLocaleString('en-US', {
 									style: 'currency',
 									currency: 'USD'
@@ -124,11 +124,11 @@ function BudgetWidget() {
 								value={calcProgressVal(savings, savingsGoal)}
 							/>
 						</div>
-						<div className="flex items-end justify-end min-w-18 mt-auto">
+						<div className="mt-auto flex min-w-18 items-end justify-end">
 							<div className="text-lg leading-none">12.7%</div>
 							<FuseSvgIcon
 								size={16}
-								className="text-red-600 ml-1"
+								className="ml-1 text-red-600"
 							>
 								heroicons-solid:arrow-small-up
 							</FuseSvgIcon>
@@ -137,7 +137,7 @@ function BudgetWidget() {
 				</div>
 				<div className="flex flex-col">
 					<div className="flex items-center gap-4">
-						<div className="flex items-center justify-center w-14 h-14 rounded-lg bg-teal-100 text-teal-800 dark:bg-teal-600 dark:text-teal-50">
+						<div className="flex h-14 w-14 items-center justify-center rounded-lg bg-teal-100 text-teal-800 dark:bg-teal-600 dark:text-teal-50">
 							<FuseSvgIcon className="text-current">heroicons-outline:light-bulb</FuseSvgIcon>
 						</div>
 						<div className="flex-auto leading-none">
@@ -147,7 +147,7 @@ function BudgetWidget() {
 							>
 								Bills
 							</Typography>
-							<Typography className="font-medium text-2xl">
+							<Typography className="text-2xl font-medium">
 								{bills.toLocaleString('en-US', {
 									style: 'currency',
 									currency: 'USD'
@@ -160,11 +160,11 @@ function BudgetWidget() {
 								value={calcProgressVal(bills, billsLimit)}
 							/>
 						</div>
-						<div className="flex items-end justify-end min-w-18 mt-auto">
+						<div className="mt-auto flex min-w-18 items-end justify-end">
 							<div className="text-lg leading-none">105.7%</div>
 							<FuseSvgIcon
 								size={16}
-								className="text-red-600 ml-1"
+								className="ml-1 text-red-600"
 							>
 								heroicons-solid:arrow-small-up
 							</FuseSvgIcon>
@@ -172,7 +172,7 @@ function BudgetWidget() {
 					</div>
 
 					<Typography
-						className="mt-3 text-md"
+						className="text-md mt-3"
 						color="text.secondary"
 					>
 						Exceeded your personal limit! Be careful next month.

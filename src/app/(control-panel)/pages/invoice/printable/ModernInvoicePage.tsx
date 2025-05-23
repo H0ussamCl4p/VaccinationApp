@@ -26,7 +26,7 @@ function ModernInvoicePage() {
 											alt="lozgo"
 										/>
 									</div>
-									<div className="border-l pl-10 text-md">
+									<div className="text-md border-l pl-10">
 										<Typography className="font-medium">Fuse Inc.</Typography>
 										<Typography>2810 Country Club Road</Typography>
 										<Typography>Cranford, NJ 07016</Typography>
@@ -42,7 +42,7 @@ function ModernInvoicePage() {
 									>
 										Bill To
 									</Typography>
-									<div className="border-l pl-10 text-md">
+									<div className="text-md border-l pl-10">
 										<Typography className="font-medium">Brian Hughes</Typography>
 										<Typography>9301 Wood Street</Typography>
 										<Typography>Philadelphia, PA 19111</Typography>
@@ -85,25 +85,25 @@ function ModernInvoicePage() {
 
 						<div className="mt-4 grid grid-cols-12 gap-x-1">
 							<Typography
-								className="col-span-8 text-md font-medium"
+								className="text-md col-span-8 font-medium"
 								color="text.secondary"
 							>
 								SERVICE
 							</Typography>
 							<Typography
-								className="text-right text-md font-medium"
+								className="text-md text-right font-medium"
 								color="text.secondary"
 							>
 								RATE
 							</Typography>
 							<Typography
-								className="text-right text-md font-medium"
+								className="text-md text-right font-medium"
 								color="text.secondary"
 							>
 								QTY
 							</Typography>
 							<Typography
-								className="col-span-2 text-right text-md font-medium"
+								className="text-md col-span-2 text-right font-medium"
 								color="text.secondary"
 							>
 								TOTAL
@@ -114,7 +114,7 @@ function ModernInvoicePage() {
 							<div className="col-span-8">
 								<Typography className="text-lg font-medium">Prototype & Design</Typography>
 								<Typography
-									className="mt-2 text-md"
+									className="text-md mt-2"
 									color="text.secondary"
 								>
 									Prototyping of the application's general workflow and the detailed design of its 72
@@ -130,7 +130,7 @@ function ModernInvoicePage() {
 							<div className="col-span-8">
 								<Typography className="text-lg font-medium">Development</Typography>
 								<Typography
-									className="mt-2 text-md"
+									className="text-md mt-2"
 									color="text.secondary"
 								>
 									The web and mobile development of the application using appropriate tools and
@@ -146,7 +146,7 @@ function ModernInvoicePage() {
 							<div className="col-span-8">
 								<Typography className="text-lg font-medium">Testing</Typography>
 								<Typography
-									className="mt-2 text-md"
+									className="text-md mt-2"
 									color="text.secondary"
 								>
 									Extensive testing of the application using various mobile and desktop devices with
@@ -162,7 +162,7 @@ function ModernInvoicePage() {
 							<div className="col-span-8">
 								<Typography className="text-lg font-medium">Documentation & Training</Typography>
 								<Typography
-									className="mt-2 text-md"
+									className="text-md mt-2"
 									color="text.secondary"
 								>
 									Development of the detailed documentation, preparing guides and instructional videos
@@ -220,7 +220,7 @@ function ModernInvoicePage() {
 							</Typography>
 							<div className="mt-4 flex items-start">
 								<img
-									className="shrink-0 mt-2 w-9"
+									className="mt-2 w-9 shrink-0"
 									src="/assets/images/logo/logo.svg"
 									alt="logo"
 								/>

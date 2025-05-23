@@ -30,27 +30,27 @@ function BoardItem(props: BoardItemProps) {
 			component={NavLinkAdapter}
 			to={`/apps/scrumboard/boards/${board.id}`}
 			role="button"
-			className="flex flex-col items-start w-full h-full p-6 shadow-sm rounded-lg hover:shadow-xl transition-shadow duration-150 ease-in-out"
+			className="flex h-full w-full flex-col items-start rounded-lg p-6 shadow-sm transition-shadow duration-150 ease-in-out hover:shadow-xl"
 		>
-			<div className="flex flex-col flex-auto justify-start items-start w-full">
+			<div className="flex w-full flex-auto flex-col items-start justify-start">
 				<Box
 					sx={{
 						backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.2)`,
 						color: 'secondary.main'
 					}}
-					className="flex items-center justify-center p-4 rounded-full"
+					className="flex items-center justify-center rounded-full p-4"
 				>
 					<FuseSvgIcon>{board.icon}</FuseSvgIcon>
 				</Box>
 
-				<Typography className="mt-5 text-lg font-medium leading-5">{board.title}</Typography>
+				<Typography className="mt-5 text-lg leading-5 font-medium">{board.title}</Typography>
 
-				<Typography className="mt-0.5 line-clamp-2 text-secondary">{board.description}</Typography>
+				<Typography className="text-secondary mt-0.5 line-clamp-2">{board.description}</Typography>
 
-				<Divider className="w-12 mt-6 h-0.5" />
+				<Divider className="mt-6 h-0.5 w-12" />
 			</div>
 
-			<div className="flex flex-col flex-auto justify-end items-start w-full">
+			<div className="flex w-full flex-auto flex-col items-start justify-end">
 				{Boolean(boardMembers?.length) && (
 					<AvatarGroup max={4}>
 						{boardMembers.map((member, index) => (
@@ -63,7 +63,7 @@ function BoardItem(props: BoardItemProps) {
 					</AvatarGroup>
 				)}
 
-				<div className="flex items-center mt-6 text-md font-md">
+				<div className="text-md font-md mt-6 flex items-center">
 					<Typography color="text.secondary">Edited:</Typography>
 					<Typography className="mx-1 truncate">
 						{formatDistance(new Date(board.lastActivity), new Date(), { addSuffix: true })}

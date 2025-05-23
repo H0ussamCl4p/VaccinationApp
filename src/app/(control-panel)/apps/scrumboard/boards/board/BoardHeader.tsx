@@ -10,21 +10,21 @@ import BoardSettingsPopover from './popovers/settings/BoardSettingsPopover';
  */
 function BoardHeader() {
 	return (
-		<div className="flex w-full container">
-			<div className="flex flex-col flex-auto p-4 md:px-6 pb-0 md:pb-0">
+		<div className="container flex w-full">
+			<div className="flex flex-auto flex-col p-4 pb-0 md:px-6 md:pb-0">
 				<PageBreadcrumb className="mb-2" />
-				<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 ">
-					<div className="flex flex-col flex-auto">
+				<div className="flex min-w-0 flex-auto flex-col sm:flex-row sm:items-center">
+					<div className="flex flex-auto flex-col">
 						<BoardTitle />
 					</div>
-					<div className="flex items-center mt-6 sm:mt-0 sm:mx-2 gap-2">
+					<div className="mt-6 flex items-center gap-2 sm:mx-2 sm:mt-0">
 						<Button
 							className="whitespace-nowrap"
 							component={NavLinkAdapter}
 							to="/apps/scrumboard/boards/"
 						>
 							<FuseSvgIcon>heroicons-outline:view-columns</FuseSvgIcon>
-							<span className="hidden sm:flex mx-2">Boards</span>
+							<span className="mx-2 hidden sm:flex">Boards</span>
 						</Button>
 
 						<BoardSettingsPopover />

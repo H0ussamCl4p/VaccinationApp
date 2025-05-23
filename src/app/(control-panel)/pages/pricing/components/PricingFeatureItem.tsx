@@ -24,7 +24,7 @@ function PricingFeatureItem(props: PricingFeatureItemProps) {
 			</Box>
 			<Typography className="mt-4 text-xl font-medium">{title}</Typography>
 			<Typography
-				className="leading-tight mt-2"
+				className="mt-2 leading-tight"
 				color="text.secondary"
 			>
 				{subtitle}

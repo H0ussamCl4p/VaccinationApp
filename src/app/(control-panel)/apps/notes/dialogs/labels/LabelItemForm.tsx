@@ -87,7 +87,7 @@ function NewLabelForm(props: LabelFormProps) {
 
 	return (
 		<ListItem
-			className="p-0 mb-3"
+			className="mb-3 p-0"
 			dense
 		>
 			<Controller

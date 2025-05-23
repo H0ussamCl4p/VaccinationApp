@@ -13,15 +13,15 @@ function ProductsHeader() {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	return (
-		<div className="flex flex-col flex-auto py-4">
+		<div className="flex flex-auto flex-col py-4">
 			<PageBreadcrumb className="mb-2" />
-			<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 gap-2">
+			<div className="flex min-w-0 flex-auto flex-col gap-2 sm:flex-row sm:items-center">
 				<div className="flex flex-auto items-center gap-2">
 					<motion.span
 						initial={{ x: -20 }}
 						animate={{ x: 0, transition: { delay: 0.2 } }}
 					>
-						<Typography className="text-4xl font-extrabold leading-none tracking-tight">
+						<Typography className="text-4xl leading-none font-extrabold tracking-tight">
 							Products
 						</Typography>
 					</motion.span>

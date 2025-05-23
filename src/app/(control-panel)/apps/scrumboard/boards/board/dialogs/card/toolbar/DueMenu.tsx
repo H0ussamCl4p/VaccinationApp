@@ -45,7 +45,7 @@ function DueMenu(props: DueMenuProps) {
 				state={anchorEl}
 				onClose={handleMenuClose}
 			>
-				<div className="p-4 max-w-48">
+				<div className="max-w-48 p-4">
 					{dueDate ? (
 						<MenuItem
 							onClick={() => {

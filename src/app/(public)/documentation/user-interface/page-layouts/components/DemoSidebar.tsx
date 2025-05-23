@@ -151,7 +151,7 @@ const navigationData: FuseNavItemType[] = [
  */
 function DemoSidebar() {
 	return (
-		<div className="py-6 min-h-6xl not-prose">
+		<div className="min-h-6xl not-prose py-6">
 			<div className="px-4">
 				<Typography className="text-3xl font-bold tracking-tighter">Demo Sidebar</Typography>
 			</div>

@@ -16,10 +16,10 @@ function MailAttachment(props: MailAttachmentProps) {
 	}
 
 	return (
-		<div className="flex items-center p-3 border-1 rounded-md">
+		<div className="flex items-center rounded-md border-1 p-3">
 			{attachment?.type.startsWith('image/') && (
 				<img
-					className="w-9 h-9 rounded-md overflow-hidden"
+					className="h-9 w-9 overflow-hidden rounded-md"
 					src={`/assets/images/apps/mailbox/${attachment.preview}`}
 					alt="attachment"
 				/>
@@ -28,7 +28,7 @@ function MailAttachment(props: MailAttachmentProps) {
 			{attachment.type.startsWith('application/') && (
 				<Box
 					sx={{ backgroundColor: 'background.default' }}
-					className="flex items-center justify-center w-9 h-9 rounded-md overflow-hidden"
+					className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-md"
 				>
 					<Typography className="flex items-center justify-center text-sm font-semibold">
 						{attachment.type.split('/')[1].trim().toUpperCase()}
@@ -37,9 +37,9 @@ function MailAttachment(props: MailAttachmentProps) {
 			)}
 
 			<div className="mx-3">
-				<Typography className="text-md font-medium truncate">{attachment.name}</Typography>
+				<Typography className="text-md truncate font-medium">{attachment.name}</Typography>
 				<Typography
-					className="text-sm font-medium truncate"
+					className="truncate text-sm font-medium"
 					color="text.secondary"
 				>
 					{attachment.size / 1000} KB

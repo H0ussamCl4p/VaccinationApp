@@ -128,19 +128,19 @@ function VisitorsOverviewWidget() {
 	return (
 		<ThemeProvider theme={contrastTheme}>
 			<Box
-				className="sm:col-span-2 lg:col-span-3 dark flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden"
+				className="dark flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm sm:col-span-2 lg:col-span-3"
 				sx={{
 					background: private_safeDarken(contrastTheme.palette.primary.main, 0.1),
 					color: contrastTheme.palette.primary.contrastText
 				}}
 			>
-				<div className="flex justify-between mt-3 mx-3 md:mt-6 md:mx-6">
+				<div className="mx-3 mt-3 flex justify-between md:mx-6 md:mt-6">
 					<div className="flex flex-col">
 						<Typography
 							sx={{
 								color: contrastTheme.palette.primary.contrastText
 							}}
-							className="mr-4 text-2xl md:text-3xl font-semibold tracking-tight leading-7"
+							className="mr-4 text-2xl leading-7 font-semibold tracking-tight md:text-3xl"
 						>
 							Visitors Overview
 						</Typography>
@@ -168,7 +168,7 @@ function VisitorsOverviewWidget() {
 					</div>
 				</div>
 
-				<div className="flex flex-col flex-auto h-80">
+				<div className="flex h-80 flex-auto flex-col">
 					<ReactApexChart
 						options={chartOptions}
 						series={_.cloneDeep(series[currentRange])}

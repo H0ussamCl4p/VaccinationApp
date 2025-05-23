@@ -65,7 +65,7 @@ function CompactInvoicePage() {
 									/>
 								</div>
 								<Box
-									className="border-l pl-10 text-md"
+									className="text-md border-l pl-10"
 									sx={{
 										borderColor: (theme) =>
 											alpha(theme.palette.getContrastText(theme.palette.primary.dark), 0.25)
@@ -90,25 +90,25 @@ function CompactInvoicePage() {
 
 						<div className="mt-12 grid grid-cols-12 gap-x-1">
 							<div
-								className="col-span-8 text-md font-medium"
+								className="text-md col-span-8 font-medium"
 								color="text.secondary"
 							>
 								SERVICE
 							</div>
 							<div
-								className="text-right text-md font-medium"
+								className="text-md text-right font-medium"
 								color="text.secondary"
 							>
 								RATE
 							</div>
 							<div
-								className="text-right text-md font-medium"
+								className="text-md text-right font-medium"
 								color="text.secondary"
 							>
 								QTY
 							</div>
 							<div
-								className="col-span-2 text-right text-md font-medium"
+								className="text-md col-span-2 text-right font-medium"
 								color="text.secondary"
 							>
 								TOTAL
@@ -214,7 +214,7 @@ function CompactInvoicePage() {
 							</Typography>
 							<div className="mt-4 flex items-start">
 								<img
-									className="shrink-0 mt-2 w-9"
+									className="mt-2 w-9 shrink-0"
 									src="/assets/images/logo/logo.svg"
 									alt="logo"
 								/>

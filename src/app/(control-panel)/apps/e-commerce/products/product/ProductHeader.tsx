@@ -45,9 +45,9 @@ function ProductHeader() {
 	}
 
 	return (
-		<div className="flex flex-col flex-auto py-4">
+		<div className="flex flex-auto flex-col py-4">
 			<PageBreadcrumb className="mb-2" />
-			<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 gap-2">
+			<div className="flex min-w-0 flex-auto flex-col gap-2 sm:flex-row sm:items-center">
 				<div className="flex flex-auto items-center gap-2">
 					<motion.div
 						className="hidden sm:flex"
@@ -56,24 +56,24 @@ function ProductHeader() {
 					>
 						{images && images.length > 0 && featuredImageId ? (
 							<img
-								className="w-8 sm:w-12 rounded-sm"
+								className="w-8 rounded-sm sm:w-12"
 								src={_.find(images, { id: featuredImageId })?.url}
 								alt={name}
 							/>
 						) : (
 							<img
-								className="w-8 sm:w-12 rounded-sm"
+								className="w-8 rounded-sm sm:w-12"
 								src="/assets/images/apps/ecommerce/product-image-placeholder.png"
 								alt={name}
 							/>
 						)}
 					</motion.div>
 					<motion.div
-						className="flex flex-col min-w-0"
+						className="flex min-w-0 flex-col"
 						initial={{ x: -20 }}
 						animate={{ x: 0, transition: { delay: 0.3 } }}
 					>
-						<Typography className="text-lg sm:text-2xl truncate font-semibold">
+						<Typography className="truncate text-lg font-semibold sm:text-2xl">
 							{name || 'New Product'}
 						</Typography>
 						<Typography
@@ -85,14 +85,14 @@ function ProductHeader() {
 					</motion.div>
 				</div>
 				<motion.div
-					className="flex flex-1 w-full justify-end"
+					className="flex w-full flex-1 justify-end"
 					initial={{ opacity: 0, x: 20 }}
 					animate={{ opacity: 1, x: 0, transition: { delay: 0.3 } }}
 				>
 					{productId !== 'new' ? (
 						<>
 							<Button
-								className="whitespace-nowrap mx-1"
+								className="mx-1 whitespace-nowrap"
 								variant="contained"
 								color="secondary"
 								onClick={handleRemoveProduct}
@@ -103,7 +103,7 @@ function ProductHeader() {
 								Remove
 							</Button>
 							<Button
-								className="whitespace-nowrap mx-1"
+								className="mx-1 whitespace-nowrap"
 								variant="contained"
 								color="secondary"
 								disabled={_.isEmpty(dirtyFields) || !isValid}
@@ -114,7 +114,7 @@ function ProductHeader() {
 						</>
 					) : (
 						<Button
-							className="whitespace-nowrap mx-1"
+							className="mx-1 whitespace-nowrap"
 							variant="contained"
 							color="secondary"
 							disabled={_.isEmpty(dirtyFields) || !isValid}

@@ -31,9 +31,9 @@ function RecentTransactionsWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto p-6 shadow-sm rounded-xl overflow-hidden">
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl p-6 shadow-sm">
 			<div>
-				<Typography className="text-lg font-medium tracking-tight leading-6 truncate">
+				<Typography className="truncate text-lg leading-6 font-medium tracking-tight">
 					Recent transactions
 				</Typography>
 				<Typography
@@ -45,14 +45,14 @@ function RecentTransactionsWidget() {
 			</div>
 
 			<div className="table-responsive mt-6">
-				<Table className="table simple w-full min-w-full">
+				<Table className="simple table w-full min-w-full">
 					<TableHead>
 						<TableRow>
 							{columns.map((column, index) => (
 								<TableCell key={index}>
 									<Typography
 										color="text.secondary"
-										className="font-semibold text-md whitespace-nowrap"
+										className="text-md font-semibold whitespace-nowrap"
 									>
 										{column}
 									</Typography>
@@ -113,7 +113,7 @@ function RecentTransactionsWidget() {
 												>
 													<Typography
 														className={clsx(
-															'inline-flex items-center font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase',
+															'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wide uppercase',
 															value === 'pending' &&
 																'bg-red-100 text-red-800 dark:bg-red-600 dark:text-red-50',
 															value === 'completed' &&

@@ -44,7 +44,7 @@ function NoteList() {
 
 	if (!filteredData || filteredData.length === 0) {
 		return (
-			<div className="flex items-center justify-center h-full">
+			<div className="flex h-full items-center justify-center">
 				<Typography
 					color="text.secondary"
 					variant="h5"
@@ -56,7 +56,7 @@ function NoteList() {
 	}
 
 	return (
-		<div className="flex flex-wrap w-full">
+		<div className="flex w-full flex-wrap">
 			<Masonry
 				columns={{
 					xs: 1,

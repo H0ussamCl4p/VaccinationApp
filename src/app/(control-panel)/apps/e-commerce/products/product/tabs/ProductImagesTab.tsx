@@ -53,7 +53,7 @@ function ProductImagesTab() {
 
 	return (
 		<Root>
-			<div className="flex sm:justify-center sm:justify-start flex-wrap -mx-3">
+			<div className="-mx-3 flex flex-wrap sm:justify-center sm:justify-start">
 				<Controller
 					name="images"
 					control={control}
@@ -67,7 +67,7 @@ function ProductImagesTab() {
 							})}
 							component="label"
 							htmlFor="button-file"
-							className="productImageUpload flex items-center justify-center relative w-32 h-32 rounded-lg mx-3 mb-6 overflow-hidden cursor-pointer shadow-sm hover:shadow-lg"
+							className="productImageUpload relative mx-3 mb-6 flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-lg shadow-sm hover:shadow-lg"
 						>
 							<input
 								accept="image/*"
@@ -129,7 +129,7 @@ function ProductImagesTab() {
 										role="button"
 										tabIndex={0}
 										className={clsx(
-											'productImageItem flex items-center justify-center relative w-32 h-32 rounded-lg mx-3 mb-6 overflow-hidden cursor-pointer outline-hidden shadow-sm hover:shadow-lg',
+											'productImageItem relative mx-3 mb-6 flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-lg shadow-sm outline-hidden hover:shadow-lg',
 											media.id === value && 'featured'
 										)}
 										key={media.id}
@@ -138,7 +138,7 @@ function ProductImagesTab() {
 											heroicons-solid:star
 										</FuseSvgIcon>
 										<img
-											className="max-w-none w-auto h-full"
+											className="h-full w-auto max-w-none"
 											src={media.url}
 											alt="product"
 										/>

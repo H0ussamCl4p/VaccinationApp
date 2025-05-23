@@ -7,7 +7,7 @@ type TasksSidebarContentProps = {
  */
 function TasksSidebarContent(props: TasksSidebarContentProps) {
 	const { children } = props;
-	return <div className="flex flex-col flex-auto">{children}</div>;
+	return <div className="flex flex-auto flex-col">{children}</div>;
 }
 
 export default TasksSidebarContent;

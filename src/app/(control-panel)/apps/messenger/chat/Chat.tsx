@@ -181,17 +181,17 @@ function Chat(props: ChatProps) {
 					})
 				})}
 			>
-				<Toolbar className="flex items-center justify-between px-4 w-full">
+				<Toolbar className="flex w-full items-center justify-between px-4">
 					<div className="flex items-center">
 						<IconButton
 							aria-label="Open drawer"
 							onClick={() => setMainSidebarOpen(true)}
-							className="border border-divider flex lg:hidden"
+							className="border-divider flex border lg:hidden"
 						>
 							<FuseSvgIcon>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
 						</IconButton>
 						<div
-							className="flex items-center cursor-pointer"
+							className="flex cursor-pointer items-center"
 							onClick={() => {
 								setContactSidebarOpen(contactId);
 							}}
@@ -205,7 +205,7 @@ function Chat(props: ChatProps) {
 							/>
 							<Typography
 								color="inherit"
-								className="text-lg font-semibold px-1"
+								className="px-1 text-lg font-semibold"
 							>
 								{selectedContact?.name}
 							</Typography>
@@ -217,32 +217,32 @@ function Chat(props: ChatProps) {
 					/>
 				</Toolbar>
 			</Box>
-			<div className="flex flex-auto h-full min-h-0 w-full">
-				<div className={clsx('flex flex-1 z-10 flex-col relative', className)}>
+			<div className="flex h-full min-h-0 w-full flex-auto">
+				<div className={clsx('relative z-10 flex flex-1 flex-col', className)}>
 					<div
 						ref={chatRef}
 						className="flex flex-1 flex-col overflow-y-auto"
 					>
 						{messages?.length > 0 && (
-							<div className="flex flex-col pt-4 px-4 pb-10">
+							<div className="flex flex-col px-4 pt-4 pb-10">
 								{messages.map((item, i) => {
 									return (
 										<StyledMessageRow
 											key={i}
 											className={clsx(
-												'flex flex-col grow-0 shrink-0 items-start justify-end relative px-4 pb-1',
+												'relative flex shrink-0 grow-0 flex-col items-start justify-end px-4 pb-1',
 												item.contactId === user.id ? 'me' : 'contact',
 												{ 'first-of-group': isFirstMessageOfGroup(item, i) },
 												{ 'last-of-group': isLastMessageOfGroup(item, i) },
 												i + 1 === messages.length && 'pb-18'
 											)}
 										>
-											<div className="bubble flex relative items-center justify-center px-3 py-2 max-w-full">
-												<Typography className=" whitespace-pre-wrap text-md">
+											<div className="bubble relative flex max-w-full items-center justify-center px-3 py-2">
+												<Typography className="text-md whitespace-pre-wrap">
 													{item.value}
 												</Typography>
 												<Typography
-													className="time absolute hidden w-full text-sm -mb-5 ltr:left-0 rtl:right-0 bottom-0 whitespace-nowrap"
+													className="time absolute bottom-0 -mb-5 hidden w-full text-sm whitespace-nowrap ltr:left-0 rtl:right-0"
 													color="text.secondary"
 												>
 													{formatDistanceToNow(new Date(item.createdAt), {
@@ -261,7 +261,7 @@ function Chat(props: ChatProps) {
 							square
 							component="form"
 							onSubmit={onMessageSubmit}
-							className="absolute border-t-1 bottom-0 right-0 left-0 py-4 px-4"
+							className="absolute right-0 bottom-0 left-0 border-t-1 px-4 py-4"
 							sx={(theme) => ({
 								backgroundColor: lighten(theme.palette.background.default, 0.02),
 								...theme.applyStyles('light', {
@@ -269,7 +269,7 @@ function Chat(props: ChatProps) {
 								})
 							})}
 						>
-							<div className="flex items-center relative">
+							<div className="relative flex items-center">
 								<IconButton type="submit">
 									<FuseSvgIcon
 										className="text-3xl"
@@ -291,7 +291,7 @@ function Chat(props: ChatProps) {
 								<InputBase
 									autoFocus={false}
 									id="message-input"
-									className="flex-1 flex grow shrink-0 mx-2 border-1 rounded-lg px-2"
+									className="mx-2 flex flex-1 shrink-0 grow rounded-lg border-1 px-2"
 									placeholder="Type your message"
 									onChange={onInputChange}
 									value={message}

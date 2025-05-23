@@ -53,7 +53,7 @@ function SplitScreenSignInPage() {
 
 	return (
 		<div className="flex min-w-0 flex-auto flex-col items-center sm:flex-row sm:justify-center md:items-start md:justify-start">
-			<Paper className="h-full w-full px-4 py-2 ltr:border-r-1 rtl:border-l-1 sm:h-auto sm:w-auto sm:rounded-xl sm:p-12 sm:shadow-sm md:flex md:h-full md:w-1/2 md:items-center md:justify-end md:rounded-none md:p-16 md:shadow-none">
+			<Paper className="h-full w-full px-4 py-2 sm:h-auto sm:w-auto sm:rounded-xl sm:p-12 sm:shadow-sm md:flex md:h-full md:w-1/2 md:items-center md:justify-end md:rounded-none md:p-16 md:shadow-none ltr:border-r-1 rtl:border-l-1">
 				<div className="mx-auto w-full max-w-80 sm:mx-0 sm:w-80">
 					<img
 						className="w-12"
@@ -61,7 +61,7 @@ function SplitScreenSignInPage() {
 						alt="logo"
 					/>
 
-					<Typography className="mt-8 text-4xl font-extrabold leading-[1.25] tracking-tight">
+					<Typography className="mt-8 text-4xl leading-[1.25] font-extrabold tracking-tight">
 						Sign in
 					</Typography>
 					<div className="mt-0.5 flex items-baseline font-medium">
@@ -147,7 +147,7 @@ function SplitScreenSignInPage() {
 						<Button
 							variant="contained"
 							color="secondary"
-							className=" mt-4 w-full"
+							className="mt-4 w-full"
 							aria-label="Sign in"
 							disabled={_.isEmpty(dirtyFields) || !isValid}
 							type="submit"
@@ -239,7 +239,7 @@ function SplitScreenSignInPage() {
 				</svg>
 				<Box
 					component="svg"
-					className="absolute -right-16 -top-16 opacity-20"
+					className="absolute -top-16 -right-16 opacity-20"
 					sx={{ color: 'primary.light' }}
 					viewBox="0 0 220 192"
 					width="220px"
@@ -272,7 +272,7 @@ function SplitScreenSignInPage() {
 				</Box>
 
 				<div className="relative z-10 w-full max-w-4xl">
-					<div className="text-7xl font-bold leading-none text-gray-100">
+					<div className="text-7xl leading-none font-bold text-gray-100">
 						<div>Welcome to</div>
 						<div>our community</div>
 					</div>

@@ -105,7 +105,7 @@ function MyComponent() {
 				Authorization in components:
 			</Typography>
 
-			<ol className="list-decimal list-inside mb-4 p-0">
+			<ol className="mb-4 list-inside list-decimal p-0">
 				<li>
 					Use the <code>useUser</code> hook to access user data and roles
 				</li>
@@ -153,7 +153,7 @@ function ProtectedComponent() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Route Configuration:
@@ -175,7 +175,7 @@ function ProtectedComponent() {
 			</Typography>
 
 			<Typography
-				className="inline-block mb-2 italic"
+				className="mb-2 inline-block italic"
 				component="code"
 			>
 				@/app/(control-panel)/auth/admin-role-example/AdminRoleExampleConfig.tsx
@@ -196,11 +196,11 @@ function ProtectedComponent() {
 				object.
 			</Typography>
 
-			<Paper className="max-w-xl my-4 px-4">
+			<Paper className="my-4 max-w-xl px-4">
 				<Table className="m-0">
 					<TableHead>
 						<TableRow>
-							<TableCell className="font-semibold text-base">Authorization Role (auth) options</TableCell>
+							<TableCell className="text-base font-semibold">Authorization Role (auth) options</TableCell>
 							<TableCell />
 						</TableRow>
 					</TableHead>
@@ -248,14 +248,14 @@ function ProtectedComponent() {
 				Example Usage:
 			</Typography>
 
-			<div className="flex lg:grid-cols-2 gap-3">
+			<div className="flex gap-3 lg:grid-cols-2">
 				<div className="flex flex-1">
 					<FuseNavigation navigation={authProtectedNavigationExamples} />
 				</div>
-				<div className="flex flex-1 ">
+				<div className="flex flex-1">
 					<FuseHighlight
 						component="pre"
-						className="language-js mb-8 max-h-sm overflow-y-auto"
+						className="language-js max-h-sm mb-8 overflow-y-auto"
 					>
 						{authProtectedNavigationExamplesRaw}
 					</FuseHighlight>
@@ -330,7 +330,7 @@ function ProtectedComponent() {
 				Best Practices
 			</Typography>
 
-			<ul className="list-disc list-inside mb-4 px-0">
+			<ul className="mb-4 list-inside list-disc px-0">
 				<li>
 					Always use the <code>useUser</code> hook to access user data and perform authorization checks
 				</li>

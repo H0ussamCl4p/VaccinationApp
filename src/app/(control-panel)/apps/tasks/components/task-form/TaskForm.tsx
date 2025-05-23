@@ -174,8 +174,8 @@ function TaskForm() {
 
 	return (
 		<>
-			<div className="relative flex flex-col flex-auto items-center p-6 sm:p-12 gap-6">
-				<div className="flex items-center justify-between w-full">
+			<div className="relative flex flex-auto flex-col items-center gap-6 p-6 sm:p-12">
+				<div className="flex w-full items-center justify-between">
 					<Controller
 						control={control}
 						name="completed"
@@ -268,7 +268,7 @@ function TaskForm() {
 						/>
 					)}
 				/>
-				<div className="flex w-full gap-4 items-center">
+				<div className="flex w-full items-center gap-4">
 					<Controller
 						control={control}
 						name="dueDate"
@@ -339,7 +339,7 @@ function TaskForm() {
 			</div>
 			{isNew && (
 				<Box
-					className="flex items-center mt-10 py-3.5 pr-4 pl-1 sm:pr-12 sm:pl-9 border-t"
+					className="mt-10 flex items-center border-t py-3.5 pr-4 pl-1 sm:pr-12 sm:pl-9"
 					sx={{ backgroundColor: 'background.default' }}
 				>
 					<Button

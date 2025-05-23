@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 function TailwindCssUI() {
 	return (
 		<>
-			<Typography className="text-4xl font-extrabold leading-none tracking-tight mb-10">TailwindCSS</Typography>
+			<Typography className="mb-10 text-4xl leading-none font-extrabold tracking-tight">TailwindCSS</Typography>
 			<div className="flex-auto">
 				<div>
 					<Typography className="mb-4">
@@ -22,7 +22,7 @@ function TailwindCssUI() {
 						includes and uses Tailwind by default and it can be used in any part of the theme.
 					</Typography>
 
-					<Typography className="text-2xl font-bold mt-8 mb-4">Styling in Material-UI</Typography>
+					<Typography className="mt-8 mb-4 text-2xl font-bold">Styling in Material-UI</Typography>
 
 					<Typography
 						className="mb-4"
@@ -52,7 +52,7 @@ function TailwindCssUI() {
 
 				<div>
 					<Typography
-						className="text-2xl font-bold mt-8 mb-4"
+						className="mt-8 mb-4 text-2xl font-bold"
 						variant="h5"
 					>
 						Helper Classes with TailwindCSS
@@ -84,7 +84,7 @@ function TailwindCssUI() {
 					</Typography>
 				</div>
 
-				<Typography className="text-2xl font-bold mt-8 mb-4">Official docs</Typography>
+				<Typography className="mt-8 mb-4 text-2xl font-bold">Official docs</Typography>
 
 				<Typography className="my-4">
 					Official Tailwind CSS documentation:

@@ -19,12 +19,12 @@ function GuideCategory() {
 	const { data: guides } = useGuidesByCategory(category?.id);
 
 	return (
-		<div className="flex flex-col items-center p-6 sm:p-10 container">
-			<div className="flex flex-col w-full max-w-6xl">
+		<div className="container flex flex-col items-center p-6 sm:p-10">
+			<div className="flex w-full max-w-6xl flex-col">
 				<div className="sm:mt-8">
 					<PageBreadcrumb />
 				</div>
-				<div className="mt-2 text-4xl sm:text-7xl font-extrabold tracking-tight leading-[1.25]">
+				<div className="mt-2 text-4xl leading-[1.25] font-extrabold tracking-tight sm:text-7xl">
 					{category?.title}
 				</div>
 				<div className="mt-8 sm:mt-12">

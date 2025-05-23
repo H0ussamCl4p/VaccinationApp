@@ -23,7 +23,7 @@ function SettingsAppHeader(props: SettingsAppHeaderProps) {
 		<div className={clsx('flex gap-3', className)}>
 			{isMobile && (
 				<IconButton
-					className="border border-divider"
+					className="border-divider border"
 					onClick={() => onSetSidebarOpen(true)}
 					aria-label="open left sidebar"
 				>
@@ -34,7 +34,7 @@ function SettingsAppHeader(props: SettingsAppHeaderProps) {
 			<div>
 				<PageBreadcrumb className="mb-2" />
 
-				<Typography className="text-3xl font-bold leading-none tracking-tight lg:ml-0">
+				<Typography className="text-3xl leading-none font-bold tracking-tight lg:ml-0">
 					{currentNavigation?.title}
 				</Typography>
 			</div>

@@ -36,14 +36,14 @@ function ToolbarLayout3(props: ToolbarLayout3Props) {
 				sx={{ backgroundColor: (theme) => theme.vars.palette.background.paper }}
 				elevation={0}
 			>
-				<Toolbar className="container min-h-12 p-0 md:min-h-16 lg:px-8 gap-2">
+				<Toolbar className="container min-h-12 gap-2 p-0 md:min-h-16 lg:px-8">
 					<div className={clsx('flex gap-2')}>
 						{config.navbar.display && isMobile && <NavbarToggleButton className="h-9 w-9 p-0" />}
 
 						{!isMobile && <Logo />}
 					</div>
 
-					<div className="flex flex-auto justify-end items-center overflow-x-auto">
+					<div className="flex flex-auto items-center justify-end overflow-x-auto">
 						{isMobile && <NavigationSearch />}
 						<LanguageSwitcher />
 						<AdjustFontSize />

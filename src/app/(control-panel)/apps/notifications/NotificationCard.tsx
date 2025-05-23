@@ -114,7 +114,7 @@ function NotificationCard(props: NotificationCardProps) {
 
 				<IconButton
 					disableRipple
-					className="absolute right-0 top-0 p-2"
+					className="absolute top-0 right-0 p-2"
 					color="inherit"
 					size="small"
 					onClick={handleClose}

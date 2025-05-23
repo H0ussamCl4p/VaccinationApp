@@ -109,7 +109,7 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 			<Root className={clsx('flex h-full flex-auto', className)}>
 				<div
 					id="fuse-navbar-side-panel"
-					className="flex shrink-0 flex-col items-center h-full"
+					className="flex h-full shrink-0 flex-col items-center"
 				>
 					<img
 						className="my-4 w-6"
@@ -118,14 +118,14 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 					/>
 
 					<FuseScrollbars
-						className="flex flex-col min-h-0 w-full flex-1 justify-start overflow-y-auto overflow-x-hidden"
+						className="flex min-h-0 w-full flex-1 flex-col justify-start overflow-x-hidden overflow-y-auto"
 						option={{
 							suppressScrollX: true,
 							wheelPropagation: false
 						}}
 					>
 						<FuseNavigation
-							className={clsx('navigation shrink-0 min-h-full')}
+							className={clsx('navigation min-h-full shrink-0')}
 							navigation={navigation}
 							layout="vertical-2"
 							onItemClick={handleParentItemClick}
@@ -134,7 +134,7 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 						/>
 					</FuseScrollbars>
 
-					<div className="flex shrink-0 justify-center items-center w-full py-2">
+					<div className="flex w-full shrink-0 items-center justify-center py-2">
 						<UserMenu onlyAvatar />
 					</div>
 				</div>
@@ -143,7 +143,7 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 					<StyledPanel
 						id="fuse-navbar-panel"
 						opened={panelOpen}
-						className={clsx('overflow-y-auto overflow-x-hidden shadow-sm')}
+						className={clsx('overflow-x-hidden overflow-y-auto shadow-sm')}
 						option={{ suppressScrollX: true, wheelPropagation: false }}
 					>
 						<FuseNavigation

@@ -24,7 +24,7 @@ function BudgetTab() {
 
 	return (
 		<motion.div
-			className="grid grid-cols-1 sm:grid-cols-6 gap-4 w-full min-w-0 py-4 px-6 md:px-8"
+			className="grid w-full min-w-0 grid-cols-1 gap-4 px-6 py-4 sm:grid-cols-6 md:px-8"
 			variants={container}
 			initial="hidden"
 			animate="show"
@@ -36,7 +36,7 @@ function BudgetTab() {
 				<BudgetDistributionWidget />
 			</motion.div>
 
-			<div className="sm:col-span-3 lg:col-span-2 grid grid-cols-1 gap-y-6">
+			<div className="grid grid-cols-1 gap-y-6 sm:col-span-3 lg:col-span-2">
 				<motion.div
 					variants={item}
 					className="sm:col-span-2"

@@ -101,7 +101,7 @@ function MailToolbar(props: MailToolbarProps) {
 	return (
 		<div className="sticky top-0 z-10">
 			<Box
-				className="flex items-center w-full min-h-16 py-3 sm:py-0 gap-2 px-2 border-b"
+				className="flex min-h-16 w-full items-center gap-2 border-b px-2 py-3 sm:py-0"
 				sx={{ backgroundColor: 'background.paper' }}
 			>
 				<div className="flex items-center">
@@ -110,7 +110,7 @@ function MailToolbar(props: MailToolbarProps) {
 							onClick={() => onToggleLeftSidebar()}
 							aria-label="open left sidebar"
 							size="small"
-							className="border border-divider"
+							className="border-divider border"
 						>
 							<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
 						</IconButton>
@@ -140,7 +140,7 @@ function MailToolbar(props: MailToolbarProps) {
 			</Box>
 
 			<Box
-				className="flex items-center w-full min-h-14 px-2 border-b"
+				className="flex min-h-14 w-full items-center border-b px-2"
 				sx={{ backgroundColor: 'background.paper' }}
 			>
 				<Checkbox
@@ -213,7 +213,7 @@ function MailToolbar(props: MailToolbarProps) {
 
 				{selectedMailIds.length > 0 && (
 					<>
-						<div className="border-r-1 h-8 w-0.25 mx-3 my-0" />
+						<div className="mx-3 my-0 h-8 w-0.25 border-r-1" />
 
 						<Tooltip title="Delete">
 							<IconButton

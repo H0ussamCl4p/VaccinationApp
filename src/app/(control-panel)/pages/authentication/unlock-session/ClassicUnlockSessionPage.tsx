@@ -50,7 +50,7 @@ function ClassicUnlockSessionPage() {
 						alt="logo"
 					/>
 
-					<Typography className="mt-8 text-4xl font-extrabold leading-[1.25] tracking-tight">
+					<Typography className="mt-8 text-4xl leading-[1.25] font-extrabold tracking-tight">
 						Unlock your session
 					</Typography>
 					<Typography className="font-medium">Your session is locked due to inactivity</Typography>
@@ -101,7 +101,7 @@ function ClassicUnlockSessionPage() {
 						<Button
 							variant="contained"
 							color="secondary"
-							className=" mt-1 w-full"
+							className="mt-1 w-full"
 							aria-label="Register"
 							disabled={_.isEmpty(dirtyFields) || !isValid}
 							type="submit"
@@ -111,7 +111,7 @@ function ClassicUnlockSessionPage() {
 						</Button>
 
 						<Typography
-							className="mt-8 text-md font-medium"
+							className="text-md mt-8 font-medium"
 							color="text.secondary"
 						>
 							<span>I'm not</span>

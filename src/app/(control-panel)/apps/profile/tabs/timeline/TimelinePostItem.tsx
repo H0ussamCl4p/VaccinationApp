@@ -82,7 +82,7 @@ function TimelinePostItem(props: PostProps) {
 				)}
 
 				{item.article && (
-					<div className="border-1 rounded-lg overflow-hidden">
+					<div className="overflow-hidden rounded-lg border-1">
 						<img
 							className="w-full border-b-1"
 							src={item.article.media.preview}
@@ -125,7 +125,7 @@ function TimelinePostItem(props: PostProps) {
 				</Button>
 			</CardActions>
 			<Box
-				className="card-footer flex flex-col px-8 py-6 border-t-1"
+				className="card-footer flex flex-col border-t-1 px-8 py-6"
 				sx={(theme) => ({
 					backgroundColor: lighten(theme.palette.background.default, 0.02),
 					...theme.applyStyles('light', {
@@ -148,7 +148,7 @@ function TimelinePostItem(props: PostProps) {
 						<List>
 							{item.comments.map((comment) => (
 								<div key={comment.id}>
-									<ListItem className="px-0 -mx-2">
+									<ListItem className="-mx-2 px-0">
 										<Avatar
 											alt={comment.user.name}
 											src={comment.user.avatar}
@@ -171,7 +171,7 @@ function TimelinePostItem(props: PostProps) {
 											secondary={comment.message}
 										/>
 									</ListItem>
-									<div className="flex items-center mx-13 mb-2">
+									<div className="mx-13 mb-2 flex items-center">
 										<Button
 											endIcon={
 												<FuseSvgIcon size={14}>heroicons-outline:arrow-uturn-left</FuseSvgIcon>
@@ -186,15 +186,15 @@ function TimelinePostItem(props: PostProps) {
 					</div>
 				)}
 
-				<div className="flex flex-auto -mx-1">
+				<div className="-mx-1 flex flex-auto">
 					<Avatar
 						className="mx-1"
 						src="/assets/images/avatars/profile.jpg"
 					/>
-					<div className="flex flex-col flex-1 mx-1 items-end">
-						<Paper className="w-full mb-4 shadow-0 border-1 overflow-hidden">
+					<div className="mx-1 flex flex-1 flex-col items-end">
+						<Paper className="shadow-0 mb-4 w-full overflow-hidden border-1">
 							<Input
-								className="p-3 w-full"
+								className="w-full p-3"
 								classes={{ root: 'text-md' }}
 								placeholder="Add a comment.."
 								multiline

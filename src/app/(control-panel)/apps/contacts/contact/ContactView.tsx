@@ -59,23 +59,23 @@ function ContactView() {
 
 	return (
 		<>
-			<div className="relative flex flex-col flex-auto items-center overflow-y-auto">
+			<div className="relative flex flex-auto flex-col items-center overflow-y-auto">
 				<Box
-					className="relative w-full min-h-40 sm:min-h-48 px-8 sm:px-12"
+					className="relative min-h-40 w-full px-8 sm:min-h-48 sm:px-12"
 					sx={{
 						backgroundColor: 'background.default'
 					}}
 				>
 					{contact.background && (
 						<img
-							className="absolute inset-0 object-cover w-full h-full"
+							className="absolute inset-0 h-full w-full object-cover"
 							src={contact.background}
 							alt="user background"
 						/>
 					)}
 				</Box>
 				<div className="px-6 sm:px-12">
-					<div className="flex flex-auto items-end -mt-16">
+					<div className="-mt-16 flex flex-auto items-end">
 						<Avatar
 							sx={{
 								borderWidth: 4,
@@ -84,13 +84,13 @@ function ContactView() {
 								backgroundColor: 'background.default',
 								color: 'text.secondary'
 							}}
-							className="w-32 h-32 text-16 font-bold"
+							className="text-16 h-32 w-32 font-bold"
 							src={contact.avatar}
 							alt={contact.name}
 						>
 							{contact?.name?.charAt(0)}
 						</Avatar>
-						<div className="flex items-center ml-auto mb-1">
+						<div className="mb-1 ml-auto flex items-center">
 							<Button
 								variant="contained"
 								color="secondary"
@@ -103,9 +103,9 @@ function ContactView() {
 						</div>
 					</div>
 
-					<Typography className="mt-3 text-4xl font-bold truncate">{contact.name}</Typography>
+					<Typography className="mt-3 truncate text-4xl font-bold">{contact.name}</Typography>
 
-					<div className="flex flex-wrap items-center mt-2">
+					<div className="mt-2 flex flex-wrap items-center">
 						{contact?.tags?.map((id) => (
 							<Chip
 								key={id}
@@ -136,7 +136,7 @@ function ContactView() {
 						{contact?.emails?.length && contact.emails.some((item) => item.email?.length > 0) && (
 							<div className="flex">
 								<FuseSvgIcon>heroicons-outline:envelope</FuseSvgIcon>
-								<div className="min-w-0 ml-6 flex flex-col gap-1">
+								<div className="ml-6 flex min-w-0 flex-col gap-1">
 									{contact.emails.map(
 										(item) =>
 											item.email !== '' && (
@@ -145,7 +145,7 @@ function ContactView() {
 													key={item.email}
 												>
 													<a
-														className="hover:underline text-primary-500"
+														className="text-primary-500 hover:underline"
 														href={`mailto: ${item.email}`}
 														target="_blank"
 														rel="noreferrer"
@@ -173,7 +173,7 @@ function ContactView() {
 							contact.phoneNumbers.some((item) => item.phoneNumber?.length > 0) && (
 								<div className="flex">
 									<FuseSvgIcon>heroicons-outline:phone</FuseSvgIcon>
-									<div className="min-w-0 ml-6 flex flex-col gap-1">
+									<div className="ml-6 flex min-w-0 flex-col gap-1">
 										{contact.phoneNumbers.map(
 											(item, index) =>
 												item.phoneNumber !== '' && (
@@ -182,7 +182,7 @@ function ContactView() {
 														key={index}
 													>
 														<Box
-															className="hidden sm:flex w-6 h-4 overflow-hidden"
+															className="hidden h-4 w-6 overflow-hidden sm:flex"
 															sx={{
 																background:
 																	"url('/assets/images/apps/contacts/flags.png') no-repeat 0 0",
@@ -192,7 +192,7 @@ function ContactView() {
 															}}
 														/>
 
-														<div className="sm:ml-3 font-mono">
+														<div className="font-mono sm:ml-3">
 															{getCountryByIso(item.country)?.code}
 														</div>
 
@@ -232,7 +232,7 @@ function ContactView() {
 							<div className="flex">
 								<FuseSvgIcon>heroicons-outline:bars-3-bottom-left</FuseSvgIcon>
 								<div
-									className="max-w-none ml-6 prose dark:prose-invert"
+									className="prose dark:prose-invert ml-6 max-w-none"
 									dangerouslySetInnerHTML={{ __html: contact.notes }}
 								/>
 							</div>

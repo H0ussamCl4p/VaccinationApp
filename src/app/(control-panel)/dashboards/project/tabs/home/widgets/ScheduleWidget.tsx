@@ -31,9 +31,9 @@ function ScheduleWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto p-6 shadow-sm rounded-xl overflow-hidden h-full">
-			<div className="flex flex-col sm:flex-row items-start justify-between">
-				<Typography className="text-lg font-medium tracking-tight leading-6 truncate">Schedule</Typography>
+		<Paper className="flex h-full flex-auto flex-col overflow-hidden rounded-xl p-6 shadow-sm">
+			<div className="flex flex-col items-start justify-between sm:flex-row">
+				<Typography className="truncate text-lg leading-6 font-medium tracking-tight">Schedule</Typography>
 				<div className="mt-3 sm:mt-0">
 					<Tabs
 						value={tabValue}
@@ -49,7 +49,7 @@ function ScheduleWidget() {
 					</Tabs>
 				</div>
 			</div>
-			<List className="py-0 mt-2 divide-y">
+			<List className="mt-2 divide-y py-0">
 				{series[currentRange].map((item, index) => (
 					<ListItem
 						key={index}
@@ -64,7 +64,7 @@ function ScheduleWidget() {
 							classes={{ primary: 'font-medium' }}
 							primary={item.title}
 							secondary={
-								<span className="flex flex-col sm:flex-row sm:items-center gap-1.5">
+								<span className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
 									{item.time && (
 										<span className="flex items-center gap-1">
 											<FuseSvgIcon color="disabled">heroicons-solid:clock</FuseSvgIcon>

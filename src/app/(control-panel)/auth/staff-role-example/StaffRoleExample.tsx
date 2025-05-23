@@ -13,7 +13,7 @@ function StaffRoleExample() {
 		<FusePageCarded
 			header={
 				<div className="flex flex-1 items-center justify-between p-6">
-					<Typography className="text-3xl md:text-4xl font-extrabold tracking-tight leading-7 sm:leading-10 truncate">
+					<Typography className="truncate text-3xl leading-7 font-extrabold tracking-tight sm:leading-10 md:text-4xl">
 						Staff: Auth role example page
 					</Typography>
 					<Button

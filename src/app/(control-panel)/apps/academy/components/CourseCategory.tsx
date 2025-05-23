@@ -24,7 +24,7 @@ function CourseCategory(props: CourseCategoryProps) {
 
 	return (
 		<Chip
-			className="font-semibold text-md"
+			className="text-md font-semibold"
 			label={category?.title}
 			sx={(theme) => ({
 				color: lighten(category?.color, 0.8),

@@ -36,15 +36,15 @@ function SimplePricingCard(props: SimplePricingCardProps) {
 					<Chip
 						label="POPULAR"
 						color="secondary"
-						className="mb-8 h-8 rounded-full px-8 text-center font-semibold leading-none"
+						className="mb-8 h-8 rounded-full px-8 text-center leading-none font-semibold"
 					/>
 				</div>
 			)}
 
-			<div className="text-4xl font-extrabold leading-[1.25] tracking-tight">{title}</div>
+			<div className="text-4xl leading-[1.25] font-extrabold tracking-tight">{title}</div>
 
 			<div className="mt-8 flex items-baseline justify-center whitespace-nowrap">
-				<Typography className="text-6xl font-semibold leading-[1.25] tracking-tight">
+				<Typography className="text-6xl leading-[1.25] font-semibold tracking-tight">
 					{period === 'month' && monthlyPrice}
 					{period === 'year' && yearlyPrice}
 				</Typography>

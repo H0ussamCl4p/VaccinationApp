@@ -45,31 +45,31 @@ function AboutTab() {
 			className="w-full"
 		>
 			<div className="md:flex">
-				<div className="flex flex-col flex-1 md:ltr:pr-8 md:rtl:pl-8">
+				<div className="flex flex-1 flex-col md:ltr:pr-8 md:rtl:pl-8">
 					<Card
 						component={motion.div}
 						variants={item}
-						className="w-full mb-8"
+						className="mb-8 w-full"
 					>
 						<div className="px-8 pt-6">
-							<Typography className="text-2xl font-semibold leading-[1.25]">
+							<Typography className="text-2xl leading-[1.25] font-semibold">
 								General Information
 							</Typography>
 						</div>
 
 						<CardContent className="px-8 py-6">
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Gender</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Gender</Typography>
 								<Typography>{general.gender}</Typography>
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Birthday</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Birthday</Typography>
 								<Typography>{general.birthday}</Typography>
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Locations</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Locations</Typography>
 
 								{general.locations.map((location) => (
 									<div
@@ -89,7 +89,7 @@ function AboutTab() {
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">About Me</Typography>
+								<Typography className="mb-1 text-lg font-semibold">About Me</Typography>
 								<Typography>{general.about}</Typography>
 							</div>
 						</CardContent>
@@ -98,25 +98,25 @@ function AboutTab() {
 					<Card
 						component={motion.div}
 						variants={item}
-						className="w-full mb-8"
+						className="mb-8 w-full"
 					>
 						<div className="px-8 pt-6">
-							<Typography className="text-2xl font-semibold leading-[1.25]">Work</Typography>
+							<Typography className="text-2xl leading-[1.25] font-semibold">Work</Typography>
 						</div>
 
 						<CardContent className="px-8 py-6">
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Occupation</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Occupation</Typography>
 								<Typography>{work.occupation}</Typography>
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Skills</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Skills</Typography>
 								<Typography>{work.skills}</Typography>
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Jobs</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Jobs</Typography>
 								<table>
 									<tbody>
 										{work.jobs.map((job) => (
@@ -138,20 +138,20 @@ function AboutTab() {
 					<Card
 						component={motion.div}
 						variants={item}
-						className="w-full mb-8"
+						className="mb-8 w-full"
 					>
 						<div className="px-8 pt-6">
-							<Typography className="text-2xl font-semibold leading-[1.25]">Contact</Typography>
+							<Typography className="text-2xl leading-[1.25] font-semibold">Contact</Typography>
 						</div>
 
 						<CardContent className="px-8 py-6">
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Address</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Address</Typography>
 								<Typography>{contact.address}</Typography>
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Tel.</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Tel.</Typography>
 
 								{contact.tel.map((tel) => (
 									<div
@@ -164,7 +164,7 @@ function AboutTab() {
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Website</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Website</Typography>
 
 								{contact.websites.map((website) => (
 									<div
@@ -177,7 +177,7 @@ function AboutTab() {
 							</div>
 
 							<div className="mb-6">
-								<Typography className="font-semibold mb-1 text-lg">Emails</Typography>
+								<Typography className="mb-1 text-lg font-semibold">Emails</Typography>
 
 								{contact.emails.map((email) => (
 									<div
@@ -196,10 +196,10 @@ function AboutTab() {
 					<Card
 						component={motion.div}
 						variants={item}
-						className="w-full mb-8"
+						className="mb-8 w-full"
 					>
 						<div className="flex items-center px-8 pt-6">
-							<Typography className="flex flex-1 text-2xl font-semibold leading-[1.25]">
+							<Typography className="flex flex-1 text-2xl leading-[1.25] font-semibold">
 								Friends
 							</Typography>
 
@@ -215,7 +215,7 @@ function AboutTab() {
 							{friends.map((friend) => (
 								<Avatar
 									key={friend.id}
-									className="w-16 h-16 rounded-lg m-1"
+									className="m-1 h-16 w-16 rounded-lg"
 									src={friend.avatar}
 									alt={friend.name}
 								/>
@@ -226,10 +226,10 @@ function AboutTab() {
 					<Card
 						component={motion.div}
 						variants={item}
-						className="w-full mb-8 rounded-xl shadow-sm"
+						className="mb-8 w-full rounded-xl shadow-sm"
 					>
-						<div className="px-8 pt-6 flex items-center">
-							<Typography className="flex flex-1 text-2xl font-semibold leading-[1.25]">
+						<div className="flex items-center px-8 pt-6">
+							<Typography className="flex flex-1 text-2xl leading-[1.25] font-semibold">
 								Joined Groups
 							</Typography>
 							<div className="-mx-2">
@@ -246,7 +246,7 @@ function AboutTab() {
 								{groups.map((group) => (
 									<ListItem
 										key={group.id}
-										className="px-0 gap-2"
+										className="gap-2 px-0"
 										secondaryAction={
 											<IconButton>
 												<FuseSvgIcon>heroicons-outline:ellipsis-vertical</FuseSvgIcon>

@@ -451,7 +451,7 @@ function FuseSearch(props: FuseSearchProps) {
 					{state.opened && (
 						<ClickAwayListener onClickAway={handleClickAway}>
 							<Paper
-								className="absolute inset-x-0 top-0 z-9999 h-full shadow-0"
+								className="shadow-0 absolute inset-x-0 top-0 z-9999 h-full"
 								square
 							>
 								<div

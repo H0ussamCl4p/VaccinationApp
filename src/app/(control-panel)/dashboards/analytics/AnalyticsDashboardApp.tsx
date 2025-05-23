@@ -42,7 +42,7 @@ function AnalyticsDashboardApp() {
 			header={<AnalyticsDashboardAppHeader />}
 			content={
 				<motion.div
-					className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full px-4 md:px-8 py-4"
+					className="grid w-full grid-cols-1 gap-4 px-4 py-4 sm:grid-cols-2 md:px-8 lg:grid-cols-3"
 					variants={container}
 					initial="hidden"
 					animate="show"
@@ -56,21 +56,21 @@ function AnalyticsDashboardApp() {
 
 					<motion.div
 						variants={item}
-						className="sm:col-span-2 lg:col-span-1 "
+						className="sm:col-span-2 lg:col-span-1"
 					>
 						<ConversionsWidget />
 					</motion.div>
 
 					<motion.div
 						variants={item}
-						className="sm:col-span-2 lg:col-span-1 "
+						className="sm:col-span-2 lg:col-span-1"
 					>
 						<ImpressionsWidget />
 					</motion.div>
 
 					<motion.div
 						variants={item}
-						className="sm:col-span-2 lg:col-span-1 "
+						className="sm:col-span-2 lg:col-span-1"
 					>
 						<VisitsWidget />
 					</motion.div>
@@ -82,8 +82,8 @@ function AnalyticsDashboardApp() {
 						<VisitorsVsPageViewsWidget />
 					</motion.div>
 
-					<div className="w-full mt-4 sm:col-span-3">
-						<Typography className="text-2xl font-semibold tracking-tight leading-6">
+					<div className="mt-4 w-full sm:col-span-3">
+						<Typography className="text-2xl leading-6 font-semibold tracking-tight">
 							Your Audience
 						</Typography>
 						<Typography
@@ -94,7 +94,7 @@ function AnalyticsDashboardApp() {
 						</Typography>
 					</div>
 
-					<div className="sm:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+					<div className="grid w-full grid-cols-1 gap-4 sm:col-span-3 sm:grid-cols-2 lg:grid-cols-4">
 						<motion.div variants={item}>
 							<NewVsReturningWidget />
 						</motion.div>

@@ -82,14 +82,14 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 	return (
 		<Box
 			className={clsx(
-				'flex shrink border border-1 rounded-lg',
+				'flex shrink rounded-lg border border-1',
 				variant === 'vertical' ? 'flex-col' : '',
 				className
 			)}
 		>
 			{useMemo(() => {
 				return (
-					<Box className={clsx('flex flex-1 items-center ', variant === 'vertical' ? 'flex-col' : 'max-h-9')}>
+					<Box className={clsx('flex flex-1 items-center', variant === 'vertical' ? 'flex-col' : 'max-h-9')}>
 						{shortcutItems.map(
 							(_item) =>
 								_item && (
@@ -121,7 +121,7 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 							placement={variant === 'horizontal' ? 'bottom' : 'left'}
 						>
 							<IconButton
-								className="h-9 w-9 p-0 rounded-none"
+								className="h-9 w-9 rounded-none p-0"
 								aria-haspopup="true"
 								onClick={addMenuClick}
 							>

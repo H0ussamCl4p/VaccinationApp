@@ -20,7 +20,7 @@ function TeamTab() {
 
 	return (
 		<motion.div
-			className="flex flex-wrap py-4 px-6 md:px-8"
+			className="flex flex-wrap px-6 py-4 md:px-8"
 			variants={container}
 			initial="hidden"
 			animate="show"

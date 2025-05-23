@@ -78,8 +78,8 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 				})}
 			/>
 			<Root className={`scroll-${selectedOption}`}>
-				<div className="flex flex-col mb-6">
-					<Typography className="text-4xl font-extrabold leading-none tracking-tight mb-1">
+				<div className="mb-6 flex flex-col">
+					<Typography className="mb-1 text-4xl leading-none font-extrabold tracking-tight">
 						{title}
 					</Typography>
 					<Typography
@@ -104,9 +104,9 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 					</div>
 				</div>
 				<div className="w-full">
-					<Paper className="preview-wrapper z-20 relative h-192 w-full rounded-xl shadow-xl flex flex-auto min-h-full border">
+					<Paper className="preview-wrapper relative z-20 flex h-192 min-h-full w-full flex-auto rounded-xl border shadow-xl">
 						<Box
-							className="preview-navbar hidden md:block sticky top-0 shrink-0 min-w-40 h-192 border-r z-20 p-4"
+							className="preview-navbar sticky top-0 z-20 hidden h-192 min-w-40 shrink-0 border-r p-4 md:block"
 							sx={(theme) => ({
 								backgroundColor: lighten(theme.palette.background.default, 0.02),
 								...theme.applyStyles('light', {
@@ -116,26 +116,26 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 						>
 							<div className="flex flex-col gap-3">
 								<Box
-									className="w-2/3 h-3 rounded-sm"
+									className="h-3 w-2/3 rounded-sm"
 									sx={{
 										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
 									}}
 								/>
 
 								<Box
-									className="w-3/4 h-3 rounded-sm"
+									className="h-3 w-3/4 rounded-sm"
 									sx={{
 										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
 									}}
 								/>
 								<Box
-									className="w-1/2 h-3 rounded-sm"
+									className="h-3 w-1/2 rounded-sm"
 									sx={{
 										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
 									}}
 								/>
 								<Box
-									className="w-2/3 h-3 rounded-sm"
+									className="h-3 w-2/3 rounded-sm"
 									sx={{
 										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
 									}}
@@ -143,9 +143,9 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 							</div>
 						</Box>
 
-						<div className="flex flex-col flex-auto">
+						<div className="flex flex-auto flex-col">
 							<Box
-								className="preview-header relative z-20 flex shrink-0 items-center justify-end h-12 px-4 border-b"
+								className="preview-header relative z-20 flex h-12 shrink-0 items-center justify-end border-b px-4"
 								sx={(theme) => ({
 									backgroundColor: lighten(theme.palette.background.default, 0.02),
 									...theme.applyStyles('light', {
@@ -154,19 +154,19 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 								})}
 							>
 								<Box
-									className="w-6 h-6 rounded-full"
+									className="h-6 w-6 rounded-full"
 									sx={{
 										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
 									}}
 								/>
 							</Box>
 
-							<div className="preview-component relative flex flex-col flex-auto z-10">
+							<div className="preview-component relative z-10 flex flex-auto flex-col">
 								<SelectedComponent />
 							</div>
 
 							<Box
-								className="preview-footer relative z-20 flex shrink-0 items-center h-14 px-6 sm:px-10 border-t"
+								className="preview-footer relative z-20 flex h-14 shrink-0 items-center border-t px-6 sm:px-10"
 								sx={(theme) => ({
 									backgroundColor: lighten(theme.palette.background.default, 0.02),
 									...theme.applyStyles('light', {
@@ -175,7 +175,7 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 								})}
 							>
 								<Box
-									className="w-32 h-4 rounded-full"
+									className="h-4 w-32 rounded-full"
 									sx={{
 										backgroundColor: (theme) => darken(theme.palette.background.default, 0.1)
 									}}
@@ -184,12 +184,12 @@ function PageLayoutOverview(props: PageLayoutOverviewProps) {
 						</div>
 					</Paper>
 
-					<div className="flex items-center justify-between my-8">
+					<div className="my-8 flex items-center justify-between">
 						<div>
 							<Typography>{options[selectedOption].description}</Typography>
 							<Typography
 								component="code"
-								className="mt-1 text-md"
+								className="text-md mt-1"
 							>
 								{options[selectedOption].link}/
 							</Typography>

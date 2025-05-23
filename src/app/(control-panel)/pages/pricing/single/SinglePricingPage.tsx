@@ -11,7 +11,7 @@ import PricingContent from '../components/PricingContent';
 function SinglePricingPage() {
 	return (
 		<div className="relative flex min-w-0 flex-auto flex-col overflow-hidden">
-			<div className="relative overflow-hidden px-6 pb-12 pt-8 sm:px-16 sm:pb-24 sm:pt-20">
+			<div className="relative overflow-hidden px-6 pt-8 pb-12 sm:px-16 sm:pt-20 sm:pb-24">
 				<svg
 					className="pointer-events-none absolute inset-0 -z-1"
 					viewBox="0 0 960 540"
@@ -52,7 +52,7 @@ function SinglePricingPage() {
 						initial={{ opacity: 0, y: 40 }}
 						animate={{ opacity: 1, y: 0, transition: { delay: 0.1 } }}
 					>
-						<div className="text-center text-4xl font-extrabold leading-[1.25] tracking-tight sm:text-7xl">
+						<div className="text-center text-4xl leading-[1.25] font-extrabold tracking-tight sm:text-7xl">
 							Take control of your productivity
 						</div>
 					</motion.div>
@@ -62,7 +62,7 @@ function SinglePricingPage() {
 						animate={{ opacity: 1, transition: { delay: 0.15 } }}
 					>
 						<Typography
-							className="mt-3 text-center tracking-tight sm:text-2xl w-full"
+							className="mt-3 w-full text-center tracking-tight sm:text-2xl"
 							color="text.secondary"
 						>
 							Start small and free, upgrade as you go. Take control of everything.

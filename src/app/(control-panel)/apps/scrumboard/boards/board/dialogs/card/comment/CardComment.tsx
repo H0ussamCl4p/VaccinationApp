@@ -54,14 +54,14 @@ function CardComment(props: CardCommentProps) {
 	return (
 		<form
 			onSubmit={handleSubmit(onSubmit)}
-			className="flex -mx-2"
+			className="-mx-2 flex"
 		>
 			<Avatar
-				className="w-8 h-8 mx-2"
+				className="mx-2 h-8 w-8"
 				alt={user.name}
 				src={user.avatar}
 			/>
-			<div className="flex flex-col items-start flex-1 mx-2">
+			<div className="mx-2 flex flex-1 flex-col items-start">
 				<Controller
 					name="message"
 					control={control}

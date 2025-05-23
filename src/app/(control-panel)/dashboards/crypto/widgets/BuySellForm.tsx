@@ -82,7 +82,7 @@ function BuySellForm() {
 
 	return (
 		<form
-			className="w-full p-6 flex flex-col gap-4"
+			className="flex w-full flex-col gap-4 p-6"
 			onSubmit={handleSubmit(onSubmit)}
 		>
 			<div>
@@ -94,7 +94,7 @@ function BuySellForm() {
 							fullWidth
 						>
 							<FormLabel
-								className="font-medium text-base"
+								className="text-base font-medium"
 								component="legend"
 							>
 								Action
@@ -131,7 +131,7 @@ function BuySellForm() {
 							fullWidth
 						>
 							<FormLabel
-								className="font-medium text-base"
+								className="text-base font-medium"
 								component="legend"
 							>
 								Wallet
@@ -165,7 +165,7 @@ function BuySellForm() {
 								</Typography>
 								<Typography
 									component="span"
-									className="font-mono font-medium text-md"
+									className="text-md font-mono font-medium"
 								>
 									{(
 										walletsWidget[field.value as CoinTypes] * pricesWidget[field.value as CoinTypes]
@@ -191,7 +191,7 @@ function BuySellForm() {
 							fullWidth
 						>
 							<FormLabel
-								className="font-medium text-base"
+								className="text-base font-medium"
 								component="legend"
 							>
 								Amount
@@ -219,7 +219,7 @@ function BuySellForm() {
 													</Typography>
 													<Typography
 														component="span"
-														className="font-mono font-medium text-md mx-1"
+														className="text-md mx-1 font-mono font-medium"
 													>
 														{(
 															value / pricesWidget[walletValue as CoinTypes]
@@ -242,7 +242,7 @@ function BuySellForm() {
 													</Typography>
 													<Typography
 														component="span"
-														className="font-mono font-medium text-md mx-1"
+														className="text-md mx-1 font-mono font-medium"
 													>
 														{(
 															value * pricesWidget[walletValue as CoinTypes]
@@ -264,7 +264,7 @@ function BuySellForm() {
 													</Typography>
 													<Typography
 														component="span"
-														className="font-mono font-medium text-md mx-1"
+														className="text-md mx-1 font-mono font-medium"
 													>
 														{(
 															value / pricesWidget[walletValue as CoinTypes]
@@ -287,7 +287,7 @@ function BuySellForm() {
 													</Typography>
 													<Typography
 														component="span"
-														className="font-mono font-medium text-md mx-1"
+														className="text-md mx-1 font-mono font-medium"
 													>
 														{(
 															value * pricesWidget[walletValue as CoinTypes]
@@ -349,7 +349,7 @@ function BuySellForm() {
 					)}
 				/>
 			</div>
-			<div className="flex mt-2 items-center">
+			<div className="mt-2 flex items-center">
 				<Button
 					variant="contained"
 					color="secondary"

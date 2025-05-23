@@ -15,11 +15,11 @@ function FileManagerHeader() {
 	const { folders, files, path } = useFileManagerData();
 
 	return (
-		<div className="flex w-full container py-4">
-			<div className="flex flex-col flex-auto">
+		<div className="container flex w-full py-4">
+			<div className="flex flex-auto flex-col">
 				<PageBreadcrumb className="mb-2" />
-				<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 ">
-					<div className="flex flex-col flex-auto">
+				<div className="flex min-w-0 flex-auto flex-col sm:flex-row sm:items-center">
+					<div className="flex flex-auto flex-col">
 						<motion.span
 							className="flex items-end"
 							initial={{ x: -20 }}
@@ -28,7 +28,7 @@ function FileManagerHeader() {
 							<Typography
 								component={Link}
 								to="/apps/file-manager"
-								className="text-2xl md:text-4xl font-extrabold tracking-tight"
+								className="text-2xl font-extrabold tracking-tight md:text-4xl"
 								role="button"
 							>
 								File Manager
@@ -77,7 +77,7 @@ function FileManagerHeader() {
 							color="secondary"
 						>
 							<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>
-							<span className="hidden sm:flex mx-2">Upload file</span>
+							<span className="mx-2 hidden sm:flex">Upload file</span>
 						</Button>
 					</div>
 				</div>

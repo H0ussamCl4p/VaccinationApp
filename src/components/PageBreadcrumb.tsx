@@ -54,7 +54,7 @@ function PageBreadcrumb(props: PageBreadcrumbProps) {
 	return (
 		<Breadcrumbs
 			classes={{ ol: 'list-none m-0 p-0' }}
-			className={clsx('flex w-fit rounded-sm px-2 border-1', className)}
+			className={clsx('flex w-fit rounded-sm border-1 px-2', className)}
 			sx={{ borderColor: borderColor + '!important' }}
 			aria-label="breadcrumb"
 			color={color}
@@ -65,7 +65,7 @@ function PageBreadcrumb(props: PageBreadcrumbProps) {
 					component={item.url ? Link : 'span'}
 					to={item.url}
 					key={index}
-					className="block font-medium tracking-tight capitalize max-w-32 truncate text-md"
+					className="text-md block max-w-32 truncate font-medium tracking-tight capitalize"
 					role="button"
 					color="inherit"
 				>

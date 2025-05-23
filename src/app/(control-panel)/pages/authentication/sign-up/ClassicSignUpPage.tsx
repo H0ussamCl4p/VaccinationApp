@@ -65,7 +65,7 @@ function ClassicSignUpPage() {
 						alt="logo"
 					/>
 
-					<Typography className="mt-8 text-4xl font-extrabold leading-[1.25] tracking-tight">
+					<Typography className="mt-8 text-4xl leading-[1.25] font-extrabold tracking-tight">
 						Sign up
 					</Typography>
 					<div className="mt-0.5 flex items-baseline font-medium">
@@ -179,7 +179,7 @@ function ClassicSignUpPage() {
 						<Button
 							variant="contained"
 							color="secondary"
-							className=" mt-6 w-full"
+							className="mt-6 w-full"
 							aria-label="Register"
 							disabled={_.isEmpty(dirtyFields) || !isValid}
 							type="submit"

@@ -45,7 +45,7 @@ function NoteFormUploadImage(props: NoteFormUploadImageProps) {
 				onChange={handleChange}
 			/>
 			<IconButton
-				className="w-8 h-8 mx-1 p-0"
+				className="mx-1 h-8 w-8 p-0"
 				component="span"
 				size="large"
 			>

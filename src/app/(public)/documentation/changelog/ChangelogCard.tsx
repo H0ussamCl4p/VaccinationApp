@@ -41,7 +41,7 @@ function ChangelogCard(props: ChangelogCardProps) {
 	const { className, version, date, newChanges, fixedChanges, breakingChanges, notes } = props;
 
 	return (
-		<Card className={clsx('py-6 px-8 shadow-sm not-prose', className)}>
+		<Card className={clsx('not-prose px-8 py-6 shadow-sm', className)}>
 			<div className="flex items-center">
 				{version && (
 					<Typography
@@ -51,7 +51,7 @@ function ChangelogCard(props: ChangelogCardProps) {
 				)}
 				{date && (
 					<Typography
-						className="text-xl mx-2 font-semibold"
+						className="mx-2 text-xl font-semibold"
 						color="text.secondary"
 						component="h3"
 					>
@@ -62,7 +62,7 @@ function ChangelogCard(props: ChangelogCardProps) {
 			{newChanges?.length > 0 && (
 				<div className="mt-10">
 					<StyledBadge value="new">New</StyledBadge>
-					<ul className="my-4 px-6 list-disc">
+					<ul className="my-4 list-disc px-6">
 						{newChanges.map((change, index: number) => (
 							<li
 								key={index}
@@ -77,7 +77,7 @@ function ChangelogCard(props: ChangelogCardProps) {
 			{fixedChanges?.length > 0 && (
 				<div className="mt-10">
 					<StyledBadge value="fix">Fixed</StyledBadge>
-					<ul className="my-4 px-6 list-disc">
+					<ul className="my-4 list-disc px-6">
 						{fixedChanges.map((change, index: number) => (
 							<li
 								key={index}
@@ -92,7 +92,7 @@ function ChangelogCard(props: ChangelogCardProps) {
 			{breakingChanges?.length > 0 && (
 				<div className="mt-10">
 					<StyledBadge value="breaking">Breaking Changes</StyledBadge>
-					<ul className="my-4 px-6 list-disc">
+					<ul className="my-4 list-disc px-6">
 						{breakingChanges.map((change, index: number) => (
 							<li
 								key={index}

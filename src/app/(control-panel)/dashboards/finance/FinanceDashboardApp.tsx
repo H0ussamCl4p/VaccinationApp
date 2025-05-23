@@ -40,46 +40,46 @@ function FinanceDashboardApp() {
 		<FusePageSimple
 			header={<FinanceDashboardAppHeader />}
 			content={
-				<div className="w-full px-4 md:px-8 pb-6 pt-4">
+				<div className="w-full px-4 pt-4 pb-6 md:px-8">
 					<motion.div
 						className="w-full"
 						variants={container}
 						initial="hidden"
 						animate="show"
 					>
-						<div className="grid grid-cols-1 xl:grid-cols-2 gap-4 w-full">
+						<div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-2">
 							<div className="grid gap-4 sm:grid-flow-col xl:grid-flow-row">
 								<motion.div
 									variants={item}
-									className="flex flex-col flex-auto"
+									className="flex flex-auto flex-col"
 								>
 									<PreviousStatementWidget />
 								</motion.div>
 
 								<motion.div
 									variants={item}
-									className="flex flex-col flex-auto"
+									className="flex flex-auto flex-col"
 								>
 									<CurrentStatementWidget />
 								</motion.div>
 							</div>
 							<motion.div
 								variants={item}
-								className="flex flex-col flex-auto"
+								className="flex flex-auto flex-col"
 							>
 								<AccountBalanceWidget />
 							</motion.div>
 						</div>
-						<div className="grid grid-cols-1 xl:grid-cols-3 gap-4 w-full mt-4">
+						<div className="mt-4 grid w-full grid-cols-1 gap-4 xl:grid-cols-3">
 							<motion.div
 								variants={item}
-								className="xl:col-span-2 flex flex-col flex-auto"
+								className="flex flex-auto flex-col xl:col-span-2"
 							>
 								<RecentTransactionsWidget />
 							</motion.div>
 							<motion.div
 								variants={item}
-								className="flex flex-col flex-auto"
+								className="flex flex-auto flex-col"
 							>
 								<BudgetWidget />
 							</motion.div>

@@ -18,7 +18,7 @@ function SettingsAppSidebarContent(props: SettingsAppSidebarContentProps) {
 	return (
 		<div>
 			<div className={clsx('flex items-center justify-between p-4', className)}>
-				<Typography className="text-4xl font-extrabold leading-none tracking-tight"> Settings</Typography>
+				<Typography className="text-4xl leading-none font-extrabold tracking-tight"> Settings</Typography>
 				{isMobile && (
 					<IconButton
 						onClick={() => onSetSidebarOpen(false)}

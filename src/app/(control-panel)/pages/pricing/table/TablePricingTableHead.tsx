@@ -29,7 +29,7 @@ function TablePricingTableHead(props: TablePricingTableHeadProps) {
 						<Chip
 							label="POPULAR"
 							color="secondary"
-							className="mx-3 hidden h-6 rounded-full px-1 text-center text-sm font-semibold leading-none tracking-wide md:flex"
+							className="mx-3 hidden h-6 rounded-full px-1 text-center text-sm leading-none font-semibold tracking-wide md:flex"
 							size="small"
 						/>
 					)}

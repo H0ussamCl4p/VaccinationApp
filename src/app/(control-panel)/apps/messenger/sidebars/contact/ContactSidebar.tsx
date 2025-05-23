@@ -25,7 +25,7 @@ function ContactSidebar() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto h-full border-l-1">
+		<Paper className="flex h-full flex-auto flex-col border-l-1">
 			<Box
 				className="border-b-1"
 				sx={(theme) => ({
@@ -43,7 +43,7 @@ function ContactSidebar() {
 						<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
 					</IconButton>
 					<Typography
-						className="px-1 font-medium text-lg"
+						className="px-1 text-lg font-medium"
 						color="inherit"
 						variant="subtitle1"
 					>
@@ -51,15 +51,15 @@ function ContactSidebar() {
 					</Typography>
 				</Toolbar>
 			</Box>
-			<div className="flex flex-col justify-center items-center mt-8">
+			<div className="mt-8 flex flex-col items-center justify-center">
 				<UserAvatar
-					className="w-40 h-40 text-16"
+					className="text-16 h-40 w-40"
 					user={contact}
 				/>
 				<Typography className="mt-4 text-lg font-medium">{contact.name}</Typography>
 				<Typography
 					color="text.secondary"
-					className="mt-0.5 text-md"
+					className="text-md mt-0.5"
 				>
 					{contact.about}
 				</Typography>
@@ -68,7 +68,7 @@ function ContactSidebar() {
 				{contact.attachments?.media && (
 					<>
 						<Typography className="mt-4 text-lg font-medium">Media</Typography>
-						<div className="grid grid-cols-4 gap-1 mt-4">
+						<div className="mt-4 grid grid-cols-4 gap-1">
 							{contact.attachments?.media.map((url, index) => (
 								<img
 									key={index}

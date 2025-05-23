@@ -21,7 +21,7 @@ function PageTitle(props: PageTitleProps) {
 		<div className={clsx('flex flex-col justify-between', className)}>
 			{backUrl && backTitle && (
 				<Typography
-					className="flex items-center leading-none gap-0.25 mb-px"
+					className="mb-px flex items-center gap-0.25 leading-none"
 					component={Link}
 					to={backUrl}
 					role="button"
@@ -32,10 +32,10 @@ function PageTitle(props: PageTitleProps) {
 				</Typography>
 			)}
 			<div className="flex items-center gap-1">
-				{title && <Typography className="text-xl font-bold truncate">{title}</Typography>}
+				{title && <Typography className="truncate text-xl font-bold">{title}</Typography>}
 				{badgeTitle && badgeTitle !== '' && (
 					<Chip
-						className="rounded-md truncate"
+						className="truncate rounded-md"
 						label={badgeTitle}
 						color="secondary"
 						size="small"

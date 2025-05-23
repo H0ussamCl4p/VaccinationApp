@@ -82,7 +82,8 @@ export default tseslint.config({
                 "tabWidth": 4,
                 "trailingComma": "none",
                 "useTabs": true,
-                "singleAttributePerLine": true
+                "singleAttributePerLine": true,
+                "plugins": ["prettier-plugin-tailwindcss"]
             }
         ],
         "quotes": [

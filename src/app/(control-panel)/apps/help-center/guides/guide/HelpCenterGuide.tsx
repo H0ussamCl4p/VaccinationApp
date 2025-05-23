@@ -21,10 +21,10 @@ function HelpCenterGuide() {
 	}
 
 	return (
-		<div className="flex flex-col items-center container p-4">
-			<div className="flex flex-col w-full max-w-6xl">
+		<div className="container flex flex-col items-center p-4">
+			<div className="flex w-full max-w-6xl flex-col">
 				<PageBreadcrumb className="mb-2" />
-				<div className="text-3xl font-semibold tracking-tight leading-[1.25]">{guide.title}</div>
+				<div className="text-3xl leading-[1.25] font-semibold tracking-tight">{guide.title}</div>
 
 				<Typography
 					className="text-xl tracking-tight"
@@ -34,22 +34,22 @@ function HelpCenterGuide() {
 				</Typography>
 
 				<div
-					className="mt-8 max-w-none prose dark:prose-invert"
+					className="prose dark:prose-invert mt-8 max-w-none"
 					dangerouslySetInnerHTML={{ __html: guide.content }}
 				/>
 
 				<DemoContent />
 
-				<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-10 pt-8 border-t">
+				<div className="mt-10 flex flex-col border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
 					<Typography
 						className="text-sm font-medium"
 						color="text.secondary"
 					>
 						Last updated 2 months ago
 					</Typography>
-					<div className="flex items-center mt-2 sm:mt-0">
+					<div className="mt-2 flex items-center sm:mt-0">
 						<Typography
-							className="font-medium mx-2"
+							className="mx-2 font-medium"
 							color="text.secondary"
 						>
 							Was this page helpful?
@@ -63,7 +63,7 @@ function HelpCenterGuide() {
 					</div>
 				</div>
 
-				<Card className="mt-8 flex items-center justify-between p-6 sm:px-10 rounded-xl shadow-sm hover:shadow-lg transition-shadow ease-in-out duration-150">
+				<Card className="mt-8 flex items-center justify-between rounded-xl p-6 shadow-sm transition-shadow duration-150 ease-in-out hover:shadow-lg sm:px-10">
 					<div>
 						<Typography color="text.secondary">Next</Typography>
 						<Typography className="text-lg font-semibold">Removing a media from a project</Typography>

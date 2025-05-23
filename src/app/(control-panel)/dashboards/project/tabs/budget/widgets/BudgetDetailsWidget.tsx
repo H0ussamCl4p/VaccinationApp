@@ -28,18 +28,18 @@ function BudgetDetailsWidget() {
 	const { columns, rows } = widget;
 
 	return (
-		<Paper className="flex flex-col flex-auto p-6 shadow-sm rounded-xl overflow-hidden">
-			<Typography className="text-lg font-medium tracking-tight leading-6 truncate">Budget Details</Typography>
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl p-6 shadow-sm">
+			<Typography className="truncate text-lg leading-6 font-medium tracking-tight">Budget Details</Typography>
 
 			<div className="table-responsive mt-6">
-				<Table className="table simple w-full min-w-full">
+				<Table className="simple table w-full min-w-full">
 					<TableHead>
 						<TableRow>
 							{columns.map((column, index) => (
 								<TableCell key={index}>
 									<Typography
 										color="text.secondary"
-										className="font-semibold text-md whitespace-nowrap"
+										className="text-md font-semibold whitespace-nowrap"
 									>
 										{column}
 									</Typography>

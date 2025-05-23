@@ -40,7 +40,7 @@ function ChatListItem(props: ChatListItemProps) {
 	return (
 		<StyledListItem
 			component={NavLinkAdapter}
-			className="px-6 min-h-9"
+			className="min-h-9 px-6"
 			to={`/apps/messenger/${item.id}`}
 			activeClassName="active"
 		>
@@ -57,10 +57,10 @@ function ChatListItem(props: ChatListItemProps) {
 			/>
 
 			{contactId && (
-				<div className="flex flex-col justify-center items-end">
+				<div className="flex flex-col items-end justify-center">
 					{item?.lastMessageAt && (
 						<Typography
-							className="whitespace-nowrap mb-2 font-medium text-md"
+							className="text-md mb-2 font-medium whitespace-nowrap"
 							color="text.secondary"
 						>
 							{format(new Date(item.lastMessageAt), 'PP')}
@@ -81,7 +81,7 @@ function ChatListItem(props: ChatListItemProps) {
 									backgroundColor: 'secondary.main',
 									color: 'secondary.contrastText'
 								}}
-								className="flex items-center justify-center min-w-5 h-5 rounded-full font-medium text-xs text-center"
+								className="flex h-5 min-w-5 items-center justify-center rounded-full text-center text-xs font-medium"
 							>
 								{item.unreadCount}
 							</Box>

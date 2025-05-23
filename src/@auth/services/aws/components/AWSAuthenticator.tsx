@@ -121,7 +121,7 @@ function AwsAuthenticator(props: AuthenticatorProps) {
 
 	if (authStatus === 'authenticated') {
 		return (
-			<div className="flex flex-col w-full items-center justify-center py-16 gap-6">
+			<div className="flex w-full flex-col items-center justify-center gap-6 py-16">
 				<FuseLoading />
 			</div>
 		);

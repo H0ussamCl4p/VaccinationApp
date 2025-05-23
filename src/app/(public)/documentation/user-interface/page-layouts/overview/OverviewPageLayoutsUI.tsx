@@ -17,7 +17,7 @@ function OverviewPageLayoutsUI() {
 			<section className="prose prose-sm dark:prose-invert">
 				<Typography
 					variant="h5"
-					className="text-2xl font-bold mb-4"
+					className="mb-4 text-2xl font-bold"
 				>
 					Introduction
 				</Typography>
@@ -29,7 +29,7 @@ function OverviewPageLayoutsUI() {
 
 				<Typography
 					variant="h6"
-					className="text-xl font-semibold mt-6 mb-4"
+					className="mt-6 mb-4 text-xl font-semibold"
 				>
 					Key Benefits
 				</Typography>
@@ -52,7 +52,7 @@ function OverviewPageLayoutsUI() {
 
 				<Typography
 					variant="h6"
-					className="text-xl font-semibold mt-6 mb-4"
+					className="mt-6 mb-4 text-xl font-semibold"
 				>
 					Using Page Layouts
 				</Typography>
@@ -66,7 +66,7 @@ function OverviewPageLayoutsUI() {
 			<section className="mt-8">
 				<Typography
 					variant="h5"
-					className="text-2xl font-bold mb-4"
+					className="mb-4 text-2xl font-bold"
 				>
 					Available Page Layout Components
 				</Typography>

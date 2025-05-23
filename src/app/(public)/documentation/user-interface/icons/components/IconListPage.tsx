@@ -62,9 +62,9 @@ function IconListPage(props: IconListPageProps) {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<div className="flex flex-col sm:flex-row shrink-0 sm:items-center sm:justify-between gap-2">
-				<div className="flex-1 min-w-0">
-					<Typography className="text-4xl font-extrabold not-prose">{pageTitle}</Typography>
+			<div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+				<div className="min-w-0 flex-1">
+					<Typography className="not-prose text-4xl font-extrabold">{pageTitle}</Typography>
 				</div>
 				<div>
 					{referenceUrl && (
@@ -86,7 +86,7 @@ function IconListPage(props: IconListPageProps) {
 
 			<div className="flex flex-col gap-6">
 				<div className="flex flex-col gap-2">
-					<Typography className="text-2xl font-bold not-prose">Usage</Typography>
+					<Typography className="not-prose text-2xl font-bold">Usage</Typography>
 
 					<FuseHighlight
 						component="pre"
@@ -100,9 +100,9 @@ function IconListPage(props: IconListPageProps) {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<Typography className="text-2xl font-bold not-prose">Icons</Typography>
+					<Typography className="not-prose text-2xl font-bold">Icons</Typography>
 
-					<div className="flex flex-col md:flex-row md:items-center gap-2">
+					<div className="flex flex-col gap-2 md:flex-row md:items-center">
 						<div className="flex flex-1">
 							<Controller
 								name="searchText"
@@ -152,7 +152,7 @@ function IconListPage(props: IconListPageProps) {
 				</div>
 			</div>
 
-			<div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-4">
+			<div className="grid grid-cols-2 gap-2 pt-4 sm:grid-cols-5">
 				{filteredData?.map((icon) => (
 					<IconListItem
 						key={icon}
@@ -165,7 +165,7 @@ function IconListPage(props: IconListPageProps) {
 				))}
 
 				{filteredData?.length === 0 && (
-					<div className="col-span-6 flex flex-auto items-center justify-center w-full h-full p-8 md:p-32">
+					<div className="col-span-6 flex h-full w-full flex-auto items-center justify-center p-8 md:p-32">
 						<Typography
 							color="text.secondary"
 							variant="h5"

@@ -33,7 +33,7 @@ function ThemeLayoutsDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				File Structure
@@ -44,7 +44,7 @@ function ThemeLayoutsDoc() {
 				component="div"
 			>
 				Inside the <code>/src/components/theme-layouts</code> directory
-				<ul className="my-2 list-disc ml-4">
+				<ul className="my-2 ml-4 list-disc">
 					<li className="mb-2">
 						<b>/layout-1</b> :
 						<ul className="my-2 ml-3">
@@ -79,7 +79,7 @@ function ThemeLayoutsDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Configuring

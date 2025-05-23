@@ -36,7 +36,7 @@ function ContactListItem(props: ContactListItemProps) {
 
 	return (
 		<ListItemButton
-			className="px-6 min-h-9"
+			className="min-h-9 px-6"
 			onClick={handleClick}
 		>
 			<UserAvatar user={item} />

@@ -8,9 +8,9 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
  */
 function ContactsSidebarContent() {
 	return (
-		<div className="flex flex-col flex-auto max-w-full min-h-0 max-h-screen">
+		<div className="flex max-h-screen min-h-0 max-w-full flex-auto flex-col">
 			<IconButton
-				className="absolute top-0 right-0 my-4 mx-8 z-10"
+				className="absolute top-0 right-0 z-10 mx-8 my-4"
 				sx={{
 					backgroundColor: 'primary.light',
 					color: 'primary.contrastText',

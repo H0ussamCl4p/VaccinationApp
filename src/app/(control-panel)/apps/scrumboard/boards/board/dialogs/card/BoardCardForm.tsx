@@ -104,10 +104,10 @@ function BoardCardForm() {
 	}
 
 	return (
-		<DialogContent className="flex flex-col sm:flex-row p-2">
-			<div className="flex flex-auto flex-col py-4 px-0 sm:px-4">
-				<div className="flex flex-col sm:flex-row sm:justify-between justify-center items-center mb-6">
-					<div className="mb-4 sm:mb-0 flex items-center">
+		<DialogContent className="flex flex-col p-2 sm:flex-row">
+			<div className="flex flex-auto flex-col px-0 py-4 sm:px-4">
+				<div className="mb-6 flex flex-col items-center justify-center sm:flex-row sm:justify-between">
+					<div className="mb-4 flex items-center sm:mb-0">
 						<Typography>{board.title}</Typography>
 
 						<FuseSvgIcon>heroicons-outline:chevron-right</FuseSvgIcon>
@@ -137,7 +137,7 @@ function BoardCardForm() {
 					)}
 				</div>
 
-				<div className="flex items-center mb-6">
+				<div className="mb-6 flex items-center">
 					<Controller
 						name="title"
 						control={control}
@@ -170,7 +170,7 @@ function BoardCardForm() {
 					/>
 				</div>
 
-				<div className="w-full mb-6">
+				<div className="mb-6 w-full">
 					<Controller
 						name="description"
 						control={control}
@@ -188,10 +188,10 @@ function BoardCardForm() {
 				</div>
 
 				{cardForm.labels && cardForm.labels.length > 0 && (
-					<div className="flex-1 mb-6 mx-2">
-						<div className="flex items-center mt-4 mb-3">
+					<div className="mx-2 mb-6 flex-1">
+						<div className="mt-4 mb-3 flex items-center">
 							<FuseSvgIcon>heroicons-outline:tag</FuseSvgIcon>
-							<Typography className="font-semibold text-lg mx-2">Labels</Typography>
+							<Typography className="mx-2 text-lg font-semibold">Labels</Typography>
 						</div>
 						<Autocomplete
 							className="mt-2 mb-4"
@@ -241,10 +241,10 @@ function BoardCardForm() {
 				)}
 
 				{cardForm.memberIds && cardForm.memberIds.length > 0 && (
-					<div className="flex-1 mb-6 mx-2">
-						<div className="flex items-center mt-4 mb-3">
+					<div className="mx-2 mb-6 flex-1">
+						<div className="mt-4 mb-3 flex items-center">
 							<FuseSvgIcon>heroicons-outline:users</FuseSvgIcon>
-							<Typography className="font-semibold text-lg mx-2">Members</Typography>
+							<Typography className="mx-2 text-lg font-semibold">Members</Typography>
 						</div>
 						<Autocomplete
 							className="mt-2 mb-4"
@@ -304,11 +304,11 @@ function BoardCardForm() {
 
 				{cardForm.attachments && cardForm.attachments.length > 0 && (
 					<div className="mb-6">
-						<div className="flex items-center mt-4 mb-3">
+						<div className="mt-4 mb-3 flex items-center">
 							<FuseSvgIcon>heroicons-outline:paper-clip</FuseSvgIcon>
-							<Typography className="font-semibold text-lg mx-2">Attachments</Typography>
+							<Typography className="mx-2 text-lg font-semibold">Attachments</Typography>
 						</div>
-						<div className="flex flex-col sm:flex-row flex-wrap -mx-4">
+						<div className="-mx-4 flex flex-col flex-wrap sm:flex-row">
 							{cardForm.attachments.map((item) => (
 								<CardAttachment
 									item={item}
@@ -348,9 +348,9 @@ function BoardCardForm() {
 					))}
 
 				<div className="mb-6">
-					<div className="flex items-center mt-4 mb-3">
+					<div className="mt-4 mb-3 flex items-center">
 						<FuseSvgIcon>heroicons-outline:chat-bubble-left-right</FuseSvgIcon>
-						<Typography className="font-semibold text-lg mx-2">Comment</Typography>
+						<Typography className="mx-2 text-lg font-semibold">Comment</Typography>
 					</div>
 					<div>
 						<CardComment
@@ -369,9 +369,9 @@ function BoardCardForm() {
 						<div>
 							{value.length > 0 && (
 								<div className="mb-6">
-									<div className="flex items-center mt-4">
+									<div className="mt-4 flex items-center">
 										<FuseSvgIcon>heroicons-outline:clipboard-document-list</FuseSvgIcon>
-										<Typography className="font-semibold text-lg mx-2">Activity</Typography>
+										<Typography className="mx-2 text-lg font-semibold">Activity</Typography>
 									</div>
 									<List>
 										{value.map((item) => (
@@ -388,20 +388,20 @@ function BoardCardForm() {
 				/>
 			</div>
 
-			<div className="flex order-first sm:order-last items-start sticky top-0">
+			<div className="sticky top-0 order-first flex items-start sm:order-last">
 				<Box
-					className="flex flex-row sm:flex-col items-center rounded-lg w-full overflow-hidden border-1"
+					className="flex w-full flex-row items-center overflow-hidden rounded-lg border-1 sm:flex-col"
 					sx={{ backgroundColor: 'background.default' }}
 				>
 					<IconButton
-						className="order-last sm:order-first rounded-none"
+						className="order-last rounded-none sm:order-first"
 						color="inherit"
 						onClick={() => closeCardDialog()}
 						size="large"
 					>
 						<FuseSvgIcon>heroicons-outline:x-mark</FuseSvgIcon>
 					</IconButton>
-					<div className="flex flex-row items-center sm:items-start sm:flex-col flex-1">
+					<div className="flex flex-1 flex-row items-center sm:flex-col sm:items-start">
 						<Controller
 							name="dueDate"
 							control={control}

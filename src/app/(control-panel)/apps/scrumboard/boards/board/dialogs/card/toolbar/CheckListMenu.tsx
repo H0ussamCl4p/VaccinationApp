@@ -78,7 +78,7 @@ function CheckListMenu(props: CheckListMenuProps) {
 			>
 				<form
 					onSubmit={handleSubmit(onSubmit)}
-					className="p-4 flex flex-col items-end"
+					className="flex flex-col items-end p-4"
 				>
 					<Controller
 						name="name"

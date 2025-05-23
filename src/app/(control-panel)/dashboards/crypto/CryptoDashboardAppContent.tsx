@@ -5,7 +5,7 @@ import BtcMainChart from './widgets/BTCMainChart';
  */
 function CryptoDashboardAppContent() {
 	return (
-		<div className="flex flex-col flex-auto min-w-0 max-w-full overflow-hidden">
+		<div className="flex max-w-full min-w-0 flex-auto flex-col overflow-hidden">
 			<BtcMainChart />
 		</div>
 	);

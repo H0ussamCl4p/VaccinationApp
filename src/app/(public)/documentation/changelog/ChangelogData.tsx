@@ -75,7 +75,7 @@ const changelogData: ChangelogItemType[] = [
 		date: '2025-01-26',
 		newChanges: ['🚀 Tailwindcss updated to v4'],
 		notes: (
-			<div className="text-base p-6 border-2 rounded-xl w-full max-w-2xl mt-10 mb-6">
+			<div className="mt-10 mb-6 w-full max-w-2xl rounded-xl border-2 p-6 text-base">
 				<Typography component="div">
 					<ul className="list-disc leading-[2]">
 						<li>
@@ -105,7 +105,7 @@ const changelogData: ChangelogItemType[] = [
 							to help you update your project's Tailwind CSS classes for only this version.
 							<br />
 							Run{' '}
-							<code className="bg-orange-100 text-orange-800 px-1 py-0.5 rounded-md">
+							<code className="rounded-md bg-orange-100 px-1 py-0.5 text-orange-800">
 								node src/utils/node-scripts/migrate-tw-classes.js ./src
 							</code>{' '}
 							to update your project's classes.
@@ -144,7 +144,7 @@ const changelogData: ChangelogItemType[] = [
 			'React v19 compatibility issues resolved'
 		],
 		notes: (
-			<div className="text-base p-6 border-2 rounded-xl w-full max-w-2xl mt-10 mb-6">
+			<div className="mt-10 mb-6 w-full max-w-2xl rounded-xl border-2 p-6 text-base">
 				<Typography component="div">
 					<ul className="list-disc">
 						<li className="leading-[2]">
@@ -231,7 +231,7 @@ const changelogData: ChangelogItemType[] = [
 								<img
 									src="/assets/images/logo/nextjs-dark.svg"
 									alt="Nextjs Logo"
-									className="h-6 hidden dark:block"
+									className="hidden h-6 dark:block"
 								/>
 							</div>
 						}
@@ -243,13 +243,13 @@ const changelogData: ChangelogItemType[] = [
 			>
 				<Typography
 					variant="h6"
-					className="font-extrabold text-center"
+					className="text-center font-extrabold"
 				>
 					Fuse React Nextjs version launched!
 				</Typography>
 				<Typography
 					variant="body1"
-					className="font-medium text-center mt-0.25"
+					className="mt-0.25 text-center font-medium"
 				>
 					Bringing server-side rendering capabilities with Nextjs.
 				</Typography>
@@ -299,7 +299,7 @@ const changelogData: ChangelogItemType[] = [
 			'Re-configured the router to support React Router v6’s new data APIs.'
 		],
 		notes: (
-			<div className="text-base p-6 border-2 border-red-500 rounded-xl w-full max-w-2xl mt-10 mb-6">
+			<div className="mt-10 mb-6 w-full max-w-2xl rounded-xl border-2 border-red-500 p-6 text-base">
 				<ul className="list-disc">
 					<Typography
 						component="li"
@@ -419,11 +419,11 @@ const changelogData: ChangelogItemType[] = [
 			'fuse, auth, navigation, settings slices lazy loaded from its own components with HOC'
 		],
 		notes: (
-			<div className="text-base p-6 border-2 rounded-xl w-full max-w-2xl mt-10 mb-6">
+			<div className="mt-10 mb-6 w-full max-w-2xl rounded-xl border-2 p-6 text-base">
 				<ul className="list-disc">
 					<Typography
 						component="li"
-						className="leading-[2] mb-4"
+						className="mb-4 leading-[2]"
 					>
 						Transitioning to the new major release (v10.0.0) may present challenges, because of the RTK
 						Query integration.
@@ -467,11 +467,11 @@ const changelogData: ChangelogItemType[] = [
 			'Some APIs and interfaces have changed due to the conversion to TypeScript'
 		],
 		notes: (
-			<div className="text-base p-6 border-2 rounded-xl w-full max-w-2xl mt-10 mb-6">
+			<div className="mt-10 mb-6 w-full max-w-2xl rounded-xl border-2 p-6 text-base">
 				<ul className="list-disc">
 					<Typography
 						component="li"
-						className="leading-[2] mb-4"
+						className="mb-4 leading-[2]"
 					>
 						Transitioning to the new major release (v9.0.0) may present challenges due to the shift to
 						TypeScript.
@@ -636,11 +636,11 @@ const changelogData: ChangelogItemType[] = [
 		breakingChanges: ['craco replaced with react-app-rewired.', 'firebase, auth0 service examples deprecated.'],
 		fixedChanges: [],
 		notes: (
-			<div className="text-base p-6 border-2 border-red-500 rounded-xl w-full max-w-2xl mt-10 mb-6">
+			<div className="mt-10 mb-6 w-full max-w-2xl rounded-xl border-2 border-red-500 p-6 text-base">
 				<ul className="list-disc">
 					<Typography
 						component="li"
-						className="leading-[2] mb-4"
+						className="mb-4 leading-[2]"
 					>
 						This is the new major version of the Fuse React and it's completely different from previous
 						versions with no upgrade path.
@@ -713,11 +713,11 @@ const changelogData: ChangelogItemType[] = [
 			'FuseAnimate, FuseGroupAnimate, FuseChipSelect Components are deprecated.'
 		],
 		notes: (
-			<div className="text-base p-6 border-2 rounded-xl w-full max-w-2xl mt-10 mb-6">
+			<div className="mt-10 mb-6 w-full max-w-2xl rounded-xl border-2 p-6 text-base">
 				<ul className="list-disc">
 					<Typography
 						component="li"
-						className="leading-[2] mb-4"
+						className="mb-4 leading-[2]"
 					>
 						Migrating to the new major version (v7.0.0) can be difficult because of latest material-ui (v5)
 						integration.
@@ -921,17 +921,17 @@ const changelogData: ChangelogItemType[] = [
 		notes: (
 			<>
 				<Typography
-					className="text-base p-3 border-2 rounded-xl w-full max-w-2xl mt-4"
+					className="mt-4 w-full max-w-2xl rounded-xl border-2 p-3 text-base"
 					component="div"
 				>
 					Migrating to the new major version (v5.0.0) can be difficult because of redux-toolkit integration.
 				</Typography>
 				<Typography
-					className="text-base p-3 border-2 rounded-xl w-full max-w-2xl mt-4 leading-[2]"
+					className="mt-4 w-full max-w-2xl rounded-xl border-2 p-3 text-base leading-[2]"
 					component="div"
 				>
 					Some of the benefits of the redux-toolkit,
-					<ul className="list-disc ml-4">
+					<ul className="ml-4 list-disc">
 						<li>redux-toolkit is an official redux library.</li>
 						<li>The common redux dependencies included in the library</li>
 						<ul className="ml-2">
@@ -1264,7 +1264,7 @@ const changelogData: ChangelogItemType[] = [
 		],
 		notes: (
 			<Typography
-				className="text-base p-3 border-2 rounded-xl w-full max-w-2xl mt-4"
+				className="mt-4 w-full max-w-2xl rounded-xl border-2 p-3 text-base"
 				component="div"
 			>
 				Migrating to the new major version (<b>v3.0.0</b>) can be difficult because of the hooks support and
@@ -1380,7 +1380,7 @@ const changelogData: ChangelogItemType[] = [
 		],
 		notes: (
 			<Typography
-				className="text-base p-3 border-2 rounded-xl w-full max-w-2xl mt-4"
+				className="mt-4 w-full max-w-2xl rounded-xl border-2 p-3 text-base"
 				component="div"
 			>
 				Migrating to the new major version (v2.0.0) can be difficult because of the project structure and layout

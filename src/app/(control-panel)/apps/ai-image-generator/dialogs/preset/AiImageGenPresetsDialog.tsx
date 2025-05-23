@@ -43,7 +43,7 @@ function AiImageGenPresetsDialog(props: AiImageGenPresetsDialogProps) {
 				{presets?.length === 0 && (
 					<Typography
 						color="textSecondary"
-						className="text-center p-6"
+						className="p-6 text-center"
 					>
 						No presets saved yet
 					</Typography>

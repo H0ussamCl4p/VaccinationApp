@@ -142,7 +142,7 @@ function JwtSignInForm() {
 			<Button
 				variant="contained"
 				color="secondary"
-				className=" mt-4 w-full"
+				className="mt-4 w-full"
 				aria-label="Sign in"
 				disabled={_.isEmpty(dirtyFields) || !isValid}
 				type="submit"

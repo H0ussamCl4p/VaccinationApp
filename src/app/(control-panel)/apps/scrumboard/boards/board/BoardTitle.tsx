@@ -67,7 +67,7 @@ function BoardTitle() {
 	}
 
 	return (
-		<div className="flex items-center min-w-0">
+		<div className="flex min-w-0 items-center">
 			{formOpen ? (
 				<ClickAwayListener onClickAway={handleCloseForm}>
 					<form
@@ -107,7 +107,7 @@ function BoardTitle() {
 			) : (
 				<div className="flex items-center justify-center gap-3">
 					<Typography
-						className="text-xl sm:text-4xl font-extrabold leading-none tracking-tight cursor-pointer"
+						className="cursor-pointer text-xl leading-none font-extrabold tracking-tight sm:text-4xl"
 						onClick={handleOpenForm}
 						color="inherit"
 					>

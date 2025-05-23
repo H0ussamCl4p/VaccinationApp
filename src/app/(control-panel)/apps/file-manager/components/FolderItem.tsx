@@ -23,21 +23,21 @@ function FolderItem(props: FolderItemProps) {
 	}
 
 	return (
-		<Box className="relative w-full sm:w-28 h-28 p-2 shadow-xs border-1 rounded-xl">
+		<Box className="relative h-28 w-full rounded-xl border-1 p-2 shadow-xs sm:w-28">
 			<IconButton
-				className="absolute z-20 top-0 right-0 w-4 h-4 min-h-4 m-1.5"
+				className="absolute top-0 right-0 z-20 m-1.5 h-4 min-h-4 w-4"
 				onClick={() => setSelectedItemId(item.id)}
 			>
 				<FuseSvgIcon>heroicons-solid:information-circle</FuseSvgIcon>
 			</IconButton>
 			<NavLinkAdapter
-				className="flex flex-col h-full w-full justify-end gap-0.5"
+				className="flex h-full w-full flex-col justify-end gap-0.5"
 				to={`/apps/file-manager/${item.id}`}
 				role="button"
 			>
 				<ItemIcon type={item.type} />
 				<div className="flex shrink flex-col">
-					<Typography className="truncate text-md font-medium leading-none">{item.name}</Typography>
+					<Typography className="text-md truncate leading-none font-medium">{item.name}</Typography>
 					{item.contents && (
 						<Typography
 							className="truncate text-sm font-medium"

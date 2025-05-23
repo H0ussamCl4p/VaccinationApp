@@ -25,7 +25,7 @@ function NotificationsApp() {
 		<FusePageSimple
 			header={<NotificationsAppHeader />}
 			content={
-				<div className="flex flex-wrap w-full p-4 mt-0 sm:mt-2">
+				<div className="mt-0 flex w-full flex-wrap p-4 sm:mt-2">
 					<Masonry
 						columns={{
 							xs: 1,

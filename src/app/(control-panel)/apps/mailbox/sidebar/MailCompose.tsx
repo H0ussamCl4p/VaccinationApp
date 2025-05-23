@@ -224,7 +224,7 @@ function MailCompose(props: MailComposeProps) {
 						</div>
 					</DialogContent>
 
-					<DialogActions className="flex flex-col sm:flex-row sm:items-center justify-between py-4 sm:py-6 px-6">
+					<DialogActions className="flex flex-col justify-between px-6 py-4 sm:flex-row sm:items-center sm:py-6">
 						<div className="-mx-2">
 							<IconButton>
 								<FuseSvgIcon>heroicons-solid:paper-clip</FuseSvgIcon>
@@ -243,7 +243,7 @@ function MailCompose(props: MailComposeProps) {
 							</IconButton>
 						</div>
 
-						<div className="flex items-center gap-2 mt-4 sm:mt-0">
+						<div className="mt-4 flex items-center gap-2 sm:mt-0">
 							<Button
 								variant="outlined"
 								color="secondary"

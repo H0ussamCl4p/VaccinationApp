@@ -31,13 +31,13 @@ function CourseCard(props: CourseCardProps) {
 	}
 
 	return (
-		<Card className="flex flex-col h-96 shadow-sm">
-			<CardContent className="flex flex-col flex-auto p-4">
+		<Card className="flex h-96 flex-col shadow-sm">
+			<CardContent className="flex flex-auto flex-col p-4">
 				<CourseInfo course={course} />
 			</CardContent>
 			<CourseProgress course={course} />
 			<CardActions
-				className="items-center justify-end py-4 px-4"
+				className="items-center justify-end px-4 py-4"
 				sx={(theme) => ({
 					backgroundColor: lighten(theme.palette.background.default, 0.03),
 					...theme.applyStyles('light', {

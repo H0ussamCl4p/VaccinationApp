@@ -52,7 +52,7 @@ function Layout1(props: Layout1Props) {
 		<Root
 			id="fuse-layout"
 			config={config}
-			className="flex flex-auto w-full"
+			className="flex w-full flex-auto"
 		>
 			{config.leftSidePanel.display && <LeftSideLayout1 />}
 

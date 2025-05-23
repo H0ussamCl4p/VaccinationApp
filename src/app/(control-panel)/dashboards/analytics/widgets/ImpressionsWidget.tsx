@@ -57,19 +57,19 @@ function Impressions() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden">
-			<div className="flex items-start justify-between m-4 mb-0">
-				<Typography className="text-lg font-medium tracking-tight leading-6 truncate">Impressions</Typography>
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm">
+			<div className="m-4 mb-0 flex items-start justify-between">
+				<Typography className="truncate text-lg leading-6 font-medium tracking-tight">Impressions</Typography>
 				<div className="ml-2">
 					<Chip
 						size="small"
-						className="font-medium text-sm"
+						className="text-sm font-medium"
 						label="30 days"
 					/>
 				</div>
 			</div>
-			<div className="flex flex-col lg:flex-row lg:items-center mx-4 mt-3 gap-3">
-				<Typography className="text-6xl font-bold tracking-tighter leading-none">
+			<div className="mx-4 mt-3 flex flex-col gap-3 lg:flex-row lg:items-center">
+				<Typography className="text-6xl leading-none font-bold tracking-tighter">
 					{amount.toLocaleString('en-US')}
 				</Typography>
 				<div className="flex lg:flex-col">
@@ -80,7 +80,7 @@ function Impressions() {
 						heroicons-solid:arrow-trending-down
 					</FuseSvgIcon>
 					<Typography
-						className="flex items-center ml-1 lg:ml-0 lg:mt-0.5 text-md leading-none whitespace-nowrap"
+						className="text-md ml-1 flex items-center leading-none whitespace-nowrap lg:mt-0.5 lg:ml-0"
 						color="text.secondary"
 					>
 						<span className="font-medium text-red-500">4%</span>
@@ -88,7 +88,7 @@ function Impressions() {
 					</Typography>
 				</div>
 			</div>
-			<div className="flex flex-col flex-auto h-20 -mb-2">
+			<div className="-mb-2 flex h-20 flex-auto flex-col">
 				<ReactApexChart
 					options={chartOptions}
 					series={_.cloneDeep(series)}

@@ -17,14 +17,14 @@ function IDEsDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mb-2.5 font-bold"
+				className="mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Webstorm
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Using Prettier with ESLint
@@ -43,14 +43,14 @@ function IDEsDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Visual Studio Code (VSCode)
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Using Prettier with ESLint

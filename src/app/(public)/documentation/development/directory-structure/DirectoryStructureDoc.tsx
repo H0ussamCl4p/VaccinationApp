@@ -150,7 +150,7 @@ function DirectoryStructureDoc() {
 			>
 				<strong>API:</strong> API-related files are organized in an `api` directory with the following
 				structure:
-				<ul className="list-disc ml-8 mt-2">
+				<ul className="mt-2 ml-8 list-disc">
 					<li>
 						API files are named in camelCase (e.g., `contactsApi.ts`) and contain the API endpoints and
 						request functions
@@ -195,7 +195,7 @@ function DirectoryStructureDoc() {
 			>
 				<strong>Benefits of route-based organization:</strong>
 			</Typography>
-			<ul className="list-disc ml-8 mb-4">
+			<ul className="mb-4 ml-8 list-disc">
 				<li>Each route is self-contained with all necessary components, hooks, models, and API calls</li>
 				<li>Makes it easier to understand the codebase by focusing on one route at a time</li>
 				<li>Facilitates code splitting and lazy loading for better performance</li>

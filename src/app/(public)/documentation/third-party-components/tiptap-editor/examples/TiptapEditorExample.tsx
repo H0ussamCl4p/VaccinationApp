@@ -66,7 +66,7 @@ function TiptapEditorDemo() {
 				{contentValue && contentValue !== '' && (
 					<FuseHighlight
 						component="pre"
-						className="language-json w-full mt-4"
+						className="language-json mt-4 w-full"
 						copy={false}
 					>
 						{contentValue}

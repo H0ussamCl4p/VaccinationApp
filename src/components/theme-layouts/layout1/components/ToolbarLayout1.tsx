@@ -43,7 +43,7 @@ function ToolbarLayout1(props: ToolbarLayout1Props) {
 				})}
 			>
 				<Toolbar className="min-h-12 p-0 md:min-h-16">
-					<div className="flex flex-1 px-2 md:px-4 gap-3 items-center">
+					<div className="flex flex-1 items-center gap-3 px-2 md:px-4">
 						{config.navbar.display && config.navbar.position === 'left' && (
 							<>
 								<NavbarToggleButton />
@@ -59,7 +59,7 @@ function ToolbarLayout1(props: ToolbarLayout1Props) {
 						{!isMobile && <NavigationShortcuts />}
 					</div>
 
-					<div className="flex items-center overflow-x-auto py-2 px-2 md:px-4">
+					<div className="flex items-center overflow-x-auto px-2 py-2 md:px-4">
 						<LanguageSwitcher />
 						<AdjustFontSize />
 						<FullScreenToggle />

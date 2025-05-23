@@ -63,10 +63,10 @@ function MonthlyExpensesWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden">
-			<div className="flex items-center justify-between pt-2 px-2">
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm">
+			<div className="flex items-center justify-between px-2 pt-2">
 				<Typography
-					className="px-2 text-lg font-medium tracking-tight leading-6 truncate"
+					className="truncate px-2 text-lg leading-6 font-medium tracking-tight"
 					color="text.secondary"
 				>
 					Monthly Expenses
@@ -79,7 +79,7 @@ function MonthlyExpensesWidget() {
 			</div>
 			<div className="flex items-center p-4 pt-0">
 				<div className="flex flex-col">
-					<div className="text-3xl font-semibold tracking-tight leading-[1.25]">
+					<div className="text-3xl leading-[1.25] font-semibold tracking-tight">
 						{amount.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
@@ -92,15 +92,15 @@ function MonthlyExpensesWidget() {
 						>
 							heroicons-solid:arrow-trending-up
 						</FuseSvgIcon>
-						<Typography className="font-medium text-sm text-secondary leading-none whitespace-nowrap">
+						<Typography className="text-secondary text-sm leading-none font-medium whitespace-nowrap">
 							<span className="text-red-500">2%</span>
 							<span> above projected</span>
 						</Typography>
 					</div>
 				</div>
-				<div className="flex flex-col flex-auto ml-8 min-w-0">
+				<div className="ml-8 flex min-w-0 flex-auto flex-col">
 					<ReactApexChart
-						className="w-full h-16"
+						className="h-16 w-full"
 						options={chartOptions}
 						series={_.cloneDeep(series)}
 						type={chartOptions?.chart?.type}

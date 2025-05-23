@@ -10,7 +10,7 @@ function MessengerFirstScreen() {
 	const { setMainSidebarOpen } = useMessengerAppContext();
 
 	return (
-		<div className="flex flex-col flex-1 items-center justify-center w-full p-6">
+		<div className="flex w-full flex-1 flex-col items-center justify-center p-6">
 			<FuseSvgIcon
 				className="icon-size-32 mb-4"
 				color="disabled"
@@ -18,7 +18,7 @@ function MessengerFirstScreen() {
 				heroicons-outline:chat-bubble-left-right
 			</FuseSvgIcon>
 			<Typography
-				className="hidden lg:flex text-xl font-medium tracking-tight text-secondary"
+				className="text-secondary hidden text-xl font-medium tracking-tight lg:flex"
 				color="text.secondary"
 			>
 				Select a conversation or start a new chat

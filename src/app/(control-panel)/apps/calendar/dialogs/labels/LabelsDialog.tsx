@@ -39,7 +39,7 @@ function LabelsDialog() {
 				open={openDialog}
 				disableRestoreFocus
 			>
-				<Typography className="text-2xl mb-4 font-semibold">Edit Labels</Typography>
+				<Typography className="mb-4 text-2xl font-semibold">Edit Labels</Typography>
 
 				<List dense>
 					<NewLabelForm />

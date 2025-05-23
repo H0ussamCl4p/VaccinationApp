@@ -25,7 +25,7 @@ function MockApiDoc() {
 		<Root className="w-full">
 			<Box
 				sx={{ backgroundColor: 'background.default' }}
-				className="flex items-center px-4 sticky top-0 h-16 z-10"
+				className="sticky top-0 z-10 flex h-16 items-center px-4"
 			>
 				<div className="flex flex-1 items-center">
 					<Typography
@@ -35,7 +35,7 @@ function MockApiDoc() {
 						Mock API Definitions (OpenAPI 3.0)
 					</Typography>
 				</div>
-				<div className="flex shrink justify-end items-center gap-1">
+				<div className="flex shrink items-center justify-end gap-1">
 					<Button
 						className="whitespace-nowrap"
 						component={Link}
@@ -50,7 +50,7 @@ function MockApiDoc() {
 				</div>
 			</Box>
 
-			<div className="sticky top-16 w-full not-prose">
+			<div className="not-prose sticky top-16 w-full">
 				<RedocStandalone
 					spec={mockApiJson as object}
 					options={

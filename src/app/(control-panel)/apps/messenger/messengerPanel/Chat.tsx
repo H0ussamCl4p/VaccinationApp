@@ -126,7 +126,7 @@ function Chat(props: ChatProps) {
 
 	return (
 		<Paper
-			className={clsx('flex flex-col relative pb-16 shadow-sm', className)}
+			className={clsx('relative flex flex-col pb-16 shadow-sm', className)}
 			sx={(theme) => ({
 				background: theme.vars.palette.background.default
 			})}
@@ -151,19 +151,19 @@ function Chat(props: ChatProps) {
 										<StyledMessageRow
 											key={i}
 											className={clsx(
-												'flex flex-col grow-0 shrink-0 items-start justify-end relative px-4 pb-1',
+												'relative flex shrink-0 grow-0 flex-col items-start justify-end px-4 pb-1',
 												item.contactId === user.id ? 'me' : 'contact',
 												{ 'first-of-group': isFirstMessageOfGroup(item, i) },
 												{ 'last-of-group': isLastMessageOfGroup(item, i) },
 												i + 1 === chat.length && 'pb-10'
 											)}
 										>
-											<div className="bubble flex relative items-center justify-center px-3 py-2 max-w-full">
-												<Typography className=" whitespace-pre-wrap text-md">
+											<div className="bubble relative flex max-w-full items-center justify-center px-3 py-2">
+												<Typography className="text-md whitespace-pre-wrap">
 													{item.value}
 												</Typography>
 												<Typography
-													className="time absolute hidden w-full text-sm -mb-5 ltr:left-0 rtl:right-0 bottom-0 whitespace-nowrap"
+													className="time absolute bottom-0 -mb-5 hidden w-full text-sm whitespace-nowrap ltr:left-0 rtl:right-0"
 													color="text.secondary"
 												>
 													{formatDistanceToNow(new Date(item.createdAt), {
@@ -179,8 +179,8 @@ function Chat(props: ChatProps) {
 					}, [chat, user?.id])}
 				</div>
 				{chat?.length === 0 && (
-					<div className="flex flex-col flex-1">
-						<div className="flex flex-col flex-1 items-center justify-center">
+					<div className="flex flex-1 flex-col">
+						<div className="flex flex-1 flex-col items-center justify-center">
 							<FuseSvgIcon
 								size={128}
 								color="disabled"
@@ -215,13 +215,13 @@ function Chat(props: ChatProps) {
 					chat && (
 						<form
 							onSubmit={onMessageSubmit}
-							className="pb-4 px-2 absolute bottom-0 left-0 right-0"
+							className="absolute right-0 bottom-0 left-0 px-2 pb-4"
 						>
-							<Paper className="flex items-center relative shadow-sm">
+							<Paper className="relative flex items-center shadow-sm">
 								<InputBase
 									autoFocus={false}
 									id="message-input"
-									className="flex flex-1 grow shrink-0 ltr:mr-12 rtl:ml-12 px-3"
+									className="flex flex-1 shrink-0 grow px-3 ltr:mr-12 rtl:ml-12"
 									placeholder="Type your message"
 									onChange={onInputChange}
 									value={messageText}

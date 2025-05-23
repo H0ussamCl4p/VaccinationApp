@@ -19,7 +19,7 @@ function TasksList() {
 
 	if (!tasks?.length) {
 		return (
-			<div className="flex flex-1 items-center justify-center h-full">
+			<div className="flex h-full flex-1 items-center justify-center">
 				<Typography
 					color="text.secondary"
 					variant="h5"
@@ -44,7 +44,7 @@ function TasksList() {
 	}
 
 	return (
-		<List className="w-full m-0 p-0 border-x-1">
+		<List className="m-0 w-full border-x-1 p-0">
 			<DragDropContext onDragEnd={onDragEnd}>
 				<Droppable
 					droppableId="list"

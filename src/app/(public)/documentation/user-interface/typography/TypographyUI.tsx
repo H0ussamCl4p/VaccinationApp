@@ -11,8 +11,8 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 function TypographyUI() {
 	return (
 		<>
-			<div className="flex flex-col sm:flex-row shrink-0 sm:items-center sm:justify-between mb-10">
-				<div className="flex-1 min-w-0">
+			<div className="mb-10 flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-between">
+				<div className="min-w-0 flex-1">
 					<Typography
 						variant="h4"
 						className="font-bold"
@@ -35,7 +35,7 @@ function TypographyUI() {
 					</Button>
 				</div>
 			</div>
-			<div className="flex-auto w-full flex flex-col gap-12">
+			<div className="flex w-full flex-auto flex-col gap-12">
 				<div className="flex flex-wrap">
 					<div className="flex w-full sm:w-1/2">
 						<Typography variant="h1">Display 4</Typography>

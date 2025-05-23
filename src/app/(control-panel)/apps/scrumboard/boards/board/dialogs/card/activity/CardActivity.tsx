@@ -28,10 +28,10 @@ function CardActivity(props: CardActivityProps) {
 					<Avatar
 						alt={user?.name}
 						src={user?.avatar}
-						className="w-8 h-8"
+						className="h-8 w-8"
 					/>
 					<Box
-						className="flex flex-col mx-4 p-3"
+						className="mx-4 flex flex-col p-3"
 						sx={(theme) => ({
 							borderRadius: '5px 20px 20px 5px',
 							border: `1px solid ${theme.vars.palette.divider}`
@@ -40,7 +40,7 @@ function CardActivity(props: CardActivityProps) {
 						<div className="flex items-center">
 							<Typography>{user?.name}</Typography>
 							<Typography
-								className="mx-2 text-md"
+								className="text-md mx-2"
 								color="text.secondary"
 							>
 								{formatDistanceToNow(fromUnixTime(item.time), { addSuffix: true })}
@@ -60,9 +60,9 @@ function CardActivity(props: CardActivityProps) {
 					<Avatar
 						alt={user?.name}
 						src={user?.avatar}
-						className="w-8 h-8"
+						className="h-8 w-8"
 					/>
-					<div className="flex items-center mx-4">
+					<div className="mx-4 flex items-center">
 						<Typography>{user?.name},</Typography>
 						<Typography className="mx-2">{item.message}</Typography>
 						<Typography

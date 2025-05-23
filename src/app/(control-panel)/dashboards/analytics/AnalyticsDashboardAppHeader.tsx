@@ -8,11 +8,11 @@ import PageBreadcrumb from 'src/components/PageBreadcrumb';
  */
 function AnalyticsDashboardAppHeader() {
 	return (
-		<div className="flex w-full container">
-			<div className="flex flex-col flex-auto p-4 md:px-8 pb-0 md:pb-0">
+		<div className="container flex w-full">
+			<div className="flex flex-auto flex-col p-4 pb-0 md:px-8 md:pb-0">
 				<PageBreadcrumb className="mb-2" />
-				<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 gap-2 md:gap-0">
-					<div className="flex flex-col flex-auto">
+				<div className="flex min-w-0 flex-auto flex-col gap-2 sm:flex-row sm:items-center md:gap-0">
+					<div className="flex flex-auto flex-col">
 						<Typography className="text-3xl font-semibold tracking-tight">Analytics dashboard</Typography>
 						<Typography
 							className="font-medium tracking-tight"

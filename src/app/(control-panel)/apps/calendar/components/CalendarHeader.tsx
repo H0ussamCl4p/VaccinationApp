@@ -30,18 +30,18 @@ function CalendarHeader(props: CalendarHeaderProps) {
 	}
 
 	return (
-		<div className="flex w-full p-3 pb-5 justify-between z-10 container">
+		<div className="z-10 container flex w-full justify-between p-3 pb-5">
 			<div className="flex items-center justify-between gap-2">
 				<div className="flex items-center gap-2">
 					<IconButton
 						onClick={() => onToggleLeftSidebar()}
 						aria-label="open left sidebar"
-						className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
+						className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 					>
 						<FuseSvgIcon>heroicons-outline:bars-3</FuseSvgIcon>
 					</IconButton>
 
-					<Typography className="hidden sm:flex text-2xl font-semibold tracking-tight whitespace-nowrap px-2">
+					<Typography className="hidden px-2 text-2xl font-semibold tracking-tight whitespace-nowrap sm:flex">
 						{currentDate?.view.title}
 					</Typography>
 				</div>
@@ -51,7 +51,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 						<IconButton
 							aria-label="Previous"
 							onClick={() => calendarApi().prev()}
-							className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
+							className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 						>
 							<FuseSvgIcon>
 								{mainTheme.direction === 'ltr'
@@ -64,7 +64,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 						<IconButton
 							aria-label="Next"
 							onClick={() => calendarApi().next()}
-							className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
+							className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 						>
 							<FuseSvgIcon>
 								{mainTheme.direction === 'ltr'
@@ -83,7 +83,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 								<IconButton
 									aria-label="today"
 									onClick={() => calendarApi().today()}
-									className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
+									className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 								>
 									<FuseSvgIcon>heroicons-outline:calendar</FuseSvgIcon>
 								</IconButton>
@@ -94,12 +94,12 @@ function CalendarHeader(props: CalendarHeaderProps) {
 			</div>
 
 			<motion.div
-				className="flex items-center justify-end md:justify-center gap-2"
+				className="flex items-center justify-end gap-2 md:justify-center"
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1, transition: { delay: 0.3 } }}
 			>
 				<IconButton
-					className="ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 rounded-lg"
+					className="rounded-lg ring-1 ring-gray-300 dark:bg-gray-900 dark:ring-gray-800"
 					size="small"
 					aria-label="add"
 					onClick={(ev) =>

@@ -116,7 +116,7 @@ function ThemesPanel(props: ThemesPanelProps) {
 				</Typography>
 
 				<Typography
-					className="mb-6 text-justify text-md italic"
+					className="text-md mb-6 text-justify italic"
 					color="text.secondary"
 				>
 					* Selected option will be applied to all layout elements (navbar, toolbar, etc.). You can also

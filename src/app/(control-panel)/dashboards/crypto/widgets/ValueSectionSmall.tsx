@@ -22,7 +22,7 @@ function ValueSectionSmall(props: ValueSectionSmallProps) {
 	return (
 		<div className={clsx(className, 'p-4')}>
 			<Typography
-				className="text-sm font-medium leading-none"
+				className="text-sm leading-none font-medium"
 				color="text.secondary"
 			>
 				{title}

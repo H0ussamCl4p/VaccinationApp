@@ -16,11 +16,11 @@ function TasksHeader() {
 	const remainingTasks = _.filter(tasks, (item) => item.type === 'task' && !item.completed).length;
 
 	return (
-		<div className="flex w-full container border-b">
-			<div className="flex flex-col flex-auto p-4 md:px-8">
+		<div className="container flex w-full border-b">
+			<div className="flex flex-auto flex-col p-4 md:px-8">
 				<PageBreadcrumb className="mb-4" />
-				<div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 ">
-					<div className="flex flex-col flex-auto">
+				<div className="flex min-w-0 flex-auto flex-col sm:flex-row sm:items-center">
+					<div className="flex flex-auto flex-col">
 						<motion.span
 							initial={{ x: -20 }}
 							animate={{
@@ -28,7 +28,7 @@ function TasksHeader() {
 								transition: { delay: 0.2 }
 							}}
 						>
-							<Typography className="text-3xl font-bold leading-none tracking-tight mb-1">
+							<Typography className="mb-1 text-3xl leading-none font-bold tracking-tight">
 								Tasks
 							</Typography>
 						</motion.span>
@@ -45,7 +45,7 @@ function TasksHeader() {
 							}}
 						>
 							<Typography
-								className="text-base font-medium ml-0.5"
+								className="ml-0.5 text-base font-medium"
 								color="text.secondary"
 							>
 								{`${remainingTasks} remaining tasks`}

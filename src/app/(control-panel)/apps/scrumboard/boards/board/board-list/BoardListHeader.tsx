@@ -102,8 +102,8 @@ function BoardListHeader(props: BoardListHeaderProps) {
 
 	return (
 		<div {...handleProps}>
-			<div className={clsx('flex items-center justify-between h-12 sm:h-14 px-3', className)}>
-				<div className="flex items-center min-w-0">
+			<div className={clsx('flex h-12 items-center justify-between px-3 sm:h-14', className)}>
+				<div className="flex min-w-0 items-center">
 					{formOpen ? (
 						<ClickAwayListener onClickAway={handleCloseForm}>
 							<form
@@ -142,7 +142,7 @@ function BoardListHeader(props: BoardListHeaderProps) {
 						</ClickAwayListener>
 					) : (
 						<Typography
-							className="text-base font-medium cursor-pointer"
+							className="cursor-pointer text-base font-medium"
 							onClick={handleOpenForm}
 						>
 							{list.title}
@@ -151,7 +151,7 @@ function BoardListHeader(props: BoardListHeaderProps) {
 				</div>
 				<div className="flex items-center">
 					<Box
-						className="flex items-center justify-center min-w-6 h-6 mx-1 text-sm font-semibold leading-[2] rounded-full"
+						className="mx-1 flex h-6 min-w-6 items-center justify-center rounded-full text-sm leading-[2] font-semibold"
 						sx={{
 							backgroundColor: (theme) =>
 								darken(theme.palette.background.default, theme.palette.mode === 'light' ? 0.1 : 0.3),

@@ -73,7 +73,7 @@ function SecurityTab() {
 		<div className="w-full max-w-5xl">
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className="flex flex-col w-full gap-12"
+				className="flex w-full flex-col gap-12"
 			>
 				<div>
 					<div className="w-full">
@@ -82,7 +82,7 @@ function SecurityTab() {
 							You can only change your password twice within 24 hours!
 						</Typography>
 					</div>
-					<div className="mt-8 grid w-full gap-1.5 sm:grid-cols-4 gap-6">
+					<div className="mt-8 grid w-full gap-1.5 gap-6 sm:grid-cols-4">
 						<div className="sm:col-span-4">
 							<Controller
 								name="currentPassword"
@@ -144,13 +144,13 @@ function SecurityTab() {
 							Keep your account more secure with following preferences.
 						</Typography>
 					</div>
-					<div className="mt-8 grid w-full gap-1.5 sm:grid-cols-4 gap-4">
+					<div className="mt-8 grid w-full gap-1.5 gap-4 sm:grid-cols-4">
 						<div className="flex items-center justify-between sm:col-span-4">
 							<Controller
 								name="twoStepVerification"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{ root: 'm-0', label: 'flex flex-1' }}
 											labelPlacement="start"
@@ -178,7 +178,7 @@ function SecurityTab() {
 								name="askPasswordChange"
 								control={control}
 								render={({ field: { onChange, value } }) => (
-									<div className="flex flex-col w-full">
+									<div className="flex w-full flex-col">
 										<FormControlLabel
 											classes={{
 												root: 'm-0',

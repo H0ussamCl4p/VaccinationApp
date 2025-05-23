@@ -72,7 +72,7 @@ function SplitScreenReversedComingSoonPage() {
 				</svg>
 				<Box
 					component="svg"
-					className="absolute -right-16 -top-16 opacity-20"
+					className="absolute -top-16 -right-16 opacity-20"
 					sx={{ color: 'primary.light' }}
 					viewBox="0 0 220 192"
 					width="220px"
@@ -105,7 +105,7 @@ function SplitScreenReversedComingSoonPage() {
 				</Box>
 
 				<div className="relative z-10 w-full max-w-4xl">
-					<div className="text-7xl font-bold leading-none text-gray-100">
+					<div className="text-7xl leading-none font-bold text-gray-100">
 						<div>Welcome to</div>
 						<div>our community</div>
 					</div>
@@ -134,7 +134,7 @@ function SplitScreenReversedComingSoonPage() {
 				</div>
 			</Box>
 
-			<Paper className="h-full w-full px-4 py-2 ltr:border-l-1 rtl:border-r-1 sm:h-auto sm:w-auto sm:rounded-xl sm:p-12 sm:shadow-sm md:flex md:h-full md:w-1/2 md:items-center md:rounded-none md:p-16 md:shadow-none">
+			<Paper className="h-full w-full px-4 py-2 sm:h-auto sm:w-auto sm:rounded-xl sm:p-12 sm:shadow-sm md:flex md:h-full md:w-1/2 md:items-center md:rounded-none md:p-16 md:shadow-none ltr:border-l-1 rtl:border-r-1">
 				<div className="mx-auto w-full max-w-80 sm:mx-0 sm:w-80">
 					<img
 						className="w-12"
@@ -142,7 +142,7 @@ function SplitScreenReversedComingSoonPage() {
 						alt="logo"
 					/>
 
-					<Typography className="mt-8 text-4xl font-extrabold leading-[1.25] tracking-tight">
+					<Typography className="mt-8 text-4xl leading-[1.25] font-extrabold tracking-tight">
 						Almost there!
 					</Typography>
 					<Typography className="mt-0.5">
@@ -181,7 +181,7 @@ function SplitScreenReversedComingSoonPage() {
 						<Button
 							variant="contained"
 							color="secondary"
-							className=" mt-1 w-full"
+							className="mt-1 w-full"
 							aria-label="Register"
 							disabled={_.isEmpty(dirtyFields) || !isValid}
 							type="submit"
@@ -191,7 +191,7 @@ function SplitScreenReversedComingSoonPage() {
 						</Button>
 
 						<Typography
-							className="mt-8 text-md font-medium"
+							className="text-md mt-8 font-medium"
 							color="text.secondary"
 						>
 							This isn't a newsletter subscription. We will send one email to you when we launch and then

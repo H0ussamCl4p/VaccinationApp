@@ -19,7 +19,7 @@ function FuseNavBadge(props: FuseNavBadgeProps) {
 
 	return (
 		<Chip
-			className={clsx('item-badge text-xs font-bold leading-none truncate', className)}
+			className={clsx('item-badge truncate text-xs leading-none font-bold', className)}
 			size="small"
 			color="secondary"
 			sx={{

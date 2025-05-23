@@ -91,7 +91,7 @@ function SinglePricingCard() {
 					</Typography>
 				</div>
 				<Typography
-					className="text-center font-medium mt-2"
+					className="mt-2 text-center font-medium"
 					color="primary.contrastText"
 				>
 					No monthly subscription,

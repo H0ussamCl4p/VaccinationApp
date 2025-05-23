@@ -64,7 +64,7 @@ function OrdersTable() {
 
 	return (
 		<Paper
-			className="flex flex-col flex-auto shadow-1 rounded-t-lg overflow-hidden rounded-b-none w-full h-full"
+			className="shadow-1 flex h-full w-full flex-auto flex-col overflow-hidden rounded-t-lg rounded-b-none"
 			elevation={0}
 		>
 			<DataTable
@@ -101,11 +101,11 @@ function OrdersTable() {
 								deleteOrders(selectedRows.map((row) => row.original.id));
 								table.resetRowSelection();
 							}}
-							className="flex shrink min-w-9 ltr:mr-2 rtl:ml-2"
+							className="flex min-w-9 shrink ltr:mr-2 rtl:ml-2"
 							color="secondary"
 						>
 							<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
-							<span className="hidden sm:flex mx-2">Delete selected items</span>
+							<span className="mx-2 hidden sm:flex">Delete selected items</span>
 						</Button>
 					);
 				}}

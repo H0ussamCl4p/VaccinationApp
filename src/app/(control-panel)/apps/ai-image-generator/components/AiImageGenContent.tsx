@@ -32,7 +32,7 @@ function AiImageGenContent() {
 
 	return (
 		<div className="h-full w-full px-4 py-4">
-			<div className="w-full mb-4">
+			<div className="mb-4 w-full">
 				<Tabs
 					value={tabValue}
 					onChange={(_ev, value: number) => setTabValue(value)}

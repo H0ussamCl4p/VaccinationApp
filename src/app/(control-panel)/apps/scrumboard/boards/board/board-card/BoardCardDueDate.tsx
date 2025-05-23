@@ -23,7 +23,7 @@ function BoardCardDueDate(props: BoardCardDueDateProps) {
 		<Chip
 			size="small"
 			className={clsx(
-				'flex items-center font-semibold text-md mx-1 mb-1.5',
+				'text-md mx-1 mb-1.5 flex items-center font-semibold',
 				getUnixTime(new Date()) > dueDate ? 'bg-red-500 text-white' : 'bg-green-500 text-white'
 			)}
 			sx={{

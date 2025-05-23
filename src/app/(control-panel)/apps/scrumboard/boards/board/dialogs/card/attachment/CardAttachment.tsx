@@ -37,10 +37,10 @@ function CardAttachment(props: CardAttachmentProps) {
 		case 'image': {
 			return (
 				<div
-					className="flex w-full sm:w-1/2 mb-4 px-4"
+					className="mb-4 flex w-full px-4 sm:w-1/2"
 					key={item.id}
 				>
-					<div className="flex items-center justify-center min-w-32 w-32 h-32">
+					<div className="flex h-32 w-32 min-w-32 items-center justify-center">
 						<Paper className="overflow-hidden shadow-sm">
 							<img
 								className="block max-h-full"
@@ -49,12 +49,12 @@ function CardAttachment(props: CardAttachmentProps) {
 							/>
 						</Paper>
 					</div>
-					<div className="flex flex-auto flex-col justify-center items-start min-w-0 px-4">
-						<div className="flex items-center w-full">
-							<Typography className="text-lg font-semibold truncate shrink">{item.name}</Typography>
+					<div className="flex min-w-0 flex-auto flex-col items-start justify-center px-4">
+						<div className="flex w-full items-center">
+							<Typography className="shrink truncate text-lg font-semibold">{item.name}</Typography>
 							{card.attachmentCoverId === item.id && (
 								<FuseSvgIcon
-									className="text-orange-300 mx-1"
+									className="mx-1 text-orange-300"
 									size={20}
 								>
 									heroicons-outline:start
@@ -62,7 +62,7 @@ function CardAttachment(props: CardAttachmentProps) {
 							)}
 						</div>
 						<Typography
-							className="truncate w-full mb-3"
+							className="mb-3 w-full truncate"
 							color="text.secondary"
 						>
 							{format(fromUnixTime(item.time), 'Pp')}
@@ -117,16 +117,16 @@ function CardAttachment(props: CardAttachmentProps) {
 		case 'link': {
 			return (
 				<div
-					className="flex w-full sm:w-1/2 mb-4 px-4"
+					className="mb-4 flex w-full px-4 sm:w-1/2"
 					key={item.id}
 				>
-					<Paper className="min-w-32 w-32 h-32 flex items-center justify-center rounded-sm overflow-hidden shadow-sm">
+					<Paper className="flex h-32 w-32 min-w-32 items-center justify-center overflow-hidden rounded-sm shadow-sm">
 						<Typography className="font-semibold">LINK</Typography>
 					</Paper>
-					<div className="flex flex-auto flex-col justify-center items-start min-w-0 px-4">
-						<Typography className="text-lg font-semibold truncate w-full">{item.url}</Typography>
+					<div className="flex min-w-0 flex-auto flex-col items-start justify-center px-4">
+						<Typography className="w-full truncate text-lg font-semibold">{item.url}</Typography>
 						<Typography
-							className="truncate w-full mb-3"
+							className="mb-3 w-full truncate"
 							color="text.secondary"
 						>
 							{item.time}

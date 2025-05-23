@@ -26,13 +26,13 @@ function Mail() {
 
 	return (
 		<>
-			<div className="z-10 relative flex flex-col shrink-0 w-full">
+			<div className="relative z-10 flex w-full shrink-0 flex-col">
 				<MailToolbar />
 
-				<div className="flex flex-wrap items-center py-5 px-6">
-					<div className="flex flex-auto my-1 mr-4 text-2xl">{mail.subject}</div>
+				<div className="flex flex-wrap items-center px-6 py-5">
+					<div className="my-1 mr-4 flex flex-auto text-2xl">{mail.subject}</div>
 					{mail.labels && mail.labels.length > 0 && (
-						<div className="flex flex-wrap items-center justify-start -mx-1">
+						<div className="-mx-1 flex flex-wrap items-center justify-start">
 							{mail.labels.map((labelId) => (
 								<MailLabel
 									className="m-1"
@@ -45,17 +45,17 @@ function Mail() {
 				</div>
 			</div>
 
-			<Box className="flex flex-col flex-auto shrink-0 lg:shrink lg:overflow-y-auto">
+			<Box className="flex flex-auto shrink-0 flex-col lg:shrink lg:overflow-y-auto">
 				<div className="flex flex-col px-6">
-					<div className="flex items-start w-full">
+					<div className="flex w-full items-start">
 						<Avatar src={mail?.from?.avatar} />
 
 						<div className="ml-4 min-w-0">
-							<Typography className="font-semibold truncate">
+							<Typography className="truncate font-semibold">
 								{mail.from.contact.split('<')[0].trim()}
 							</Typography>
 
-							<div className="flex items-center mt-0.5 leading-5">
+							<div className="mt-0.5 flex items-center leading-5">
 								<div>to</div>
 								<div className="mx-1 font-semibold">me</div>
 								{(mail.cc?.length ?? 0) + (mail.bcc?.length ?? 0) > 0 && (
@@ -76,14 +76,14 @@ function Mail() {
 						</div>
 					</div>
 					<Typography
-						className="flex mt-8 whitespace-pre-line leading-[1.625]"
+						className="mt-8 flex leading-[1.625] whitespace-pre-line"
 						variant="body2"
 						dangerouslySetInnerHTML={{ __html: mail.content }}
 					/>
 
 					{mail.attachments && mail.attachments?.length > 0 && (
-						<div className="flex flex-col w-full">
-							<div className="flex items-center mt-12 mb-4">
+						<div className="flex w-full flex-col">
+							<div className="mt-12 mb-4 flex items-center">
 								<FuseSvgIcon>heroicons-solid:paper-clip</FuseSvgIcon>
 								<div className="mx-2 font-semibold">{mail.attachments.length} Attachments</div>
 							</div>
@@ -99,7 +99,7 @@ function Mail() {
 						</div>
 					)}
 
-					<div className="flex flex-wrap w-full mt-6 gap-2">
+					<div className="mt-6 flex w-full flex-wrap gap-2">
 						<Button
 							color="secondary"
 							startIcon={<FuseSvgIcon size={18}>heroicons-solid:arrow-uturn-left</FuseSvgIcon>}

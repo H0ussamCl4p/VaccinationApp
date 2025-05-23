@@ -44,8 +44,8 @@ function DevelopmentServerDoc() {
 				running on <b>http://localhost:3000</b> although it could change depending on your setup.
 			</Typography>
 
-			<div className="my-6 px-6 py-4 border-1 border-red-500 rounded-xl">
-				<Typography className="mb-2 font-medium text-lg text-red-500">Important:</Typography>
+			<div className="my-6 rounded-xl border-1 border-red-500 px-6 py-4">
+				<Typography className="mb-2 text-lg font-medium text-red-500">Important:</Typography>
 				<Typography component="div">
 					In case of runtime errors on first run, make sure you are running an LTS release of Node.js. Delete
 					node_modules and try again.

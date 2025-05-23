@@ -50,7 +50,7 @@ function NewLabelForm() {
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
 			<ListItem
-				className="p-0 mb-2"
+				className="mb-2 p-0"
 				dense
 			>
 				<Controller
@@ -73,7 +73,7 @@ function NewLabelForm() {
 												control={control}
 												render={({ field: { onChange: _onChange, value: _value } }) => (
 													<FormLabel
-														className="w-3 h-3 shrink-0 rounded-full"
+														className="h-3 w-3 shrink-0 rounded-full"
 														sx={{ backgroundColor: _value }}
 													>
 														<Input

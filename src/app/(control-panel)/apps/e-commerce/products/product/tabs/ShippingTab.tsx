@@ -11,14 +11,14 @@ function ShippingTab() {
 
 	return (
 		<div>
-			<div className="flex -mx-1">
+			<div className="-mx-1 flex">
 				<Controller
 					name="width"
 					control={control}
 					render={({ field }) => (
 						<TextField
 							{...field}
-							className="mt-2 mb-4 mx-1"
+							className="mx-1 mt-2 mb-4"
 							label="Width"
 							autoFocus
 							id="width"
@@ -34,7 +34,7 @@ function ShippingTab() {
 					render={({ field }) => (
 						<TextField
 							{...field}
-							className="mt-2 mb-4 mx-1"
+							className="mx-1 mt-2 mb-4"
 							label="Height"
 							id="height"
 							variant="outlined"
@@ -49,7 +49,7 @@ function ShippingTab() {
 					render={({ field }) => (
 						<TextField
 							{...field}
-							className="mt-2 mb-4 mx-1"
+							className="mx-1 mt-2 mb-4"
 							label="Depth"
 							id="depth"
 							variant="outlined"

@@ -103,24 +103,24 @@ function VisitorsVsPageViewsWidget() {
 	}
 
 	return (
-		<Paper className="flex flex-col flex-auto shadow-sm rounded-xl overflow-hidden">
-			<div className="flex items-start justify-between m-6 mb-0">
-				<Typography className="text-xl font-medium tracking-tight leading-6 truncate">
+		<Paper className="flex flex-auto flex-col overflow-hidden rounded-xl shadow-sm">
+			<div className="m-6 mb-0 flex items-start justify-between">
+				<Typography className="truncate text-xl leading-6 font-medium tracking-tight">
 					Visitors vs. Page Views
 				</Typography>
 				<div className="ml-2">
 					<Chip
 						size="small"
-						className="font-medium text-sm"
+						className="text-sm font-medium"
 						label="30 days"
 					/>
 				</div>
 			</div>
-			<div className="flex items-start mt-6 mx-6">
-				<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+			<div className="mx-6 mt-6 flex items-start">
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
 					<div className="flex flex-col">
 						<div className="flex items-center">
-							<div className="font-medium text-secondary leading-5">Overall Score</div>
+							<div className="text-secondary leading-5 font-medium">Overall Score</div>
 							<Tooltip title="Score is calculated by using the historical ratio between Page Views and Visitors. Best score is 1000, worst score is 0.">
 								<FuseSvgIcon
 									className="ml-1.5"
@@ -131,22 +131,22 @@ function VisitorsVsPageViewsWidget() {
 								</FuseSvgIcon>
 							</Tooltip>
 						</div>
-						<div className="flex items-start mt-2">
-							<div className="text-4xl font-bold tracking-tight leading-none">{overallScore}</div>
-							<div className="flex items-center ml-2">
+						<div className="mt-2 flex items-start">
+							<div className="text-4xl leading-none font-bold tracking-tight">{overallScore}</div>
+							<div className="ml-2 flex items-center">
 								<FuseSvgIcon
 									className="text-green-500"
 									size={20}
 								>
 									heroicons-solid:arrow-trending-up
 								</FuseSvgIcon>
-								<Typography className="ml-1 text-md font-medium text-green-500">42.9%</Typography>
+								<Typography className="text-md ml-1 font-medium text-green-500">42.9%</Typography>
 							</div>
 						</div>
 					</div>
 					<div className="flex flex-col">
 						<div className="flex items-center">
-							<div className="font-medium text-secondary leading-5">Average Ratio</div>
+							<div className="text-secondary leading-5 font-medium">Average Ratio</div>
 							<Tooltip title="Average Ratio is the average ratio between Page Views and Visitors">
 								<FuseSvgIcon
 									className="ml-1.5"
@@ -157,22 +157,22 @@ function VisitorsVsPageViewsWidget() {
 								</FuseSvgIcon>
 							</Tooltip>
 						</div>
-						<div className="flex items-start mt-2">
-							<div className="text-4xl font-bold tracking-tight leading-none">{averageRatio}%</div>
-							<div className="flex items-center ml-2">
+						<div className="mt-2 flex items-start">
+							<div className="text-4xl leading-none font-bold tracking-tight">{averageRatio}%</div>
+							<div className="ml-2 flex items-center">
 								<FuseSvgIcon
 									className="text-red-500"
 									size={20}
 								>
 									heroicons-solid:arrow-trending-down
 								</FuseSvgIcon>
-								<Typography className="ml-1 text-md font-medium text-red-500">13.1%</Typography>
+								<Typography className="text-md ml-1 font-medium text-red-500">13.1%</Typography>
 							</div>
 						</div>
 					</div>
 					<div className="flex flex-col">
 						<div className="flex items-center">
-							<div className="font-medium text-secondary leading-5">Predicted Ratio</div>
+							<div className="text-secondary leading-5 font-medium">Predicted Ratio</div>
 							<Tooltip title="Predicted Ratio is calculated by using historical ratio, current trends and your goal targets.">
 								<FuseSvgIcon
 									className="ml-1.5"
@@ -183,24 +183,24 @@ function VisitorsVsPageViewsWidget() {
 								</FuseSvgIcon>
 							</Tooltip>
 						</div>
-						<div className="flex items-start mt-2">
-							<div className="text-4xl font-bold tracking-tight leading-none">{predictedRatio}%</div>
-							<div className="flex items-center ml-2">
+						<div className="mt-2 flex items-start">
+							<div className="text-4xl leading-none font-bold tracking-tight">{predictedRatio}%</div>
+							<div className="ml-2 flex items-center">
 								<FuseSvgIcon
 									className="text-green-500"
 									size={20}
 								>
 									heroicons-solid:arrow-trending-up
 								</FuseSvgIcon>
-								<Typography className="ml-1 text-md font-medium text-green-500">22.2%</Typography>
+								<Typography className="text-md ml-1 font-medium text-green-500">22.2%</Typography>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-			<div className="flex flex-col flex-auto h-80 mt-3">
+			<div className="mt-3 flex h-80 flex-auto flex-col">
 				<ReactApexChart
-					className="flex-auto w-full h-full"
+					className="h-full w-full flex-auto"
 					options={chartOptions}
 					series={_.cloneDeep(series)}
 					type={chartOptions?.chart?.type}

@@ -24,7 +24,7 @@ function AiImageGenPresetsMenu(props: AiImageGenPresetsMenuProps) {
 	return (
 		<>
 			<Button
-				className="border border-divider text-sm px-1 min-h-0 max-h-6 rounded-sm gap-1"
+				className="border-divider max-h-6 min-h-0 gap-1 rounded-sm border px-1 text-sm"
 				variant="outlined"
 				size="small"
 				onClick={(e) => setPresetMenuAnchor(e.currentTarget)}

@@ -17,7 +17,7 @@ function NewBoardItem() {
 			sx={{
 				borderColor: 'divider'
 			}}
-			className="flex flex-col items-center justify-center w-full h-full rounded-lg cursor-pointer border-2 border-gray-300 border-dashed hover:bg-hover transition-colors duration-150 ease-in-out"
+			className="hover:bg-hover flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 transition-colors duration-150 ease-in-out"
 			onClick={handleNewBoard}
 			onKeyDown={handleNewBoard}
 			role="button"

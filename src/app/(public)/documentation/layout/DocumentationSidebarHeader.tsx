@@ -16,10 +16,10 @@ function DocumentationSidebarHeader(props: DocumentationSidebarHeaderProps) {
 				src="/assets/images/logo/logo.svg"
 				alt="logo"
 			/>
-			<div className="logo-text flex flex-col flex-auto gap-0.5">
-				<Typography className="text-lg tracking-light font-semibold leading-none">FUSE</Typography>
+			<div className="logo-text flex flex-auto flex-col gap-0.5">
+				<Typography className="tracking-light text-lg leading-none font-semibold">FUSE</Typography>
 				<Typography
-					className="text-[12px] tracking-light font-semibold leading-none"
+					className="tracking-light text-[12px] leading-none font-semibold"
 					color="primary"
 				>
 					Documentation

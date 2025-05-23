@@ -30,10 +30,10 @@ function MailToolbar() {
 	}
 
 	return (
-		<Box className="flex items-center justify-between w-full min-h-16 px-2 border-b">
+		<Box className="flex min-h-16 w-full items-center justify-between border-b px-2">
 			<IconButton
 				onClick={handleGoBack}
-				className="lg:hidden md:-mx-1"
+				className="md:-mx-1 lg:hidden"
 			>
 				<FuseSvgIcon>
 					{theme.direction === 'ltr'
@@ -42,7 +42,7 @@ function MailToolbar() {
 				</FuseSvgIcon>
 			</IconButton>
 
-			<div className="flex flex-1 justify-end items-center">
+			<div className="flex flex-1 items-center justify-end">
 				<MailLabelsMenu
 					labels={mail.labels}
 					onChange={(value) => {

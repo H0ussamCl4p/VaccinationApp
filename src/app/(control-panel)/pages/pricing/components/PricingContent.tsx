@@ -7,10 +7,10 @@ import PricingFeatureItem from './PricingFeatureItem';
 function PricingContent() {
 	return (
 		<div>
-			<Paper className="flex flex-col items-center px-6 py-10 sm:px-16 sm:pb-20 sm:pt-18">
+			<Paper className="flex flex-col items-center px-6 py-10 sm:px-16 sm:pt-18 sm:pb-20">
 				<div className="container">
 					<div>
-						<Typography className="text-3xl font-extrabold leading-[1.25] tracking-tight">
+						<Typography className="text-3xl leading-[1.25] font-extrabold tracking-tight">
 							Everything you need to build efficiently
 						</Typography>
 						<Typography
@@ -64,8 +64,8 @@ function PricingContent() {
 				sx={{ backgroundColor: 'primary.dark', color: 'primary.contrastText' }}
 				className="px-6 py-10 sm:px-16 sm:py-12"
 			>
-				<div className="mx-auto flex container flex-col items-center text-center">
-					<Typography className="text-3xl font-extrabold leading-6 sm:text-5xl sm:leading-10">
+				<div className="container mx-auto flex flex-col items-center text-center">
+					<Typography className="text-3xl leading-6 font-extrabold sm:text-5xl sm:leading-10">
 						Boost your productivity.
 					</Typography>
 					<Button
@@ -79,10 +79,10 @@ function PricingContent() {
 				</div>
 			</Box>
 
-			<div className="flex flex-col items-center px-6 pb-8 pt-3 sm:px-16 sm:pb-20 sm:pt-18">
+			<div className="flex flex-col items-center px-6 pt-3 pb-8 sm:px-16 sm:pt-18 sm:pb-20">
 				<div className="container">
 					<div>
-						<Typography className="text-4xl font-extrabold leading-[1.25] tracking-tight">
+						<Typography className="text-4xl leading-[1.25] font-extrabold tracking-tight">
 							Frequently asked questions
 						</Typography>
 						<Typography

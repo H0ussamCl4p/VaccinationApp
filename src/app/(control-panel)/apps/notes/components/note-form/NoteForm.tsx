@@ -179,8 +179,8 @@ function NoteForm(props: NoteFormProps) {
 	}
 
 	return (
-		<div className="flex flex-col w-full">
-			<FuseScrollbars className="flex flex-auto w-full max-h-160">
+		<div className="flex w-full flex-col">
+			<FuseScrollbars className="flex max-h-160 w-full flex-auto">
 				<div className="w-full">
 					<Controller
 						name="image"
@@ -195,7 +195,7 @@ function NoteForm(props: NoteFormProps) {
 								<div className="relative">
 									<img
 										src={value}
-										className="w-full block"
+										className="block w-full"
 										alt="note"
 									/>
 									<Fab
@@ -214,14 +214,14 @@ function NoteForm(props: NoteFormProps) {
 						}}
 					/>
 
-					<div className="px-4 mt-2">
+					<div className="mt-2 px-4">
 						<Controller
 							name="title"
 							control={control}
 							render={({ field }) => (
 								<Input
 									{...field}
-									className="font-semibold text-base"
+									className="text-base font-semibold"
 									placeholder="Title"
 									type="text"
 									disableUnderline
@@ -268,10 +268,10 @@ function NoteForm(props: NoteFormProps) {
 					/>
 
 					{(watchedNoteForm.labels || watchedNoteForm.reminder || watchedNoteForm.createdAt) && (
-						<div className="flex flex-wrap w-full px-4 mb-3 -mx-1">
+						<div className="-mx-1 mb-3 flex w-full flex-wrap px-4">
 							{watchedNoteForm.reminder && (
 								<NoteReminderLabel
-									className="mt-1 mx-1"
+									className="mx-1 mt-1"
 									date={watchedNoteForm.reminder}
 									onDelete={() => {
 										setValue('reminder', undefined);
@@ -294,7 +294,7 @@ function NoteForm(props: NoteFormProps) {
 												<NoteLabel
 													id={id}
 													key={id}
-													className="mt-1 mx-1"
+													className="mx-1 mt-1"
 													onDelete={() => onChange(value.filter((_id) => _id !== id))}
 												/>
 											))}
@@ -306,7 +306,7 @@ function NoteForm(props: NoteFormProps) {
 							{watchedNoteForm.createdAt && (
 								<Typography
 									color="text.secondary"
-									className="text-md mt-2 mx-1"
+									className="text-md mx-1 mt-2"
 								>
 									Edited: {format(new Date(watchedNoteForm.createdAt), 'MMM dd yy, h:mm')}
 								</Typography>
@@ -316,7 +316,7 @@ function NoteForm(props: NoteFormProps) {
 				</div>
 			</FuseScrollbars>
 
-			<div className="flex flex-auto justify-between items-center px-4 pb-3">
+			<div className="flex flex-auto items-center justify-between px-4 pb-3">
 				<div className="flex items-center">
 					<Controller
 						name="reminder"

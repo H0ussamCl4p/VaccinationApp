@@ -58,7 +58,7 @@ function ClassicSignInPage() {
 						alt="logo"
 					/>
 
-					<Typography className="mt-8 text-4xl font-extrabold leading-[1.25] tracking-tight">
+					<Typography className="mt-8 text-4xl leading-[1.25] font-extrabold tracking-tight">
 						Sign in
 					</Typography>
 					<div className="mt-0.5 flex items-baseline font-medium">
@@ -144,7 +144,7 @@ function ClassicSignInPage() {
 						<Button
 							variant="contained"
 							color="secondary"
-							className=" mt-4 w-full"
+							className="mt-4 w-full"
 							aria-label="Sign in"
 							disabled={_.isEmpty(dirtyFields) || !isValid}
 							type="submit"

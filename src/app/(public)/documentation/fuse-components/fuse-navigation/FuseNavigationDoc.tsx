@@ -24,7 +24,7 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				[navigation]
@@ -40,7 +40,7 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				[layout]
@@ -54,7 +54,7 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				[active]
@@ -69,7 +69,7 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				[dense]
@@ -83,7 +83,7 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				[checkPermission]
@@ -97,7 +97,7 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Usage
@@ -117,12 +117,12 @@ function FuseNavigationDoc() {
 				Navigation item types
 			</Typography>
 
-			<Typography className="mt-8 p-2 rounded-sm bg-yellow-100 border-1 border-yellow-700 text-black mb-2">
+			<Typography className="mt-8 mb-2 rounded-sm border-1 border-yellow-700 bg-yellow-100 p-2 text-black">
 				It is mandatory to give a unique id to all of your navigation items.
 			</Typography>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Group
@@ -152,7 +152,7 @@ function FuseNavigationDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Collapse
@@ -181,7 +181,7 @@ function FuseNavigationDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Item
@@ -201,13 +201,13 @@ function FuseNavigationDoc() {
         `}
 			</FuseHighlight>
 			<Typography
-				className="text-2xl mt-6 mb-2 font-medium"
+				className="mt-6 mb-2 text-2xl font-medium"
 				component="h2"
 			>
 				end: bool
 			</Typography>
 			<Typography
-				className="text-lg mb-2"
+				className="mb-2 text-lg"
 				component="h2"
 			>
 				When true, the active class/style will only be applied if the location is exactly matched.
@@ -228,7 +228,7 @@ function FuseNavigationDoc() {
                                 `}
 			</FuseHighlight>
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Link
@@ -249,7 +249,7 @@ function FuseNavigationDoc() {
         `}
 			</FuseHighlight>
 			<Typography
-				className="text-lg mt-4 mb-2.5 font-bold"
+				className="mt-4 mb-2.5 text-lg font-bold"
 				variant="h6"
 			>
 				Divider
@@ -285,15 +285,15 @@ function FuseNavigationDoc() {
 			</Typography>
 
 			<Typography
-				className="text-lg mb-2"
+				className="mb-2 text-lg"
 				component="h2"
 			>
 				Use <code>setNavigation(navigation{'<Array>'})</code> action to set/change whole navigation.
 			</Typography>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With the button below, whole navigation will be changed.
@@ -359,15 +359,15 @@ function FuseNavigationDoc() {
 			</div>
 
 			<Typography
-				className="text-lg mb-2"
+				className="mb-2 text-lg"
 				component="h2"
 			>
 				Use <code>resetNavigation()</code> action to reset navigation to initial state.
 			</Typography>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With the button below, navigation is returned to config defaults.
@@ -394,7 +394,7 @@ function FuseNavigationDoc() {
 			</div>
 
 			<Typography
-				className="text-lg mb-2"
+				className="mb-2 text-lg"
 				component="h2"
 			>
 				Use
@@ -404,9 +404,9 @@ function FuseNavigationDoc() {
 				action to update a navigation item.
 			</Typography>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With clicking the button below, a badge will be added into the 'Project' dashboard navigation item.
@@ -437,15 +437,15 @@ function FuseNavigationDoc() {
 			</div>
 
 			<Typography
-				className="text-lg mb-2"
+				className="mb-2 text-lg"
 				component="h2"
 			>
 				Use <code>removeNavigationItem(id)</code> action to remove a navigation item.
 			</Typography>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With the button below, "Calendar" navigation item is removed.
@@ -472,7 +472,7 @@ function FuseNavigationDoc() {
 			</div>
 
 			<Typography
-				className="text-lg mb-2"
+				className="mb-2 text-lg"
 				component="h2"
 			>
 				Use
@@ -482,9 +482,9 @@ function FuseNavigationDoc() {
 				action to prepend a navigation item into the navigation array.
 			</Typography>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With the button below, "fusetheme.com" navigation item is added at the top of the navigation array.
@@ -519,9 +519,9 @@ function FuseNavigationDoc() {
 				</FuseHighlight>
 			</div>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With the button below, "fusetheme.com" navigation item is added into the top of the "Dashboards"
@@ -558,7 +558,7 @@ function FuseNavigationDoc() {
 			</div>
 
 			<Typography
-				className="text-lg mb-2"
+				className="mb-2 text-lg"
 				component="h2"
 			>
 				Use
@@ -568,9 +568,9 @@ function FuseNavigationDoc() {
 				action to append a navigation item into the navigation array.
 			</Typography>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With the button below, "fusetheme.com" navigation item is added at the bottom of the array.
@@ -605,9 +605,9 @@ function FuseNavigationDoc() {
 				</FuseHighlight>
 			</div>
 
-			<div className="border-1 rounded-xl p-4 my-4">
+			<div className="my-4 rounded-xl border-1 p-4">
 				<Typography
-					className="text-lg mb-6"
+					className="mb-6 text-lg"
 					component="h2"
 				>
 					With the button below, "fusetheme.com" navigation item is added into the bottom of the "Dashboards"

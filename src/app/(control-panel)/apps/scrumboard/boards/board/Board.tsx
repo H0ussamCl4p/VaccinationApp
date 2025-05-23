@@ -68,7 +68,7 @@ function Board() {
 				header={<BoardHeader />}
 				content={
 					board?.lists ? (
-						<div className="flex flex-1 overflow-x-auto overflow-y-hidden h-full">
+						<div className="flex h-full flex-1 overflow-x-auto overflow-y-hidden">
 							<DragDropContext onDragEnd={onDragEnd}>
 								<Droppable
 									droppableId="list"
@@ -78,7 +78,7 @@ function Board() {
 									{(provided) => (
 										<div
 											ref={provided.innerRef}
-											className="flex py-4 md:py-6 px-2 md:px-3"
+											className="flex px-2 py-4 md:px-3 md:py-6"
 										>
 											{board?.lists.map((list, index) => (
 												<BoardList

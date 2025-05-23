@@ -44,7 +44,7 @@ function NewNote() {
 
 	return (
 		<Paper
-			className="flex items-center w-full max-w-128 min-h-10  shrink-0 cursor-text rounded-lg border"
+			className="flex min-h-10 w-full max-w-128 shrink-0 cursor-text items-center rounded-lg border"
 			elevation={0}
 		>
 			{formOpen ? (
@@ -58,7 +58,7 @@ function NewNote() {
 				</ClickAwayListener>
 			) : (
 				<Typography
-					className="px-3 text-lg w-full"
+					className="w-full px-3 text-lg"
 					color="text.secondary"
 					onClick={handleFormOpen}
 				>

@@ -18,7 +18,7 @@ function ChangelogDoc() {
 
 			{changelogData.map((item) => (
 				<ChangelogCard
-					className="shrink-0 mb-6 w-full"
+					className="mb-6 w-full shrink-0"
 					key={item.version}
 					{...item}
 				/>

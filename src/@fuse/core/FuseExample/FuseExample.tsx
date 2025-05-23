@@ -41,7 +41,7 @@ function FuseExample(props: FuseExampleProps) {
 	}
 
 	return (
-		<Card className={clsx(className, 'shadow-sm not-prose rounded-md')}>
+		<Card className={clsx(className, 'not-prose rounded-md shadow-sm')}>
 			{Component && (
 				<Box
 					className="relative flex max-w-full justify-center p-4"
@@ -60,7 +60,7 @@ function FuseExample(props: FuseExampleProps) {
 				</Box>
 			)}
 			<Box
-				className="flex items-center justify-end p-2 border-t gap-3"
+				className="flex items-center justify-end gap-3 border-t p-2"
 				sx={{
 					backgroundColor: (theme) =>
 						darken(theme.palette.background.paper, theme.palette.mode === 'light' ? 0.02 : 0.2)

@@ -32,17 +32,17 @@ function MainSidebar() {
 	}
 
 	return (
-		<div className="flex flex-col flex-auto">
+		<div className="flex flex-auto flex-col">
 			<Box
-				className="pt-4 px-6 flex flex-col shrink-0 sticky top-0 z-10"
+				className="sticky top-0 z-10 flex shrink-0 flex-col px-6 pt-4"
 				sx={(theme) => ({
 					backgroundColor: theme.palette.background.default
 				})}
 			>
-				<div className="flex justify-between items-center mb-4">
+				<div className="mb-4 flex items-center justify-between">
 					{user && (
 						<div
-							className="flex items-center cursor-pointer"
+							className="flex cursor-pointer items-center"
 							onClick={() => setUserSidebarOpen(true)}
 							onKeyDown={() => setUserSidebarOpen(true)}
 							role="button"
@@ -59,7 +59,7 @@ function MainSidebar() {
 				</div>
 				{useMemo(
 					() => (
-						<Paper className="flex p-1 items-center w-full px-2 py-1 border-1 rounded-lg h-9 shadow-none gap-2">
+						<Paper className="flex h-9 w-full items-center gap-2 rounded-lg border-1 p-1 px-2 py-1 shadow-none">
 							<FuseSvgIcon color="action">heroicons-solid:magnifying-glass</FuseSvgIcon>
 							<Input
 								placeholder="Search or start new chat"
@@ -115,7 +115,7 @@ function MainSidebar() {
 
 						return (
 							<motion.div
-								className="flex flex-col shrink-0"
+								className="flex shrink-0 flex-col"
 								variants={container}
 								initial="hidden"
 								animate="show"
@@ -123,7 +123,7 @@ function MainSidebar() {
 								{filteredChatList.length > 0 && (
 									<motion.div variants={item}>
 										<Typography
-											className="font-medium text-2xl px-6 pt-4"
+											className="px-6 pt-4 text-2xl font-medium"
 											color="secondary.main"
 										>
 											Chats
@@ -143,7 +143,7 @@ function MainSidebar() {
 								{filteredContacts.length > 0 && (
 									<motion.div variants={item}>
 										<Typography
-											className="font-medium text-2xl px-6 pt-4"
+											className="px-6 pt-4 text-2xl font-medium"
 											color="secondary.main"
 										>
 											Contacts

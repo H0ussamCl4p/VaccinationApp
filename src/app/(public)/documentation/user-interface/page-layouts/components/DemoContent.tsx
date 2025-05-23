@@ -5,12 +5,12 @@ import { Box, darken } from '@mui/material';
 
 function DemoContent() {
 	return (
-		<Box className="flex-auto p-6 not-prose">
+		<Box className="not-prose flex-auto p-6">
 			<Box className="flex flex-col gap-12">
 				{/* Header Section */}
 				<div>
 					<Box
-						className="h-8 w-48 rounded mb-4"
+						className="mb-4 h-8 w-48 rounded"
 						sx={{
 							backgroundColor: (theme) => darken(theme.palette.background.default, 0.05)
 						}}
@@ -32,11 +32,11 @@ function DemoContent() {
 				</div>
 
 				{/* Content Blocks */}
-				<Box className="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<Box className="grid grid-cols-1 gap-6 md:grid-cols-2">
 					{[...Array(12)].map((_, i) => (
 						<div key={i}>
 							<Box
-								className="h-4 w-36 rounded mb-3"
+								className="mb-3 h-4 w-36 rounded"
 								sx={{
 									backgroundColor: (theme) => darken(theme.palette.background.default, 0.05)
 								}}
@@ -67,7 +67,7 @@ function DemoContent() {
 
 				{/* Footer Section */}
 				<div>
-					<Box className="grid grid-cols-2 md:grid-cols-3 gap-4">
+					<Box className="grid grid-cols-2 gap-4 md:grid-cols-3">
 						{[...Array(12)].map((_, i) => (
 							<Box
 								key={i}

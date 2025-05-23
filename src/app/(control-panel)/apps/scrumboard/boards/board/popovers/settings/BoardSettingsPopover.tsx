@@ -28,7 +28,7 @@ function BoardSettingsPopover() {
 				onClick={handleClick}
 			>
 				<FuseSvgIcon>heroicons-outline:cog-6-tooth</FuseSvgIcon>
-				<span className="hidden sm:flex mx-2">Settings</span>
+				<span className="mx-2 hidden sm:flex">Settings</span>
 			</Button>
 
 			<Popover

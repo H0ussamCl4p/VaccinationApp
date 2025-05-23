@@ -46,7 +46,7 @@ function SettingsApp() {
 	return (
 		<Root
 			content={
-				<div className="flex-auto p-3 md:p-4 lg:p-6 max-w-2xl">
+				<div className="max-w-2xl flex-auto p-3 md:p-4 lg:p-6">
 					<SettingsAppHeader
 						className="mb-6 md:mb-8"
 						onSetSidebarOpen={setLeftSidebarOpen}

@@ -82,7 +82,7 @@ function BoardCard(props: BoardCardProps) {
 					<StyledCard
 						className={clsx(
 							snapshot.isDragging ? 'shadow-lg' : 'shadow-sm',
-							'w-full rounded-lg cursor-pointer border-1'
+							'w-full cursor-pointer rounded-lg border-1'
 						)}
 						onClick={(ev) => handleCardClick(ev, card)}
 					>
@@ -96,7 +96,7 @@ function BoardCard(props: BoardCardProps) {
 
 						<div className="p-4 pb-0">
 							{card.labels.length > 0 && (
-								<div className="flex flex-wrap mb-2 -mx-1">
+								<div className="-mx-1 mb-2 flex flex-wrap">
 									{card.labels.map((id) => (
 										<BoardCardLabel
 											id={id}
@@ -106,10 +106,10 @@ function BoardCard(props: BoardCardProps) {
 								</div>
 							)}
 
-							<Typography className="font-medium mb-3">{card?.title}</Typography>
+							<Typography className="mb-3 font-medium">{card?.title}</Typography>
 
 							{(card.dueDate || card.checklists.length > 0) && (
-								<div className="flex items-center mb-3 -mx-1">
+								<div className="-mx-1 mb-3 flex items-center">
 									<BoardCardDueDate dueDate={card.dueDate} />
 
 									<BoardCardCheckItems card={card} />
@@ -117,7 +117,7 @@ function BoardCard(props: BoardCardProps) {
 							)}
 						</div>
 
-						<div className="flex justify-between h-12 px-4">
+						<div className="flex h-12 justify-between px-4">
 							<div className="flex items-center gap-1.5">
 								{card?.subscribed && (
 									<FuseSvgIcon

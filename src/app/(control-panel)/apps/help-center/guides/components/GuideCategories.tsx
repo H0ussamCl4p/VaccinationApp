@@ -22,11 +22,11 @@ function GuideCategories() {
 	}, [categories, guides]);
 
 	return (
-		<div className="flex flex-col items-center container p-4">
-			<div className="flex flex-col w-full max-w-6xl">
+		<div className="container flex flex-col items-center p-4">
+			<div className="flex w-full max-w-6xl flex-col">
 				<PageBreadcrumb className="mb-2" />
-				<div className="text-3xl font-bold tracking-tight leading-[1.25]">Guides & Resources</div>
-				<div className="grid grid-cols-1 sm:grid-cols-2 grid-flow-row gap-4 mt-8">
+				<div className="text-3xl leading-[1.25] font-bold tracking-tight">Guides & Resources</div>
+				<div className="mt-8 grid grid-flow-row grid-cols-1 gap-4 sm:grid-cols-2">
 					{groupedGuides?.map((category) => (
 						<div key={category.id}>
 							<Typography

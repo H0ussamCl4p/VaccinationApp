@@ -12,7 +12,7 @@ function Mails(props: MailsProps) {
 	const { onToggleLeftSidebar } = props;
 
 	return (
-		<div className="flex flex-col w-full min-h-full">
+		<div className="flex min-h-full w-full flex-col">
 			<MailsToolbar onToggleLeftSidebar={onToggleLeftSidebar} />
 			<MailList />
 		</div>

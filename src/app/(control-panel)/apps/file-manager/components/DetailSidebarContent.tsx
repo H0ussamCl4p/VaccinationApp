@@ -30,9 +30,9 @@ function DetailSidebarContent() {
 		<motion.div
 			initial={{ y: 50, opacity: 0.8 }}
 			animate={{ y: 0, opacity: 1, transition: { delay: 0.3 } }}
-			className="flex flex-col file-details p-6 gap-8"
+			className="file-details flex flex-col gap-8 p-6"
 		>
-			<div className="flex items-center justify-between w-full">
+			<div className="flex w-full items-center justify-between">
 				<div className="flex items-center gap-1">
 					<motion.div
 						initial={{ scale: 0 }}
@@ -56,7 +56,7 @@ function DetailSidebarContent() {
 			</div>
 			<div className="flex flex-col gap-2">
 				<div className="text-lg font-medium">Information</div>
-				<div className="flex flex-col border-t border-b divide-y font-medium">
+				<div className="flex flex-col divide-y border-t border-b font-medium">
 					<div className="flex items-center justify-between py-3">
 						<Typography color="text.secondary">Created By</Typography>
 						<Typography>{selectedItem.createdBy}</Typography>
@@ -82,11 +82,11 @@ function DetailSidebarContent() {
 				</div>
 				{selectedItem.description && (
 					<>
-						<div className="text-lg font-medium mt-8 pb-4 border-b">Description</div>
+						<div className="mt-8 border-b pb-4 text-lg font-medium">Description</div>
 						<Typography className="py-3">{selectedItem.description}</Typography>
 					</>
 				)}
-				<div className="flex flex-wrap justify-end gap-2 w-full mt-4">
+				<div className="mt-4 flex w-full flex-wrap justify-end gap-2">
 					<IconButton color="error">
 						<FuseSvgIcon>heroicons-outline:trash</FuseSvgIcon>
 					</IconButton>

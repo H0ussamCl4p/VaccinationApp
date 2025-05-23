@@ -66,7 +66,7 @@ function CardChecklist(props: CardChecklistProps) {
 
 	return (
 		<div className="mb-6">
-			<div className="flex items-center justify-between mt-4 mb-3">
+			<div className="mt-4 mb-3 flex items-center justify-between">
 				<div className="flex items-center">
 					<FuseSvgIcon>heroicons-outline:check-circle</FuseSvgIcon>
 					<Controller
@@ -114,12 +114,12 @@ function CardChecklist(props: CardChecklistProps) {
 			</div>
 
 			<div>
-				<div className="flex items-center -mx-1.5">
-					<Typography className="flex font-semibold mx-1.5">
+				<div className="-mx-1.5 flex items-center">
+					<Typography className="mx-1.5 flex font-semibold">
 						{`${checkItemsChecked()} / ${form.checkItems.length}`}
 					</Typography>
 					<LinearProgress
-						className="flex flex-1 mx-1.5"
+						className="mx-1.5 flex flex-1"
 						variant="determinate"
 						color="secondary"
 						value={(100 * checkItemsChecked()) / form.checkItems.length}

@@ -45,7 +45,7 @@ function MailList() {
 			<motion.div
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1, transition: { delay: 0.1 } }}
-				className="flex flex-col flex-1 items-center justify-center p-6 min-h-full"
+				className="flex min-h-full flex-1 flex-col items-center justify-center p-6"
 			>
 				<FuseSvgIcon
 					className="mb-4"
@@ -64,7 +64,7 @@ function MailList() {
 	}
 
 	return (
-		<List className="p-0 w-full min-h-full">
+		<List className="min-h-full w-full p-0">
 			{filteredData.map((mail) => (
 				<MailListItem
 					mail={mail}

@@ -62,7 +62,7 @@ function MailListItem(props: MailListItemProps) {
 			dense
 			selected={checked}
 			unread={mail.unread ? 1 : 0}
-			className="items-start py-5 px-0 md:px-2 relative w-full"
+			className="relative w-full items-start px-0 py-5 md:px-2"
 		>
 			<Checkbox
 				tabIndex={-1}
@@ -75,8 +75,8 @@ function MailListItem(props: MailListItemProps) {
 				}}
 				size="small"
 			/>
-			<div className="flex flex-col flex-auto min-w-0">
-				<div className="flex w-full gap-1.5 items-center">
+			<div className="flex min-w-0 flex-auto flex-col">
+				<div className="flex w-full items-center gap-1.5">
 					<Avatar
 						sx={{
 							backgroundColor: (_theme) => _theme.vars.palette.primary.main
@@ -86,9 +86,9 @@ function MailListItem(props: MailListItemProps) {
 					>
 						{mail.from.contact}
 					</Avatar>
-					<div className="flex flex-col w-full min-w-0">
-						<div className="flex items-center w-full">
-							<Typography className="mr-2 font-semibold truncate">
+					<div className="flex w-full min-w-0 flex-col">
+						<div className="flex w-full items-center">
+							<Typography className="mr-2 truncate font-semibold">
 								{mail.from.contact.split('<')[0].trim()}
 							</Typography>
 
@@ -102,21 +102,21 @@ function MailListItem(props: MailListItemProps) {
 							)}
 
 							<Typography
-								className="ml-auto text-md text-right whitespace-nowrap"
+								className="text-md ml-auto text-right whitespace-nowrap"
 								color="text.secondary"
 							>
 								{format(new Date(mail.date), 'LLL dd')}
 							</Typography>
 						</div>
-						<div className="flex items-center w-full mt-1">
-							<span className="leading-4 truncate">{mail.subject}</span>
+						<div className="mt-1 flex w-full items-center">
+							<span className="truncate leading-4">{mail.subject}</span>
 							{((mail.attachments && mail.attachments.length > 0) || mail.starred) && (
-								<div className="flex ml-auto pl-2">
+								<div className="ml-auto flex pl-2">
 									<FuseSvgIcon>heroicons-solid:paper-clip</FuseSvgIcon>
 
 									{mail.starred && (
 										<FuseSvgIcon
-											className="flex justify-center ml-1 text-orange-500 dark:text-orange-400"
+											className="ml-1 flex justify-center text-orange-500 dark:text-orange-400"
 											size={16}
 										>
 											heroicons-solid:star
@@ -129,7 +129,7 @@ function MailListItem(props: MailListItemProps) {
 				</div>
 				<Typography
 					color="text.secondary"
-					className="mt-2 leading-[1.5] line-clamp-2"
+					className="mt-2 line-clamp-2 leading-[1.5]"
 				>
 					{_.truncate(mail.content.replace(/<(?:.|\n)*?>/gm, ''), { length: 180 })}
 				</Typography>

@@ -40,8 +40,8 @@ function NotesApp() {
 			<Root
 				header={<NotesHeader onSetSidebarOpen={setLeftSidebarOpen} />}
 				content={
-					<div className="flex flex-col w-full items-center p-0 md:p-6">
-						<div className="flex justify-center p-2 pb-4 w-full">
+					<div className="flex w-full flex-col items-center p-0 md:p-6">
+						<div className="flex w-full justify-center p-2 pb-4">
 							<NewNote />
 						</div>
 						<NoteList />

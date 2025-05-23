@@ -25,10 +25,10 @@ function ThemePreview(props: ThemePreviewProps) {
 	const { navbar, toolbar, footer, main } = section;
 
 	return (
-		<div className={clsx(className, 'w-full min-h-full ')}>
+		<div className={clsx(className, 'min-h-full w-full')}>
 			<button
 				className={clsx(
-					'flex p-0 h-40 relative w-full cursor-pointer overflow-hidden rounded-sm text-left font-medium shadow-sm transition-all hover:shadow-lg items-stretch hover:scale-105 duration-200 ease-in-out',
+					'relative flex h-40 w-full cursor-pointer items-stretch overflow-hidden rounded-sm p-0 text-left font-medium shadow-sm transition-all duration-200 ease-in-out hover:scale-105 hover:shadow-lg',
 					{
 						'bg-white': id === 'default',
 						'bg-gray-700': id !== 'default'
@@ -44,7 +44,7 @@ function ThemePreview(props: ThemePreviewProps) {
 				type="button"
 			>
 				<div
-					className="flex flex-col w-1/3 min-h-full p-1 border-r-1 border-gray-700"
+					className="flex min-h-full w-1/3 flex-col border-r-1 border-gray-700 p-1"
 					style={{
 						backgroundColor: navbar.palette.background.default,
 						color: navbar.palette.text.primary
@@ -53,9 +53,9 @@ function ThemePreview(props: ThemePreviewProps) {
 					<span className="text-sm">Navbar</span>
 				</div>
 
-				<div className="flex flex-col w-2/3">
+				<div className="flex w-2/3 flex-col">
 					<div
-						className="w-full px-1 py-1 border-b-1 border-gray-700"
+						className="w-full border-b-1 border-gray-700 px-1 py-1"
 						style={{
 							backgroundColor: toolbar.palette.background.default,
 							color: toolbar.palette.text.primary
@@ -64,7 +64,7 @@ function ThemePreview(props: ThemePreviewProps) {
 						<span className="text-sm">Toolbar</span>
 					</div>
 
-					<div className="flex flex-1 flex-col w-full">
+					<div className="flex w-full flex-1 flex-col">
 						<div
 							className="relative h-11 w-full px-1"
 							style={{
@@ -75,7 +75,7 @@ function ThemePreview(props: ThemePreviewProps) {
 							<span className="text-sm">Header</span>
 
 							<div
-								className="absolute bottom-0 right-0 mb-2.5 mr-2 flex h-6 w-6 items-center justify-center rounded-full text-xs shadow-1 z-10"
+								className="shadow-1 absolute right-0 bottom-0 z-10 mr-2 mb-2.5 flex h-6 w-6 items-center justify-center rounded-full text-xs"
 								style={{
 									backgroundColor: main.palette.secondary.main,
 									color: main.palette.secondary.contrastText
@@ -85,9 +85,9 @@ function ThemePreview(props: ThemePreviewProps) {
 							</div>
 						</div>
 
-						<div className="-mt-6 flex-1 w-full pl-1 pr-1">
+						<div className="-mt-6 w-full flex-1 pr-1 pl-1">
 							<div
-								className="relative w-full h-full rounded-sm p-1 shadow-1"
+								className="shadow-1 relative h-full w-full rounded-sm p-1"
 								style={{
 									backgroundColor: main.palette.background.paper,
 									color: main.palette.text.primary
@@ -103,7 +103,7 @@ function ThemePreview(props: ThemePreviewProps) {
 					</div>
 
 					<div
-						className="w-full px-2 py-1 border-t-1 border-gray-700"
+						className="w-full border-t-1 border-gray-700 px-2 py-1"
 						style={{
 							backgroundColor: footer.palette.background.default,
 							color: footer.palette.text.primary

@@ -6,7 +6,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
  */
 function SelectMailMessage() {
 	return (
-		<div className="flex flex-col flex-1 items-center justify-center p-6">
+		<div className="flex flex-1 flex-col items-center justify-center p-6">
 			<FuseSvgIcon
 				className="icon-size-32 mb-4"
 				color="disabled"

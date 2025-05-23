@@ -48,7 +48,7 @@ function CountryCodeSelector(props: CountryCodeSelectorProps) {
 			>
 				<Box
 					component="span"
-					className="w-6 h-4 overflow-hidden"
+					className="h-4 w-6 overflow-hidden"
 					sx={{
 						background: "url('/assets/images/apps/contacts/flags.png') no-repeat 0 0",
 						backgroundSize: '24px 3876px',
@@ -77,7 +77,7 @@ function CountryCodeSelector(props: CountryCodeSelectorProps) {
 					>
 						<Box
 							component="span"
-							className="w-6 h-4 overflow-hidden"
+							className="h-4 w-6 overflow-hidden"
 							sx={{
 								background: "url('/assets/images/apps/contacts/flags.png') no-repeat 0 0",
 								backgroundSize: '24px 3876px',

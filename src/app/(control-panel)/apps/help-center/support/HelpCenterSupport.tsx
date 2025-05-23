@@ -42,12 +42,12 @@ function HelpCenterSupport() {
 	}
 
 	return (
-		<div className="flex flex-col items-center p-6 sm:p-10 container">
-			<div className="flex flex-col w-full max-w-6xl">
+		<div className="container flex flex-col items-center p-6 sm:p-10">
+			<div className="flex w-full max-w-6xl flex-col">
 				<PageBreadcrumb className="mb-2" />
-				<div className="text-3xl font-bold tracking-tight leading-[1.25]">Contact support</div>
+				<div className="text-3xl leading-[1.25] font-bold tracking-tight">Contact support</div>
 
-				<Paper className="mt-6 rounded-xl max-w-2xl">
+				<Paper className="mt-6 max-w-2xl rounded-xl">
 					<form
 						onSubmit={handleSubmit(onSubmit)}
 						className="p-6"
@@ -121,7 +121,7 @@ function HelpCenterSupport() {
 									<TextField
 										{...field}
 										label="Message"
-										className="w-full m-0"
+										className="m-0 w-full"
 										margin="normal"
 										multiline
 										minRows={4}
@@ -133,7 +133,7 @@ function HelpCenterSupport() {
 								)}
 							/>
 						</div>
-						<div className="flex items-center justify-end mt-8">
+						<div className="mt-8 flex items-center justify-end">
 							<Button className="mx-2">Cancel</Button>
 							<Button
 								className="mx-2"

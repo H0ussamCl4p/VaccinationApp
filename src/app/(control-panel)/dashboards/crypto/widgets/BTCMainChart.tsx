@@ -139,7 +139,7 @@ function BtcMainChart() {
 	};
 
 	return (
-		<div className="flex flex-col flex-auto h-full">
+		<div className="flex h-full flex-auto flex-col">
 			<ReactApexChart
 				options={chartOptions}
 				series={series}

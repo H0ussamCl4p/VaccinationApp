@@ -52,7 +52,7 @@ function UserSidebar() {
 	}
 
 	return (
-		<div className="flex flex-col flex-auto h-full">
+		<div className="flex h-full flex-auto flex-col">
 			<Box
 				sx={(theme) => ({
 					backgroundColor: lighten(theme.palette.background.default, 0.02),
@@ -61,16 +61,16 @@ function UserSidebar() {
 					})
 				})}
 			>
-				<Toolbar className="flex items-center px-6 border-b-1">
+				<Toolbar className="flex items-center border-b-1 px-6">
 					<IconButton onClick={() => setUserSidebarOpen(false)}>
 						<FuseSvgIcon>heroicons-outline:arrow-small-left</FuseSvgIcon>
 					</IconButton>
-					<Typography className="px-2 font-semibold text-2xl">Profile</Typography>
+					<Typography className="px-2 text-2xl font-semibold">Profile</Typography>
 				</Toolbar>
 			</Box>
-			<div className="flex flex-col justify-center items-center py-8">
+			<div className="flex flex-col items-center justify-center py-8">
 				<UserAvatar
-					className="w-40 h-40 text-16"
+					className="text-16 h-40 w-40"
 					user={user}
 				/>
 			</div>
@@ -158,7 +158,7 @@ function UserSidebar() {
 
 				<FormControl
 					component="fieldset"
-					className="w-full mt-4"
+					className="mt-4 w-full"
 				>
 					<FormLabel component="legend">Status</FormLabel>
 					<Controller
@@ -178,7 +178,7 @@ function UserSidebar() {
 										label={
 											<div className="flex items-center">
 												<Box
-													className="w-2 h-2 rounded-full"
+													className="h-2 w-2 rounded-full"
 													sx={{ backgroundColor: status.color }}
 												/>
 												<span className="mx-2">{status.title}</span>
@@ -190,7 +190,7 @@ function UserSidebar() {
 						)}
 					/>
 				</FormControl>
-				<div className="flex items-center justify-end mt-8">
+				<div className="mt-8 flex items-center justify-end">
 					<Button className="mx-2">Cancel</Button>
 					<Button
 						className="mx-2"

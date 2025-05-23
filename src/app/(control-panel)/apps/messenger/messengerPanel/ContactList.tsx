@@ -94,7 +94,7 @@ function ContactList(props: ContactListProps) {
 
 	return (
 		<Root
-			className={clsx('flex shrink-0 flex-col overflow-y-auto py-2 overscroll-contain', className)}
+			className={clsx('flex shrink-0 flex-col overflow-y-auto overscroll-contain py-2', className)}
 			ref={contactListScroll}
 			option={{ suppressScrollX: true, wheelPropagation: false }}
 		>
@@ -103,7 +103,7 @@ function ContactList(props: ContactListProps) {
 					variants={container}
 					initial="hidden"
 					animate="show"
-					className="flex flex-col shrink-0"
+					className="flex shrink-0 flex-col"
 				>
 					{chatListContacts &&
 						chatListContacts.map((contact) => {

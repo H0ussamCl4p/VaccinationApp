@@ -45,24 +45,24 @@ function WatchlistItem(props: WatchlistItemProps) {
 	};
 
 	return (
-		<div className="flex shrink-0 items-center p-5 border-b gap-6">
-			<div className="flex flex-col flex-auto">
+		<div className="flex shrink-0 items-center gap-6 border-b p-5">
+			<div className="flex flex-auto flex-col">
 				<div className="flex items-baseline gap-1">
 					<Typography
-						className=" font-medium text-md"
+						className="text-md font-medium"
 						color="text.secondary"
 					>
 						{item.title}
 					</Typography>
 					<Typography
-						className="font-medium text-sm uppercase tracking-wider"
+						className="text-sm font-medium tracking-wider uppercase"
 						color="text.secondary"
 					>
 						({item.iso})
 					</Typography>
 				</div>
-				<div className="flex items-end mt-2">
-					<Typography className="min-w-20 font-mono text-2xl tracking-tighter leading-none">
+				<div className="mt-2 flex items-end">
+					<Typography className="min-w-20 font-mono text-2xl leading-none tracking-tighter">
 						{item.amount.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
@@ -83,7 +83,7 @@ function WatchlistItem(props: WatchlistItemProps) {
 					</FuseSvgIcon>
 					<Typography
 						className={clsx(
-							'font-mono font-medium text-sm leading-none',
+							'font-mono text-sm leading-none font-medium',
 							item.trend.dir === 'up' && 'text-green-500',
 							item.trend.dir === 'down' && 'text-red-500'
 						)}
@@ -93,7 +93,7 @@ function WatchlistItem(props: WatchlistItemProps) {
 				</div>
 			</div>
 			<ReactApexChart
-				className="flex-auto w-full h-9 min-w-0"
+				className="h-9 w-full min-w-0 flex-auto"
 				options={chartOptions}
 				series={_.cloneDeep(item.series)}
 				type={chartOptions?.chart?.type}

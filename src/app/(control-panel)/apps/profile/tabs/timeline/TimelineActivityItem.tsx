@@ -39,7 +39,7 @@ function TimelineActivityItem(props: ActivityItemProps) {
 						</Typography>
 
 						<Typography
-							className="px-1 truncate"
+							className="truncate px-1"
 							paragraph={false}
 						>
 							{item.message}

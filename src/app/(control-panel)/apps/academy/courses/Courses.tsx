@@ -99,8 +99,8 @@ function Courses() {
 	return (
 		<Root
 			header={
-				<Box className="relative overflow-hidden flex shrink-0 items-center justify-center px-4 py-8 md:p-16">
-					<div className="flex flex-col items-center justify-center mx-auto w-full">
+				<Box className="relative flex shrink-0 items-center justify-center overflow-hidden px-4 py-8 md:p-16">
+					<div className="mx-auto flex w-full flex-col items-center justify-center">
 						<motion.div
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1, transition: { delay: 0 } }}
@@ -117,7 +117,7 @@ function Courses() {
 						>
 							<Typography
 								color="inherit"
-								className="text-center text-5xl sm:text-7xl font-extrabold tracking-tight mt-1"
+								className="mt-1 text-center text-5xl font-extrabold tracking-tight sm:text-7xl"
 							>
 								What do you want to learn today?
 							</Typography>
@@ -128,7 +128,7 @@ function Courses() {
 						>
 							<Typography
 								color="inherit"
-								className="text-lg sm:text-2xl mt-4 sm:mt-6 opacity-75 tracking-tight max-w-xl text-center"
+								className="mt-4 max-w-xl text-center text-lg tracking-tight opacity-75 sm:mt-6 sm:text-2xl"
 							>
 								Our courses will step you through the process of a building small applications, or
 								adding new features to existing applications.
@@ -137,7 +137,7 @@ function Courses() {
 					</div>
 
 					<svg
-						className="absolute inset-0 pointer-events-none"
+						className="pointer-events-none absolute inset-0"
 						viewBox="0 0 960 540"
 						width="100%"
 						height="100%"
@@ -165,9 +165,9 @@ function Courses() {
 				</Box>
 			}
 			content={
-				<div className="flex flex-col flex-1 w-full mx-auto p-4">
-					<div className="flex flex-col shrink-0 sm:flex-row items-center justify-between gap-4 sm:gap-0">
-						<div className="flex flex-col sm:flex-row w-full sm:w-auto items-center gap-4 sm:gap-2">
+				<div className="mx-auto flex w-full flex-1 flex-col p-4">
+					<div className="flex shrink-0 flex-col items-center justify-between gap-4 sm:flex-row sm:gap-0">
+						<div className="flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row sm:gap-2">
 							<FormControl
 								className="flex w-full sm:w-34"
 								variant="outlined"
@@ -227,7 +227,7 @@ function Courses() {
 					{filteredData &&
 						(filteredData.length > 0 ? (
 							<motion.div
-								className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-3 sm:mt-4"
+								className="mt-3 grid grid-cols-1 gap-4 sm:mt-4 sm:grid-cols-2 lg:grid-cols-4"
 								variants={container}
 								initial="hidden"
 								animate="show"
@@ -247,7 +247,7 @@ function Courses() {
 							<div className="flex flex-1 items-center justify-center">
 								<Typography
 									color="text.secondary"
-									className="text-3xl my-6"
+									className="my-6 text-3xl"
 								>
 									No courses found!
 								</Typography>

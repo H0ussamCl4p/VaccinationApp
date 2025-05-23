@@ -23,7 +23,7 @@ function BoardCardLabel(props: BoardCardLabelProps) {
 			key={id}
 		>
 			<Chip
-				className="font-semibold text-md mx-1 mb-1.5"
+				className="text-md mx-1 mb-1.5 font-semibold"
 				label={label.title}
 				size="small"
 			/>

@@ -26,7 +26,7 @@ function SectionListItem(props: SectionListItemProps) {
 			{(provided) => (
 				<>
 					<ListItemButton
-						className="px-10 py-3 group"
+						className="group px-10 py-3"
 						sx={{ bgcolor: 'background.default' }}
 						ref={provided.innerRef}
 						{...provided.draggableProps}
@@ -35,7 +35,7 @@ function SectionListItem(props: SectionListItemProps) {
 						}}
 					>
 						<div
-							className="md:hidden absolute flex items-center justify-center inset-y-0 left-0 w-8 cursor-move md:group-hover:flex"
+							className="absolute inset-y-0 left-0 flex w-8 cursor-move items-center justify-center md:hidden md:group-hover:flex"
 							{...provided.dragHandleProps}
 						>
 							<FuseSvgIcon

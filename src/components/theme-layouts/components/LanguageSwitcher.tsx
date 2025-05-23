@@ -44,7 +44,7 @@ function LanguageSwitcher() {
 				/>
 
 				<Typography
-					className="font-medium text-sm uppercase"
+					className="text-sm font-medium uppercase"
 					sx={(theme) => ({
 						color: theme.vars.palette.action.active
 					})}

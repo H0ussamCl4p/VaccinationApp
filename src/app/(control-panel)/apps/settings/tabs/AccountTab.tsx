@@ -69,7 +69,7 @@ function AccountTab() {
 		<div className="w-full max-w-5xl">
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className="flex flex-col w-full gap-12"
+				className="flex w-full flex-col gap-12"
 			>
 				<div>
 					<div className="w-full">
@@ -250,7 +250,7 @@ function AccountTab() {
 							Communication details in case we want to connect with you. These will be kept private.
 						</Typography>
 					</div>
-					<div className="grid w-full gap-6 sm:grid-cols-4 mt-8">
+					<div className="mt-8 grid w-full gap-6 sm:grid-cols-4">
 						<div className="sm:col-span-2">
 							<Controller
 								control={control}

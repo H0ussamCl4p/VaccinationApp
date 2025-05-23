@@ -58,7 +58,7 @@ function EmailInput(props: EmailInputProps) {
 
 	return (
 		<form
-			className="flex gap-2 mb-4"
+			className="mb-4 flex gap-2"
 			onChange={handleSubmit(handleFormSubmit)}
 		>
 			<Controller

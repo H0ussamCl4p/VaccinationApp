@@ -49,7 +49,7 @@ function NotesSidebarContent() {
 	}
 
 	return (
-		<div className="p-4 w-full ">
+		<div className="w-full p-4">
 			<motion.div
 				initial={{ y: 20, opacity: 0 }}
 				animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}

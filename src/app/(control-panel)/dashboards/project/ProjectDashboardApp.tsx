@@ -39,7 +39,7 @@ function ProjectDashboardApp() {
 			header={<ProjectDashboardAppHeader />}
 			content={
 				<div className="w-full pt-4 sm:pt-6">
-					<div className="flex flex-col sm:flex-row gap-2 w-full px-6 md:px-8 flex sm:items-center justify-between">
+					<div className="flex w-full flex-col justify-between gap-2 px-6 sm:flex-row sm:items-center md:px-8">
 						<Tabs
 							value={tabValue}
 							onChange={handleTabChange}

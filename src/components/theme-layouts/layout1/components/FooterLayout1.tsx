@@ -25,7 +25,7 @@ function FooterLayout1(props: FooterLayout1Props) {
 				})}
 				elevation={0}
 			>
-				<Toolbar className="min-h-12 md:min-h-16 px-2 sm:px-3 py-0 flex items-center overflow-x-auto">
+				<Toolbar className="flex min-h-12 items-center overflow-x-auto px-2 py-0 sm:px-3 md:min-h-16">
 					<DemoLayoutFooterContent />
 				</Toolbar>
 			</AppBar>

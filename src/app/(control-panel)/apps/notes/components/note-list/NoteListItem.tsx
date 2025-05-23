@@ -38,18 +38,18 @@ function NoteListItem(props: NoteListItemProps) {
 				{note.image && note.image !== '' && (
 					<img
 						src={note.image}
-						className="w-full block"
+						className="block w-full"
 						alt="note"
 					/>
 				)}
 
 				{note.title && note.title !== '' && (
-					<Typography className="px-4 my-3 text-base font-semibold">{note.title}</Typography>
+					<Typography className="my-3 px-4 text-base font-semibold">{note.title}</Typography>
 				)}
 
 				{note.content && note.content !== '' && (
 					<Typography
-						className="px-4 my-3 "
+						className="my-3 px-4"
 						component="div"
 					>
 						<div
@@ -64,11 +64,11 @@ function NoteListItem(props: NoteListItemProps) {
 				)}
 
 				{note.tasks && note.tasks.length > 0 && (
-					<ul className="px-4 my-3 flex flex-wrap">
+					<ul className="my-3 flex flex-wrap px-4">
 						{note.tasks.map((item) => (
 							<li
 								key={item.id}
-								className="flex items-center w-full"
+								className="flex w-full items-center"
 							>
 								<FuseSvgIcon
 									color={item.completed ? 'secondary' : 'disabled'}
@@ -77,7 +77,7 @@ function NoteListItem(props: NoteListItemProps) {
 									heroicons-solid:check-circle
 								</FuseSvgIcon>
 								<Typography
-									className={clsx('truncate text-md mx-2', item.completed && 'line-through')}
+									className={clsx('text-md mx-2 truncate', item.completed && 'line-through')}
 									color={item.completed ? 'text.secondary' : 'inherit'}
 								>
 									{item.content}
@@ -88,10 +88,10 @@ function NoteListItem(props: NoteListItemProps) {
 				)}
 
 				{(note.labels.length > 0 || note.reminder) && (
-					<div className="px-4 my-3 flex flex-wrap w-full -mx-0.5">
+					<div className="-mx-0.5 my-3 flex w-full flex-wrap px-4">
 						{note.reminder && (
 							<NoteReminderLabel
-								className="mt-1 mx-0.5 max-w-full"
+								className="mx-0.5 mt-1 max-w-full"
 								date={note.reminder}
 							/>
 						)}
@@ -99,7 +99,7 @@ function NoteListItem(props: NoteListItemProps) {
 							<NoteLabel
 								id={id}
 								key={id}
-								className="mt-1 mx-0.5 max-w-full"
+								className="mx-0.5 mt-1 max-w-full"
 								linkable
 							/>
 						))}

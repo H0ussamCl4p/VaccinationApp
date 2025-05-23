@@ -40,7 +40,7 @@ function FuseThemeDoc() {
 			</FuseHighlight>
 
 			<Typography
-				className="text-2xl mt-5 mb-2.5 font-bold"
+				className="mt-5 mb-2.5 text-2xl font-bold"
 				variant="h5"
 			>
 				Configuration
@@ -52,7 +52,7 @@ function FuseThemeDoc() {
 			>
 				Please checkout
 				<Link
-					className="font-normal mx-1"
+					className="mx-1 font-normal"
 					to="/documentation/theming/theme-schemes"
 				>
 					theming

@@ -26,7 +26,7 @@ function HomeTab() {
 
 	return (
 		<motion.div
-			className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 w-full min-w-0 py-4 px-6 md:px-8"
+			className="grid w-full min-w-0 grid-cols-1 gap-4 px-6 py-4 sm:grid-cols-2 md:grid-cols-4 md:px-8"
 			variants={container}
 			initial="hidden"
 			animate="show"
