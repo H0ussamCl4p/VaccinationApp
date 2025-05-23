@@ -1,11 +1,9 @@
 import Collapse from '@mui/material/Collapse';
-import IconButton from '@mui/material/IconButton';
 import clsx from 'clsx';
 import { useMemo, useState } from 'react';
 import isUrlInChildren from '@fuse/core/FuseNavigation/isUrlInChildren';
 import usePathname from '@fuse/hooks/usePathname';
 import FuseNavItem, { FuseNavItemComponentProps } from '../../FuseNavItem';
-import FuseSvgIcon from '../../../FuseSvgIcon';
 import FuseNavVerticalItemBase from '../shared/FuseNavVerticalItemBase';
 import { FuseNavItemType } from '../../types/FuseNavItemType';
 
@@ -29,25 +27,6 @@ function FuseNavVerticalCollapse(props: FuseNavItemComponentProps) {
 					nestedLevel={nestedLevel}
 					onItemClick={() => setOpen(!open)}
 					className={clsx('fuse-list-item', open && 'open')}
-					rightContent={
-						<IconButton
-							disableRipple
-							className="h-5 w-5 p-0 hover:bg-transparent focus:bg-transparent"
-							onClick={(ev) => {
-								ev.preventDefault();
-								ev.stopPropagation();
-								setOpen(!open);
-							}}
-						>
-							<FuseSvgIcon
-								size={13}
-								className="arrow-icon"
-								color="inherit"
-							>
-								{open ? 'heroicons-solid:chevron-down' : 'heroicons-solid:chevron-right'}
-							</FuseSvgIcon>
-						</IconButton>
-					}
 				/>
 
 				{item.children && (

@@ -54,7 +54,7 @@ export default function MultipleSelectPlaceholder() {
   return (
     <div>
       <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-        <Select
+        <Select<string[]>
           multiple
           displayEmpty
           value={personName}
