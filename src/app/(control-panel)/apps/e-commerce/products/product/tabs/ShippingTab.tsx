@@ -1,4 +1,5 @@
-import InputAdornment from '@mui/material/InputAdornment';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 import TextField from '@mui/material/TextField';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -10,21 +11,21 @@ function ShippingTab() {
 	const { control } = methods;
 
 	return (
-		<div>
-			<div className="-mx-1 flex">
+		<div className="flex flex-col gap-4">
+			<div className="flex gap-4">
 				<Controller
 					name="width"
 					control={control}
 					render={({ field }) => (
-						<TextField
-							{...field}
-							className="mx-1 mt-2 mb-4"
-							label="Width"
-							autoFocus
-							id="width"
-							variant="outlined"
-							fullWidth
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="width">Width</FormLabel>
+							<TextField
+								{...field}
+								id="width"
+								autoFocus
+								fullWidth
+							/>
+						</FormControl>
 					)}
 				/>
 
@@ -32,14 +33,14 @@ function ShippingTab() {
 					name="height"
 					control={control}
 					render={({ field }) => (
-						<TextField
-							{...field}
-							className="mx-1 mt-2 mb-4"
-							label="Height"
-							id="height"
-							variant="outlined"
-							fullWidth
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="height">Height</FormLabel>
+							<TextField
+								{...field}
+								id="height"
+								fullWidth
+							/>
+						</FormControl>
 					)}
 				/>
 
@@ -47,14 +48,14 @@ function ShippingTab() {
 					name="depth"
 					control={control}
 					render={({ field }) => (
-						<TextField
-							{...field}
-							className="mx-1 mt-2 mb-4"
-							label="Depth"
-							id="depth"
-							variant="outlined"
-							fullWidth
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="depth">Depth</FormLabel>
+							<TextField
+								id="depth"
+								{...field}
+								fullWidth
+							/>
+						</FormControl>
 					)}
 				/>
 			</div>
@@ -63,33 +64,33 @@ function ShippingTab() {
 				name="weight"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						label="Weight"
-						id="weight"
-						variant="outlined"
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="weight">Weight</FormLabel>
+						<TextField
+							{...field}
+							id="weight"
+							fullWidth
+						/>
+					</FormControl>
 				)}
 			/>
 			<Controller
 				name="extraShippingFee"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						label="Extra Shipping Fee"
-						id="extraShippingFee"
-						variant="outlined"
-						slotProps={{
-							input: {
-								startAdornment: <InputAdornment position="start">$</InputAdornment>
-							}
-						}}
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="extraShippingFee">Extra Shipping Fee</FormLabel>
+						<TextField
+							{...field}
+							id="extraShippingFee"
+							slotProps={{
+								input: {
+									startAdornment: '$'
+								}
+							}}
+							fullWidth
+						/>
+					</FormControl>
 				)}
 			/>
 		</div>

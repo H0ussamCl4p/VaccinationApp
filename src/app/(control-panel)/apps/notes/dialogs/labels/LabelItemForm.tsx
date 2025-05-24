@@ -103,16 +103,7 @@ function NewLabelForm(props: LabelFormProps) {
 						variant="outlined"
 						slotProps={{
 							input: {
-								startAdornment: (
-									<InputAdornment position="start">
-										<FuseSvgIcon
-											color="action"
-											size={16}
-										>
-											lucide:tag
-										</FuseSvgIcon>
-									</InputAdornment>
-								),
+								startAdornment: <FuseSvgIcon color="action">lucide:tag</FuseSvgIcon>,
 								endAdornment: (
 									<InputAdornment position="end">
 										<IconButton

@@ -1,5 +1,4 @@
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { Controller, useForm } from 'react-hook-form';
 import IconButton from '@mui/material/IconButton';
@@ -8,6 +7,8 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import CountryCodeSelector from './CountryCodeSelector';
 import { ContactPhoneNumber } from '../../api/types';
+import FormLabel from '@mui/material/FormLabel';
+import FormControl from '@mui/material/FormControl';
 
 // Zod schema for ContactPhoneNumber
 const schema = z.object({
@@ -61,29 +62,29 @@ function PhoneNumberInput(props: PhoneNumberInputProps) {
 
 	return (
 		<form
-			className="mb-4 flex gap-2"
+			className="mb-4 flex items-end gap-2"
 			onChange={handleSubmit(onSubmit)}
 		>
 			<Controller
 				control={control}
 				name="phoneNumber"
 				render={({ field }) => (
-					<TextField
-						{...field}
-						label="Phone Number"
-						placeholder="Phone Number"
-						variant="outlined"
-						fullWidth
-						error={!!errors.phoneNumber}
-						helperText={errors?.phoneNumber?.message}
-						slotProps={{
-							input: {
-								startAdornment: (
-									<Controller
-										control={control}
-										name="country"
-										render={({ field: _field }) => (
-											<InputAdornment position="start">
+					<FormControl className="w-full">
+						<FormLabel htmlFor="phoneNumber">Phone Number</FormLabel>
+						<TextField
+							{...field}
+							placeholder="Phone Number"
+							variant="outlined"
+							fullWidth
+							error={!!errors.phoneNumber}
+							helperText={errors?.phoneNumber?.message}
+							slotProps={{
+								input: {
+									startAdornment: (
+										<Controller
+											control={control}
+											name="country"
+											render={({ field: _field }) => (
 												<CountryCodeSelector
 													{..._field}
 													onChange={(val) => {
@@ -91,37 +92,36 @@ function PhoneNumberInput(props: PhoneNumberInputProps) {
 														handleSubmit(onSubmit)();
 													}}
 												/>
-											</InputAdornment>
-										)}
-									/>
-								)
-							}
-						}}
-					/>
+											)}
+										/>
+									)
+								}
+							}}
+						/>
+					</FormControl>
 				)}
 			/>
 			<Controller
 				control={control}
 				name="label"
 				render={({ field }) => (
-					<TextField
-						{...field}
-						label="Label"
-						placeholder="Label"
-						variant="outlined"
-						fullWidth
-						error={!!errors.label}
-						helperText={errors?.label?.message}
-						slotProps={{
-							input: {
-								startAdornment: (
-									<InputAdornment position="start">
-										<FuseSvgIcon>lucide:tag</FuseSvgIcon>
-									</InputAdornment>
-								)
-							}
-						}}
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="label">Label</FormLabel>
+						<TextField
+							{...field}
+							id="label"
+							placeholder="Label"
+							variant="outlined"
+							fullWidth
+							error={!!errors.label}
+							helperText={errors?.label?.message}
+							slotProps={{
+								input: {
+									startAdornment: <FuseSvgIcon>lucide:tag</FuseSvgIcon>
+								}
+							}}
+						/>
+					</FormControl>
 				)}
 			/>
 			{!hideRemove && (

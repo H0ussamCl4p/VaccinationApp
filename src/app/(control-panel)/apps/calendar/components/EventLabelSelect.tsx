@@ -1,9 +1,9 @@
-import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
-import Box from '@mui/material/Box';
 import { useLabels } from '../api/hooks/labels/useLabels';
+import FormLabel from '@mui/material/FormLabel';
+import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 
 export type EventLabelSelectProps = {
 	value: string;
@@ -28,12 +28,10 @@ function EventLabelSelect(props: EventLabelSelectProps) {
 			fullWidth
 			className={className}
 		>
-			<InputLabel id="select-label">Label</InputLabel>
+			<FormLabel htmlFor="label-select">Label</FormLabel>
 			<Select
-				labelId="select-label"
 				id="label-select"
 				value={value}
-				label="Label"
 				onChange={handleChange}
 				ref={ref}
 				classes={{ select: 'flex items-center gap-3' }}
@@ -42,12 +40,10 @@ function EventLabelSelect(props: EventLabelSelectProps) {
 					<MenuItem
 						value={label.id}
 						key={label.id}
-						className="gap-3"
+						className="gap-2"
 					>
-						<Box
-							className="h-3 w-3 shrink-0 rounded-full"
-							sx={{ backgroundColor: label.color }}
-						/>
+						<FuseSvgIcon sx={{ color: label.color }}>lucide:tag</FuseSvgIcon>
+
 						<span>{label.title}</span>
 					</MenuItem>
 				))}

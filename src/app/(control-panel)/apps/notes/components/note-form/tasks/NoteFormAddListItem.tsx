@@ -1,4 +1,3 @@
-import TextField from '@mui/material/TextField';
 import { Controller, useForm } from 'react-hook-form';
 import IconButton from '@mui/material/IconButton';
 import ListItem from '@mui/material/ListItem';
@@ -8,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import NoteListItemModel from '../../../models/NoteListItemModel';
 import { NoteListItemType } from '../../../api/types';
+import { Input } from '@mui/material';
 
 /**
  * Form Validation Schema
@@ -48,38 +48,29 @@ function NoteFormAddListItem(props: NoteFormAddListItemProps) {
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
 			<ListItem
-				className="px-3"
+				className="items-center px-1"
 				dense
 			>
-				<IconButton
-					className="p-0"
-					aria-label="Add"
-					type="submit"
-					disabled={_.isEmpty(dirtyFields) || !isValid}
-					size="small"
-				>
-					<FuseSvgIcon>lucide:plus</FuseSvgIcon>
-				</IconButton>
 				<Controller
 					name="content"
 					control={control}
 					render={({ field }) => (
-						<TextField
+						<Input
 							{...field}
 							className="flex flex-1"
-							error={!!errors.content}
-							helperText={errors?.content?.message}
 							placeholder="Add an item"
-							variant="standard"
 							autoFocus
-							hiddenLabel
-							size="small"
-							slotProps={{
-								input: {
-									disableUnderline: true,
-									className: ''
-								}
-							}}
+							disableUnderline
+							startAdornment={
+								<IconButton
+									className="p-0"
+									aria-label="Add"
+									type="submit"
+									disabled={_.isEmpty(dirtyFields) || !isValid}
+								>
+									<FuseSvgIcon color="action">lucide:plus</FuseSvgIcon>
+								</IconButton>
+							}
 						/>
 					)}
 				/>

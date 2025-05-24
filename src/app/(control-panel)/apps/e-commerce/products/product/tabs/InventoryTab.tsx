@@ -1,3 +1,5 @@
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 import TextField from '@mui/material/TextField';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -9,21 +11,21 @@ function InventoryTab() {
 	const { control } = methods;
 
 	return (
-		<div>
+		<div className="flex flex-col gap-4">
 			<Controller
 				name="sku"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						required
-						label="SKU"
-						autoFocus
-						id="sku"
-						variant="outlined"
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="sku">SKU</FormLabel>
+						<TextField
+							id="sku"
+							{...field}
+							required
+							autoFocus
+							fullWidth
+						/>
+					</FormControl>
 				)}
 			/>
 
@@ -31,15 +33,15 @@ function InventoryTab() {
 				name="quantity"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						label="Quantity"
-						id="quantity"
-						variant="outlined"
-						type="number"
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="quantity">Quantity</FormLabel>
+						<TextField
+							id="quantity"
+							{...field}
+							type="number"
+							fullWidth
+						/>
+					</FormControl>
 				)}
 			/>
 		</div>

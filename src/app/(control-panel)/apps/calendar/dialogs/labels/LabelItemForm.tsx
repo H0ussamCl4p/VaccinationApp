@@ -2,7 +2,6 @@ import { Controller, useForm } from 'react-hook-form';
 import TextField from '@mui/material/TextField';
 import Input from '@mui/material/Input';
 import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
 import ListItem from '@mui/material/ListItem';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
@@ -125,39 +124,37 @@ function NewLabelForm(props: NewLabelFormProps) {
 						slotProps={{
 							input: {
 								startAdornment: (
-									<InputAdornment position="start">
-										<Controller
-											name="color"
-											control={control}
-											render={({ field: { onChange: _onChange, value: _value } }) => (
-												<FormLabel
-													className="h-3 w-3 shrink-0 rounded-full"
-													sx={{ backgroundColor: _value }}
-												>
-													<Input
-														value={_value}
-														onChange={(ev) => {
-															_onChange(ev.target.value);
-														}}
-														type="color"
-														className="opacity-0"
-													/>
-												</FormLabel>
-											)}
-										/>
-									</InputAdornment>
+									<Controller
+										name="color"
+										control={control}
+										render={({ field: { onChange: _onChange, value: _value } }) => (
+											<FormLabel
+												className="flex items-center"
+												sx={{ color: _value }}
+											>
+												<FuseSvgIcon>lucide:tag</FuseSvgIcon>
+
+												<Input
+													value={_value}
+													onChange={(ev) => {
+														_onChange(ev.target.value);
+													}}
+													type="color"
+													className="opacity-0"
+												/>
+											</FormLabel>
+										)}
+									/>
 								),
 								endAdornment: !isLast && (
-									<InputAdornment position="end">
-										<IconButton
-											onClick={handleOnRemove}
-											className="p-0"
-											aria-label="Delete"
-											size="small"
-										>
-											<FuseSvgIcon color="action">lucide:trash</FuseSvgIcon>
-										</IconButton>
-									</InputAdornment>
+									<IconButton
+										onClick={handleOnRemove}
+										className="p-0"
+										aria-label="Delete"
+										size="small"
+									>
+										<FuseSvgIcon color="action">lucide:trash</FuseSvgIcon>
+									</IconButton>
 								)
 							}
 						}}

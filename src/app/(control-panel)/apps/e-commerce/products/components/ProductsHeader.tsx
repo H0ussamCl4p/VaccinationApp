@@ -33,15 +33,13 @@ function ProductsHeader() {
 							animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
 						>
 							<Button
-								className=""
 								variant="contained"
 								color="secondary"
 								component={NavLinkAdapter}
 								to="/apps/e-commerce/products/new"
-								size={isMobile ? 'small' : 'medium'}
+								startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
 							>
-								<FuseSvgIcon>lucide:plus</FuseSvgIcon>
-								<span className="mx-1 sm:mx-2">Add</span>
+								Add
 							</Button>
 						</motion.div>
 					</div>

@@ -7,7 +7,6 @@ import FormControl from '@mui/material/FormControl';
 import { Controller, useForm } from 'react-hook-form';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import TextField from '@mui/material/TextField';
-import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import FuseHighlight from '@fuse/core/FuseHighlight';
@@ -111,15 +110,8 @@ function IconListPage(props: IconListPageProps) {
 									<TextField
 										{...field}
 										id="searchText"
-										label="Search an icon"
 										placeholder="Search.."
 										className="flex-auto"
-										slotProps={{
-											inputLabel: {
-												shrink: true
-											}
-										}}
-										variant="outlined"
 										fullWidth
 									/>
 								)}
@@ -130,12 +122,10 @@ function IconListPage(props: IconListPageProps) {
 							name="size"
 							control={control}
 							render={({ field }) => (
-								<FormControl sx={{ minWidth: 120 }}>
-									<InputLabel htmlFor="max-width">Size</InputLabel>
+								<FormControl>
 									<Select
-										autoFocus
+										id="size-select"
 										{...field}
-										label="Size"
 									>
 										<MenuItem value={16}>16</MenuItem>
 										<MenuItem value={20}>20</MenuItem>

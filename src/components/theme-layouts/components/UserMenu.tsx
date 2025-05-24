@@ -44,19 +44,10 @@ function UserMenu(props: UserMenuProps) {
 		<>
 			<Button
 				className={clsx(
-					'user-menu flex shrink-0 justify-start rounded-lg',
+					'user-menu flex shrink-0 justify-start',
 					onlyAvatar ? 'min-w-0 p-0' : dense ? 'h-9 min-h-9 gap-1.5' : 'h-14 min-h-14 gap-3',
 					className
 				)}
-				sx={(theme) => ({
-					borderColor: theme.vars.palette.divider,
-					'&:hover, &:focus': {
-						backgroundColor: `rgba(${theme.vars.palette.dividerChannel} / 0.6)`,
-						...theme.applyStyles('dark', {
-							backgroundColor: `rgba(${theme.vars.palette.dividerChannel} / 0.1)`
-						})
-					}
-				})}
 				onClick={userMenuClick}
 				color="inherit"
 			>

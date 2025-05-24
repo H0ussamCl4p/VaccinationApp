@@ -7,7 +7,6 @@ import { Controller, useForm } from 'react-hook-form';
 import Box from '@mui/system/Box';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import Autocomplete from '@mui/material/Autocomplete';
 import Checkbox from '@mui/material/Checkbox';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
@@ -28,6 +27,8 @@ import { subTaskModel } from '../../models/TaskModel';
 import { useGetTask } from '../../api/hooks/tasks/useGetTask';
 import { useGetTags } from '../../api/hooks/tags/useGetTags';
 import { useSnackbar } from 'notistack';
+import { FormLabel } from '@mui/material';
+import { FormControl } from '@mui/material';
 /**
  * Form Validation Schema
  */
@@ -174,7 +175,7 @@ function TaskForm() {
 
 	return (
 		<>
-			<div className="relative flex flex-auto flex-col items-center gap-6 p-6 sm:p-12">
+			<div className="relative flex flex-auto flex-col items-center gap-4 p-6 sm:p-12">
 				<div className="flex w-full items-center justify-between">
 					<Controller
 						control={control}
@@ -218,83 +219,84 @@ function TaskForm() {
 					control={control}
 					name="title"
 					render={({ field }) => (
-						<TextField
-							className="max-h-auto"
-							{...field}
-							label={`${_.upperFirst(form.type)} title`}
-							placeholder="Job title"
-							id="title"
-							error={!!errors.title}
-							helperText={errors?.title?.message}
-							variant="outlined"
-							fullWidth
-							multiline
-							minRows={3}
-							maxRows={10}
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="title">{`${_.upperFirst(form.type)} title`}</FormLabel>
+							<TextField
+								{...field}
+								placeholder="Job title"
+								id="title"
+								error={!!errors.title}
+								helperText={errors?.title?.message}
+								fullWidth
+								multiline
+								minRows={3}
+								maxRows={10}
+							/>
+						</FormControl>
 					)}
 				/>
 				<Controller
 					control={control}
 					name="tags"
 					render={({ field: { onChange, value } }) => (
-						<Autocomplete
-							multiple
-							id="tags"
-							options={tags || []}
-							disableCloseOnSelect
-							getOptionLabel={(option: Tag) => option?.title}
-							renderOption={(_props, option: Tag, { selected }) => (
-								<li {..._props}>
-									<Checkbox
-										style={{ marginRight: 8 }}
-										checked={selected}
+						<FormControl className="w-full">
+							<FormLabel htmlFor="tags">Tags</FormLabel>
+							<Autocomplete
+								multiple
+								id="tags"
+								options={tags || []}
+								disableCloseOnSelect
+								getOptionLabel={(option: Tag) => option?.title}
+								renderOption={(_props, option: Tag, { selected }) => (
+									<li {..._props}>
+										<Checkbox
+											style={{ marginRight: 8 }}
+											checked={selected}
+										/>
+										{option?.title}
+									</li>
+								)}
+								value={value ? value.map((id) => _.find(tags, { id })) : []}
+								onChange={(event, newValue) => {
+									onChange(newValue.map((item: Tag) => item.id));
+								}}
+								fullWidth
+								renderInput={(params) => (
+									<TextField
+										{...params}
+										placeholder="Tags"
 									/>
-									{option?.title}
-								</li>
-							)}
-							value={value ? value.map((id) => _.find(tags, { id })) : []}
-							onChange={(event, newValue) => {
-								onChange(newValue.map((item: Tag) => item.id));
-							}}
-							fullWidth
-							renderInput={(params) => (
-								<TextField
-									{...params}
-									label="Tags"
-									placeholder="Tags"
-								/>
-							)}
-						/>
+								)}
+							/>
+						</FormControl>
 					)}
 				/>
-				<div className="flex w-full items-center gap-4">
+				<div className="flex w-full items-end gap-4">
 					<Controller
 						control={control}
 						name="dueDate"
 						render={({ field: { value, onChange } }) => (
-							<DateTimePicker
-								className="w-full"
-								value={new Date(value)}
-								onChange={(val) => {
-									onChange(val.toISOString());
-								}}
-								slotProps={{
-									textField: {
-										id: 'due-date',
-										label: 'Due date',
-										InputLabelProps: {
-											shrink: true
+							<FormControl className="w-full">
+								<FormLabel htmlFor="due-date">Due date</FormLabel>
+								<DateTimePicker
+									className="w-full"
+									value={new Date(value)}
+									onChange={(val) => {
+										onChange(val.toISOString());
+									}}
+									slotProps={{
+										textField: {
+											id: 'due-date',
+											fullWidth: true,
+											variant: 'outlined',
+											size: 'small'
 										},
-										fullWidth: true,
-										variant: 'outlined',
-										size: 'small'
-									},
-									actionBar: {
-										actions: ['clear', 'today']
-									}
-								}}
-							/>
+										actionBar: {
+											actions: ['clear', 'today']
+										}
+									}}
+								/>
+							</FormControl>
 						)}
 					/>
 					<Controller
@@ -308,32 +310,33 @@ function TaskForm() {
 					control={control}
 					name="notes"
 					render={({ field }) => (
-						<TextField
-							{...field}
-							label="Notes"
-							placeholder="Notes"
-							id="notes"
-							error={!!errors.notes}
-							helperText={errors?.notes?.message}
-							variant="outlined"
-							fullWidth
-							multiline
-							minRows={5}
-							maxRows={10}
-							slotProps={{
-								input: {
-									className: 'max-h-min h-min items-start',
-									startAdornment: (
-										<InputAdornment
-											className="mt-4"
-											position="start"
-										>
-											<FuseSvgIcon>lucide:align-left</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="notes">Notes</FormLabel>
+							<TextField
+								{...field}
+								placeholder="Notes"
+								id="notes"
+								error={!!errors.notes}
+								helperText={errors?.notes?.message}
+								fullWidth
+								multiline
+								minRows={5}
+								maxRows={10}
+								slotProps={{
+									input: {
+										className: 'items-start gap-2',
+										startAdornment: (
+											<FuseSvgIcon
+												className="mt-1"
+												color="action"
+											>
+												lucide:align-left
+											</FuseSvgIcon>
+										)
+									}
+								}}
+							/>
+						</FormControl>
 					)}
 				/>
 			</div>

@@ -36,33 +36,30 @@ function NoteFormListItem(props: NoteFormListItemProps) {
 
 	return (
 		<ListItem
-			className="px-3"
+			className="items-center px-1 py-0"
 			key={item.id}
 			dense
 		>
 			<Checkbox
-				className="p-0"
 				checked={item.completed}
 				tabIndex={-1}
 				disableRipple
 				name="completed"
 				onChange={handleChange}
 				color="default"
-				size="small"
 			/>
 			<Input
 				className={clsx('flex flex-1', item.completed && 'line-through opacity-50')}
 				name="content"
 				value={item.content}
 				onChange={handleChange}
+				classes={{ input: 'p-0' }}
 				disableUnderline
-				size="small"
 			/>
 			<IconButton
 				className=""
 				aria-label="Delete"
 				onClick={() => onListItemRemove(item.id)}
-				size="small"
 			>
 				<FuseSvgIcon>lucide:trash</FuseSvgIcon>
 			</IconButton>

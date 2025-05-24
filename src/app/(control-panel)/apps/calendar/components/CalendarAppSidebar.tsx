@@ -1,11 +1,11 @@
 import { motion } from 'motion/react';
 import { Checkbox, FormLabel } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import LabelsDialog from '../dialogs/labels/LabelsDialog';
 import { useCalendarApp } from '../contexts/CalendarAppContext';
 import { useLabels } from '../api/hooks/labels/useLabels';
+import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 
 /**
  * The calendar app sidebar.
@@ -31,7 +31,7 @@ function CalendarAppSidebar() {
 					className="text-lg leading-none font-semibold"
 					color="secondary.main"
 				>
-					LABELS
+					Labels
 				</Typography>
 
 				<LabelsDialog />
@@ -53,10 +53,7 @@ function CalendarAppSidebar() {
 						}}
 					/>
 
-					<Box
-						className="h-3 w-3 shrink-0 rounded-full"
-						sx={{ backgroundColor: label.color }}
-					/>
+					<FuseSvgIcon sx={{ color: label.color }}>lucide:tag</FuseSvgIcon>
 
 					<Typography className="flex flex-1 leading-none">{label.title}</Typography>
 				</FormLabel>

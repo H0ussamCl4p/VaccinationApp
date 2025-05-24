@@ -2,6 +2,8 @@ import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import { Controller, useFormContext } from 'react-hook-form';
 import { Product } from '../../../api/types';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 /**
  * The basic info tab.
@@ -12,23 +14,23 @@ function BasicInfoTab() {
 	const { errors } = formState;
 
 	return (
-		<div>
+		<div className="flex flex-col gap-4">
 			<Controller
 				name="name"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						required
-						label="Name"
-						autoFocus
-						id="name"
-						variant="outlined"
-						fullWidth
-						error={!!errors.name}
-						helperText={errors?.name?.message as string}
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="name">Name</FormLabel>
+						<TextField
+							id="name"
+							{...field}
+							required
+							autoFocus
+							fullWidth
+							error={!!errors.name}
+							helperText={errors?.name?.message as string}
+						/>
+					</FormControl>
 				)}
 			/>
 
@@ -36,17 +38,19 @@ function BasicInfoTab() {
 				name="description"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						id="description"
-						label="Description"
-						type="text"
-						multiline
-						rows={5}
-						variant="outlined"
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="description">Description</FormLabel>
+						<TextField
+							{...field}
+							id="description"
+							type="text"
+							multiline
+							rows={3}
+							fullWidth
+							error={!!errors.description}
+							helperText={errors?.description?.message as string}
+						/>
+					</FormControl>
 				)}
 			/>
 
@@ -55,27 +59,25 @@ function BasicInfoTab() {
 				control={control}
 				defaultValue={[]}
 				render={({ field: { onChange, value } }) => (
-					<Autocomplete
-						className="mt-2 mb-4"
-						multiple
-						freeSolo
-						options={[]}
-						value={value as Product['categories']}
-						onChange={(event, newValue) => {
-							onChange(newValue);
-						}}
-						renderInput={(params) => (
-							<TextField
-								{...params}
-								placeholder="Select multiple categories"
-								label="Categories"
-								variant="outlined"
-								InputLabelProps={{
-									shrink: true
-								}}
-							/>
-						)}
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="categories">Categories</FormLabel>
+						<Autocomplete
+							multiple
+							freeSolo
+							options={[]}
+							value={value as Product['categories']}
+							onChange={(event, newValue) => {
+								onChange(newValue);
+							}}
+							renderInput={(params) => (
+								<TextField
+									{...params}
+									placeholder="Select multiple categories"
+									id="categories"
+								/>
+							)}
+						/>
+					</FormControl>
 				)}
 			/>
 
@@ -84,27 +86,24 @@ function BasicInfoTab() {
 				control={control}
 				defaultValue={[]}
 				render={({ field: { onChange, value } }) => (
-					<Autocomplete
-						className="mt-2 mb-4"
-						multiple
-						freeSolo
-						options={[]}
-						value={value as Product['tags']}
-						onChange={(event, newValue) => {
-							onChange(newValue);
-						}}
-						renderInput={(params) => (
-							<TextField
-								{...params}
-								placeholder="Select multiple tags"
-								label="Tags"
-								variant="outlined"
-								InputLabelProps={{
-									shrink: true
-								}}
-							/>
-						)}
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="tags">Tags</FormLabel>
+						<Autocomplete
+							multiple
+							freeSolo
+							options={[]}
+							value={value as Product['tags']}
+							onChange={(event, newValue) => {
+								onChange(newValue);
+							}}
+							renderInput={(params) => (
+								<TextField
+									{...params}
+									placeholder="Select multiple tags"
+								/>
+							)}
+						/>
+					</FormControl>
 				)}
 			/>
 		</div>

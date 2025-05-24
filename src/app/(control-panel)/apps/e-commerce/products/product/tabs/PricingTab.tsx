@@ -1,4 +1,5 @@
-import InputAdornment from '@mui/material/InputAdornment';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 import TextField from '@mui/material/TextField';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -10,26 +11,26 @@ function PricingTab() {
 	const { control } = methods;
 
 	return (
-		<div>
+		<div className="flex flex-col gap-4">
 			<Controller
 				name="priceTaxExcl"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						label="Tax Excluded Price"
-						id="priceTaxExcl"
-						slotProps={{
-							input: {
-								startAdornment: <InputAdornment position="start">$</InputAdornment>
-							}
-						}}
-						type="number"
-						variant="outlined"
-						autoFocus
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="priceTaxExcl">Tax Excluded Price</FormLabel>
+						<TextField
+							id="priceTaxExcl"
+							{...field}
+							slotProps={{
+								input: {
+									startAdornment: '$'
+								}
+							}}
+							type="number"
+							autoFocus
+							fullWidth
+						/>
+					</FormControl>
 				)}
 			/>
 
@@ -37,20 +38,20 @@ function PricingTab() {
 				name="priceTaxIncl"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						label="Tax Included Price"
-						id="priceTaxIncl"
-						slotProps={{
-							input: {
-								startAdornment: <InputAdornment position="start">$</InputAdornment>
-							}
-						}}
-						type="number"
-						variant="outlined"
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="priceTaxIncl">Tax Included Price</FormLabel>
+						<TextField
+							id="priceTaxIncl"
+							{...field}
+							slotProps={{
+								input: {
+									startAdornment: '$'
+								}
+							}}
+							type="number"
+							fullWidth
+						/>
+					</FormControl>
 				)}
 			/>
 
@@ -58,20 +59,20 @@ function PricingTab() {
 				name="taxRate"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						label="Tax Rate"
-						id="taxRate"
-						slotProps={{
-							input: {
-								startAdornment: <InputAdornment position="start">$</InputAdornment>
-							}
-						}}
-						type="number"
-						variant="outlined"
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="taxRate">Tax Rate</FormLabel>
+						<TextField
+							id="taxRate"
+							{...field}
+							slotProps={{
+								input: {
+									startAdornment: '$'
+								}
+							}}
+							type="number"
+							fullWidth
+						/>
+					</FormControl>
 				)}
 			/>
 
@@ -79,21 +80,21 @@ function PricingTab() {
 				name="comparedPrice"
 				control={control}
 				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mt-2 mb-4"
-						label="Compared Price"
-						id="comparedPrice"
-						slotProps={{
-							input: {
-								startAdornment: <InputAdornment position="start">$</InputAdornment>
-							}
-						}}
-						type="number"
-						variant="outlined"
-						fullWidth
-						helperText="Add a compare price to show next to the real price"
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="comparedPrice">Compared Price</FormLabel>
+						<TextField
+							{...field}
+							id="comparedPrice"
+							slotProps={{
+								input: {
+									startAdornment: '$'
+								}
+							}}
+							type="number"
+							fullWidth
+							helperText="Add a compare price to show next to the real price"
+						/>
+					</FormControl>
 				)}
 			/>
 		</div>

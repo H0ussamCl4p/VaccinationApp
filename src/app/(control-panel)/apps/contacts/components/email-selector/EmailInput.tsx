@@ -1,5 +1,4 @@
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { Controller, useForm } from 'react-hook-form';
 import IconButton from '@mui/material/IconButton';
@@ -7,6 +6,8 @@ import { useEffect } from 'react';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ContactEmail } from '../../api/types';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 // Define schema for validation
 const schema = z.object({
@@ -58,55 +59,53 @@ function EmailInput(props: EmailInputProps) {
 
 	return (
 		<form
-			className="mb-4 flex gap-2"
+			className="mb-4 flex items-end gap-2"
 			onChange={handleSubmit(handleFormSubmit)}
 		>
 			<Controller
 				control={control}
 				name="email"
 				render={({ field }) => (
-					<TextField
-						{...field}
-						label="Email"
-						placeholder="Email"
-						variant="outlined"
-						fullWidth
-						error={!!errors.email}
-						helperText={errors?.email?.message}
-						slotProps={{
-							input: {
-								startAdornment: (
-									<InputAdornment position="start">
-										<FuseSvgIcon>lucide:mail</FuseSvgIcon>
-									</InputAdornment>
-								)
-							}
-						}}
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="email">Email</FormLabel>
+						<TextField
+							{...field}
+							id="email"
+							placeholder="Email"
+							variant="outlined"
+							fullWidth
+							error={!!errors.email}
+							helperText={errors?.email?.message}
+							slotProps={{
+								input: {
+									startAdornment: <FuseSvgIcon>lucide:mail</FuseSvgIcon>
+								}
+							}}
+						/>
+					</FormControl>
 				)}
 			/>
 			<Controller
 				control={control}
 				name="label"
 				render={({ field }) => (
-					<TextField
-						{...field}
-						label="Label"
-						placeholder="Label"
-						variant="outlined"
-						fullWidth
-						error={!!errors.label}
-						helperText={errors?.label?.message}
-						slotProps={{
-							input: {
-								startAdornment: (
-									<InputAdornment position="start">
-										<FuseSvgIcon>lucide:tag</FuseSvgIcon>
-									</InputAdornment>
-								)
-							}
-						}}
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="label">Label</FormLabel>
+						<TextField
+							{...field}
+							id="label"
+							placeholder="Label"
+							variant="outlined"
+							fullWidth
+							error={!!errors.label}
+							helperText={errors?.label?.message}
+							slotProps={{
+								input: {
+									startAdornment: <FuseSvgIcon>lucide:tag</FuseSvgIcon>
+								}
+							}}
+						/>
+					</FormControl>
 				)}
 			/>
 			{!hideRemove && (

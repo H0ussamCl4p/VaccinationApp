@@ -1,6 +1,5 @@
 import _ from 'lodash';
 import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
@@ -172,11 +171,8 @@ function Courses() {
 								className="flex w-full sm:w-34"
 								variant="outlined"
 							>
-								<InputLabel id="category-select-label">Category</InputLabel>
 								<Select
-									labelId="category-select-label"
 									id="category-select"
-									label="Category"
 									value={selectedCategory}
 									onChange={handleSelectedCategory}
 								>
@@ -193,22 +189,20 @@ function Courses() {
 									))}
 								</Select>
 							</FormControl>
-							<TextField
-								label="Search for a course"
-								placeholder="Enter a keyword..."
-								className="flex w-full sm:w-64"
-								value={searchText}
-								slotProps={{
-									input: {
-										'aria-label': 'Search'
-									},
-									inputLabel: {
-										shrink: true
-									}
-								}}
-								onChange={handleSearchText}
-								variant="outlined"
-							/>
+							<FormControl className="flex w-full sm:w-34">
+								<TextField
+									id="search"
+									placeholder="Enter a keyword..."
+									className="flex w-full sm:w-64"
+									value={searchText}
+									slotProps={{
+										input: {
+											'aria-label': 'Search'
+										}
+									}}
+									onChange={handleSearchText}
+								/>
+							</FormControl>
 						</div>
 						<div className="flex w-full items-center gap-2 sm:w-auto">
 							<FormControlLabel

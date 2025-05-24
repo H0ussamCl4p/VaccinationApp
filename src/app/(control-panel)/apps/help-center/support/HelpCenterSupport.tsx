@@ -7,6 +7,8 @@ import TextField from '@mui/material/TextField';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 type formValuesType = { name: string; email: string; subject: string; message: string };
 
@@ -63,18 +65,18 @@ function HelpCenterSupport() {
 								control={control}
 								name="name"
 								render={({ field }) => (
-									<TextField
-										className="w-full"
-										{...field}
-										label="Name"
-										placeholder="Name"
-										id="name"
-										error={!!errors.name}
-										helperText={errors?.name?.message}
-										variant="outlined"
-										required
-										fullWidth
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="name">Name</FormLabel>
+										<TextField
+											id="name"
+											{...field}
+											placeholder="Name"
+											error={!!errors.name}
+											helperText={errors?.name?.message}
+											required
+											fullWidth
+										/>
+									</FormControl>
 								)}
 							/>
 
@@ -82,17 +84,18 @@ function HelpCenterSupport() {
 								control={control}
 								name="email"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										className="w-full"
-										label="Email"
-										placeholder="Email"
-										variant="outlined"
-										fullWidth
-										error={!!errors.email}
-										helperText={errors?.email?.message}
-										required
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="email">Email</FormLabel>
+										<TextField
+											id="email"
+											{...field}
+											placeholder="Email"
+											fullWidth
+											error={!!errors.email}
+											helperText={errors?.email?.message}
+											required
+										/>
+									</FormControl>
 								)}
 							/>
 
@@ -100,17 +103,18 @@ function HelpCenterSupport() {
 								control={control}
 								name="subject"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										className="w-full"
-										label="Subject"
-										placeholder="Subject"
-										variant="outlined"
-										fullWidth
-										error={!!errors.subject}
-										helperText={errors?.subject?.message}
-										required
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="subject">Subject</FormLabel>
+										<TextField
+											{...field}
+											id="subject"
+											placeholder="Subject"
+											fullWidth
+											error={!!errors.subject}
+											helperText={errors?.subject?.message}
+											required
+										/>
+									</FormControl>
 								)}
 							/>
 
@@ -118,18 +122,17 @@ function HelpCenterSupport() {
 								name="message"
 								control={control}
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="Message"
-										className="m-0 w-full"
-										margin="normal"
-										multiline
-										minRows={4}
-										variant="outlined"
-										error={!!errors.message}
-										helperText={errors?.message?.message}
-										required
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="message">Message</FormLabel>
+										<TextField
+											{...field}
+											multiline
+											minRows={4}
+											error={!!errors.message}
+											helperText={errors?.message?.message}
+											required
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>

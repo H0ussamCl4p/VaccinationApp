@@ -13,7 +13,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import _ from 'lodash';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import InputAdornment from '@mui/material/InputAdornment';
 import { lighten } from '@mui/material/styles';
 import { PartialDeep } from 'type-fest/source/partial-deep';
 import Statuses from '../../components/Statuses';
@@ -76,33 +75,31 @@ function UserSidebar() {
 			</div>
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className="px-6"
+				className="flex flex-col gap-4 px-6"
 			>
 				<Controller
 					control={control}
 					name="name"
 					render={({ field }) => (
-						<TextField
-							className="w-full"
-							{...field}
-							label="Name"
-							placeholder="Name"
-							id="name"
-							error={!!errors.name}
-							helperText={errors?.name?.message as string}
-							variant="outlined"
-							required
-							fullWidth
-							slotProps={{
-								input: {
-									startAdornment: (
-										<InputAdornment position="start">
-											<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="name">Name</FormLabel>
+							<TextField
+								className="w-full"
+								{...field}
+								placeholder="Name"
+								id="name"
+								error={!!errors.name}
+								helperText={errors?.name?.message as string}
+								variant="outlined"
+								required
+								fullWidth
+								slotProps={{
+									input: {
+										startAdornment: <FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
+									}
+								}}
+							/>
+						</FormControl>
 					)}
 				/>
 
@@ -110,25 +107,21 @@ function UserSidebar() {
 					control={control}
 					name="email"
 					render={({ field }) => (
-						<TextField
-							{...field}
-							className="mt-4 w-full"
-							label="Email"
-							placeholder="Email"
-							variant="outlined"
-							fullWidth
-							error={!!errors.email}
-							helperText={errors?.email?.message as string}
-							slotProps={{
-								input: {
-									startAdornment: (
-										<InputAdornment position="start">
-											<FuseSvgIcon>lucide:mail</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="email">Email</FormLabel>
+							<TextField
+								{...field}
+								placeholder="Email"
+								fullWidth
+								error={!!errors.email}
+								helperText={errors?.email?.message as string}
+								slotProps={{
+									input: {
+										startAdornment: <FuseSvgIcon color="action">lucide:mail</FuseSvgIcon>
+									}
+								}}
+							/>
+						</FormControl>
 					)}
 				/>
 
@@ -136,29 +129,33 @@ function UserSidebar() {
 					name="about"
 					control={control}
 					render={({ field }) => (
-						<TextField
-							{...field}
-							label="About"
-							className="mt-4 w-full"
-							margin="normal"
-							multiline
-							variant="outlined"
-							slotProps={{
-								input: {
-									startAdornment: (
-										<InputAdornment position="start">
-											<FuseSvgIcon>lucide:id-card</FuseSvgIcon>
-										</InputAdornment>
-									)
-								}
-							}}
-						/>
+						<FormControl className="w-full">
+							<FormLabel htmlFor="about">About</FormLabel>
+							<TextField
+								{...field}
+								multiline
+								rows={4}
+								slotProps={{
+									input: {
+										className: 'items-start gap-2',
+										startAdornment: (
+											<FuseSvgIcon
+												className="mt-1"
+												color="action"
+											>
+												lucide:id-card
+											</FuseSvgIcon>
+										)
+									}
+								}}
+							/>
+						</FormControl>
 					)}
 				/>
 
 				<FormControl
 					component="fieldset"
-					className="mt-4 w-full"
+					className="w-full"
 				>
 					<FormLabel component="legend">Status</FormLabel>
 					<Controller

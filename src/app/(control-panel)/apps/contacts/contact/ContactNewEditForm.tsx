@@ -9,7 +9,6 @@ import Box from '@mui/system/Box';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Avatar from '@mui/material/Avatar';
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
 import Autocomplete from '@mui/material/Autocomplete';
 import Checkbox from '@mui/material/Checkbox';
@@ -28,6 +27,8 @@ import { useCreateContact } from '../api/hooks/contacts/useCreateContact';
 import { useUpdateContact } from '../api/hooks/contacts/useUpdateContact';
 import { useDeleteContact } from '../api/hooks/contacts/useDeleteContact';
 import { useSnackbar } from 'notistack';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 function BirtdayIcon() {
 	return <FuseSvgIcon>lucide:cake</FuseSvgIcon>;
@@ -177,7 +178,7 @@ function ContactForm(props: ContactFormProps) {
 					)}
 				</Box>
 
-				<div className="px-6 sm:px-12">
+				<div className="px-6 pb-8 sm:px-12">
 					<div className="-mt-16 flex w-full flex-auto items-end">
 						<Controller
 							control={control}
@@ -269,241 +270,236 @@ function ContactForm(props: ContactFormProps) {
 							)}
 						/>
 					</div>
-					<Controller
-						control={control}
-						name="name"
-						render={({ field }) => (
-							<TextField
-								className="mt-8"
-								{...field}
-								label="Name"
-								placeholder="Name"
-								id="name"
-								error={!!errors.name}
-								helperText={errors?.name?.message}
-								variant="outlined"
-								required
-								fullWidth
-								slotProps={{
-									input: {
-										startAdornment: (
-											<InputAdornment position="start">
-												<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
-											</InputAdornment>
-										)
-									}
-								}}
-							/>
-						)}
-					/>
-					<Controller
-						control={control}
-						name="tags"
-						render={({ field: { onChange, value } }) => (
-							<Autocomplete
-								multiple
-								id="tags"
-								className="mt-8"
-								options={tags || []}
-								disableCloseOnSelect
-								getOptionLabel={(option) => option?.title}
-								renderOption={(_props, option, { selected }) => (
-									<li {..._props}>
-										<Checkbox
-											style={{ marginRight: 8 }}
-											checked={selected}
-										/>
-										{option?.title}
-									</li>
-								)}
-								value={value ? value?.map((id) => _.find(tags, { id })) : ([] as Tag[])}
-								onChange={(_event, newValue) => {
-									onChange(newValue?.map((item) => item?.id));
-								}}
-								fullWidth
-								renderInput={(params) => (
+					<div className="flex flex-col gap-4">
+						<Controller
+							control={control}
+							name="name"
+							render={({ field }) => (
+								<FormControl className="w-full">
+									<FormLabel htmlFor="name">Name</FormLabel>
 									<TextField
-										{...params}
-										label="Tags"
-										placeholder="Tags"
+										{...field}
+										id="name"
+										placeholder="Name"
+										error={!!errors.name}
+										helperText={errors?.name?.message}
+										variant="outlined"
+										required
+										fullWidth
+										slotProps={{
+											input: {
+												startAdornment: (
+													<FuseSvgIcon color="action">lucide:circle-user</FuseSvgIcon>
+												)
+											}
+										}}
 									/>
-								)}
-							/>
-						)}
-					/>
+								</FormControl>
+							)}
+						/>
+						<Controller
+							control={control}
+							name="tags"
+							render={({ field: { onChange, value } }) => (
+								<FormControl className="w-full">
+									<FormLabel htmlFor="tags">Tags</FormLabel>
+									<Autocomplete
+										multiple
+										id="tags"
+										options={tags || []}
+										disableCloseOnSelect
+										getOptionLabel={(option) => option?.title}
+										renderOption={(_props, option, { selected }) => (
+											<li {..._props}>
+												<Checkbox
+													style={{ marginRight: 8 }}
+													checked={selected}
+												/>
+												{option?.title}
+											</li>
+										)}
+										value={value ? value?.map((id) => _.find(tags, { id })) : ([] as Tag[])}
+										onChange={(_event, newValue) => {
+											onChange(newValue?.map((item) => item?.id));
+										}}
+										fullWidth
+										renderInput={(params) => (
+											<TextField
+												{...params}
+												placeholder="Tags"
+											/>
+										)}
+									/>
+								</FormControl>
+							)}
+						/>
 
-					<Controller
-						control={control}
-						name="title"
-						render={({ field }) => (
-							<TextField
-								className="mt-8"
-								{...field}
-								label="Title"
-								placeholder="Job title"
-								id="title"
-								error={!!errors.title}
-								helperText={errors?.title?.message}
-								variant="outlined"
-								fullWidth
-								slotProps={{
-									input: {
-										startAdornment: (
-											<InputAdornment position="start">
-												<FuseSvgIcon>lucide:briefcase</FuseSvgIcon>
-											</InputAdornment>
-										)
-									}
-								}}
-							/>
-						)}
-					/>
+						<Controller
+							control={control}
+							name="title"
+							render={({ field }) => (
+								<FormControl className="w-full">
+									<FormLabel htmlFor="title">Title</FormLabel>
+									<TextField
+										{...field}
+										placeholder="Job title"
+										id="title"
+										error={!!errors.title}
+										helperText={errors?.title?.message}
+										variant="outlined"
+										fullWidth
+										slotProps={{
+											input: {
+												startAdornment: (
+													<FuseSvgIcon color="action">lucide:briefcase</FuseSvgIcon>
+												)
+											}
+										}}
+									/>
+								</FormControl>
+							)}
+						/>
 
-					<Controller
-						control={control}
-						name="company"
-						render={({ field }) => (
-							<TextField
-								className="mt-8"
-								{...field}
-								label="Company"
-								placeholder="Company"
-								id="company"
-								error={!!errors.company}
-								helperText={errors?.company?.message}
-								variant="outlined"
-								fullWidth
-								slotProps={{
-									input: {
-										startAdornment: (
-											<InputAdornment position="start">
-												<FuseSvgIcon>lucide:building-2</FuseSvgIcon>
-											</InputAdornment>
-										)
-									}
-								}}
-							/>
-						)}
-					/>
-					<Controller
-						control={control}
-						name="emails"
-						render={({ field }) => (
-							<ContactEmailSelector
-								className="mt-8"
-								{...field}
-								value={field.value.map((email) => ContactEmailModel(email))}
-								onChange={(val) => field.onChange(val)}
-							/>
-						)}
-					/>
+						<Controller
+							control={control}
+							name="company"
+							render={({ field }) => (
+								<FormControl className="w-full">
+									<FormLabel htmlFor="company">Company</FormLabel>
+									<TextField
+										{...field}
+										placeholder="Company"
+										id="company"
+										error={!!errors.company}
+										helperText={errors?.company?.message}
+										variant="outlined"
+										fullWidth
+										slotProps={{
+											input: {
+												startAdornment: (
+													<FuseSvgIcon color="action">lucide:building-2</FuseSvgIcon>
+												)
+											}
+										}}
+									/>
+								</FormControl>
+							)}
+						/>
+						<Controller
+							control={control}
+							name="emails"
+							render={({ field }) => (
+								<ContactEmailSelector
+									{...field}
+									value={field.value.map((email) => ContactEmailModel(email))}
+									onChange={(val) => field.onChange(val)}
+								/>
+							)}
+						/>
 
-					<Controller
-						control={control}
-						name="phoneNumbers"
-						render={({ field }) => (
-							<PhoneNumberSelector
-								className="mt-8"
-								{...field}
-								error={!!errors.phoneNumbers}
-								helperText={errors?.phoneNumbers?.message}
-								value={field.value.map((phone) => ContactPhoneModel(phone))}
-								onChange={(val) => field.onChange(val)}
-							/>
-						)}
-					/>
+						<Controller
+							control={control}
+							name="phoneNumbers"
+							render={({ field }) => (
+								<PhoneNumberSelector
+									{...field}
+									error={!!errors.phoneNumbers}
+									helperText={errors?.phoneNumbers?.message}
+									value={field.value.map((phone) => ContactPhoneModel(phone))}
+									onChange={(val) => field.onChange(val)}
+								/>
+							)}
+						/>
 
-					<Controller
-						control={control}
-						name="address"
-						render={({ field }) => (
-							<TextField
-								className="mt-8"
-								{...field}
-								label="Address"
-								placeholder="Address"
-								id="address"
-								error={!!errors.address}
-								helperText={errors?.address?.message}
-								variant="outlined"
-								fullWidth
-								slotProps={{
-									input: {
-										startAdornment: (
-											<InputAdornment position="start">
-												<FuseSvgIcon>lucide:map-pin</FuseSvgIcon>
-											</InputAdornment>
-										)
-									}
-								}}
-							/>
-						)}
-					/>
-					<Controller
-						control={control}
-						name="birthday"
-						render={({ field: { value, onChange } }) => (
-							<DateTimePicker
-								value={new Date(value)}
-								onChange={(val) => {
-									onChange(val?.toISOString());
-								}}
-								className="mt-8 mb-4 w-full"
-								slotProps={{
-									textField: {
-										id: 'birthday',
-										label: 'Birthday',
-										InputLabelProps: {
-											shrink: true
-										},
-										fullWidth: true,
-										variant: 'outlined',
-										error: !!errors.birthday,
-										helperText: errors?.birthday?.message
-									},
-									actionBar: {
-										actions: ['clear', 'today']
-									}
-								}}
-								slots={{
-									openPickerIcon: BirtdayIcon
-								}}
-							/>
-						)}
-					/>
-					<Controller
-						control={control}
-						name="notes"
-						render={({ field }) => (
-							<TextField
-								className="mt-8"
-								{...field}
-								label="Notes"
-								placeholder="Notes"
-								id="notes"
-								error={!!errors.notes}
-								helperText={errors?.notes?.message}
-								variant="outlined"
-								fullWidth
-								multiline
-								minRows={5}
-								maxRows={10}
-								slotProps={{
-									input: {
-										className: 'max-h-min h-min items-start',
-										startAdornment: (
-											<InputAdornment
-												className="mt-4"
-												position="start"
-											>
-												<FuseSvgIcon>lucide:align-left</FuseSvgIcon>
-											</InputAdornment>
-										)
-									}
-								}}
-							/>
-						)}
-					/>
+						<Controller
+							control={control}
+							name="address"
+							render={({ field }) => (
+								<FormControl className="w-full">
+									<FormLabel htmlFor="address">Address</FormLabel>
+									<TextField
+										{...field}
+										placeholder="Address"
+										id="address"
+										error={!!errors.address}
+										helperText={errors?.address?.message}
+										variant="outlined"
+										fullWidth
+										slotProps={{
+											input: {
+												startAdornment: <FuseSvgIcon color="action">lucide:map-pin</FuseSvgIcon>
+											}
+										}}
+									/>
+								</FormControl>
+							)}
+						/>
+						<Controller
+							control={control}
+							name="birthday"
+							render={({ field: { value, onChange } }) => (
+								<FormControl className="w-full">
+									<FormLabel htmlFor="birthday">Birthday</FormLabel>
+									<DateTimePicker
+										value={new Date(value)}
+										onChange={(val) => {
+											onChange(val?.toISOString());
+										}}
+										slotProps={{
+											textField: {
+												id: 'birthday',
+												fullWidth: true,
+												size: 'small',
+												variant: 'outlined',
+												error: !!errors.birthday,
+												helperText: errors?.birthday?.message
+											},
+											actionBar: {
+												actions: ['clear', 'today']
+											}
+										}}
+										slots={{
+											openPickerIcon: BirtdayIcon
+										}}
+									/>
+								</FormControl>
+							)}
+						/>
+						<Controller
+							control={control}
+							name="notes"
+							render={({ field }) => (
+								<FormControl className="w-full">
+									<FormLabel htmlFor="notes">Notes</FormLabel>
+									<TextField
+										{...field}
+										placeholder="Notes"
+										id="notes"
+										error={!!errors.notes}
+										helperText={errors?.notes?.message}
+										variant="outlined"
+										fullWidth
+										multiline
+										minRows={5}
+										maxRows={10}
+										slotProps={{
+											input: {
+												className: 'items-start gap-2',
+												startAdornment: (
+													<FuseSvgIcon
+														color="action"
+														className="mt-1.5"
+													>
+														lucide:align-left
+													</FuseSvgIcon>
+												)
+											}
+										}}
+									/>
+								</FormControl>
+							)}
+						/>
+					</div>
 				</div>
 			</div>
 			<Box

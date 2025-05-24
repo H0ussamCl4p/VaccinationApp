@@ -21,13 +21,9 @@ function GuideCategory() {
 	return (
 		<div className="container flex flex-col items-center p-6 sm:p-10">
 			<div className="flex w-full max-w-6xl flex-col">
-				<div className="sm:mt-8">
-					<PageBreadcrumb />
-				</div>
-				<div className="mt-2 text-4xl leading-[1.25] font-extrabold tracking-tight sm:text-7xl">
-					{category?.title}
-				</div>
-				<div className="mt-8 sm:mt-12">
+				<PageBreadcrumb className="mb-2" />
+				<div className="text-3xl leading-[1.25] font-semibold tracking-tight">{category?.title}</div>
+				<div className="mt-4">
 					<GuideListMenu
 						list={guides}
 						categorySlug={categorySlug}

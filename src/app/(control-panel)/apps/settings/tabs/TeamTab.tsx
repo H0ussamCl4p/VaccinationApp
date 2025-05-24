@@ -6,12 +6,13 @@ import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import Typography from '@mui/material/Typography';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import { useTeamMembers } from '../api/hooks/team/useTeamMembers';
 import { useUpdateTeamMembers } from '../api/hooks/team/useUpdateTeamMembers';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 const roles = [
 	{
@@ -41,31 +42,28 @@ function TeamTab() {
 	}
 
 	return (
-		<div>
-			<TextField
-				className="mb-2 w-full"
-				label="Add team member"
-				placeholder="Enter email"
-				slotProps={{
-					input: {
-						startAdornment: (
-							<InputAdornment position="start">
-								<FuseSvgIcon>lucide:user</FuseSvgIcon>
-							</InputAdornment>
-						),
-						endAdornment: (
-							<InputAdornment position="end">
+		<div className="flex flex-col gap-4">
+			<FormControl className="w-full">
+				<FormLabel htmlFor="addTeamMember">Add team member</FormLabel>
+				<TextField
+					className="mb-2 w-full"
+					placeholder="Enter email"
+					id="addTeamMember"
+					slotProps={{
+						input: {
+							startAdornment: <FuseSvgIcon color="action">lucide:user</FuseSvgIcon>,
+							endAdornment: (
 								<IconButton>
-									<FuseSvgIcon>lucide:circle-plus</FuseSvgIcon>
+									<FuseSvgIcon color="action">lucide:circle-plus</FuseSvgIcon>
 								</IconButton>
-							</InputAdornment>
-						)
-					},
-					inputLabel: {
-						shrink: true
-					}
-				}}
-			/>
+							)
+						},
+						inputLabel: {
+							shrink: true
+						}
+					}}
+				/>
+			</FormControl>
 			{teamMembers?.length === 0 && (
 				<Typography
 					className="my-8 text-center"

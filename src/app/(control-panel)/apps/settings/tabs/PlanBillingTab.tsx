@@ -8,11 +8,12 @@ import clsx from 'clsx';
 import Paper from '@mui/material/Paper';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import Alert from '@mui/material/Alert';
 import { useEffect } from 'react';
 import { usePlanBillingSettings } from '../api/hooks/billing/usePlanBillingSettings';
 import { useUpdatePlanBillingSettings } from '../api/hooks/billing/useUpdatePlanBillingSettings';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 const plans = [
 	{
@@ -91,12 +92,12 @@ function PlanBillingTab() {
 				onSubmit={handleSubmit(onSubmit)}
 				className="flex w-full flex-col gap-12"
 			>
-				<div>
+				<div className="flex flex-col gap-4">
 					<div className="w-full">
 						<Typography className="text-xl font-medium">Change your plan</Typography>
 						<Typography color="text.secondary">Upgrade or downgrade your current plan.</Typography>
 					</div>
-					<div className="mt-8 grid w-full gap-4 sm:grid-cols-3">
+					<div className="grid w-full gap-4 sm:grid-cols-3">
 						<div className="sm:col-span-3">
 							<Alert severity="info">
 								Changing the plan will take effect immediately. You will be charged for the rest of the
@@ -155,7 +156,7 @@ function PlanBillingTab() {
 						/>
 					</div>
 				</div>
-				<div>
+				<div className="flex flex-col gap-4">
 					<div className="w-full">
 						<Typography className="text-xl">Payment Details</Typography>
 						<Typography color="text.secondary">
@@ -163,31 +164,31 @@ function PlanBillingTab() {
 							your tax rates.
 						</Typography>
 					</div>
-					<div className="mt-8 grid w-full grid-cols-4 gap-6">
+					<div className="grid w-full grid-cols-4 gap-4">
 						<div className="col-span-4">
 							<Controller
 								control={control}
 								name="cardHolder"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="Card holder"
-										placeholder="Card holder"
-										id="cardHolder"
-										error={!!errors.cardHolder}
-										helperText={errors?.cardHolder?.message}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="cardHolder">Card holder</FormLabel>
+										<TextField
+											{...field}
+											id="cardHolder"
+											placeholder="Card holder"
+											error={!!errors.cardHolder}
+											helperText={errors?.cardHolder?.message}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: (
+														<FuseSvgIcon color="action">lucide:circle-user</FuseSvgIcon>
+													)
+												}
+											}}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>
@@ -196,25 +197,25 @@ function PlanBillingTab() {
 								control={control}
 								name="cardNumber"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="Card number"
-										placeholder="Card number"
-										id="cardNumber"
-										error={!!errors.cardNumber}
-										helperText={errors?.cardNumber?.message}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:credit-card</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="cardNumber">Card number</FormLabel>
+										<TextField
+											{...field}
+											id="cardNumber"
+											placeholder="Card number"
+											error={!!errors.cardNumber}
+											helperText={errors?.cardNumber?.message}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: (
+														<FuseSvgIcon color="action">lucide:credit-card</FuseSvgIcon>
+													)
+												}
+											}}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>
@@ -223,25 +224,25 @@ function PlanBillingTab() {
 								control={control}
 								name="cardExpiration"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="Expiration date"
-										placeholder="MM / YY"
-										id="cardExpiration"
-										error={!!errors.cardExpiration}
-										helperText={errors?.cardExpiration?.message}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:credit-card</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="cardExpiration">Expiration date</FormLabel>
+										<TextField
+											{...field}
+											id="cardExpiration"
+											placeholder="MM / YY"
+											error={!!errors.cardExpiration}
+											helperText={errors?.cardExpiration?.message}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: (
+														<FuseSvgIcon color="action">lucide:credit-card</FuseSvgIcon>
+													)
+												}
+											}}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>
@@ -250,25 +251,25 @@ function PlanBillingTab() {
 								control={control}
 								name="cardCVC"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="CVC / CVC2"
-										placeholder="CVC / CVC2"
-										id="cardCVC"
-										error={!!errors.cardCVC}
-										helperText={errors?.cardCVC?.message}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:lock</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="cardCVC">CVC / CVC2</FormLabel>
+										<TextField
+											{...field}
+											id="cardCVC"
+											placeholder="CVC / CVC2"
+											error={!!errors.cardCVC}
+											helperText={errors?.cardCVC?.message}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: (
+														<FuseSvgIcon color="action">lucide:lock</FuseSvgIcon>
+													)
+												}
+											}}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>
@@ -277,25 +278,23 @@ function PlanBillingTab() {
 								control={control}
 								name="country"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="Country"
-										placeholder="County"
-										id="country"
-										error={!!errors.country}
-										helperText={errors?.country?.message}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:map</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="country">Country</FormLabel>
+										<TextField
+											{...field}
+											id="country"
+											placeholder="County"
+											error={!!errors.country}
+											helperText={errors?.country?.message}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: <FuseSvgIcon color="action">lucide:map</FuseSvgIcon>
+												}
+											}}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>
@@ -304,25 +303,25 @@ function PlanBillingTab() {
 								control={control}
 								name="zip"
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="ZIP / Postal code"
-										placeholder="ZIP / Postal code"
-										id="zip"
-										error={!!errors.zip}
-										helperText={errors?.zip?.message}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:hash</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="zip">ZIP / Postal code</FormLabel>
+										<TextField
+											{...field}
+											id="zip"
+											placeholder="ZIP / Postal code"
+											error={!!errors.zip}
+											helperText={errors?.zip?.message}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: (
+														<FuseSvgIcon color="action">lucide:hash</FuseSvgIcon>
+													)
+												}
+											}}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>

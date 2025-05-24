@@ -7,66 +7,23 @@ import DataTableTopToolbar from './DataTableTopToolbar';
 import { useThemeMediaQuery } from '@fuse/hooks';
 
 const tableIcons: Partial<MRT_Icons> = {
-	ArrowDownwardIcon: (props) => (
-		<FuseSvgIcon
-			size={20}
-			{...props}
-		>
-			lucide:circle-arrow-down
-		</FuseSvgIcon>
-	),
-	ClearAllIcon: () => <FuseSvgIcon>lucide:settings-2</FuseSvgIcon>,
-	DensityLargeIcon: () => <FuseSvgIcon>lucide:align-left</FuseSvgIcon>,
-	DensityMediumIcon: () => <FuseSvgIcon>lucide:menu</FuseSvgIcon>,
-	DensitySmallIcon: () => <FuseSvgIcon>lucide:menu</FuseSvgIcon>,
-	DragHandleIcon: () => (
-		<FuseSvgIcon
-			className="rotate-45"
-			size={14}
-		>
-			lucide:log-out
-		</FuseSvgIcon>
-	),
-	FilterListIcon: (props) => (
-		<FuseSvgIcon
-			size={16}
-			{...props}
-		>
-			lucide:funnel
-		</FuseSvgIcon>
-	),
+	ArrowDownwardIcon: (props) => <FuseSvgIcon {...props}>lucide:arrow-down</FuseSvgIcon>,
+	ClearAllIcon: () => <FuseSvgIcon>lucide:brush-cleaning</FuseSvgIcon>,
+	DensityLargeIcon: () => <FuseSvgIcon>lucide:rows-2</FuseSvgIcon>,
+	DensityMediumIcon: () => <FuseSvgIcon>lucide:rows-3</FuseSvgIcon>,
+	DensitySmallIcon: () => <FuseSvgIcon>lucide:rows-4</FuseSvgIcon>,
+	DragHandleIcon: () => <FuseSvgIcon>lucide:grip-vertical</FuseSvgIcon>,
+	FilterListIcon: (props) => <FuseSvgIcon {...props}>lucide:list-filter</FuseSvgIcon>,
 	FilterListOffIcon: () => <FuseSvgIcon>lucide:funnel</FuseSvgIcon>,
 	FullscreenExitIcon: () => <FuseSvgIcon>lucide:log-in</FuseSvgIcon>,
 	FullscreenIcon: () => <FuseSvgIcon>lucide:log-out</FuseSvgIcon>,
-	SearchIcon: (props) => (
-		<FuseSvgIcon
-			color="action"
-			size={20}
-			{...props}
-		>
-			lucide:search
-		</FuseSvgIcon>
-	),
-	SearchOffIcon: () => <FuseSvgIcon>lucide:search</FuseSvgIcon>,
-	ViewColumnIcon: () => <FuseSvgIcon>lucide:columns-3</FuseSvgIcon>,
+	SearchIcon: (props) => <FuseSvgIcon {...props}>lucide:search</FuseSvgIcon>,
+	SearchOffIcon: () => <FuseSvgIcon>lucide:search-x</FuseSvgIcon>,
+	ViewColumnIcon: () => <FuseSvgIcon>lucide:columns-3-cog</FuseSvgIcon>,
 	MoreVertIcon: () => <FuseSvgIcon>lucide:ellipsis-vertical</FuseSvgIcon>,
-	MoreHorizIcon: () => <FuseSvgIcon>lucide:align-center-horizontal</FuseSvgIcon>,
-	SortIcon: (props) => (
-		<FuseSvgIcon
-			size={20}
-			{...props}
-		>
-			lucide:arrow-down-up
-		</FuseSvgIcon>
-	),
-	PushPinIcon: (props) => (
-		<FuseSvgIcon
-			size={20}
-			{...props}
-		>
-			lucide:bookmark
-		</FuseSvgIcon>
-	),
+	MoreHorizIcon: () => <FuseSvgIcon>lucide:ellipsis</FuseSvgIcon>,
+	SortIcon: (props) => <FuseSvgIcon {...props}>lucide:arrow-down-up</FuseSvgIcon>,
+	PushPinIcon: (props) => <FuseSvgIcon {...props}>lucide:pin</FuseSvgIcon>,
 	VisibilityOffIcon: () => <FuseSvgIcon>lucide:eye-off</FuseSvgIcon>
 };
 

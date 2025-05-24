@@ -16,7 +16,6 @@ import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import FormHelperText from '@mui/material/FormHelperText';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { DevTool } from '@hookform/devtools';
@@ -94,102 +93,90 @@ function SimpleFormExample() {
 	return (
 		<div className="flex w-full max-w-screen-md items-start justify-start">
 			<form
-				className="w-1/2"
+				className="flex w-1/2 flex-col gap-4"
 				// eslint-disable-next-line no-console
 				onSubmit={handleSubmit((_data) => console.info(_data))}
 			>
-				<div className="mt-12 mb-4">
-					<Typography className="mb-6 text-base font-medium">Native Input:</Typography>
+				<div>
+					<Typography className="mb-1 text-base font-medium">Native Input:</Typography>
 
 					<input
-						className={clsx('rounded-lg border-1 p-2 outline-hidden', !!errors.Native && 'border-red')}
+						className={clsx('rounded-lg border-1 outline-hidden', !!errors.Native && 'border-red')}
 						{...register('Native')}
 						required
 					/>
 
 					{!!errors.Native && (
-						<Typography
-							className="px-1 py-2 text-base font-medium"
+						<FormHelperText
+							className="mt-2"
 							color="error"
+							error={!!errors.Native}
 						>
 							{errors?.Native?.message}
-						</Typography>
+						</FormHelperText>
 					)}
 				</div>
 
-				<div className="mt-12 mb-4">
-					<Controller
-						name="Checkbox"
-						control={control}
-						render={({ field: { onChange, value, onBlur, ref } }) => (
-							<FormControl
-								error={!!errors.Checkbox}
-								required
+				<Controller
+					name="Checkbox"
+					control={control}
+					render={({ field: { onChange, value, onBlur, ref } }) => (
+						<FormControl
+							error={!!errors.Checkbox}
+							required
+						>
+							<FormLabel>MUI Checkbox</FormLabel>
+							<FormControlLabel
+								label="I agree"
+								control={
+									<Checkbox
+										checked={value}
+										onBlur={onBlur}
+										onChange={(ev) => onChange(ev.target.checked)}
+										required
+									/>
+								}
+							/>
+							<FormHelperText>{errors?.Checkbox?.message}</FormHelperText>
+						</FormControl>
+					)}
+				/>
+				<Controller
+					render={({ field }) => (
+						<FormControl
+							error={!!errors.RadioGroup}
+							required
+						>
+							<FormLabel>Radio Group</FormLabel>
+							<RadioGroup
+								{...field}
+								aria-label="gender"
+								name="gender1"
 							>
-								<FormLabel
-									className="text-base font-medium"
-									component="legend"
-								>
-									MUI Checkbox
-								</FormLabel>
 								<FormControlLabel
-									label="I agree"
-									control={
-										<Checkbox
-											checked={value}
-											onBlur={onBlur}
-											onChange={(ev) => onChange(ev.target.checked)}
-											inputRef={ref}
-											required
-										/>
-									}
+									value="female"
+									control={<Radio />}
+									label="Female"
 								/>
-								<FormHelperText>{errors?.Checkbox?.message}</FormHelperText>
-							</FormControl>
-						)}
-					/>
-				</div>
+								<FormControlLabel
+									value="male"
+									control={<Radio />}
+									label="Male"
+								/>
+							</RadioGroup>
+							<FormHelperText>{errors?.RadioGroup?.message}</FormHelperText>
+						</FormControl>
+					)}
+					name="RadioGroup"
+					control={control}
+				/>
 
-				<div className="mt-12 mb-4">
-					<Controller
-						render={({ field }) => (
-							<FormControl
-								error={!!errors.RadioGroup}
-								required
-							>
-								<FormLabel
-									className="text-base font-medium"
-									component="legend"
-								>
-									Radio Group
-								</FormLabel>
-								<RadioGroup
-									{...field}
-									aria-label="gender"
-									name="gender1"
-								>
-									<FormControlLabel
-										value="female"
-										control={<Radio />}
-										label="Female"
-									/>
-									<FormControlLabel
-										value="male"
-										control={<Radio />}
-										label="Male"
-									/>
-								</RadioGroup>
-								<FormHelperText>{errors?.RadioGroup?.message}</FormHelperText>
-							</FormControl>
-						)}
-						name="RadioGroup"
-						control={control}
-					/>
-				</div>
-
-				<div className="mt-12 mb-4">
-					<Controller
-						render={({ field }) => (
+				<Controller
+					name="TextField"
+					control={control}
+					render={({ field }) => (
+						<FormControl className="w-full">
+							<FormLabel>MUI TextField</FormLabel>
 							<TextField
 								{...field}
 								label="MUI TextField"
@@ -199,79 +186,58 @@ function SimpleFormExample() {
 								required
 								fullWidth
 							/>
-						)}
-						name="TextField"
-						control={control}
-					/>
-				</div>
-
-				<div className="mt-12 mb-4">
-					<Controller
-						render={({ field }) => (
-							<FormControl
-								error={!!errors.Select}
-								required
+						</FormControl>
+					)}
+				/>
+				<Controller
+					render={({ field }) => (
+						<FormControl
+							error={!!errors.Select}
+							required
+							fullWidth
+						>
+							<FormLabel>MUI Select</FormLabel>
+							<Select
+								{...field}
+								variant="outlined"
 								fullWidth
 							>
-								<FormLabel
-									className="text-base font-medium"
-									component="legend"
-								>
-									MUI Select
-								</FormLabel>
-								<Select
-									{...field}
-									variant="outlined"
-									fullWidth
-								>
-									<MenuItem value="10">Ten (10)</MenuItem>
-									<MenuItem value="20">Twenty (20)</MenuItem>
-									<MenuItem value="30">Thirty (30)</MenuItem>
-								</Select>
-								<FormHelperText>{errors?.Select?.message}</FormHelperText>
-							</FormControl>
-						)}
-						name="Select"
-						control={control}
-					/>
-				</div>
-
-				<div className="mt-12 mb-4">
-					<Controller
-						name="Switch"
-						control={control}
-						render={({ field: { onChange, value, ref, onBlur } }) => (
-							<FormControl
+								<MenuItem value="10">Ten (10)</MenuItem>
+								<MenuItem value="20">Twenty (20)</MenuItem>
+								<MenuItem value="30">Thirty (30)</MenuItem>
+							</Select>
+							<FormHelperText>{errors?.Select?.message}</FormHelperText>
+						</FormControl>
+					)}
+					name="Select"
+					control={control}
+				/>
+				<Controller
+					name="Switch"
+					control={control}
+					render={({ field: { onChange, value, ref, onBlur } }) => (
+						<FormControl
+							required
+							error={!!errors.Switch}
+						>
+							<FormLabel>MUI Switch</FormLabel>
+							<Switch
+								checked={value}
+								onBlur={onBlur}
+								onChange={(ev) => onChange(ev.target.checked)}
 								required
-								error={!!errors.Switch}
-							>
-								<FormLabel
-									className="text-base font-medium"
-									component="legend"
-								>
-									MUI Switch
-								</FormLabel>
-								<Switch
-									checked={value}
-									onBlur={onBlur}
-									onChange={(ev) => onChange(ev.target.checked)}
-									inputRef={ref}
-									required
-								/>
-								<FormHelperText>{errors?.Switch?.message}</FormHelperText>
-							</FormControl>
-						)}
-					/>
-				</div>
-
-				<div className="mt-12 mb-4">
-					<Typography className="mb-6 text-base font-medium">Autocomplete</Typography>
-					<Controller
-						name="Autocomplete"
-						control={control}
-						render={({ field: { onChange, value, onBlur, ref } }) => (
+							/>
+							<FormHelperText>{errors?.Switch?.message}</FormHelperText>
+						</FormControl>
+					)}
+				/>
+				<Controller
+					name="Autocomplete"
+					control={control}
+					render={({ field: { onChange, value, onBlur, ref } }) => (
+						<FormControl>
+							<FormLabel>MUI Autocomplete</FormLabel>
 							<Autocomplete
-								className="mt-2 mb-4"
 								multiple
 								options={options.map((option) => option.value)}
 								getOptionLabel={(option) => options.find((o) => o.value === option)?.label || ''}
@@ -279,13 +245,6 @@ function SimpleFormExample() {
 									<TextField
 										{...params}
 										placeholder="Select multiple tags"
-										label="Tags"
-										variant="outlined"
-										slotProps={{
-											inputLabel: {
-												shrink: true
-											}
-										}}
 										error={!!errors.Autocomplete}
 										helperText={errors?.Autocomplete?.message}
 										onBlur={onBlur}
@@ -298,17 +257,16 @@ function SimpleFormExample() {
 									onChange(newValue);
 								}}
 							/>
-						)}
-					/>
-				</div>
+						</FormControl>
+					)}
+				/>
 
-				<div className="mt-12 mb-4">
-					<Typography className="mb-6 text-base font-medium">DateTimePicker</Typography>
-
-					<Controller
-						name="DateTimePicker"
-						control={control}
-						render={({ field: { onChange, value } }) => (
+				<Controller
+					name="DateTimePicker"
+					control={control}
+					render={({ field: { onChange, value } }) => (
+						<FormControl>
+							<FormLabel htmlFor="date-time-picker">MUI DateTimePicker</FormLabel>
 							<DateTimePicker
 								value={new Date(value)}
 								onChange={(val) => {
@@ -316,29 +274,21 @@ function SimpleFormExample() {
 								}}
 								slotProps={{
 									textField: {
-										id: 'birthday',
-										label: 'Birthday',
-										InputLabelProps: {
-											shrink: true
-										},
+										id: 'date-time-picker',
 										fullWidth: true,
 										variant: 'outlined',
+										size: 'small',
 										error: !!errors.DateTimePicker,
 										helperText: errors?.DateTimePicker?.message
-									},
-									inputAdornment: {
-										position: 'start',
-										children: <FuseSvgIcon>lucide:cake</FuseSvgIcon>
 									}
 								}}
 							/>
-						)}
-					/>
-				</div>
+						</FormControl>
+					)}
+				/>
 
-				<div className="my-12 flex items-center">
+				<div className="mt-4 flex items-center gap-4">
 					<Button
-						className="mx-2"
 						variant="contained"
 						color="secondary"
 						type="submit"
@@ -348,7 +298,6 @@ function SimpleFormExample() {
 					</Button>
 
 					<Button
-						className="mx-2"
 						type="button"
 						onClick={() => {
 							reset(defaultValues);

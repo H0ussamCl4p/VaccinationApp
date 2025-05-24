@@ -2,7 +2,6 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
@@ -13,6 +12,8 @@ import _ from 'lodash';
 import { useEffect } from 'react';
 import { useSecuritySettings } from '../api/hooks/security/useSecuritySettings';
 import { useUpdateSecuritySettings } from '../api/hooks/security/useUpdateSecuritySettings';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 const defaultValues: FormType = {
 	id: '',
@@ -75,37 +76,38 @@ function SecurityTab() {
 				onSubmit={handleSubmit(onSubmit)}
 				className="flex w-full flex-col gap-12"
 			>
-				<div>
+				<div className="flex flex-col gap-4">
 					<div className="w-full">
 						<Typography className="text-xl font-medium">Change your password</Typography>
 						<Typography color="text.secondary">
 							You can only change your password twice within 24 hours!
 						</Typography>
 					</div>
-					<div className="mt-8 grid w-full gap-1.5 gap-6 sm:grid-cols-4">
+					<div className="grid w-full gap-4 sm:grid-cols-4">
 						<div className="sm:col-span-4">
 							<Controller
 								name="currentPassword"
 								control={control}
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="Current password (default:changeme)"
-										type="password"
-										error={!!errors.currentPassword}
-										helperText={errors?.currentPassword?.message}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:key</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="currentPassword">
+											Current password (default:changeme)
+										</FormLabel>
+										<TextField
+											{...field}
+											id="currentPassword"
+											type="password"
+											error={!!errors.currentPassword}
+											helperText={errors?.currentPassword?.message}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: <FuseSvgIcon color="action">lucide:key</FuseSvgIcon>
+												}
+											}}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>
@@ -114,37 +116,36 @@ function SecurityTab() {
 								name="newPassword"
 								control={control}
 								render={({ field }) => (
-									<TextField
-										{...field}
-										label="New password"
-										type="password"
-										error={!!errors.newPassword}
-										variant="outlined"
-										fullWidth
-										slotProps={{
-											input: {
-												startAdornment: (
-													<InputAdornment position="start">
-														<FuseSvgIcon>lucide:key</FuseSvgIcon>
-													</InputAdornment>
-												)
-											}
-										}}
-										helperText={errors?.newPassword?.message}
-									/>
+									<FormControl className="w-full">
+										<FormLabel htmlFor="newPassword">New password</FormLabel>
+										<TextField
+											{...field}
+											id="newPassword"
+											type="password"
+											error={!!errors.newPassword}
+											variant="outlined"
+											fullWidth
+											slotProps={{
+												input: {
+													startAdornment: <FuseSvgIcon color="action">lucide:key</FuseSvgIcon>
+												}
+											}}
+											helperText={errors?.newPassword?.message}
+										/>
+									</FormControl>
 								)}
 							/>
 						</div>
 					</div>
 				</div>
-				<div>
+				<div className="flex flex-col gap-4">
 					<div className="w-full">
 						<Typography className="text-xl font-medium">Security preferences</Typography>
 						<Typography color="text.secondary">
 							Keep your account more secure with following preferences.
 						</Typography>
 					</div>
-					<div className="mt-8 grid w-full gap-1.5 gap-4 sm:grid-cols-4">
+					<div className="grid w-full gap-4 sm:grid-cols-4">
 						<div className="flex items-center justify-between sm:col-span-4">
 							<Controller
 								name="twoStepVerification"

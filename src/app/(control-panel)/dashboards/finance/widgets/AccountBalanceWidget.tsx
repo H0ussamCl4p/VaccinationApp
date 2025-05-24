@@ -125,7 +125,7 @@ function AccountBalanceWidget() {
 			</div>
 			<div className="flex flex-auto flex-col">
 				<ReactApexChart
-					className="h-full w-full flex-auto"
+					className="-mb-1 h-full w-full flex-auto"
 					options={chartOptions}
 					series={_.cloneDeep(series)}
 					type={chartOptions?.chart?.type}

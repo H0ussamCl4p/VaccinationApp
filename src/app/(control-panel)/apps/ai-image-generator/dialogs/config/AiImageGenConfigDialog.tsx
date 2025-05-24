@@ -1,4 +1,14 @@
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Alert, TextField } from '@mui/material';
+import {
+	Dialog,
+	DialogTitle,
+	DialogContent,
+	DialogActions,
+	Button,
+	Alert,
+	TextField,
+	FormControl,
+	FormLabel
+} from '@mui/material';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useEffect, useState, useCallback } from 'react';
 import useAiImageGenAppContext from '../../contexts/useAiImageGenAppContext';
@@ -41,22 +51,24 @@ function AiImageGenConfigDialog() {
 				<DialogContent>
 					<Alert
 						severity="info"
-						className="mb-6"
+						className="mb-4"
 					>
 						Your API key is not stored, you can use your api key to test the app.
 					</Alert>
 
-					<TextField
-						label="OpenAI API Key"
-						autoFocus
-						id="api-key-input"
-						value={apiKeyInputValue}
-						onChange={(e) => setApiKeyInputValue(e.target.value)}
-						type="password"
-						autoComplete="off"
-						helperText="Enter your OpenAI API key to use the image generator"
-						fullWidth
-					/>
+					<FormControl className="w-full">
+						<FormLabel htmlFor="api-key-input">OpenAI API Key</FormLabel>
+						<TextField
+							id="api-key-input"
+							autoFocus
+							value={apiKeyInputValue}
+							onChange={(e) => setApiKeyInputValue(e.target.value)}
+							type="password"
+							autoComplete="off"
+							helperText="Enter your OpenAI API key to use the image generator"
+							fullWidth
+						/>
+					</FormControl>
 				</DialogContent>
 				<DialogActions>
 					<Button onClick={handleClose}>Cancel</Button>

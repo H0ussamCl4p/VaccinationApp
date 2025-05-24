@@ -17,6 +17,8 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import MailAttachment from '../components/MailAttachment';
 import { SimpleEditor } from '@/components/tiptap/tiptap-templates/simple/simple-editor';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 const schema = z
 	.object({
@@ -119,24 +121,24 @@ function MailCompose(props: MailComposeProps) {
 					onSubmit={handleSubmit(onSubmit)}
 					className="flex flex-col"
 				>
-					<DialogContent classes={{ root: 'p-4 pb-0 sm:p-8 sm:pb-0' }}>
+					<DialogContent classes={{ root: 'p-4 sm:p-8 flex flex-col gap-4' }}>
 						<Controller
 							name="from.email"
 							control={control}
 							render={({ field }) => (
-								<TextField
-									{...field}
-									className="mt-2 mb-4"
-									label="From"
-									id="from"
-									variant="outlined"
-									fullWidth
-									slotProps={{
-										input: {
-											readOnly: true
-										}
-									}}
-								/>
+								<FormControl className="w-full">
+									<FormLabel htmlFor="from">From</FormLabel>
+									<TextField
+										{...field}
+										id="from"
+										fullWidth
+										slotProps={{
+											input: {
+												readOnly: true
+											}
+										}}
+									/>
+								</FormControl>
 							)}
 						/>
 
@@ -144,18 +146,18 @@ function MailCompose(props: MailComposeProps) {
 							name="to"
 							control={control}
 							render={({ field }) => (
-								<TextField
-									{...field}
-									className="mt-2 mb-4"
-									label="To"
-									autoFocus
-									id="to"
-									error={!!errors.to}
-									helperText={errors?.to?.message}
-									variant="outlined"
-									fullWidth
-									required
-								/>
+								<FormControl className="w-full">
+									<FormLabel htmlFor="to">To</FormLabel>
+									<TextField
+										{...field}
+										autoFocus
+										id="to"
+										error={!!errors.to}
+										helperText={errors?.to?.message}
+										fullWidth
+										required
+									/>
+								</FormControl>
 							)}
 						/>
 
@@ -163,14 +165,14 @@ function MailCompose(props: MailComposeProps) {
 							name="cc"
 							control={control}
 							render={({ field }) => (
-								<TextField
-									{...field}
-									className="mt-2 mb-4"
-									label="Cc"
-									id="cc"
-									variant="outlined"
-									fullWidth
-								/>
+								<FormControl className="w-full">
+									<FormLabel htmlFor="cc">Cc</FormLabel>
+									<TextField
+										{...field}
+										id="cc"
+										fullWidth
+									/>
+								</FormControl>
 							)}
 						/>
 
@@ -178,15 +180,14 @@ function MailCompose(props: MailComposeProps) {
 							name="bcc"
 							control={control}
 							render={({ field }) => (
-								<TextField
-									{...field}
-									className="mt-2 mb-4"
-									label="Bcc"
-									id="bcc"
-									name="bcc"
-									variant="outlined"
-									fullWidth
-								/>
+								<FormControl className="w-full">
+									<FormLabel htmlFor="bcc">Bcc</FormLabel>
+									<TextField
+										{...field}
+										id="bcc"
+										fullWidth
+									/>
+								</FormControl>
 							)}
 						/>
 
@@ -194,15 +195,14 @@ function MailCompose(props: MailComposeProps) {
 							name="subject"
 							control={control}
 							render={({ field }) => (
-								<TextField
-									{...field}
-									className="mt-2 mb-4"
-									label="Subject"
-									id="subject"
-									name="subject"
-									variant="outlined"
-									fullWidth
-								/>
+								<FormControl className="w-full">
+									<FormLabel htmlFor="subject">Subject</FormLabel>
+									<TextField
+										{...field}
+										id="subject"
+										fullWidth
+									/>
+								</FormControl>
 							)}
 						/>
 
@@ -212,7 +212,7 @@ function MailCompose(props: MailComposeProps) {
 							rules={{ required: 'Content is required' }}
 							render={({ field }) => (
 								<SimpleEditor
-									className="mt-2 mb-4"
+									className=""
 									{...field}
 								/>
 							)}
@@ -225,7 +225,7 @@ function MailCompose(props: MailComposeProps) {
 					</DialogContent>
 
 					<DialogActions className="flex flex-col justify-between px-6 py-4 sm:flex-row sm:items-center sm:py-6">
-						<div className="-mx-2">
+						<div className="flex gap-2">
 							<IconButton>
 								<FuseSvgIcon>lucide:paperclip</FuseSvgIcon>
 							</IconButton>

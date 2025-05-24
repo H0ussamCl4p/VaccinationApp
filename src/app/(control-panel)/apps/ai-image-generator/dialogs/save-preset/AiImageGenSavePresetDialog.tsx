@@ -1,4 +1,13 @@
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Typography } from '@mui/material';
+import {
+	Dialog,
+	DialogTitle,
+	DialogContent,
+	DialogActions,
+	Button,
+	TextField,
+	FormControl,
+	FormLabel
+} from '@mui/material';
 import { useEffect, useState } from 'react';
 
 type AiImageGenSavePresetDialogProps = {
@@ -29,23 +38,17 @@ function AiImageGenSavePresetDialog(props: AiImageGenSavePresetDialogProps) {
 		>
 			<DialogTitle className="text-lg">Save Current Settings as Preset</DialogTitle>
 			<DialogContent>
-				<TextField
-					autoFocus
-					margin="dense"
-					label="Preset Name"
-					fullWidth
-					variant="outlined"
-					value={newPresetName}
-					onChange={(e) => setNewPresetName(e.target.value)}
-					className="mt-4"
-				/>
-				<Typography
-					variant="caption"
-					color="textSecondary"
-					className="mt-4 block"
-				>
-					This will save all current settings as a new preset
-				</Typography>
+				<FormControl className="w-full">
+					<FormLabel htmlFor="preset-name">Preset Name</FormLabel>
+					<TextField
+						autoFocus
+						id="preset-name"
+						fullWidth
+						value={newPresetName}
+						onChange={(e) => setNewPresetName(e.target.value)}
+						helperText="This will save all current settings as a new preset"
+					/>
+				</FormControl>
 			</DialogContent>
 			<DialogActions>
 				<Button onClick={onClose}>Cancel</Button>

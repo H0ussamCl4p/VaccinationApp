@@ -2,7 +2,6 @@ import { Controller, useForm } from 'react-hook-form';
 import _ from 'lodash';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
 import ListItem from '@mui/material/ListItem';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
@@ -67,40 +66,34 @@ function NewLabelForm() {
 							slotProps={{
 								input: {
 									startAdornment: (
-										<InputAdornment position="start">
-											<Controller
-												name="color"
-												control={control}
-												render={({ field: { onChange: _onChange, value: _value } }) => (
-													<FormLabel
-														className="h-3 w-3 shrink-0 rounded-full"
-														sx={{ backgroundColor: _value }}
-													>
-														<Input
-															value={_value}
-															onChange={(ev) => {
-																_onChange(ev.target.value);
-															}}
-															type="color"
-															className="opacity-0"
-														/>
-													</FormLabel>
-												)}
-											/>
-										</InputAdornment>
+										<Controller
+											name="color"
+											control={control}
+											render={({ field: { onChange: _onChange, value: _value } }) => (
+												<FormLabel className="flex items-center">
+													<FuseSvgIcon>lucide:tag</FuseSvgIcon>
+													<Input
+														value={_value}
+														onChange={(ev) => {
+															_onChange(ev.target.value);
+														}}
+														type="color"
+														className="opacity-0"
+													/>
+												</FormLabel>
+											)}
+										/>
 									),
 									endAdornment: (
-										<InputAdornment position="end">
-											<IconButton
-												className="p-0"
-												aria-label="Delete"
-												disabled={_.isEmpty(dirtyFields) || !isValid}
-												type="submit"
-												size="small"
-											>
-												<FuseSvgIcon color="action">lucide:check</FuseSvgIcon>
-											</IconButton>
-										</InputAdornment>
+										<IconButton
+											className="p-0"
+											aria-label="Delete"
+											disabled={_.isEmpty(dirtyFields) || !isValid}
+											type="submit"
+											size="small"
+										>
+											<FuseSvgIcon color="action">lucide:check</FuseSvgIcon>
+										</IconButton>
 									)
 								}
 							}}

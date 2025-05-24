@@ -51,7 +51,7 @@ function SettingsApp() {
 			content={
 				<div className="max-w-2xl flex-auto p-4 md:p-6">
 					<SettingsAppHeader
-						className="mb-6 md:mb-8"
+						className="mb-4"
 						onSetSidebarOpen={setLeftSidebarOpen}
 					/>
 					<Outlet />

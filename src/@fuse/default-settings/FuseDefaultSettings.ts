@@ -456,9 +456,18 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 					},
 					'& > .MuiOutlinedInput-root, & > .MuiFilledInput-root': {
 						'& + .MuiFormHelperText-root ': {
-							marginLeft: 11
+							marginLeft: 0
 						}
 					}
+				}
+			}
+		},
+		MuiFormLabel: {
+			styleOverrides: {
+				root: {
+					fontSize: '0.75rem',
+					fontWeight: 500,
+					lineHeight: 2
 				}
 			}
 		},
@@ -518,10 +527,12 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			}
 		},
 		MuiInputBase: {
+			defaultProps: {
+				size: 'small'
+			},
 			styleOverrides: {
 				root: {
 					minHeight: 36,
-					lineHeight: 1,
 					'& > textarea': {
 						padding: '0.25rem 0'
 					}

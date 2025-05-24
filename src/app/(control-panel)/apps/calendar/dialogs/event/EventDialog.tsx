@@ -8,7 +8,7 @@ import TextField from '@mui/material/TextField';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { MouseEvent, useCallback, useEffect } from 'react';
 import _ from 'lodash';
-import { Popover } from '@mui/material';
+import { FormLabel, FormControl, Popover } from '@mui/material';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -153,64 +153,57 @@ function EventDialog() {
 			onClose={closeComposeDialog}
 			component="form"
 		>
-			<div className="flex w-120 max-w-full flex-col gap-6 p-6 pt-8 sm:p-8 sm:pt-10">
+			<div className="flex w-120 max-w-full flex-col gap-4 p-6 pt-8 sm:p-8 sm:pt-10">
 				<div className="flex gap-2">
-					<FuseSvgIcon
-						className="mt-2 hidden sm:inline-flex"
-						color="action"
-					>
-						lucide:square-pen
-					</FuseSvgIcon>
 					<Controller
 						name="title"
 						control={control}
 						render={({ field }) => (
-							<TextField
-								{...field}
-								id="title"
-								label="Title"
-								className="flex-auto"
-								error={!!errors.title}
-								helperText={errors?.title?.message}
-								InputLabelProps={{
-									shrink: true
-								}}
-								variant="outlined"
-								autoFocus
-								required
-								fullWidth
-							/>
+							<FormControl className="w-full">
+								<FormLabel htmlFor="title">Title</FormLabel>
+								<TextField
+									{...field}
+									id="title"
+									className="flex-auto"
+									error={!!errors.title}
+									helperText={errors?.title?.message}
+									autoFocus
+									required
+									fullWidth
+									slotProps={{
+										input: {
+											startAdornment: <FuseSvgIcon color="action">lucide:square-pen</FuseSvgIcon>
+										}
+									}}
+								/>
+							</FormControl>
 						)}
 					/>
 				</div>
 
 				<div className="flex gap-2">
-					<FuseSvgIcon
-						className="mt-2 hidden sm:inline-flex"
-						color="action"
-					>
-						lucide:calendar
-					</FuseSvgIcon>
 					<div className="flex-column flex w-full min-w-0 flex-auto items-center gap-3 sm:flex-row">
 						<Controller
 							name="start"
 							control={control}
 							render={({ field: { onChange, value } }) => (
-								<DateTimePicker
-									className="flex min-w-0 flex-auto"
-									value={new Date(value)}
-									onChange={(val) => {
-										onChange(val.toISOString());
-									}}
-									slotProps={{
-										textField: {
-											label: 'Start',
-											variant: 'outlined',
-											size: 'small'
-										}
-									}}
-									maxDate={new Date(end)}
-								/>
+								<FormControl className="w-full">
+									<FormLabel htmlFor="start">Start</FormLabel>
+									<DateTimePicker
+										className="flex min-w-0 flex-auto"
+										value={new Date(value)}
+										onChange={(val) => {
+											onChange(val.toISOString());
+										}}
+										slotProps={{
+											textField: {
+												variant: 'outlined',
+												size: 'small'
+											}
+										}}
+										maxDate={new Date(end)}
+									/>
+								</FormControl>
 							)}
 						/>
 
@@ -218,21 +211,23 @@ function EventDialog() {
 							name="end"
 							control={control}
 							render={({ field: { onChange, value } }) => (
-								<DateTimePicker
-									className="flex min-w-0 flex-auto"
-									value={new Date(value)}
-									onChange={(val) => {
-										onChange(val.toISOString());
-									}}
-									slotProps={{
-										textField: {
-											label: 'End',
-											variant: 'outlined',
-											size: 'small'
-										}
-									}}
-									minDate={new Date(start)}
-								/>
+								<FormControl className="w-full">
+									<FormLabel htmlFor="end">End</FormLabel>
+									<DateTimePicker
+										className="flex min-w-0 flex-auto"
+										value={new Date(value)}
+										onChange={(val) => {
+											onChange(val.toISOString());
+										}}
+										slotProps={{
+											textField: {
+												variant: 'outlined',
+												size: 'small'
+											}
+										}}
+										minDate={new Date(start)}
+									/>
+								</FormControl>
 							)}
 						/>
 
@@ -243,7 +238,7 @@ function EventDialog() {
 								<FormControlLabel
 									className="m-0 flex min-w-0 flex-auto flex-shrink-0 whitespace-nowrap"
 									label="All Day"
-									labelPlacement="start"
+									labelPlacement="top"
 									control={
 										<Switch
 											onChange={(ev) => {
@@ -260,48 +255,44 @@ function EventDialog() {
 				</div>
 
 				<div className="flex gap-2">
-					<FuseSvgIcon
-						className="mt-2 hidden sm:inline-flex"
-						color="action"
-					>
-						lucide:tag
-					</FuseSvgIcon>
-
 					<Controller
 						name="extendedProps.label"
 						control={control}
-						render={({ field }) => (
-							<EventLabelSelect
-								className=""
-								{...(field as unknown as EventLabelSelectProps)}
-							/>
-						)}
+						render={({ field }) => <EventLabelSelect {...(field as unknown as EventLabelSelectProps)} />}
 					/>
 				</div>
 
 				<div className="flex gap-2">
-					<FuseSvgIcon
-						className="mt-2 hidden sm:inline-flex"
-						color="action"
-					>
-						lucide:align-left
-					</FuseSvgIcon>
-
 					<Controller
 						name="extendedProps.desc"
 						control={control}
 						render={({ field }) => (
-							<TextField
-								{...field}
-								className=""
-								id="desc"
-								label="Description"
-								type="text"
-								multiline
-								rows={5}
-								variant="outlined"
-								fullWidth
-							/>
+							<FormControl className="w-full">
+								<FormLabel htmlFor="desc">Description</FormLabel>
+								<TextField
+									{...field}
+									className=""
+									id="desc"
+									type="text"
+									multiline
+									rows={5}
+									variant="outlined"
+									fullWidth
+									slotProps={{
+										input: {
+											className: 'items-start',
+											startAdornment: (
+												<FuseSvgIcon
+													className="mt-1"
+													color="action"
+												>
+													lucide:align-left
+												</FuseSvgIcon>
+											)
+										}
+									}}
+								/>
+							</FormControl>
 						)}
 					/>
 				</div>

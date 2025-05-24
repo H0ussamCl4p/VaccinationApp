@@ -45,12 +45,7 @@ function NoteList() {
 	if (!filteredData || filteredData.length === 0) {
 		return (
 			<div className="flex h-full items-center justify-center">
-				<Typography
-					color="text.secondary"
-					variant="h5"
-				>
-					There are no notes!
-				</Typography>
+				<Typography className="text-lg font-medium">There are no notes!</Typography>
 			</div>
 		);
 	}
