@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import Typography from '@mui/material/Typography';
 import { FuseThemesType } from '@fuse/core/FuseSettings/FuseSettings';
+import { Box } from '@mui/material';
 
 export type FuseThemeOption = {
 	id: string;
@@ -43,26 +44,30 @@ function ThemePreview(props: ThemePreviewProps) {
 				}}
 				type="button"
 			>
-				<div
-					className="flex min-h-full w-1/3 flex-col border-r-1 border-gray-700 p-1"
-					style={{
+				<Box
+					className="flex min-h-full w-1/3 flex-col p-1"
+					sx={{
+						borderRight: '1px solid',
+						borderColor: navbar.palette.divider,
 						backgroundColor: navbar.palette.background.default,
 						color: navbar.palette.text.primary
 					}}
 				>
 					<span className="text-sm">Navbar</span>
-				</div>
+				</Box>
 
 				<div className="flex w-2/3 flex-col">
-					<div
+					<Box
 						className="w-full border-b-1 border-gray-700 px-1 py-1"
-						style={{
+						sx={{
+							borderBottom: '1px solid',
+							borderColor: toolbar.palette.divider,
 							backgroundColor: toolbar.palette.background.default,
 							color: toolbar.palette.text.primary
 						}}
 					>
 						<span className="text-sm">Toolbar</span>
-					</div>
+					</Box>
 
 					<div className="flex w-full flex-1 flex-col">
 						<div
@@ -74,15 +79,15 @@ function ThemePreview(props: ThemePreviewProps) {
 						>
 							<span className="text-sm">Header</span>
 
-							<div
+							<Box
 								className="shadow-1 absolute right-0 bottom-0 z-10 mr-2 mb-2.5 flex h-6 w-6 items-center justify-center rounded-full text-xs"
-								style={{
+								sx={{
 									backgroundColor: main.palette.secondary.main,
 									color: main.palette.secondary.contrastText
 								}}
 							>
 								<span className="">S</span>
-							</div>
+							</Box>
 						</div>
 
 						<div className="-mt-6 w-full flex-1 pr-1 pl-1">
@@ -102,18 +107,20 @@ function ThemePreview(props: ThemePreviewProps) {
 						</div>
 					</div>
 
-					<div
-						className="w-full border-t-1 border-gray-700 px-2 py-1"
-						style={{
+					<Box
+						className="w-full px-2 py-1"
+						sx={{
+							borderTop: '1px solid',
+							borderColor: footer.palette.divider,
 							backgroundColor: footer.palette.background.default,
 							color: footer.palette.text.primary
 						}}
 					>
 						<span className="text-sm">Footer</span>
-					</div>
+					</Box>
 				</div>
 			</button>
-			<Typography className="mt-1 w-full text-center font-semibold">{id}</Typography>
+			<Typography className="mt-3 w-full text-center font-semibold">{id}</Typography>
 		</div>
 	);
 }

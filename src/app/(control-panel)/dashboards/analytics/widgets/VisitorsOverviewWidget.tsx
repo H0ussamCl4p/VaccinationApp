@@ -57,7 +57,7 @@ function VisitorsOverviewWidget() {
 		},
 		grid: {
 			show: true,
-			borderColor: contrastTheme.palette.divider,
+			borderColor: theme.palette.divider,
 			padding: {
 				top: 10,
 				bottom: -40,
@@ -139,9 +139,7 @@ function VisitorsOverviewWidget() {
 					</Typography>
 					<Typography
 						className="font-medium"
-						sx={{
-							color: `rgba(${contrastTheme.palette.primary.contrastTextChannel} / 0.7)`
-						}}
+						color="text.secondary"
 					>
 						Number of unique visitors
 					</Typography>

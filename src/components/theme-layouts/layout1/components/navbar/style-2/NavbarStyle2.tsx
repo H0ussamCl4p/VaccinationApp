@@ -134,7 +134,7 @@ function NavbarStyle2(props: NavbarStyle2Props) {
 		return () => {
 			resetNavbar();
 		};
-	}, []);
+	}, [resetNavbar]);
 
 	return (
 		<>

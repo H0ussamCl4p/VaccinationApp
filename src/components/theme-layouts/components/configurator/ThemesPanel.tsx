@@ -16,8 +16,11 @@ import { useSnackbar } from 'notistack';
 const StyledDialog = styled(Dialog)(({ theme }) => ({
 	'& .MuiDialog-paper': {
 		position: 'fixed',
-		width: 380,
-		maxWidth: '90vw',
+		width: '100%',
+		maxWidth: '50%',
+		[theme.breakpoints.down('md')]: {
+			maxWidth: '90%'
+		},
 		backgroundColor: theme.vars.palette.background.paper,
 		top: 0,
 		height: '100%',
@@ -83,7 +86,9 @@ function ThemesPanel(props: ThemesPanelProps) {
 
 	return (
 		<StyledDialog
-			TransitionComponent={Transition}
+			slots={{
+				transition: Transition
+			}}
 			aria-labelledby="schemes-panel"
 			aria-describedby="schemes"
 			open={open}
@@ -93,6 +98,7 @@ function ThemesPanel(props: ThemesPanelProps) {
 					invisible: true
 				}
 			}}
+			fullScreen
 			classes={{
 				paper: 'shadow-lg'
 			}}

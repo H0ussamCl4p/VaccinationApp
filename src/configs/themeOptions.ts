@@ -5,9 +5,9 @@ const themeOptions = [
 		id: 'Default',
 		section: {
 			main: themesConfig.default,
-			navbar: themesConfig.defaultDark,
+			navbar: themesConfig.defaultNavbar,
 			toolbar: themesConfig.default,
-			footer: themesConfig.defaultDark
+			footer: themesConfig.default
 		}
 	},
 	{

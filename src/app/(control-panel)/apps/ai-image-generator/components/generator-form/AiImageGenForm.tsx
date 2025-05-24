@@ -334,7 +334,7 @@ function AiImageGenForm(props: AiImageGenFormProps) {
 					</div>
 				</FormSection>
 			</div>
-			<div className="flex justify-end gap-2 p-4">
+			<div className="flex justify-end gap-2 p-4 md:px-8">
 				<PresetsMenu
 					fullWidth
 					onLoadPreset={handleOnLoadPreset}
