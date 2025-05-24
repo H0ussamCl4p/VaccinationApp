@@ -1,9 +1,8 @@
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
 import { motion } from 'motion/react';
-import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import SinglePricingCard from './SinglePricingCard';
 import PricingContent from '../components/PricingContent';
+
+import PricingHeader from '../components/PricingHeader';
 
 /**
  * The single pricing page.
@@ -11,73 +10,15 @@ import PricingContent from '../components/PricingContent';
 function SinglePricingPage() {
 	return (
 		<div className="relative flex min-w-0 flex-auto flex-col overflow-hidden">
-			<div className="relative overflow-hidden px-6 pt-8 pb-12 sm:px-16 sm:pt-20 sm:pb-24">
-				<svg
-					className="pointer-events-none absolute inset-0 -z-1"
-					viewBox="0 0 960 540"
-					width="100%"
-					height="100%"
-					preserveAspectRatio="xMidYMax slice"
-					xmlns="http://www.w3.org/2000/svg"
-				>
-					<Box
-						component="g"
-						sx={{ color: 'divider' }}
-						className="opacity-20"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="100"
-					>
-						<circle
-							r="234"
-							cx="196"
-							cy="23"
-						/>
-						<circle
-							r="234"
-							cx="790"
-							cy="491"
-						/>
-					</Box>
-				</svg>
-				<div className="flex flex-col items-center">
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1, transition: { delay: 0.05 } }}
-					>
-						<PageBreadcrumb className="mb-4" />
-					</motion.div>
+			<PricingHeader />
 
-					<motion.div
-						initial={{ opacity: 0, y: 40 }}
-						animate={{ opacity: 1, y: 0, transition: { delay: 0.1 } }}
-					>
-						<div className="text-center text-4xl leading-[1.25] font-extrabold tracking-tight sm:text-7xl">
-							Take control of your productivity
-						</div>
-					</motion.div>
-
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1, transition: { delay: 0.15 } }}
-					>
-						<Typography
-							className="mt-3 w-full text-center tracking-tight sm:text-2xl"
-							color="text.secondary"
-						>
-							Start small and free, upgrade as you go. Take control of everything.
-						</Typography>
-					</motion.div>
-
-					<motion.div
-						initial={{ opacity: 0, y: 40 }}
-						animate={{ opacity: 1, y: 0, transition: { delay: 0.1 } }}
-						className="mt-16 flex justify-center"
-					>
-						<SinglePricingCard />
-					</motion.div>
-				</div>
-			</div>
+			<motion.div
+				initial={{ opacity: 0, y: 40 }}
+				animate={{ opacity: 1, y: 0, transition: { delay: 0.1 } }}
+				className="flex justify-center p-4 md:p-8"
+			>
+				<SinglePricingCard />
+			</motion.div>
 			<PricingContent />
 		</div>
 	);

@@ -1,6 +1,5 @@
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import { useState } from 'react';
-import { styled } from '@mui/material/styles';
 import * as React from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
 import { Tabs, Tab } from '@mui/material';
@@ -10,13 +9,6 @@ import TeamTab from './tabs/team/TeamTab';
 import BudgetTab from './tabs/budget/BudgetTab';
 import { useGetWidgets } from './api/hooks/widgets/useGetWidgets';
 import ProjectSelector from './components/ProjectSelector';
-
-const Root = styled(FusePageSimple)(({ theme }) => ({
-	'& .FusePageSimple-header': {
-		// backgroundColor: theme.vars.palette.background.paper,
-		// boxShadow: `inset 0 -1px 0 0px  ${theme.vars.palette.divider}`
-	}
-}));
 
 /**
  * The ProjectDashboardApp page.
@@ -35,11 +27,11 @@ function ProjectDashboardApp() {
 	}
 
 	return (
-		<Root
+		<FusePageSimple
 			header={<ProjectDashboardAppHeader />}
 			content={
 				<div className="w-full pt-4 sm:pt-6">
-					<div className="flex w-full flex-col justify-between gap-2 px-6 sm:flex-row sm:items-center md:px-8">
+					<div className="flex w-full flex-col justify-between gap-2 px-4 sm:flex-row sm:items-center md:px-8">
 						<Tabs
 							value={tabValue}
 							onChange={handleTabChange}

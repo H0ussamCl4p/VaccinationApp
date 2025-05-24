@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { styled } from '@mui/material/styles';
 import FusePageCarded from '@fuse/core/FusePageCarded';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import LabelsDialog from './dialogs/labels/LabelsDialog';
@@ -10,12 +9,6 @@ import NotesSidebarContent from './components/NotesSidebarContent';
 import NoteList from './components/note-list/NoteList';
 import { NotesAppProvider } from './contexts/NotesAppContext';
 import usePathname from '@fuse/hooks/usePathname';
-
-const Root = styled(FusePageCarded)(() => ({
-	'& .FusePageCarded-header': {},
-	'& .FusePageCarded-sidebar': {},
-	'& .FusePageCarded-leftSidebar': {}
-}));
 
 /**
  * The notes app.
@@ -37,11 +30,11 @@ function NotesApp() {
 
 	return (
 		<NotesAppProvider>
-			<Root
+			<FusePageCarded
 				header={<NotesHeader onSetSidebarOpen={setLeftSidebarOpen} />}
 				content={
-					<div className="flex w-full flex-col items-center p-0 md:p-6">
-						<div className="flex w-full justify-center p-2 pb-4">
+					<div className="flex w-full flex-col items-center p-4 md:p-6">
+						<div className="flex w-full justify-center pb-4">
 							<NewNote />
 						</div>
 						<NoteList />

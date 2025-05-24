@@ -3,11 +3,21 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import PricingFeatureItem from './PricingFeatureItem';
+import clsx from 'clsx';
 
-function PricingContent() {
+type PricingContentProps = {
+	className?: string;
+};
+
+function PricingContent(props: PricingContentProps) {
+	const { className } = props;
+
 	return (
-		<div>
-			<Paper className="flex flex-col items-center px-6 py-10 sm:px-16 sm:pt-18 sm:pb-20">
+		<div className={clsx('flex flex-col', className)}>
+			<Paper
+				className="flex flex-col items-center rounded-b-none px-6 py-10 sm:px-16 sm:pt-18 sm:pb-20 md:mx-0"
+				elevation={0}
+			>
 				<div className="container">
 					<div>
 						<Typography className="text-3xl leading-[1.25] font-extrabold tracking-tight">
@@ -79,7 +89,7 @@ function PricingContent() {
 				</div>
 			</Box>
 
-			<div className="flex flex-col items-center px-6 pt-3 pb-8 sm:px-16 sm:pt-18 sm:pb-20">
+			<div className="flex flex-col items-center px-6 pt-8 pb-8 sm:px-16 sm:pt-18 sm:pb-20">
 				<div className="container">
 					<div>
 						<Typography className="text-4xl leading-[1.25] font-extrabold tracking-tight">

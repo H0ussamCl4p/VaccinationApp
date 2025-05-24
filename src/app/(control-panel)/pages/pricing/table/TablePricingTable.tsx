@@ -102,7 +102,7 @@ function TablePricingTable(props: TablePricingTableProps) {
 	const { period } = props;
 
 	return (
-		<div className="mt-10 flex justify-center sm:mt-20">
+		<div className="flex justify-center">
 			<Paper className="container w-full flex-col overflow-x-auto overflow-y-hidden lg:flex-row">
 				<div className="grid min-w-max grid-flow-col divide-x lg:min-w-0 lg:grid-flow-row lg:divide-x-0 lg:divide-y">
 					<div className="sticky left-0 grid grid-flow-row auto-rows-fr divide-y overflow-hidden rounded-l border-r shadow-lg lg:max-w-none lg:auto-cols-fr lg:grid-flow-col lg:divide-x lg:divide-y-0 lg:rounded-l-none lg:border-r-0 lg:shadow-none">

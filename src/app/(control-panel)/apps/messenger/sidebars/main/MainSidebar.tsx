@@ -34,7 +34,7 @@ function MainSidebar() {
 	return (
 		<div className="flex flex-auto flex-col">
 			<Box
-				className="sticky top-0 z-10 flex shrink-0 flex-col px-6 pt-4"
+				className="sticky top-0 z-10 flex shrink-0 flex-col px-4 py-2 md:px-6"
 				sx={(theme) => ({
 					backgroundColor: theme.palette.background.default
 				})}
@@ -123,7 +123,7 @@ function MainSidebar() {
 								{filteredChatList.length > 0 && (
 									<motion.div variants={item}>
 										<Typography
-											className="px-6 pt-4 text-2xl font-medium"
+											className="px-4 pt-4 text-2xl font-medium md:px-6"
 											color="secondary.main"
 										>
 											Chats
@@ -143,7 +143,7 @@ function MainSidebar() {
 								{filteredContacts.length > 0 && (
 									<motion.div variants={item}>
 										<Typography
-											className="px-6 pt-4 text-2xl font-medium"
+											className="px-4 pt-4 text-2xl font-medium md:px-6"
 											color="secondary.main"
 										>
 											Contacts

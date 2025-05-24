@@ -24,14 +24,14 @@ function GuideListMenu(props: GuideListMenuProps) {
 	}
 
 	return (
-		<div className={clsx('w-full', className)}>
+		<div className={clsx('w-full pb-4', className)}>
 			{list.slice(0, maxItems).map((item) => (
 				<Typography
 					component={Link}
 					className="mt-2 flex font-medium no-underline hover:underline"
 					key={item.id}
 					to={`/apps/help-center/guides/${categorySlug}/${item.id}`}
-					color="secondary"
+					color="text.secondary"
 					role="button"
 				>
 					{item.title}
@@ -41,7 +41,7 @@ function GuideListMenu(props: GuideListMenuProps) {
 				<Button
 					component={Link}
 					to={`/apps/help-center/guides/${categorySlug}`}
-					className="text-md mt-5 h-6 min-h-0 px-3 py-0.5 font-medium"
+					className="text-md mt-3 h-6 min-h-0 px-3 py-0.5 font-medium"
 					endIcon={<FuseSvgIcon>lucide:arrow-right</FuseSvgIcon>}
 					variant="contained"
 					sx={{

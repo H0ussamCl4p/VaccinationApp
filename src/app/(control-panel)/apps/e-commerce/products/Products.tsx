@@ -1,13 +1,20 @@
 import ProductsHeader from './components/ProductsHeader';
 import ProductsTable from './components/ProductsTable';
 import FusePageCarded from '@fuse/core/FusePageCarded';
+import { styled } from '@mui/material/styles';
+
+const Root = styled(FusePageCarded)(() => ({
+	'& .container': {
+		maxWidth: '100%!important'
+	}
+}));
 
 /**
  * The products page.
  */
 function Products() {
 	return (
-		<FusePageCarded
+		<Root
 			header={<ProductsHeader />}
 			content={<ProductsTable />}
 		/>

@@ -20,20 +20,18 @@ function SettingsAppHeader(props: SettingsAppHeaderProps) {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	return (
-		<div className={clsx('flex gap-3', className)}>
-			{isMobile && (
-				<IconButton
-					className="border-divider border"
-					onClick={() => onSetSidebarOpen(true)}
-					aria-label="open left sidebar"
-				>
-					<FuseSvgIcon>lucide:menu</FuseSvgIcon>
-				</IconButton>
-			)}
-
-			<div>
-				<PageBreadcrumb className="mb-2" />
-
+		<div className={clsx('flex flex-col', className)}>
+			<PageBreadcrumb className="mb-2" />
+			<div className="flex items-center gap-2">
+				{isMobile && (
+					<IconButton
+						className="border-divider border"
+						onClick={() => onSetSidebarOpen(true)}
+						aria-label="open left sidebar"
+					>
+						<FuseSvgIcon>lucide:menu</FuseSvgIcon>
+					</IconButton>
+				)}
 				<Typography className="text-3xl leading-none font-bold tracking-tight lg:ml-0">
 					{currentNavigation?.title}
 				</Typography>

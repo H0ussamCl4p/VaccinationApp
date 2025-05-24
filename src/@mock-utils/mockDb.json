@@ -21168,17 +21168,17 @@
       "createdAt": "2022-01-05T16:04:48.732Z"
     },
     {
-      "id": "2ab91b0f-fafb-45f3-88df-7efaff29134b",
-      "chatId": "ff6bc7f1-449a-4419-af62-b89ce6cae0aa",
-      "contactId": "cfaad35d-07a3-4447-a6c3-d8c3d54fd5df",
-      "value": "Yeah, man... Things were quite busy for me and my family.",
-      "createdAt": "2022-01-05T16:06:48.732Z"
-    },
-    {
       "id": "10e81481-378f-49ac-b06b-7c59dcc639ae",
       "chatId": "ff6bc7f1-449a-4419-af62-b89ce6cae0aa",
       "contactId": "9d3f0e7f-dcbd-4e56-a5e8-87b8154e9edf",
       "value": "What's up? Anything I can help with?",
+      "createdAt": "2022-01-05T16:06:48.732Z"
+    },
+    {
+      "id": "2ab91b0f-fafb-45f3-88df-7efaff29134b",
+      "chatId": "ff6bc7f1-449a-4419-af62-b89ce6cae0aa",
+      "contactId": "cfaad35d-07a3-4447-a6c3-d8c3d54fd5df",
+      "value": "Yeah, man... Things were quite busy for me and my family.",
       "createdAt": "2022-01-05T16:06:48.732Z"
     },
     {

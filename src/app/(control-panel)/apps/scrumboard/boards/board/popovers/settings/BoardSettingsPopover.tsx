@@ -26,9 +26,9 @@ function BoardSettingsPopover() {
 				color="secondary"
 				aria-describedby={id}
 				onClick={handleClick}
+				startIcon={<FuseSvgIcon>lucide:settings</FuseSvgIcon>}
 			>
-				<FuseSvgIcon>lucide:settings</FuseSvgIcon>
-				<span className="mx-2 hidden sm:flex">Settings</span>
+				Settings
 			</Button>
 
 			<Popover

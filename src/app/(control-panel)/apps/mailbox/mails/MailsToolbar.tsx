@@ -140,7 +140,7 @@ function MailToolbar(props: MailToolbarProps) {
 			</Box>
 
 			<Box
-				className="flex min-h-14 w-full items-center border-b px-2"
+				className="flex min-h-14 w-full items-center border-b md:px-2"
 				sx={{ backgroundColor: 'background.paper' }}
 			>
 				<Checkbox

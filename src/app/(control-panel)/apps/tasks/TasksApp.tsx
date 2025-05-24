@@ -7,7 +7,7 @@ import TasksSidebarContent from './components/TasksSidebarContent';
 import TasksHeader from './components/TasksHeader';
 import TasksList from './components/TasksList';
 
-const Root = styled(FusePageSimple)(({ theme }) => ({
+const Root = styled(FusePageSimple)(() => ({
 	'& .container': {
 		maxWidth: '100%!important'
 	}

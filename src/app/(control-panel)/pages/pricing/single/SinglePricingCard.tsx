@@ -10,7 +10,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
  */
 function SinglePricingCard() {
 	return (
-		<Paper className="flex max-w-sm flex-col overflow-hidden lg:max-w-5xl lg:flex-row">
+		<Paper className="flex max-w-full flex-col overflow-hidden lg:max-w-5xl lg:flex-row">
 			<div className="p-6 sm:p-8 lg:p-10">
 				<Typography className="text-3xl font-bold">Lifetime Membership</Typography>
 

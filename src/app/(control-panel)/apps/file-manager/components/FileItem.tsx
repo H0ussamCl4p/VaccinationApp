@@ -21,7 +21,7 @@ function FileItem(props: FileItemProps) {
 
 	return (
 		<Box
-			className="relative flex h-28 w-full flex-col items-center justify-center gap-1 rounded-xl border-1 p-2 shadow-xs sm:w-28"
+			className="relative flex h-28 w-28 flex-col items-center justify-center gap-1 rounded-xl border-1 p-2 shadow-xs"
 			onClick={() => setSelectedItemId(item.id)}
 		>
 			<ItemIcon type={item.type} />

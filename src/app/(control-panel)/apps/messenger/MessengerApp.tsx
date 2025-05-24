@@ -22,6 +22,9 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-content': {
 		boxShadow: theme.vars.shadows[2],
 		borderRadius: '12px 0 0 0',
+		[theme.breakpoints.down('md')]: {
+			borderRadius: '12px 12px 0 0'
+		},
 		backgroundColor: theme.vars.palette.background.paper
 	},
 	'& .FusePageSimple-sidebarWrapper': {

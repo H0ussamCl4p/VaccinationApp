@@ -29,7 +29,7 @@ function ModernPricingCard(props: ModernPricingCardProps) {
 	return (
 		<Paper
 			className={clsx(
-				'relative max-w-sm flex-col p-6 sm:px-10 sm:py-12 md:max-w-none',
+				'relative max-w-full flex-col p-6 sm:px-10 sm:py-12 md:max-w-none',
 				isPopular && '',
 				className
 			)}

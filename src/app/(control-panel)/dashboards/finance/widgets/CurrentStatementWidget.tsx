@@ -47,7 +47,7 @@ function CurrentStatementWidget() {
 					</IconButton>
 				</div>
 			</div>
-			<div className="flex flex-row flex-wrap gap-3 p-4">
+			<div className="flex flex-row flex-wrap gap-4 p-4">
 				<div className="my-3 flex flex-col">
 					<Typography
 						color="text.secondary"
@@ -55,7 +55,7 @@ function CurrentStatementWidget() {
 					>
 						Card Limit
 					</Typography>
-					<Typography className="mt-2 text-3xl leading-none font-medium">
+					<Typography className="mt-2 text-2xl leading-none font-medium md:text-3xl">
 						{limit.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
@@ -69,7 +69,7 @@ function CurrentStatementWidget() {
 					>
 						Spent
 					</Typography>
-					<Typography className="mt-2 text-3xl leading-none font-medium">
+					<Typography className="mt-2 text-2xl leading-none font-medium md:text-3xl">
 						{spent.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
@@ -83,7 +83,7 @@ function CurrentStatementWidget() {
 					>
 						Minimum
 					</Typography>
-					<Typography className="mt-2 text-3xl leading-none font-medium">
+					<Typography className="mt-2 text-2xl leading-none font-medium md:text-3xl">
 						{minimum.toLocaleString('en-US', {
 							style: 'currency',
 							currency: 'USD'
@@ -92,7 +92,7 @@ function CurrentStatementWidget() {
 				</div>
 			</div>
 
-			<div className="absolute bottom-0 -m-6 h-24 w-24 ltr:right-0 rtl:left-0">
+			<div className="absolute bottom-0 -m-6 h-24 w-24 opacity-50 ltr:right-0 rtl:left-0">
 				{status === 'paid' && (
 					<FuseSvgIcon
 						size={96}

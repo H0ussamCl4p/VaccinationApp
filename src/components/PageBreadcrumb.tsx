@@ -32,7 +32,14 @@ function getNavigationItem(url: string, navigationItems: FuseNavItemType[]): Fus
 }
 
 function PageBreadcrumb(props: PageBreadcrumbProps) {
-	const { className, skipHome = false, color = 'action.active', borderColor = 'divider', ...rest } = props;
+	const {
+		className,
+		skipHome = false,
+		color = 'action.active',
+		borderColor = 'divider',
+		maxItems = 4,
+		...rest
+	} = props;
 	const pathname = usePathname();
 	const { data: navigation } = useNavigationItems();
 
@@ -58,6 +65,7 @@ function PageBreadcrumb(props: PageBreadcrumbProps) {
 			sx={{ borderColor: borderColor + '!important' }}
 			aria-label="breadcrumb"
 			color={color}
+			maxItems={maxItems}
 			{...rest}
 		>
 			{crumbs.map((item, index) => (

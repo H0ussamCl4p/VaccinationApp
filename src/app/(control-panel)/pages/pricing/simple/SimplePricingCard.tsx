@@ -27,7 +27,7 @@ function SimplePricingCard(props: SimplePricingCardProps) {
 	return (
 		<Paper
 			className={clsx(
-				'max-w-sm flex-col items-center p-8 text-center sm:px-10 sm:py-12 md:max-w-none lg:rounded-xl',
+				'max-w-full flex-col items-center p-8 text-center sm:px-10 sm:py-12 md:max-w-none lg:rounded-xl',
 				className
 			)}
 		>

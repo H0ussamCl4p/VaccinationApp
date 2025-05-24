@@ -23,7 +23,7 @@ function FolderItem(props: FolderItemProps) {
 	}
 
 	return (
-		<Box className="relative h-28 w-full rounded-xl border-1 p-2 shadow-xs sm:w-28">
+		<Box className="relative h-28 w-28 rounded-xl border-1 p-2 shadow-xs">
 			<IconButton
 				className="absolute top-0 right-0 z-20 m-1.5 h-4 min-h-4 w-4"
 				onClick={() => setSelectedItemId(item.id)}

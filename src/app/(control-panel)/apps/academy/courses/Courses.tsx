@@ -117,7 +117,7 @@ function Courses() {
 						>
 							<Typography
 								color="inherit"
-								className="mt-1 text-center text-5xl font-extrabold tracking-tight sm:text-7xl"
+								className="mt-1 text-center text-4xl font-extrabold tracking-tight sm:text-7xl"
 							>
 								What do you want to learn today?
 							</Typography>
@@ -128,7 +128,7 @@ function Courses() {
 						>
 							<Typography
 								color="inherit"
-								className="mt-4 max-w-xl text-center text-lg tracking-tight opacity-75 sm:mt-6 sm:text-2xl"
+								className="text-md mt-4 max-w-xl text-center tracking-tight opacity-75 sm:mt-6 sm:text-2xl"
 							>
 								Our courses will step you through the process of a building small applications, or
 								adding new features to existing applications.
@@ -166,8 +166,8 @@ function Courses() {
 			}
 			content={
 				<div className="mx-auto flex w-full flex-1 flex-col p-4">
-					<div className="flex shrink-0 flex-col items-center justify-between gap-4 sm:flex-row sm:gap-0">
-						<div className="flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row sm:gap-2">
+					<div className="flex shrink-0 flex-col items-start justify-between gap-2 sm:flex-row sm:gap-0 md:items-center">
+						<div className="flex w-full items-center gap-2 sm:w-auto">
 							<FormControl
 								className="flex w-full sm:w-34"
 								variant="outlined"
@@ -210,24 +210,26 @@ function Courses() {
 								variant="outlined"
 							/>
 						</div>
-
-						<FormControlLabel
-							label="Hide completed"
-							control={
-								<Switch
-									onChange={(ev) => {
-										setHideCompleted(ev.target.checked);
-									}}
-									checked={hideCompleted}
-									name="hideCompleted"
-								/>
-							}
-						/>
+						<div className="flex w-full items-center gap-2 sm:w-auto">
+							<FormControlLabel
+								className="m-0"
+								label="Hide completed"
+								control={
+									<Switch
+										onChange={(ev) => {
+											setHideCompleted(ev.target.checked);
+										}}
+										checked={hideCompleted}
+										name="hideCompleted"
+									/>
+								}
+							/>
+						</div>
 					</div>
 					{filteredData &&
 						(filteredData.length > 0 ? (
 							<motion.div
-								className="mt-3 grid grid-cols-1 gap-4 sm:mt-4 sm:grid-cols-2 lg:grid-cols-4"
+								className="mt-3 grid grid-cols-2 gap-4 sm:mt-4 sm:grid-cols-3 lg:grid-cols-4"
 								variants={container}
 								initial="hidden"
 								animate="show"

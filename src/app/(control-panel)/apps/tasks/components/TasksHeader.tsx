@@ -18,8 +18,8 @@ function TasksHeader() {
 	return (
 		<div className="container flex w-full border-b">
 			<div className="flex flex-auto flex-col p-4 md:px-8">
-				<PageBreadcrumb className="mb-4" />
-				<div className="flex min-w-0 flex-auto flex-col sm:flex-row sm:items-center">
+				<PageBreadcrumb className="mb-2" />
+				<div className="flex min-w-0 flex-auto items-center">
 					<div className="flex flex-auto flex-col">
 						<motion.span
 							initial={{ x: -20 }}
@@ -60,9 +60,9 @@ function TasksHeader() {
 							to="/apps/tasks/new/section"
 							color="primary"
 							variant="contained"
+							startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
 						>
-							<FuseSvgIcon>lucide:plus</FuseSvgIcon>
-							<span className="mx-2">Add Section</span>
+							Add Section
 						</Button>
 						<Button
 							className="whitespace-nowrap"
@@ -70,9 +70,9 @@ function TasksHeader() {
 							color="secondary"
 							component={NavLinkAdapter}
 							to="/apps/tasks/new/task"
+							startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
 						>
-							<FuseSvgIcon>lucide:plus</FuseSvgIcon>
-							<span className="mx-2">Add Task</span>
+							Add Task
 						</Button>
 					</div>
 				</div>

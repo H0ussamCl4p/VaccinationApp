@@ -63,7 +63,7 @@ function ProfileApp() {
 
 						<div className="mx-8 hidden h-8 border-l-2 lg:flex" />
 
-						<div className="mt-6 flex items-center gap-6 lg:mt-0">
+						<div className="mt-3 flex items-center gap-6 lg:mt-0">
 							<div className="flex flex-col items-center">
 								<Typography className="font-bold">200k</Typography>
 								<Typography
@@ -107,7 +107,7 @@ function ProfileApp() {
 				</div>
 			}
 			content={
-				<div className="mx-auto flex w-full max-w-7xl flex-auto justify-center p-6 sm:p-8">
+				<div className="mx-auto flex w-full max-w-7xl flex-auto justify-center p-4 sm:p-8">
 					{selectedTab === 'timeline' && <TimelineTab />}
 					{selectedTab === 'about' && <AboutTab />}
 					{selectedTab === 'photos-videos' && <PhotosVideosTab />}

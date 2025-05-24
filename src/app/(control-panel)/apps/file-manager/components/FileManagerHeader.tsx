@@ -18,7 +18,7 @@ function FileManagerHeader() {
 		<div className="container flex w-full py-4">
 			<div className="flex flex-auto flex-col">
 				<PageBreadcrumb className="mb-2" />
-				<div className="flex min-w-0 flex-auto flex-col sm:flex-row sm:items-center">
+				<div className="flex min-w-0 flex-auto items-center gap-2">
 					<div className="flex flex-auto flex-col">
 						<motion.span
 							className="flex items-end"
@@ -75,9 +75,9 @@ function FileManagerHeader() {
 							className="whitespace-nowrap"
 							variant="contained"
 							color="secondary"
+							startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
 						>
-							<FuseSvgIcon>lucide:plus</FuseSvgIcon>
-							<span className="mx-2 hidden sm:flex">Upload file</span>
+							Upload file
 						</Button>
 					</div>
 				</div>

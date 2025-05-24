@@ -53,7 +53,7 @@ function MailboxAppSidebarContent() {
 
 	return (
 		<div className="flex-auto border-l-1">
-			<div className="mx-6 pt-1 pb-4">
+			<div className="mx-4 pt-1 pb-4">
 				<PageBreadcrumb
 					maxItems={3}
 					className="mb-2"

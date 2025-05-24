@@ -12,14 +12,14 @@ function ActivitiesPage() {
 	return (
 		<FusePageSimple
 			content={
-				<div className="relative flex flex-1 flex-col py-2 sm:py-6">
+				<div className="relative flex flex-1 flex-col p-4 md:p-8">
 					<PageBreadcrumb className="mb-2" />
 					<div className="flex flex-col">
 						<Typography className="mb-1 text-3xl leading-none font-semibold tracking-tight">
 							All Activities
 						</Typography>
 						<Typography
-							className="text-lg"
+							className="text-md"
 							color="text.secondary"
 						>
 							Application wide activities are listed here as individual items, starting with the most

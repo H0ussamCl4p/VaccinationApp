@@ -34,7 +34,7 @@ function NotesHeader(props: NotesHeaderProps) {
 							Capture and organize your thoughts and ideas
 						</Typography>
 					</div>
-					<div className="mt-6 flex items-center gap-2 sm:mx-2 sm:mt-0">
+					<div className="mt-2 flex items-center gap-2 sm:mx-2 sm:mt-0">
 						{isMobile && (
 							<IconButton
 								onClick={() => onSetSidebarOpen(true)}

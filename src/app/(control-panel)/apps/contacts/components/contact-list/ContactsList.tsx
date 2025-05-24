@@ -40,7 +40,7 @@ function ContactsList() {
 					>
 						<Typography
 							color="text.secondary"
-							className="border-divider sticky top-0 z-10 border-b-1 px-8 py-1 text-base font-semibold"
+							className="border-divider sticky top-0 z-10 border-b-1 px-4 py-1 text-base font-semibold md:px-8"
 							sx={{
 								backgroundColor: 'background.paper'
 							}}

@@ -18,22 +18,14 @@ const StyledMessageRow = styled('div')(({ theme }) => ({
 		'& .bubble': {
 			backgroundColor: lighten(theme.palette.secondary.main, 0.1),
 			color: theme.vars.palette.secondary.contrastText,
-			borderTopLeftRadius: 5,
-			borderBottomLeftRadius: 5,
-			borderTopRightRadius: 8,
-			borderBottomRightRadius: 8,
+			borderRadius: 8,
 			'& .time': {
 				marginLeft: 12
 			}
 		},
-		'&.first-of-group': {
-			'& .bubble': {
-				borderTopLeftRadius: 8
-			}
-		},
 		'&.last-of-group': {
 			'& .bubble': {
-				borderBottomLeftRadius: 8
+				borderBottomLeftRadius: 3
 			}
 		}
 	},
@@ -43,45 +35,22 @@ const StyledMessageRow = styled('div')(({ theme }) => ({
 			marginLeft: 'auto',
 			backgroundColor: lighten(theme.palette.primary.main, 0.1),
 			color: theme.vars.palette.primary.contrastText,
-			borderTopLeftRadius: 12,
-			borderBottomLeftRadius: 12,
-			borderTopRightRadius: 4,
-			borderBottomRightRadius: 4,
+			borderRadius: 8,
 			'& .time': {
 				justifyContent: 'flex-end',
 				right: 0,
 				paddingRight: 12
 			}
 		},
-		'&.first-of-group': {
-			'& .bubble': {
-				borderTopRightRadius: 12
-			}
-		},
 		'&.last-of-group': {
 			'& .bubble': {
-				borderBottomRightRadius: 12
+				borderBottomRightRadius: 3
 			}
 		}
 	},
 	'&.contact + .me, &.me + .contact': {
 		paddingTop: 20,
 		marginTop: 20
-	},
-	'&.first-of-group': {
-		'& .bubble': {
-			borderTopLeftRadius: 12,
-			paddingTop: 8
-		}
-	},
-	'&.last-of-group': {
-		'& .bubble': {
-			borderBottomLeftRadius: 12,
-			paddingBottom: 8,
-			'& .time': {
-				display: 'flex'
-			}
-		}
 	}
 }));
 

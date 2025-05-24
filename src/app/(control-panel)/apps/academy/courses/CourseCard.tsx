@@ -31,7 +31,7 @@ function CourseCard(props: CourseCardProps) {
 	}
 
 	return (
-		<Card className="flex h-96 flex-col shadow-sm">
+		<Card className="flex h-80 flex-col shadow-sm md:h-96">
 			<CardContent className="flex flex-auto flex-col p-4">
 				<CourseInfo course={course} />
 			</CardContent>

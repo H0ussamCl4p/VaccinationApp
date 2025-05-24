@@ -26,22 +26,14 @@ const StyledMessageRow = styled('div')(({ theme }) => ({
 		'& .bubble': {
 			backgroundColor: lighten(theme.palette.secondary.main, 0.1),
 			color: theme.vars.palette.secondary.contrastText,
-			borderTopLeftRadius: 4,
-			borderBottomLeftRadius: 4,
-			borderTopRightRadius: 12,
-			borderBottomRightRadius: 12,
+			borderRadius: 8,
 			'& .time': {
 				paddingLeft: 12
 			}
 		},
-		'&.first-of-group': {
-			'& .bubble': {
-				borderTopLeftRadius: 12
-			}
-		},
 		'&.last-of-group': {
 			'& .bubble': {
-				borderBottomLeftRadius: 12
+				borderBottomLeftRadius: 3
 			}
 		}
 	},
@@ -51,45 +43,22 @@ const StyledMessageRow = styled('div')(({ theme }) => ({
 			marginLeft: 'auto',
 			backgroundColor: lighten(theme.palette.primary.main, 0.1),
 			color: theme.vars.palette.primary.contrastText,
-			borderTopLeftRadius: 12,
-			borderBottomLeftRadius: 12,
-			borderTopRightRadius: 4,
-			borderBottomRightRadius: 4,
+			borderRadius: 8,
 			'& .time': {
 				justifyContent: 'flex-end',
 				right: 0,
 				paddingRight: 12
 			}
 		},
-		'&.first-of-group': {
-			'& .bubble': {
-				borderTopRightRadius: 12
-			}
-		},
 		'&.last-of-group': {
 			'& .bubble': {
-				borderBottomRightRadius: 12
+				borderBottomRightRadius: 3
 			}
 		}
 	},
 	'&.contact + .me, &.me + .contact': {
-		paddingTop: 20,
-		marginTop: 20
-	},
-	'&.first-of-group': {
-		'& .bubble': {
-			borderTopLeftRadius: 12,
-			paddingTop: 8
-		}
-	},
-	'&.last-of-group': {
-		'& .bubble': {
-			borderBottomLeftRadius: 12,
-			paddingBottom: 8,
-			'& .time': {
-				display: 'flex'
-			}
-		}
+		paddingTop: 8,
+		marginTop: 8
 	}
 }));
 
@@ -224,7 +193,7 @@ function Chat(props: ChatProps) {
 						className="flex flex-1 flex-col overflow-y-auto"
 					>
 						{messages?.length > 0 && (
-							<div className="flex flex-col px-4 pt-4 pb-10">
+							<div className="flex flex-col pt-4 pb-10 md:px-4">
 								{messages.map((item, i) => {
 									return (
 										<StyledMessageRow

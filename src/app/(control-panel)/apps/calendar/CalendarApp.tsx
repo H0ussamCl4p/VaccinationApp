@@ -52,7 +52,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .fc-col-header-cell': {
 		borderLeftWidth: '0px!important',
 		borderRightWidth: '0px!important',
-		padding: '8px 0 0 0',
+		padding: '0.5rem 0 0 0',
 		'& .fc-col-header-cell-cushion': {
 			color: theme.vars.palette.text.secondary,
 			fontWeight: 500,
@@ -107,7 +107,10 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-content': {
 		boxShadow: theme.vars.shadows[2],
 		borderRadius: '12px 0 0 0',
-		backgroundColor: theme.vars.palette.background.paper
+		backgroundColor: theme.vars.palette.background.paper,
+		[theme.breakpoints.down('md')]: {
+			borderRadius: '12px 12px 0 0'
+		}
 	},
 	'& .FusePageSimple-sidebarWrapper': {
 		border: 'none'

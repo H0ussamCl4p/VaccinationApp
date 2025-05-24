@@ -213,7 +213,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 				},
 				root: {
 					'& .MuiOutlinedInput-root .MuiAutocomplete-input': {
-						padding: '5px 4px'
+						padding: '0.3125rem 0.25rem'
 					}
 				},
 				tag: {
@@ -275,7 +275,8 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			styleOverrides: {
 				root: {
 					width: 36,
-					height: 36
+					height: 36,
+					fontSize: 13
 				}
 			}
 		},
@@ -467,19 +468,19 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			},
 			styleOverrides: {
 				root: {
-					transform: 'translate(0, 9px) scale(1)',
+					transform: 'translate(0, 0.5625rem) scale(1)',
 					'&.MuiInputLabel-shrink': {
-						transform: 'translate(0, -6px) scale(0.8)'
+						transform: 'translate(0, -0.375rem) scale(0.8)'
 					},
 					'&.MuiInputLabel-outlined, &.MuiInputLabel-filled': {
-						transform: 'translate(11px, 9px) scale(1)',
+						transform: 'translate(0.6875rem, 0.5625rem) scale(1)',
 						'&.MuiInputLabel-shrink': {
-							transform: 'translate(11px, -6px) scale(0.8)'
+							transform: 'translate(0.6875rem, -0.375rem) scale(0.8)'
 						},
 						'&.MuiInputLabel-sizeSmall': {
-							transform: 'translate(11px, 7px) scale(1)',
+							transform: 'translate(0.6875rem, 0.4375rem) scale(1)',
 							'&.MuiInputLabel-shrink': {
-								transform: 'translate(11px, -7px) scale(0.8)'
+								transform: 'translate(0.6875rem, -0.4375rem) scale(0.8)'
 							}
 						}
 					}
@@ -522,7 +523,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 					minHeight: 36,
 					lineHeight: 1,
 					'& > textarea': {
-						padding: '4px 0'
+						padding: '0.25rem 0'
 					}
 				},
 				sizeSmall: {
@@ -536,20 +537,20 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			},
 			styleOverrides: {
 				input: {
-					padding: '4px 12px'
+					padding: '0.25rem 0.75rem'
 				},
 				multiline: {
-					padding: '4px 12px'
+					padding: '0.25rem 0.75rem'
 				}
 			}
 		},
 		MuiFilledInput: {
 			styleOverrides: {
 				input: {
-					padding: '4px 12px'
+					padding: '0.25rem 0.75rem'
 				},
 				multiline: {
-					padding: '4px 12px'
+					padding: '0.25rem 0.75rem'
 				}
 			}
 		},
@@ -649,12 +650,12 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 		MuiAlert: {
 			styleOverrides: {
 				root: {
-					padding: '12px 16px',
+					padding: '0.75rem 1rem',
 					borderRadius: 8,
 					backgroundColor: 'transparent'
 				},
 				icon: {
-					padding: '2px 0',
+					padding: '0.125rem 0',
 					fontSize: 16
 				},
 				message: {
@@ -682,7 +683,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			styleOverrides: {
 				tooltip: {
 					fontSize: '0.75rem',
-					padding: '6px 10px',
+					padding: '0.375rem 0.625rem',
 					borderRadius: 6
 				}
 			}
@@ -690,7 +691,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 		MuiMenu: {
 			styleOverrides: {
 				paper: {
-					padding: '0 4px',
+					padding: '0 0.25rem',
 					borderRadius: 6
 				},
 				list: {
@@ -703,7 +704,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			styleOverrides: {
 				root: {
 					borderRadius: 4,
-					padding: '6px 8px',
+					padding: '0.375rem 0.5rem',
 					'& .MuiListItemIcon-root': {
 						minWidth: 24,
 						'& svg': {
@@ -716,7 +717,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 		MuiList: {
 			styleOverrides: {
 				root: {
-					padding: '4px 0'
+					padding: '0.25rem 0'
 				}
 			}
 		},
@@ -736,7 +737,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 		MuiListItemButton: {
 			styleOverrides: {
 				root: {
-					padding: '6px 8px'
+					padding: '0.375rem 0.5rem'
 				}
 			}
 		},

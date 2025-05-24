@@ -27,7 +27,7 @@ function TimelinePostItem(props: PostProps) {
 	const { item } = props;
 
 	return (
-		<Card className="mb-8">
+		<Card className="mb-4 md:mb-8">
 			<CardHeader
 				className="px-8 pt-6"
 				avatar={

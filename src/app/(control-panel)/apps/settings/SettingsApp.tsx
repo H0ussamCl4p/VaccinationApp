@@ -15,6 +15,9 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-content': {
 		boxShadow: theme.vars.shadows[2],
 		borderRadius: '12px 0 0 0',
+		[theme.breakpoints.down('md')]: {
+			borderRadius: '12px 12px 0 0'
+		},
 		backgroundColor: theme.vars.palette.background.paper
 	},
 	'& .FusePageSimple-sidebarWrapper': {
@@ -46,7 +49,7 @@ function SettingsApp() {
 	return (
 		<Root
 			content={
-				<div className="max-w-2xl flex-auto p-3 md:p-4 lg:p-6">
+				<div className="max-w-2xl flex-auto p-4 md:p-6">
 					<SettingsAppHeader
 						className="mb-6 md:mb-8"
 						onSetSidebarOpen={setLeftSidebarOpen}

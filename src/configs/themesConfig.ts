@@ -75,13 +75,6 @@ export const themesConfig: FuseThemesType = {
 				main: '#3B82F6',
 				dark: '#1D4ED8',
 				contrastText: '#FFFFFF'
-			},
-			action: {
-				active: 'rgba(24, 24, 27, 0.54)',
-				hover: 'rgba(24, 24, 27, 0.04)',
-				selected: 'rgba(24, 24, 27, 0.08)',
-				disabled: 'rgba(24, 24, 27, 0.26)',
-				disabledBackground: 'rgba(24, 24, 27, 0.12)'
 			}
 		}
 	},
@@ -136,13 +129,6 @@ export const themesConfig: FuseThemesType = {
 				main: '#3B82F6',
 				dark: '#1D4ED8',
 				contrastText: '#FFFFFF'
-			},
-			action: {
-				active: 'rgba(237, 237, 238, 0.7)',
-				hover: 'rgba(237, 237, 238, 0.1)',
-				selected: 'rgba(237, 237, 238, 0.16)',
-				disabled: 'rgba(237, 237, 238, 0.3)',
-				disabledBackground: 'rgba(237, 237, 238, 0.12)'
 			}
 		}
 	},
@@ -197,13 +183,6 @@ export const themesConfig: FuseThemesType = {
 				main: '#3B82F6',
 				dark: '#1D4ED8',
 				contrastText: '#FFFFFF'
-			},
-			action: {
-				active: 'rgba(24, 24, 27, 0.54)',
-				hover: 'rgba(24, 24, 27, 0.04)',
-				selected: 'rgba(24, 24, 27, 0.08)',
-				disabled: 'rgba(24, 24, 27, 0.26)',
-				disabledBackground: 'rgba(24, 24, 27, 0.12)'
 			}
 		}
 	},

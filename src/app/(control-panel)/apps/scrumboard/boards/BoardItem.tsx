@@ -30,7 +30,7 @@ function BoardItem(props: BoardItemProps) {
 			component={NavLinkAdapter}
 			to={`/apps/scrumboard/boards/${board.id}`}
 			role="button"
-			className="flex h-full w-full flex-col items-start rounded-lg p-6 shadow-sm transition-shadow duration-150 ease-in-out hover:shadow-xl"
+			className="flex h-full w-full flex-col items-start rounded-lg p-4 shadow-sm transition-shadow duration-150 ease-in-out hover:shadow-xl md:p-6"
 		>
 			<div className="flex w-full flex-auto flex-col items-start justify-start">
 				<Box

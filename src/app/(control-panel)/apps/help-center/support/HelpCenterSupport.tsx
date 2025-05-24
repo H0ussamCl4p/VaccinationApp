@@ -42,7 +42,7 @@ function HelpCenterSupport() {
 	}
 
 	return (
-		<div className="container flex flex-col items-center p-6 sm:p-10">
+		<div className="container flex flex-col items-center p-4 sm:p-8">
 			<div className="flex w-full max-w-6xl flex-col">
 				<PageBreadcrumb className="mb-2" />
 				<div className="text-3xl leading-[1.25] font-bold tracking-tight">Contact support</div>

@@ -44,7 +44,7 @@ function ActivityTimelineItem(props: ActivityTimelineItemProps) {
 					</Typography>
 					{item.linkedContent && <div className="hidden sm:block">&bull;</div>}
 
-					{item.useRouter && (
+					{item.link && item.useRouter && (
 						<Link
 							className="cursor-pointer"
 							to={item.link}
@@ -53,7 +53,7 @@ function ActivityTimelineItem(props: ActivityTimelineItemProps) {
 						</Link>
 					)}
 
-					{!item.useRouter && (
+					{item.link && !item.useRouter && (
 						<a
 							className="cursor-pointer"
 							href={item.link}

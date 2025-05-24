@@ -19,7 +19,7 @@ function ContactListItem(props: ContactListItemPropsType) {
 	return (
 		<>
 			<ListItemButton
-				className="border-divider border-b-1 px-8 py-4"
+				className="border-divider border-b-1 px-4 py-4 md:px-8"
 				sx={{ bgcolor: 'background.paper' }}
 				component={NavLinkAdapter}
 				to={`/apps/contacts/${contact.id}`}

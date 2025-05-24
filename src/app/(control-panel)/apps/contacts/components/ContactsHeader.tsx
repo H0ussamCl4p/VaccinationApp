@@ -25,7 +25,7 @@ function ContactsHeader() {
 	}, [resetSearchText]);
 
 	return (
-		<div className="w-full px-6 py-4">
+		<div className="w-full px-4 py-4 md:px-6">
 			<PageBreadcrumb className="mb-2" />
 
 			<div className="flex items-center gap-1 sm:flex-row md:items-start">
@@ -56,7 +56,7 @@ function ContactsHeader() {
 						component={motion.div}
 						initial={{ y: -20, opacity: 0 }}
 						animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}
-						className="flex h-9 items-center gap-2 rounded-lg border-1 px-3 sm:w-auto"
+						className="flex h-9 min-w-40 items-center gap-2 rounded-lg border-1 px-3 sm:w-auto"
 					>
 						<FuseSvgIcon color="action">lucide:search</FuseSvgIcon>
 
@@ -75,14 +75,13 @@ function ContactsHeader() {
 						/>
 					</Box>
 					<Button
-						className=""
 						variant="contained"
 						color="secondary"
 						component={NavLinkAdapter}
 						to="/apps/contacts/new"
+						startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
 					>
-						<FuseSvgIcon>lucide:plus</FuseSvgIcon>
-						<span className="mx-2 hidden sm:flex">Add</span>
+						Add
 					</Button>
 				</div>
 			</div>

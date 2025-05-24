@@ -35,8 +35,8 @@ function TimelineTab() {
 			animate="show"
 			className="w-full"
 		>
-			<div className="md:flex">
-				<div className="flex w-full flex-col md:w-80 md:ltr:mr-8 md:rtl:ml-8">
+			<div className="gap-4 md:flex md:gap-6">
+				<div className="flex w-full flex-col pb-4 md:w-80">
 					<Card
 						component={motion.div}
 						variants={item}
@@ -63,7 +63,7 @@ function TimelineTab() {
 					<Card
 						component={motion.div}
 						variants={item}
-						className="mb-8 w-full overflow-hidden"
+						className="mb-4 w-full overflow-hidden md:mb-8"
 					>
 						<Input
 							className="w-full p-6"

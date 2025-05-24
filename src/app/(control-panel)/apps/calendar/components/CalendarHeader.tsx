@@ -106,7 +106,7 @@ function CalendarHeader(props: CalendarHeaderProps) {
 						})
 					}
 				>
-					<FuseSvgIcon>lucide:circle-plus</FuseSvgIcon>
+					<FuseSvgIcon>lucide:calendar-plus</FuseSvgIcon>
 				</IconButton>
 
 				<CalendarViewMenu

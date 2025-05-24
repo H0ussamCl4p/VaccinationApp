@@ -24,7 +24,7 @@ function HelpCenterHome() {
 		<div className="flex min-w-0 flex-auto flex-col">
 			<ThemeProvider theme={mainThemeDark}>
 				<Box
-					className="relative overflow-hidden px-4 pt-8 pb-28 sm:px-16 sm:pt-20 sm:pb-32"
+					className="relative overflow-hidden px-4 pt-8 pb-20 sm:px-16 sm:pt-20 sm:pb-32"
 					sx={(theme) => ({
 						backgroundColor: 'primary.dark',
 						color: theme.palette.getContrastText(theme.palette.primary.main)
@@ -89,8 +89,8 @@ function HelpCenterHome() {
 					</svg>
 				</Box>
 			</ThemeProvider>
-			<div className="flex flex-col items-center px-6">
-				<div className="-mt-12 grid w-full max-w-sm grid-cols-1 gap-y-8 md:max-w-6xl md:grid-cols-3 md:gap-x-6 md:gap-y-0">
+			<div className="flex flex-col items-center px-4 md:px-6">
+				<div className="-mt-12 grid w-full max-w-sm grid-cols-1 gap-y-4 md:max-w-6xl md:grid-cols-3 md:gap-x-6 md:gap-y-0">
 					<Card
 						component={Link}
 						to="/apps/help-center/faqs"

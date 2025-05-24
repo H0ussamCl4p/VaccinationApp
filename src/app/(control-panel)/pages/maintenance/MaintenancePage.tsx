@@ -8,7 +8,7 @@ import Box from '@mui/material/Box';
 function MaintenancePage() {
 	return (
 		<div className="flex flex-1 flex-col items-center justify-center p-4">
-			<div className="w-full max-w-5xl text-center">
+			<div className="w-full max-w-xl text-center">
 				<motion.div
 					initial={{ opacity: 0, scale: 0.6 }}
 					animate={{ opacity: 1, scale: 1, transition: { delay: 0.1 } }}
@@ -172,7 +172,7 @@ function MaintenancePage() {
 			>
 				<Typography
 					variant="h1"
-					className="mt-12 text-center text-4xl leading-[1.25] font-extrabold tracking-tight sm:mt-24 md:text-7xl md:leading-none"
+					className="mt-12 text-center text-4xl leading-[1.25] font-extrabold tracking-tight md:text-7xl md:leading-none"
 				>
 					We are under scheduled maintenance.
 				</Typography>

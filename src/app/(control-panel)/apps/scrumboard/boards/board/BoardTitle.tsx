@@ -107,7 +107,7 @@ function BoardTitle() {
 			) : (
 				<div className="flex items-center justify-center gap-3">
 					<Typography
-						className="cursor-pointer text-xl leading-none font-extrabold tracking-tight sm:text-4xl"
+						className="cursor-pointer text-2xl leading-none font-extrabold tracking-tight sm:text-4xl"
 						onClick={handleOpenForm}
 						color="inherit"
 					>

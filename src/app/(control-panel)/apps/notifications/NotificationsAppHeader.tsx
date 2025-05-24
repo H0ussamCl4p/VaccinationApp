@@ -29,8 +29,6 @@ function NotificationsAppHeader() {
 
 		enqueueSnackbar(item.title, {
 			key: item.id,
-
-			// autoHideDuration: 3000,
 			content: (
 				<NotificationTemplate
 					item={item}
@@ -46,7 +44,7 @@ function NotificationsAppHeader() {
 
 	return (
 		<div className="container flex w-full">
-			<div className="flex min-w-0 flex-auto flex-col p-6 pb-0 sm:flex-row sm:items-center">
+			<div className="flex min-w-0 flex-auto flex-col p-4 pb-0 sm:flex-row sm:items-center md:p-6">
 				<div className="flex flex-auto flex-col">
 					<PageBreadcrumb className="mb-2" />
 
@@ -60,7 +58,7 @@ function NotificationsAppHeader() {
 						Lists all notifications
 					</Typography>
 				</div>
-				<div className="mt-6 flex items-center gap-2 sm:mx-2 sm:mt-0">
+				<div className="mt-3 flex items-center gap-2 sm:mx-2 sm:mt-0">
 					<Button
 						className="whitespace-nowrap"
 						onClick={demoNotification}
