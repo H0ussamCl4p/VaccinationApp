@@ -1,4 +1,4 @@
-import { FormControl, InputLabel, Select, MenuItem, Typography } from '@mui/material';
+import { FormControl, InputLabel, Select, MenuItem, Typography, Box } from '@mui/material';
 
 const sizeOptions = [
 	{ value: '1024x1024', label: '1024 x 1024' },
@@ -30,11 +30,11 @@ function SizeFormController(props: SizeFormControllerProps) {
 					>
 						<div className="space-between flex w-full items-center">
 							<Typography className="flex-1">{size.label}</Typography>
-							<div
-								className="mr-3 h-5 rounded-sm border border-gray-300"
-								style={{
+							<Box
+								className="h-5 rounded-sm border border-gray-300"
+								sx={{
 									aspectRatio: size.label.replace('x', '/'),
-									backgroundColor: 'rgba(0,0,0,0.1)'
+									backgroundColor: 'divider'
 								}}
 							/>
 						</div>

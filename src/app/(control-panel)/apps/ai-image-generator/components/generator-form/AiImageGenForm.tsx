@@ -26,6 +26,7 @@ import SizeFormController from './controllers/SizeFormController';
 import { AiImageGenPreset, AiImageGenSettings, AiImageGenApiResponse } from '../../api/types';
 import { useCreatePreset } from '../../api/hooks/presets/useCreatePreset';
 import { useCreateItem } from '../../api/hooks/items/useCreateItem';
+import clsx from 'clsx';
 
 type FormType = AiImageGenSettings;
 
@@ -51,7 +52,12 @@ const schema = z.object({
 	lighting: z.string().min(1, 'You must select a lighting')
 });
 
-function ImageGeneratorForm() {
+type AiImageGenFormProps = {
+	className?: string;
+};
+
+function AiImageGenForm(props: AiImageGenFormProps) {
+	const { className } = props;
 	const { mutate: createPreset } = useCreatePreset();
 	const { setConfigDialogOpen, apiKey, setLoading } = useAiImageGenAppContext();
 	const { mutate: createItem } = useCreateItem();
@@ -144,20 +150,10 @@ function ImageGeneratorForm() {
 
 	return (
 		<form
-			className="flex min-h-0 flex-col"
+			className={clsx('flex min-h-0 flex-col', className)}
 			onSubmit={handleSubmit(onSubmit)}
 		>
-			<div className="flex items-center justify-between px-4 py-3">
-				<Typography className="text-md flex items-center justify-between font-semibold">
-					Generate New Image
-				</Typography>
-
-				<PresetsMenu
-					onLoadPreset={handleOnLoadPreset}
-					onSavePreset={handleOnSavePreset}
-				/>
-			</div>
-			<div className="flex min-h-0 flex-col gap-4 overflow-y-auto px-4 py-2">
+			<div className="flex min-h-0 flex-col gap-8 overflow-y-auto px-4 md:px-8">
 				<FormSection>
 					<div className="flex flex-col gap-4">
 						<div className="flex flex-col gap-2">
@@ -276,10 +272,9 @@ function ImageGeneratorForm() {
 					<div className="mb-8 flex justify-center">
 						<Box
 							sx={{
-								backgroundColor: (theme) =>
-									`rgba(${theme.vars.palette.background.defaultChannel} / 0.7)`,
-								color: (theme) => theme.palette.text.secondary,
-								border: (theme) => `1px dashed ${theme.palette.divider}`,
+								backgroundColor: (theme) => theme.vars.palette.divider,
+								color: (theme) => theme.vars.palette.text.secondary,
+								border: (theme) => `1px dashed ${theme.vars.palette.divider}`,
 								width: '150px',
 								aspectRatio: formData.size.replace('x', '/')
 							}}
@@ -339,12 +334,16 @@ function ImageGeneratorForm() {
 					</div>
 				</FormSection>
 			</div>
-			<div className="flex justify-end p-4">
+			<div className="flex justify-end gap-2 p-4">
+				<PresetsMenu
+					fullWidth
+					onLoadPreset={handleOnLoadPreset}
+					onSavePreset={handleOnSavePreset}
+				/>
 				<Button
 					fullWidth
 					variant="contained"
 					color="secondary"
-					size="small"
 					type="submit"
 					disabled={!isValid}
 				>
@@ -355,4 +354,4 @@ function ImageGeneratorForm() {
 	);
 }
 
-export default ImageGeneratorForm;
+export default AiImageGenForm;

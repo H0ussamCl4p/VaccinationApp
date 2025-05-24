@@ -1,19 +1,32 @@
 import { useEffect, useMemo, useState } from 'react';
 import { styled } from '@mui/material/styles';
-import FusePageCarded from '@fuse/core/FusePageCarded';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import { CircularProgress, Backdrop } from '@mui/material';
-import AiImageGenHeader from './components/AiImageGenHeader';
 import AiImageGenSidebarContent from './components/AiImageGenSidebarContent';
 import AiImageGenContent from './components/AiImageGenContent';
 import AiImageGenAppContext from './contexts/AiImageGenAppContext';
 import { AiImageGenItem } from './api/types';
+import FusePageSimple from '@fuse/core/FusePageSimple';
 
-const Root = styled(FusePageCarded)(() => ({
-	'& .FusePageCarded-leftSidebar': {
-		'& .FusePageCarded-sidebarContent': {
-			maxHeight: '100%'
-		}
+const Root = styled(FusePageSimple)(({ theme }) => ({
+	'& .FusePageSimple-contentWrapper': {
+		paddingTop: 2,
+		paddingLeft: 2
+	},
+	'& .FusePageSimple-content': {
+		boxShadow: theme.vars.shadows[2],
+		borderRadius: '12px 0 0 0',
+		[theme.breakpoints.down('md')]: {
+			borderRadius: '12px 12px 0 0'
+		},
+		backgroundColor: theme.vars.palette.background.paper
+	},
+	'& .FusePageSimple-sidebarWrapper': {
+		border: 'none'
+	},
+	'& .FusePageSimple-sidebarContent': {
+		backgroundColor: theme.vars.palette.background.default,
+		maxHeight: '100%'
 	}
 }));
 
@@ -53,8 +66,7 @@ function AiImageGenApp() {
 		<AiImageGenAppContext value={contextValue}>
 			<>
 				<Root
-					header={<AiImageGenHeader onSetSidebarOpen={setLeftSidebarOpen} />}
-					content={<AiImageGenContent />}
+					content={<AiImageGenContent onSetSidebarOpen={setLeftSidebarOpen} />}
 					leftSidebarProps={{
 						open: leftSidebarOpen,
 						onClose: () => {

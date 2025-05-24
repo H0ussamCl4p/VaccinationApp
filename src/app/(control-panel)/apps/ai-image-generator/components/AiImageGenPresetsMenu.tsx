@@ -4,14 +4,15 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import PresetsDialog from '../dialogs/preset/AiImageGenPresetsDialog';
 import SavePresetDialog from '../dialogs/save-preset/AiImageGenSavePresetDialog';
 import { AiImageGenPreset } from '../api/types';
+import { ButtonProps } from '@mui/material/Button';
 
-type AiImageGenPresetsMenuProps = {
+type AiImageGenPresetsMenuProps = ButtonProps & {
 	onLoadPreset: (preset: AiImageGenPreset) => void;
 	onSavePreset: (name: string) => void;
 };
 
 function AiImageGenPresetsMenu(props: AiImageGenPresetsMenuProps) {
-	const { onLoadPreset, onSavePreset } = props;
+	const { onLoadPreset, onSavePreset, ...rest } = props;
 	const [presetMenuAnchor, setPresetMenuAnchor] = useState<null | HTMLElement>(null);
 	const [savePresetDialog, setSavePresetDialog] = useState(false);
 	const [loadPresetDialog, setLoadPresetDialog] = useState(false);
@@ -24,14 +25,10 @@ function AiImageGenPresetsMenu(props: AiImageGenPresetsMenuProps) {
 	return (
 		<>
 			<Button
-				className="border-divider max-h-6 min-h-0 gap-1 rounded-sm border px-1 text-sm"
-				variant="outlined"
-				size="small"
+				variant="contained"
 				onClick={(e) => setPresetMenuAnchor(e.currentTarget)}
 				startIcon={<FuseSvgIcon>lucide:settings-2</FuseSvgIcon>}
-				classes={{
-					icon: 'm-0'
-				}}
+				{...rest}
 			>
 				Presets
 			</Button>
@@ -40,8 +37,8 @@ function AiImageGenPresetsMenu(props: AiImageGenPresetsMenuProps) {
 				anchorEl={presetMenuAnchor}
 				open={Boolean(presetMenuAnchor)}
 				onClose={() => setPresetMenuAnchor(null)}
-				transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-				anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+				transformOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+				anchorOrigin={{ horizontal: 'left', vertical: 'top' }}
 			>
 				<MenuItem
 					onClick={() => {

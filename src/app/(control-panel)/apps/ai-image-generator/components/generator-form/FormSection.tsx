@@ -1,4 +1,3 @@
-import { lighten } from '@mui/system';
 import { Box, Typography } from '@mui/material';
 
 type FormSectionProps = {
@@ -10,15 +9,7 @@ function FormSection(props: FormSectionProps) {
 	const { children, title } = props;
 
 	return (
-		<Box
-			className="flex w-full flex-col gap-2 rounded-xs border p-3"
-			sx={(theme) => ({
-				backgroundColor: lighten(theme.palette.background.default, 0.02),
-				...theme.applyStyles('light', {
-					backgroundColor: lighten(theme.palette.background.default, 0.4)
-				})
-			})}
-		>
+		<Box className="flex w-full flex-col gap-2">
 			{title && (
 				<Typography
 					className="text-xs font-semibold"
@@ -27,7 +18,7 @@ function FormSection(props: FormSectionProps) {
 					{title}
 				</Typography>
 			)}
-			<div className="">{children}</div>
+			<div>{children}</div>
 		</Box>
 	);
 }

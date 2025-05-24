@@ -1,20 +1,17 @@
 import { Typography } from '@mui/material';
+import clsx from 'clsx';
 import { motion } from 'motion/react';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
-import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
-import IconButton from '@mui/material/IconButton';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import ConfigDialog from '../dialogs/config/AiImageGenConfigDialog';
 
 type AiImageGenHeaderProps = {
-	onSetSidebarOpen: (open: boolean) => void;
+	className?: string;
 };
 
-function AiImageGenHeader({ onSetSidebarOpen }: AiImageGenHeaderProps) {
-	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
+function AiImageGenHeader(props: AiImageGenHeaderProps) {
+	const { className } = props;
 
 	return (
-		<div className="relative flex flex-1 flex-col py-2 sm:py-4">
+		<div className={clsx('relative flex flex-col', className)}>
 			<PageBreadcrumb className="mb-2" />
 			<div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
 				<motion.span
@@ -24,22 +21,10 @@ function AiImageGenHeader({ onSetSidebarOpen }: AiImageGenHeaderProps) {
 						transition: { delay: 0.2 }
 					}}
 				>
-					<Typography className="text-3xl font-semibold tracking-tight">
+					<Typography className="text-2xl font-semibold tracking-tight">
 						AI Image Generator (DALL-E 3)
 					</Typography>
 				</motion.span>
-				<div className="flex w-full flex-1 items-center gap-2 sm:w-auto sm:justify-end">
-					{isMobile && (
-						<IconButton
-							onClick={() => onSetSidebarOpen(true)}
-							aria-label="open left sidebar"
-							className="border-divider rounded-md border"
-						>
-							<FuseSvgIcon>lucide:menu</FuseSvgIcon>
-						</IconButton>
-					)}
-					<ConfigDialog />
-				</div>
 			</div>
 		</div>
 	);
