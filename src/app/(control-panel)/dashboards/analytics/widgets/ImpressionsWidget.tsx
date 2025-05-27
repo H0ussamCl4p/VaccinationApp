@@ -16,7 +16,7 @@ function Impressions() {
 	const theme = useTheme();
 	const { data: widget } = useGetWidget<ImressionsWidgetType>('impressions');
 
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const amount = widget?.amount;
 	const labels = widget?.labels;
 

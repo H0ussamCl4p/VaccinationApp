@@ -16,7 +16,7 @@ function SummaryWidget() {
 	const { data: widget, isLoading } = useGetWidget<WidgetDataType>('summary');
 
 	const data = widget?.data;
-	const ranges = widget?.ranges;
+	const ranges = widget?.ranges || [];
 	const currentRangeDefault = widget?.currentRange;
 
 	const [currentRange, setCurrentRange] = useState<RangeType>(currentRangeDefault as RangeType);

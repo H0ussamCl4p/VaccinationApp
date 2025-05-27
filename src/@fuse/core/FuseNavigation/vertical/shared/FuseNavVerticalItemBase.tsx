@@ -130,6 +130,7 @@ function FuseNavVerticalItemBase(props: FuseNavVerticalBaseProps) {
 								: 'rgba(255, 255, 255, .1)!important'
 					}
 				}}
+				color="inherit"
 				onClick={handleClick}
 				aria-label={item.title}
 				aria-expanded={open}

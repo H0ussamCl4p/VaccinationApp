@@ -13,7 +13,7 @@
 }
 
 * :focus {
-     outline: none !important;
+     /* outline: none !important; */
 }
 
 html {
@@ -113,11 +113,11 @@ body.no-animate *::after {
 }
 
 button:focus {
-    outline: none;
+    /* outline: none; */
 }
 
 :focus {
-    outline-color: transparent;
+    /* outline-color: transparent; */
 }
 
 /*fullcalendar Fix*/

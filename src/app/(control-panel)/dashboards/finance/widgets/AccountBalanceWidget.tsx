@@ -15,7 +15,7 @@ import { useGetWidget } from '../api/hooks/widgets/useGetWidget';
 function AccountBalanceWidget() {
 	const { data: widget, isLoading } = useGetWidget<AccountBalanceWidgetType>('accountBalance');
 
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const growRate = widget?.growRate;
 	const ami = widget?.ami;
 

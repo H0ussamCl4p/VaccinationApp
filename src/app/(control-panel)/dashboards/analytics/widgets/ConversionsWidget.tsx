@@ -16,7 +16,7 @@ function ConversionsWidget() {
 	const theme = useTheme();
 	const { data: widget } = useGetWidget<ConversionsWidgetType>('conversions');
 
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const amount = widget?.amount;
 	const labels = widget?.labels;
 

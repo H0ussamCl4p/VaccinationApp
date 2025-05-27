@@ -16,7 +16,7 @@ function AgeWidget() {
 	const theme = useTheme();
 	const { data: widget } = useGetWidget<AgeWidgetModelType>('age');
 
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const labels = widget?.labels;
 	const uniqueVisitors = widget?.uniqueVisitors;
 	const [awaitRender, setAwaitRender] = useState(true);

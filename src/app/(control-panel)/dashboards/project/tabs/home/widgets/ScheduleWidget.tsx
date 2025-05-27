@@ -17,8 +17,8 @@ import { useGetWidget } from '../../../api/hooks/widgets/useGetWidget';
 function ScheduleWidget() {
 	const { data: widget, isLoading } = useGetWidget<ScheduleDataType>('schedule');
 
-	const series = widget?.series;
-	const ranges = widget?.ranges;
+	const series = widget?.series || [];
+	const ranges = widget?.ranges || [];
 	const [tabValue, setTabValue] = useState(0);
 	const currentRange = Object.keys(ranges)[tabValue];
 

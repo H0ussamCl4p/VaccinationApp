@@ -17,7 +17,7 @@ function VisitorsVsPageViewsWidget() {
 	const theme = useTheme();
 	const { data: widget } = useGetWidget<VisitorsVsPageViewsType>('visitorsVsPageViews');
 
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const averageRatio = widget?.averageRatio;
 	const predictedRatio = widget?.predictedRatio;
 	const overallScore = widget?.overallScore;

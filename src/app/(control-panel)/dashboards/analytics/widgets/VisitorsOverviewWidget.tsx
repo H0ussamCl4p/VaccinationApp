@@ -19,8 +19,8 @@ function VisitorsOverviewWidget() {
 	const contrastTheme = useContrastMainTheme(theme.palette.primary.dark);
 	const { data: widget } = useGetWidget<VisitorsVsPageViewsType>('visitors');
 
-	const series = widget?.series;
-	const ranges = widget?.ranges;
+	const series = widget?.series || [];
+	const ranges = widget?.ranges || [];
 	const [tabValue, setTabValue] = useState(0);
 	const currentRange = Object.keys(ranges || {})[tabValue];
 

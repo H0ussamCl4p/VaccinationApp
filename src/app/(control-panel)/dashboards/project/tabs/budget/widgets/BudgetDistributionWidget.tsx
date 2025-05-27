@@ -16,7 +16,7 @@ function BudgetDistributionWidget() {
 	const { data: widget, isLoading } = useGetWidget<BudgetDistributionDataType>('budgetDistribution');
 
 	const categories = widget?.categories;
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const theme = useTheme();
 
 	const chartOptions: ApexOptions = {

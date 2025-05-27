@@ -219,7 +219,7 @@ function AccountTab() {
 													className: 'items-start gap-2',
 													startAdornment: (
 														<FuseSvgIcon
-															className="mt-1.5"
+															className="mt-1"
 															color="action"
 														>
 															lucide:align-left

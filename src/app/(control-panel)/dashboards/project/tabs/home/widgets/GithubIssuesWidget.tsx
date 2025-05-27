@@ -21,8 +21,8 @@ function GithubIssuesWidget() {
 	const { data: widget, isLoading } = useGetWidget<GithubIssuesDataType>('githubIssues');
 
 	const overview = widget?.overview;
-	const series = widget?.series;
-	const ranges = widget?.ranges;
+	const series = widget?.series || [];
+	const ranges = widget?.ranges || [];
 	const labels = widget?.labels;
 	const currentRange = Object.keys(ranges || {})[tabValue];
 

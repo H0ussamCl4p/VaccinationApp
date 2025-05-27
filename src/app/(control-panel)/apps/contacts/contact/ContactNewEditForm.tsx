@@ -488,7 +488,7 @@ function ContactForm(props: ContactFormProps) {
 												startAdornment: (
 													<FuseSvgIcon
 														color="action"
-														className="mt-1.5"
+														className="mt-1"
 													>
 														lucide:align-left
 													</FuseSvgIcon>

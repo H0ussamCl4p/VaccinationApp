@@ -17,7 +17,7 @@ function YearlyExpensesWidget() {
 	const { data: widget, isLoading } = useGetWidget<ExpensesDataType>('yearlyExpenses');
 
 	const amount = widget?.amount;
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const labels = widget?.labels;
 	const theme = useTheme();
 

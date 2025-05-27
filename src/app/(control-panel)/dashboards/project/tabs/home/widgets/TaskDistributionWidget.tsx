@@ -17,9 +17,9 @@ function TaskDistributionWidget() {
 	const { data: widget, isLoading } = useGetWidget<TaskDistributionDataType>('taskDistribution');
 
 	const overview = widget?.overview;
-	const series = widget?.series;
+	const series = widget?.series || [];
 	const labels = widget?.labels;
-	const ranges = widget?.ranges;
+	const ranges = widget?.ranges || [];
 
 	const [tabValue, setTabValue] = useState(0);
 	const currentRange = Object.keys(ranges || {})[tabValue];
