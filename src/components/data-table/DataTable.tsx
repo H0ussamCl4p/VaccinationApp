@@ -86,18 +86,23 @@ function DataTable<TData>(props: MaterialReactTableProps<TData>) {
 					variant: 'outlined',
 					size: 'small',
 					sx: {
+						'& .MuiInputAdornment-root': {
+							padding: 0,
+							margin: 0
+						},
 						'& .MuiInputBase-root': {
-							padding: '0px 8px',
-							height: '32px!important',
-							minHeight: '32px!important'
+							padding: 0
+						},
+						'& .MuiInputBase-input': {
+							padding: 0
 						}
 					}
 				},
 				muiSelectAllCheckboxProps: {
-					className: 'w-12'
+					size: 'small'
 				},
 				muiSelectCheckboxProps: {
-					className: 'w-12'
+					size: 'small'
 				},
 				muiTableBodyRowProps: ({ row, table }) => {
 					const { density } = table.getState();

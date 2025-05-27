@@ -105,7 +105,7 @@ function generateContainedButtonStyles(color: string) {
  * @param value rem equivalent
  * @returns rem equivalent
  */
-function spacing(value: number) {
+export function spacing(value: number) {
 	return `calc(var(--mui-spacing) * ${value / 0.5 / 16})`;
 }
 
@@ -600,6 +600,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			},
 			styleOverrides: {
 				root: {
+					height: 'auto!important',
 					minHeight: spacing(32),
 					'&.MuiInputBase-sizeSmall': {
 						minHeight: spacing(28)

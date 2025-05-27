@@ -19,8 +19,8 @@ function Navigation(props: NavigationProps) {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	return useMemo(() => {
-		function handleItemClick() {
-			if (isMobile) {
+		function handleItemClick(item) {
+			if (item?.url && isMobile) {
 				closeMobileNavbar();
 			}
 		}
