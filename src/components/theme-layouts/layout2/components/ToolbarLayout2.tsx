@@ -54,7 +54,7 @@ function ToolbarLayout2(props: ToolbarLayout2Props) {
 					</div>
 					{!isMobile && (
 						<UserMenu
-							className="border border-solid"
+							className="border-divider border border-solid"
 							arrowIcon="lucide:chevron-down"
 							popoverProps={{
 								anchorOrigin: {

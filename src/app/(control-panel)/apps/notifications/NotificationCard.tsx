@@ -74,7 +74,7 @@ function NotificationCard(props: NotificationCardProps) {
 			>
 				{item.icon && !item.image && (
 					<Box
-						sx={{ backgroundColor: darken(bgColor, contrastTheme.palette.mode === 'dark' ? 0.3 : 0.1) }}
+						sx={{ backgroundColor: contrastTheme.palette.divider }}
 						className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
 					>
 						<FuseSvgIcon

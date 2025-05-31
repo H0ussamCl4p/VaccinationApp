@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { styled } from '@mui/material/styles';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import { CircularProgress, Backdrop } from '@mui/material';
 import AiImageGenSidebarContent from './components/AiImageGenSidebarContent';
 import AiImageGenContent from './components/AiImageGenContent';
-import AiImageGenAppContext from './contexts/AiImageGenAppContext';
-import { AiImageGenItem } from './api/types';
 import FusePageSimple from '@fuse/core/FusePageSimple';
+import { AiImageGenAppContextProvider } from './contexts/AiImageGenAppContext/AiImageGenAppContextProvider';
+import { useAiImageGenAppContext } from './contexts/AiImageGenAppContext/useAiImageGenAppContext';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-contentWrapper': {
@@ -31,12 +31,9 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 }));
 
 function AiImageGenApp() {
-	const [apiKey, setApiKey] = useState('');
-	const [selectedItem, setSelectedItem] = useState<AiImageGenItem | null>(null);
-	const [configDialogOpen, setConfigDialogOpen] = useState(false);
-	const [loading, setLoading] = useState(false);
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 	const [leftSidebarOpen, setLeftSidebarOpen] = useState(!isMobile);
+	const { loading } = useAiImageGenAppContext();
 
 	useEffect(() => {
 		setLeftSidebarOpen(!isMobile);
@@ -48,45 +45,37 @@ function AiImageGenApp() {
 		}
 	}, [isMobile, loading]);
 
-	const contextValue = useMemo(
-		() => ({
-			apiKey,
-			setApiKey,
-			configDialogOpen,
-			setConfigDialogOpen,
-			selectedItem,
-			setSelectedItem,
-			loading,
-			setLoading
-		}),
-		[configDialogOpen, setConfigDialogOpen, apiKey, setApiKey, selectedItem, setSelectedItem, loading, setLoading]
-	);
-
 	return (
-		<AiImageGenAppContext value={contextValue}>
-			<>
-				<Root
-					content={<AiImageGenContent onSetSidebarOpen={setLeftSidebarOpen} />}
-					leftSidebarProps={{
-						open: leftSidebarOpen,
-						onClose: () => {
-							setLeftSidebarOpen(false);
-						},
-						content: <AiImageGenSidebarContent />,
-						width: 320
-					}}
-					scroll={isMobile ? 'page' : 'content'}
-				/>
+		<>
+			<Root
+				content={<AiImageGenContent onSetSidebarOpen={setLeftSidebarOpen} />}
+				leftSidebarProps={{
+					open: leftSidebarOpen,
+					onClose: () => {
+						setLeftSidebarOpen(false);
+					},
+					content: <AiImageGenSidebarContent />,
+					width: 320
+				}}
+				scroll={isMobile ? 'page' : 'content'}
+			/>
 
-				<Backdrop
-					open={loading}
-					className="z-50"
-				>
-					<CircularProgress color="secondary" />
-				</Backdrop>
-			</>
-		</AiImageGenAppContext>
+			<Backdrop
+				open={loading}
+				className="z-50"
+			>
+				<CircularProgress color="secondary" />
+			</Backdrop>
+		</>
 	);
 }
 
-export default AiImageGenApp;
+const AiImageGenAppWrapper = () => {
+	return (
+		<AiImageGenAppContextProvider>
+			<AiImageGenApp />
+		</AiImageGenAppContextProvider>
+	);
+};
+
+export default AiImageGenAppWrapper;

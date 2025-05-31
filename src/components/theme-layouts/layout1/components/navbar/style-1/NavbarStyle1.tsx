@@ -5,7 +5,7 @@ import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import NavbarStyle1Content from './NavbarStyle1Content';
 import { Layout1ConfigDefaultsType } from '@/components/theme-layouts/layout1/Layout1Config';
-import { useNavbar } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext';
+import { useNavbarContext } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext/useNavbarContext';
 
 const navbarWidth = 280;
 
@@ -82,12 +82,18 @@ function NavbarStyle1() {
 	const settings = useFuseLayoutSettings();
 	const config = settings.config as Layout1ConfigDefaultsType;
 
-	const { isOpen: isNavbarOpen, mobileOpen: isNavbarMobileOpen, reset: resetNavbar, closeMobileNavbar } = useNavbar();
+	const {
+		isOpen: isNavbarOpen,
+		mobileOpen: isNavbarMobileOpen,
+		reset: resetNavbar,
+		closeMobileNavbar
+	} = useNavbarContext();
 
 	useEffect(() => {
 		return () => {
 			resetNavbar();
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	return (

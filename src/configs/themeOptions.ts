@@ -20,6 +20,24 @@ const themeOptions = [
 		}
 	},
 	{
+		id: 'Legacy',
+		section: {
+			main: themesConfig.legacy,
+			navbar: themesConfig.legacyDark,
+			toolbar: themesConfig.legacy,
+			footer: themesConfig.legacy
+		}
+	},
+	{
+		id: 'Legacy Dark',
+		section: {
+			main: themesConfig.legacyDark,
+			navbar: themesConfig.legacyDark,
+			toolbar: themesConfig.legacyDark,
+			footer: themesConfig.legacyDark
+		}
+	},
+	{
 		id: 'Charcoal Teal',
 		section: {
 			main: themesConfig.charcoalTeal,

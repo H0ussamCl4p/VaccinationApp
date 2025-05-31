@@ -24,12 +24,12 @@ import NoteModel from '../../models/NoteModel';
 import NoteReminderLabel from '../NoteReminderLabel';
 import NoteLabel from '../NoteLabel';
 import { NotesNote } from '../../api/types';
-import { useNotesApp } from '../../contexts/NotesAppContext';
 import NoteListItemModel from '../../models/NoteListItemModel';
 import { useNotesList } from '../../api/hooks/notes/useNotesList';
 import { useCreateNote } from '../../api/hooks/notes/useCreateNote';
 import { useDeleteNote } from '../../api/hooks/notes/useDeleteNote';
 import { useUpdateNote } from '../../api/hooks/notes/useUpdateNote';
+import { useNotesAppContext } from '../../contexts/NotesAppContext/useNotesAppContext';
 /**
  * Form Validation Schema
  */
@@ -95,7 +95,7 @@ function NoteForm(props: NoteFormProps) {
 	const { mutate: createNote } = useCreateNote();
 
 	const { data: notes } = useNotesList();
-	const { noteDialogId } = useNotesApp();
+	const { noteDialogId } = useNotesAppContext();
 
 	const note = useMemo(() => _.find(notes, { id: noteDialogId }), [noteDialogId, notes]);
 

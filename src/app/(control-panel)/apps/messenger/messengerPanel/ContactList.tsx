@@ -10,7 +10,7 @@ import { useCreateChat } from '../api/hooks/chats/useCreateChat';
 import { useChats } from '../api/hooks/chats/useChats';
 import { useContacts } from '../api/hooks/contacts/useContacts';
 import { useProfile } from '../api/hooks/profile/useProfile';
-import { useMessengerPanel } from './contexts/MessengerPanelContext';
+import { useMessengerPanelContext } from './contexts/MessengerPanelContext/useMessengerPanelContext';
 const Root = styled(FuseScrollbars)(({ theme }) => ({
 	background: theme.vars.palette.background.paper
 }));
@@ -36,7 +36,7 @@ type ContactListProps = {
  */
 function ContactList(props: ContactListProps) {
 	const { className } = props;
-	const { selectedChatId, openChatPanel, setSelectedChatId } = useMessengerPanel();
+	const { selectedChatId, openChatPanel, setSelectedChatId } = useMessengerPanelContext();
 	const contactListScroll = useRef<HTMLDivElement>(null);
 	const { data: user } = useProfile();
 

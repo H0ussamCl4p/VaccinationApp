@@ -5,7 +5,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
 import ItemIcon from './ItemIcon';
 import { FileManagerItem } from '../api/types';
-import { useFileManager } from '../context/FileManagerContext';
+import { useFileManagerAppContext } from '../contexts/FileManagerAppContext/useFileManagerAppContext';
 
 type FolderItemProps = {
 	item: FileManagerItem;
@@ -16,7 +16,7 @@ type FolderItemProps = {
  */
 function FolderItem(props: FolderItemProps) {
 	const { item } = props;
-	const { setSelectedItemId } = useFileManager();
+	const { setSelectedItemId } = useFileManagerAppContext();
 
 	if (!item) {
 		return null;

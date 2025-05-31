@@ -1,6 +1,6 @@
 import IconButton from '@mui/material/IconButton';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useMessengerPanel } from './contexts/MessengerPanelContext';
+import { useMessengerPanelContext } from './contexts/MessengerPanelContext/useMessengerPanelContext';
 
 type ChatPanelToggleButtonProps = {
 	children?: React.ReactNode;
@@ -11,7 +11,7 @@ type ChatPanelToggleButtonProps = {
  */
 function MessengerPanelToggleButton(props: ChatPanelToggleButtonProps) {
 	const { children = <FuseSvgIcon>lucide:message-square-text</FuseSvgIcon> } = props;
-	const { toggleChatPanel } = useMessengerPanel();
+	const { toggleChatPanel } = useMessengerPanelContext();
 
 	return <IconButton onClick={() => toggleChatPanel()}>{children}</IconButton>;
 }

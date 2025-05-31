@@ -5,7 +5,6 @@ import Typography from '@mui/material/Typography';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import { SyntheticEvent, useState } from 'react';
 import clsx from 'clsx';
-import { styled } from '@mui/material/styles';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { Faq } from '../../api/types';
 
@@ -21,14 +20,6 @@ const item = {
 	hidden: { opacity: 0, y: 20 },
 	show: { opacity: 1, y: 0 }
 };
-
-const StyledAccordion = styled(Accordion)(() => ({
-	border: 'none!important',
-	borderRadius: '8px!important',
-	'&:before': {
-		display: 'none'
-	}
-}));
 
 type FaqListProps = {
 	list: Faq[];

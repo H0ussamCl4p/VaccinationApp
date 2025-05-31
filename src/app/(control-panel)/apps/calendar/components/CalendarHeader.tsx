@@ -7,8 +7,8 @@ import FullCalendar from '@fullcalendar/react';
 import { DatesSetArg } from '@fullcalendar/core';
 import { RefObject } from 'react';
 import { useMainTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
-import { useCalendarApp } from '../contexts/CalendarAppContext';
 import CalendarViewMenu from './CalendarViewMenu';
+import { useCalendarAppContext } from '../contexts/CalendarAppContext/useCalendarAppContext';
 
 type CalendarHeaderProps = {
 	calendarRef: RefObject<FullCalendar | null>;
@@ -21,7 +21,7 @@ type CalendarHeaderProps = {
  */
 function CalendarHeader(props: CalendarHeaderProps) {
 	const { calendarRef, currentDate, onToggleLeftSidebar } = props;
-	const { openNewEventDialog } = useCalendarApp();
+	const { openNewEventDialog } = useCalendarAppContext();
 	const mainTheme = useMainTheme();
 	const calendarApi = () => calendarRef.current.getApi();
 

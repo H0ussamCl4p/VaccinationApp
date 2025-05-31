@@ -161,7 +161,7 @@ function SecurityTab() {
 													onChange={(ev) => {
 														onChange(ev.target.checked);
 													}}
-													checked={value}
+													checked={value || false}
 													name="twoStepVerification"
 												/>
 											}
@@ -192,7 +192,7 @@ function SecurityTab() {
 													onChange={(ev) => {
 														onChange(ev.target.checked);
 													}}
-													checked={value}
+													checked={value || false}
 													name="askPasswordChange"
 												/>
 											}

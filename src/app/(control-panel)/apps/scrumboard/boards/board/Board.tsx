@@ -10,7 +10,7 @@ import { useParams } from 'react-router';
 import { useScrumboardReorder } from '../../api/hooks/order/useScrumboardReorder';
 import { useSnackbar } from 'notistack';
 
-const Root = styled(FusePageSimple)(({ theme }) => ({
+const Root = styled(FusePageSimple)(() => ({
 	'& .container': {
 		maxWidth: '100%!important'
 	},

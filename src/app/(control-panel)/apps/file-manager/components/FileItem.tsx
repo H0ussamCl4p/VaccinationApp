@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import ItemIcon from './ItemIcon';
 import { FileManagerItem } from '../api/types';
-import { useFileManager } from '../context/FileManagerContext';
+import { useFileManagerAppContext } from '../contexts/FileManagerAppContext/useFileManagerAppContext';
 
 type FileItemProps = {
 	item: FileManagerItem;
@@ -13,7 +13,7 @@ type FileItemProps = {
  */
 function FileItem(props: FileItemProps) {
 	const { item } = props;
-	const { setSelectedItemId } = useFileManager();
+	const { setSelectedItemId } = useFileManagerAppContext();
 
 	if (!item) {
 		return null;

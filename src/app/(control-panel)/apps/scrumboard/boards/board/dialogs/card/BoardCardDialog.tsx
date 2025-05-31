@@ -1,12 +1,12 @@
 import Dialog from '@mui/material/Dialog';
 import BoardCardForm from './BoardCardForm';
-import { useScrumboardApp } from '../../../../contexts/ScrumboardAppContext';
+import { useScrumboardAppContext } from '../../../../contexts/ScrumboardAppContext/useScrumboardAppContext';
 
 /**
  * The board card dialog component.
  */
 function BoardCardDialog() {
-	const { cardDialog, closeCardDialog } = useScrumboardApp();
+	const { cardDialog, closeCardDialog } = useScrumboardAppContext();
 
 	return (
 		<Dialog

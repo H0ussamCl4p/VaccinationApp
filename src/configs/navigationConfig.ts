@@ -18,7 +18,7 @@ const navigationConfig: FuseNavItemType[] = [
 		title: 'Dashboards',
 		subtitle: 'Unique dashboard designs',
 		type: 'group',
-		icon: 'lucide:house',
+		icon: 'lucide:layout-dashboard',
 		translate: 'DASHBOARDS',
 		children: [
 			{
@@ -767,6 +767,13 @@ const navigationConfig: FuseNavItemType[] = [
 						url: '/pages/search/modern'
 					}
 				]
+			},
+			{
+				id: 'fuse-theme-www',
+				title: 'fusetheme.com',
+				type: 'link',
+				url: 'https://www.fusetheme.com',
+				icon: 'lucide:link-2'
 			}
 		]
 	}

@@ -7,7 +7,8 @@ import FuseSvgIcon from '../../../FuseSvgIcon';
 import { FuseNavItemType } from '../../types/FuseNavItemType';
 import isUrlInChildren from '../../isUrlInChildren';
 import usePathname from '@fuse/hooks/usePathname';
-import { Link } from '@mui/material';
+import Link from '@fuse/core/Link';
+
 export type FuseNavVerticalBaseProps = {
 	item: FuseNavItemType;
 	nestedLevel?: number;
@@ -47,6 +48,9 @@ function FuseNavVerticalItemBase(props: FuseNavVerticalBaseProps) {
 
 	const pathname = usePathname();
 
+	const isGroup = useMemo(() => item.type === 'group', [item.type]);
+	const isCollapsable = useMemo(() => item.type === 'collapse', [item.type]);
+
 	const buttonComponent = useMemo(() => {
 		if (component) {
 			return component;
@@ -62,9 +66,6 @@ function FuseNavVerticalItemBase(props: FuseNavVerticalBaseProps) {
 
 		return 'div';
 	}, [component, item.url]);
-
-	const isGroup = useMemo(() => item.type === 'group', [item.type]);
-	const isCollapsable = useMemo(() => item.type === 'collapse', [item.type]);
 	const [open, setOpen] = useState(() => needsToBeOpened(pathname, item));
 
 	useEffect(() => {

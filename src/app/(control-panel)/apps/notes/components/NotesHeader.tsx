@@ -4,8 +4,8 @@ import Typography from '@mui/material/Typography';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import NotesSearch from './NotesSearch';
-import { useNotesApp } from '../contexts/NotesAppContext';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
+import { useNotesAppContext } from '../contexts/NotesAppContext/useNotesAppContext';
 
 type NotesHeaderProps = {
 	onSetSidebarOpen: (open: boolean) => void;
@@ -18,7 +18,7 @@ function NotesHeader(props: NotesHeaderProps) {
 	const { onSetSidebarOpen } = props;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
-	const { variateDesc, toggleVariateDescSize } = useNotesApp();
+	const { variateDesc, toggleVariateDescSize } = useNotesAppContext();
 
 	return (
 		<div className="container flex w-full">

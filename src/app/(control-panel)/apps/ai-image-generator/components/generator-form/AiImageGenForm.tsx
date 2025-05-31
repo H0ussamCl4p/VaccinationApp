@@ -20,7 +20,7 @@ import lightingPresets from '../../constants/lightingPresets';
 import StyleSelectFormController from './controllers/StyleSelectFormController';
 import PresetsMenu from '../AiImageGenPresetsMenu';
 import FormSection from './FormSection';
-import useAiImageGenAppContext from '../../contexts/useAiImageGenAppContext';
+import useAiImageGenAppContext from '../../contexts/AiImageGenAppContext/useAiImageGenAppContext';
 import artStylePresets from '../../constants/artStylePresets';
 import SizeFormController from './controllers/SizeFormController';
 import { AiImageGenPreset, AiImageGenSettings, AiImageGenApiResponse } from '../../api/types';

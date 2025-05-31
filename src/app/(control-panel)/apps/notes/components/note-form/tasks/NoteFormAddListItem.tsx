@@ -38,7 +38,7 @@ function NoteFormAddListItem(props: NoteFormAddListItemProps) {
 		resolver: zodResolver(schema)
 	});
 
-	const { isValid, dirtyFields, errors } = formState;
+	const { isValid, dirtyFields } = formState;
 
 	function onSubmit(data: FormType) {
 		onListItemAdd(NoteListItemModel(data));

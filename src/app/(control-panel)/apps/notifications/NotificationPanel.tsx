@@ -16,7 +16,7 @@ import { useDeleteNotifications } from './api/hooks/useDeleteNotifications';
 import { useCreateNotification } from './api/hooks/useCreateNotification';
 import NotificationModel from './models/NotificationModel';
 import NotificationTemplate from './NotificationTemplate';
-import { useNotificationPanel } from './contexts/NotificationPanelContext';
+import { useNotificationPanelContext } from './contexts/NotificationPanelContext/useNotificationPanelContext';
 
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
 	'& .MuiDrawer-paper': {
@@ -35,7 +35,7 @@ function NotificationPanel() {
 	const { mutate: deleteNotifications } = useDeleteNotifications();
 	const { mutate: addNotification } = useCreateNotification();
 	const { enqueueSnackbar, closeSnackbar } = useSnackbar();
-	const { isOpen, close, toggle } = useNotificationPanel();
+	const { isOpen, close, toggle } = useNotificationPanelContext();
 
 	useEffect(() => {
 		if (isOpen) {

@@ -38,7 +38,7 @@ import {
 	ScrumboardMember
 } from '../../../../api/types';
 import setIn from '@/utils/setIn';
-import { useScrumboardApp } from '../../../../contexts/ScrumboardAppContext';
+import { useScrumboardAppContext } from '../../../../contexts/ScrumboardAppContext/useScrumboardAppContext';
 import { useUpdateScrumboardBoard } from '../../../../api/hooks/boards/useUpdateScrumboardBoard';
 import { useGetScrumboardBoard } from '../../../../api/hooks/boards/useGetScrumboardBoard';
 import { useGetScrumboardMembers } from '../../../../api/hooks/members/useGetScrumboardMembers';
@@ -55,7 +55,7 @@ function BoardCardForm() {
 	const routeParams = useParams<{ boardId: string }>();
 	const { boardId } = routeParams;
 	const { enqueueSnackbar } = useSnackbar();
-	const { cardDialog, closeCardDialog } = useScrumboardApp();
+	const { cardDialog, closeCardDialog } = useScrumboardAppContext();
 	const card = cardDialog?.data;
 
 	const { data: board, isLoading: isBoardLoading } = useGetScrumboardBoard(boardId);

@@ -265,21 +265,21 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 		},
 		MuiIconButton: {
 			defaultProps: {
-				size: 'small'
+				size: 'medium'
 			},
 			styleOverrides: {
 				root: {
 					borderRadius: spacing(8)
 				},
 				sizeMedium: {
-					width: spacing(36),
-					height: spacing(36),
-					maxHeight: spacing(36)
-				},
-				sizeSmall: {
 					width: spacing(32),
 					height: spacing(32),
 					maxHeight: spacing(32)
+				},
+				sizeSmall: {
+					width: spacing(28),
+					height: spacing(28),
+					maxHeight: spacing(28)
 				},
 				sizeLarge: {
 					width: spacing(36),

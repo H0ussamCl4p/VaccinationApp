@@ -62,7 +62,7 @@ function BuySellForm() {
 		resolver: zodResolver(schema)
 	});
 
-	const { isValid, dirtyFields, errors } = formState;
+	const { isValid, errors } = formState;
 
 	const actionValue = watch('action');
 	const walletValue = watch('wallet');

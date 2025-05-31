@@ -9,13 +9,14 @@ import { Task } from '../api/types';
 
 type SectionListItemProps = {
 	data: Task;
+	isFiltered: boolean;
 };
 
 /**
  * The section list item.
  */
 function SectionListItem(props: SectionListItemProps) {
-	const { data } = props;
+	const { data, isFiltered } = props;
 	const navigate = useNavigate();
 
 	return (
@@ -35,7 +36,10 @@ function SectionListItem(props: SectionListItemProps) {
 						}}
 					>
 						<div
-							className="absolute inset-y-0 left-0 flex w-8 cursor-move items-center justify-center md:hidden md:group-hover:flex"
+							className={clsx(
+								'absolute inset-y-0 left-0 flex w-8 cursor-move items-center justify-center md:hidden md:group-hover:flex',
+								isFiltered && '!hidden'
+							)}
 							{...provided.dragHandleProps}
 						>
 							<FuseSvgIcon

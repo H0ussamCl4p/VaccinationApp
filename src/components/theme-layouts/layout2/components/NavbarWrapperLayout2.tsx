@@ -7,7 +7,7 @@ import usePathname from '@fuse/hooks/usePathname';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import NavbarLayout2 from './NavbarLayout2';
 import NavbarMobileLayout2 from './NavbarMobileLayout2';
-import { useNavbar } from '../../components/navbar/contexts/NavbarContext';
+import { useNavbarContext } from '../../components/navbar/contexts/NavbarContext/useNavbarContext';
 import NavbarTheme from '@/contexts/NavbarTheme';
 
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
@@ -36,7 +36,7 @@ function NavbarWrapperLayout2(props: NavbarWrapperLayout2Props) {
 
 	const { config } = useFuseLayoutSettings();
 
-	const { mobileOpen: isNavbarMobileOpen, closeMobileNavbar } = useNavbar();
+	const { mobileOpen: isNavbarMobileOpen, closeMobileNavbar } = useNavbarContext();
 	const pathname = usePathname();
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
@@ -44,6 +44,7 @@ function NavbarWrapperLayout2(props: NavbarWrapperLayout2Props) {
 		if (isMobile) {
 			closeMobileNavbar();
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [pathname, isMobile]);
 
 	return (

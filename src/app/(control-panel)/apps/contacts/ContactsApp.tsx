@@ -7,7 +7,7 @@ import useNavigate from '@fuse/hooks/useNavigate';
 import ContactsHeader from './components/ContactsHeader';
 import ContactsList from './components/contact-list/ContactsList';
 import ContactsSidebarContent from './components/ContactsSidebarContent';
-import { ContactsAppProvider } from './context/ContactsAppContext';
+import { ContactsAppProvider } from './contexts/ContactsAppContext/ContactsAppProvider';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .container': {
@@ -21,7 +21,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 	}
 }));
 
-function ContactsAppContent() {
+function ContactsApp() {
 	const navigate = useNavigate();
 	const routeParams = useParams();
 
@@ -50,12 +50,12 @@ function ContactsAppContent() {
 	);
 }
 
-function ContactsApp() {
+function ContactsAppWrapper() {
 	return (
 		<ContactsAppProvider>
-			<ContactsAppContent />
+			<ContactsApp />
 		</ContactsAppProvider>
 	);
 }
 
-export default ContactsApp;
+export default ContactsAppWrapper;

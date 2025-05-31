@@ -159,6 +159,7 @@ function DataTable<TData>(props: MaterialReactTableProps<TData>) {
 				icons: tableIcons,
 				positionActionsColumn: 'last'
 			} as Partial<MaterialReactTableProps<TData>>),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 		[rest]
 	);
 

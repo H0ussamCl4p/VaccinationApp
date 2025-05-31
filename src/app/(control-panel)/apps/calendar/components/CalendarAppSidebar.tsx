@@ -3,15 +3,15 @@ import { Checkbox, FormLabel } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import LabelsDialog from '../dialogs/labels/LabelsDialog';
-import { useCalendarApp } from '../contexts/CalendarAppContext';
 import { useLabels } from '../api/hooks/labels/useLabels';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
+import { useCalendarAppContext } from '../contexts/CalendarAppContext/useCalendarAppContext';
 
 /**
  * The calendar app sidebar.
  */
 function CalendarAppSidebar() {
-	const { selectedLabels, toggleSelectedLabels } = useCalendarApp();
+	const { selectedLabels, toggleSelectedLabels } = useCalendarAppContext();
 	const { data: labels } = useLabels();
 
 	return (

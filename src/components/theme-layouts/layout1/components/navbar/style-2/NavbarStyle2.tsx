@@ -8,7 +8,7 @@ import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import NavbarStyle2Content from './NavbarStyle2Content';
 import { Layout1ConfigDefaultsType } from '@/components/theme-layouts/layout1/Layout1Config';
-import { useNavbar } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext';
+import { useNavbarContext } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext/useNavbarContext';
 
 const navbarWidth = 48;
 const panelWidth = 280;
@@ -128,7 +128,12 @@ function NavbarStyle2(props: NavbarStyle2Props) {
 
 	const { folded } = config.navbar;
 
-	const { isOpen: isNavbarOpen, mobileOpen: isNavbarMobileOpen, reset: resetNavbar, closeMobileNavbar } = useNavbar();
+	const {
+		isOpen: isNavbarOpen,
+		mobileOpen: isNavbarMobileOpen,
+		reset: resetNavbar,
+		closeMobileNavbar
+	} = useNavbarContext();
 
 	useEffect(() => {
 		return () => {

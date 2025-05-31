@@ -3,15 +3,12 @@ import Typography from '@mui/material/Typography';
 import { motion } from 'motion/react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
-import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 
 /**
  * The products header.
  */
 function ProductsHeader() {
-	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-
 	return (
 		<div className="flex flex-auto flex-col py-4">
 			<PageBreadcrumb className="mb-2" />

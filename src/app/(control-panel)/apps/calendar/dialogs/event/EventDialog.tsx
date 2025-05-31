@@ -18,7 +18,7 @@ import { useCreateEvent } from '../../api/hooks/events/useCreateEvent';
 import { useDeleteEvent } from '../../api/hooks/events/useDeleteEvent';
 import { useUpdateEvent } from '../../api/hooks/events/useUpdateEvent';
 import { useLabels } from '../../api/hooks/labels/useLabels';
-import { useCalendarApp } from '../../contexts/CalendarAppContext';
+import { useCalendarAppContext } from '../../contexts/CalendarAppContext/useCalendarAppContext';
 
 const defaultValues = EventModel();
 
@@ -45,7 +45,7 @@ type FormType = z.infer<typeof schema>;
  * The event dialog.
  */
 function EventDialog() {
-	const { eventDialog, closeEditEventDialog, closeNewEventDialog } = useCalendarApp();
+	const { eventDialog, closeEditEventDialog, closeNewEventDialog } = useCalendarAppContext();
 	const { data: labels } = useLabels();
 	const firstLabelId = labels ? labels[0]?.id : null;
 	const { mutate: createEvent } = useCreateEvent();

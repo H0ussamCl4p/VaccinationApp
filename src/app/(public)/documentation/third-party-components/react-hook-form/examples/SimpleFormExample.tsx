@@ -120,7 +120,7 @@ function SimpleFormExample() {
 				<Controller
 					name="Checkbox"
 					control={control}
-					render={({ field: { onChange, value, onBlur, ref } }) => (
+					render={({ field: { onChange, value, onBlur } }) => (
 						<FormControl
 							error={!!errors.Checkbox}
 							required
@@ -215,7 +215,7 @@ function SimpleFormExample() {
 				<Controller
 					name="Switch"
 					control={control}
-					render={({ field: { onChange, value, ref, onBlur } }) => (
+					render={({ field: { onChange, value, onBlur } }) => (
 						<FormControl
 							required
 							error={!!errors.Switch}

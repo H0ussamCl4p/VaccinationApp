@@ -11,7 +11,7 @@ import { FuseNavItemType } from '@fuse/core/FuseNavigation/types/FuseNavItemType
 import UserMenu from 'src/components/theme-layouts/components/UserMenu';
 import usePathname from '@fuse/hooks/usePathname';
 import useNavigationItems from '@/components/theme-layouts/components/navigation/hooks/useNavigationItems';
-import { useNavbar } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext';
+import { useNavbarContext } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext/useNavbarContext';
 
 const Root = styled('div')(({ theme }) => ({
 	backgroundColor: theme.vars.palette.background.default,
@@ -60,7 +60,7 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 	const { className = '' } = props;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 	const { data: navigation } = useNavigationItems();
-	const { closeMobileNavbar } = useNavbar();
+	const { closeMobileNavbar } = useNavbarContext();
 	const [selectedNavigation, setSelectedNavigation] = useState<FuseNavItemType[]>([]);
 	const [panelOpen, setPanelOpen] = useState(false);
 	const pathname = usePathname();

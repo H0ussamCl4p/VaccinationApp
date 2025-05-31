@@ -53,7 +53,7 @@ function ToolbarLayout3(props: ToolbarLayout3Props) {
 					</div>
 					{!isMobile && (
 						<UserMenu
-							className="border border-solid"
+							className="border-divider border border-solid"
 							dense
 							arrowIcon="lucide:chevron-down"
 							popoverProps={{

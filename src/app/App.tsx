@@ -13,12 +13,12 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import MainThemeProvider from '../contexts/MainThemeProvider';
 import routes from '@/configs/routesConfig';
 import AppContext from '@/contexts/AppContext';
-import { NotificationPanelProvider } from '@/app/(control-panel)/apps/notifications/contexts/NotificationPanelContext';
-import { NavigationProvider } from '@/components/theme-layouts/components/navigation/contexts/NavigationContext';
-import { FuseDialogProvider } from '@fuse/core/FuseDialog/FuseDialogContext';
-import { NavbarProvider } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext';
-import { QuickPanelProvider } from '@/components/theme-layouts/components/quickPanel/QuickPanelContext';
+import { NotificationPanelContextProvider } from '@/app/(control-panel)/apps/notifications/contexts/NotificationPanelContext/NotificationPanelContextProvider';
+import { FuseDialogContextProvider } from '@fuse/core/FuseDialog/contexts/FuseDialogContext/FuseDialogContextProvider';
+import { NavbarContextProvider } from '@/components/theme-layouts/components/navbar/contexts/NavbarContext/NavbarContextProvider';
+import { QuickPanelProvider } from '@/components/theme-layouts/components/quickPanel/contexts/QuickPanelContext/QuickPanelContextProvider';
 import RootThemeProvider from '@/contexts/RootThemeProvider';
+import { NavigationContextProvider } from '@/components/theme-layouts/components/navigation/contexts/NavigationContextProvider';
 
 const queryClient = new QueryClient({
 	defaultOptions: {
@@ -52,9 +52,9 @@ function App() {
 									{/* Theme Provider */}
 									<RootThemeProvider>
 										<MainThemeProvider>
-											<NavbarProvider>
-												<NavigationProvider>
-													<FuseDialogProvider>
+											<NavbarContextProvider>
+												<NavigationContextProvider>
+													<FuseDialogContextProvider>
 														{/* Notistack Notification Provider */}
 														<SnackbarProvider
 															maxSnack={5}
@@ -67,15 +67,15 @@ function App() {
 																	'bottom-0 right-0 mb-13 md:mb-17 mr-2 lg:mr-20 z-99'
 															}}
 														>
-															<NotificationPanelProvider>
+															<NotificationPanelContextProvider>
 																<QuickPanelProvider>
 																	<FuseLayout layouts={themeLayouts} />
 																</QuickPanelProvider>
-															</NotificationPanelProvider>
+															</NotificationPanelContextProvider>
 														</SnackbarProvider>
-													</FuseDialogProvider>
-												</NavigationProvider>
-											</NavbarProvider>
+													</FuseDialogContextProvider>
+												</NavigationContextProvider>
+											</NavbarContextProvider>
 										</MainThemeProvider>
 									</RootThemeProvider>
 								</I18nProvider>

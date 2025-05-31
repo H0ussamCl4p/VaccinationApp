@@ -45,7 +45,7 @@ function UserMenu(props: UserMenuProps) {
 			<Button
 				className={clsx(
 					'user-menu flex shrink-0 justify-start',
-					onlyAvatar ? 'min-w-0 p-0' : dense ? 'h-9 min-h-9 gap-1.5' : 'h-14 min-h-14 gap-3',
+					onlyAvatar ? 'min-w-0 p-0' : dense ? 'h-9 min-h-9 gap-1.5 px-1' : 'h-14 min-h-14 gap-3',
 					className
 				)}
 				onClick={userMenuClick}
@@ -123,14 +123,14 @@ function UserMenu(props: UserMenuProps) {
 				onClose={userMenuClose}
 				anchorOrigin={{
 					vertical: 'top',
-					horizontal: 'center'
+					horizontal: 'right'
 				}}
 				transformOrigin={{
-					vertical: 'bottom',
-					horizontal: 'center'
+					vertical: 'top',
+					horizontal: 'left'
 				}}
 				classes={{
-					paper: 'py-2 min-w-64'
+					paper: 'min-w-32'
 				}}
 				{...popoverProps}
 			>
@@ -141,7 +141,7 @@ function UserMenu(props: UserMenuProps) {
 							to="/sign-in"
 							role="button"
 						>
-							<ListItemIcon className="min-w-9">
+							<ListItemIcon>
 								<FuseSvgIcon>lucide:lock</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Sign In" />
@@ -151,7 +151,7 @@ function UserMenu(props: UserMenuProps) {
 							to="/sign-up"
 							role="button"
 						>
-							<ListItemIcon className="min-w-9">
+							<ListItemIcon>
 								<FuseSvgIcon>lucide:user-plus</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Sign up" />
@@ -165,7 +165,7 @@ function UserMenu(props: UserMenuProps) {
 							onClick={userMenuClose}
 							role="button"
 						>
-							<ListItemIcon className="min-w-9">
+							<ListItemIcon>
 								<FuseSvgIcon>lucide:circle-user</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="My Profile" />
@@ -176,7 +176,7 @@ function UserMenu(props: UserMenuProps) {
 							onClick={userMenuClose}
 							role="button"
 						>
-							<ListItemIcon className="min-w-9">
+							<ListItemIcon>
 								<FuseSvgIcon>lucide:mail</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Inbox" />
@@ -186,7 +186,7 @@ function UserMenu(props: UserMenuProps) {
 								signOut();
 							}}
 						>
-							<ListItemIcon className="min-w-9">
+							<ListItemIcon>
 								<FuseSvgIcon>lucide:square-arrow-right</FuseSvgIcon>
 							</ListItemIcon>
 							<ListItemText primary="Sign out" />

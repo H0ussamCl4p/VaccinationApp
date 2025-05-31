@@ -12,11 +12,11 @@ import { OutlinedInput } from '@mui/material';
 import _ from 'lodash';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import MailListTitle from './MailListTitle';
-import { useMailbox } from '../contexts/MailboxContext';
 import { useMailboxLabels } from '../api/hooks/labels/useMailboxLabels';
 import { useUpdateMailboxMails } from '../api/hooks/mails/useUpdateMailboxMails';
 import { useMailboxFolders } from '../api/hooks/folders/useMailboxFolders';
 import { useMailboxMails } from '../api/hooks/mails/useMailboxMails';
+import { useMailboxAppContext } from '../contexts/MailboxAppContext/useMailboxAppContext';
 
 type MailToolbarProps = {
 	onToggleLeftSidebar: () => void;
@@ -34,7 +34,7 @@ type MenuType = {
 function MailToolbar(props: MailToolbarProps) {
 	const { onToggleLeftSidebar } = props;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-	const { searchText, selectedMailIds, setSearchText, setSelectedMailIds, deselectAllMails } = useMailbox();
+	const { searchText, selectedMailIds, setSearchText, setSelectedMailIds, deselectAllMails } = useMailboxAppContext();
 	const { data: mails, isLoading: isMailsLoading } = useMailboxMails();
 
 	const mailIds = mails?.map((mail) => mail.id);

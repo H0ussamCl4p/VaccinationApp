@@ -7,7 +7,7 @@ import { lighten } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import UserAvatar from '../../components/UserAvatar';
 import { useContact } from '../../api/hooks/contacts/useContact';
-import { useMessengerAppContext } from '../../contexts/MessengerAppContext';
+import { useMessengerAppContext } from '../../contexts/MessengerAppContext/useMessengerAppContext';
 import Paper from '@mui/material/Paper';
 
 /**

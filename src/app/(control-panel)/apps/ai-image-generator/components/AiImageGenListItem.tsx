@@ -5,7 +5,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { AiImageGenItem } from '../api/types';
 import { useDeleteItem } from '../api/hooks/items/useDeleteItem';
 import { useUpdateItem } from '../api/hooks/items/useUpdateItem';
-import useAiImageGenAppContext from '../contexts/useAiImageGenAppContext';
+import useAiImageGenAppContext from '../contexts/AiImageGenAppContext/useAiImageGenAppContext';
 import Tooltip from '@mui/material/Tooltip';
 
 type AiImageGenListItemProps = {

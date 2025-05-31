@@ -12,7 +12,8 @@ import Typography from '@mui/material/Typography';
 import { format } from 'date-fns/format';
 import { useState } from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useQuickPanel } from './QuickPanelContext';
+import { useQuickPanelContext } from './contexts/QuickPanelContext/useQuickPanelContext';
+
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(() => ({
 	'& .MuiDrawer-paper': {
 		width: 280
@@ -23,7 +24,7 @@ const StyledSwipeableDrawer = styled(SwipeableDrawer)(() => ({
  * The quick panel.
  */
 function QuickPanel() {
-	const { data, open, toggleQuickPanel } = useQuickPanel();
+	const { data, open, toggleQuickPanel } = useQuickPanelContext();
 
 	const [checked, setChecked] = useState<string[]>(['notifications']);
 

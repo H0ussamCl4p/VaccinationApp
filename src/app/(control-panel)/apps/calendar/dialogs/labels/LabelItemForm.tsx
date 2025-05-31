@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { CalendarLabel } from '../../api/types';
 import { useDeleteLabel } from '../../api/hooks/labels/useDeleteLabel';
 import { useUpdateLabel } from '../../api/hooks/labels/useUpdateLabel';
-import { useFuseDialog } from '@fuse/core/FuseDialog/FuseDialogContext';
+import { useFuseDialogContext } from '@fuse/core/FuseDialog/contexts/FuseDialogContext/useFuseDialogContext';
 
 /**
  * Form Validation Schema
@@ -42,7 +42,7 @@ type NewLabelFormProps = {
  */
 function NewLabelForm(props: NewLabelFormProps) {
 	const { label, isLast } = props;
-	const { openDialog } = useFuseDialog();
+	const { openDialog } = useFuseDialogContext();
 	const { mutate: deleteLabel } = useDeleteLabel();
 	const { mutate: updateLabel } = useUpdateLabel();
 

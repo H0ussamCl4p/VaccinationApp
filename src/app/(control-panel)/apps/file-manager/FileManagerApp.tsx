@@ -3,14 +3,15 @@ import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import DetailSidebarContent from './components/DetailSidebarContent';
 import FileManagerHeader from './components/FileManagerHeader';
 import FileManagerList from './components/FileManagerList';
-import { FileManagerProvider, useFileManager } from './context/FileManagerContext';
+import { FileManagerAppProvider } from './contexts/FileManagerAppContext/FileManagerAppProvider';
+import { useFileManagerAppContext } from './contexts/FileManagerAppContext/useFileManagerAppContext';
 
 /**
  * The file manager app.
  */
 function FileManagerApp() {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-	const { selectedItemId } = useFileManager();
+	const { selectedItemId } = useFileManagerAppContext();
 
 	return (
 		<FusePageCarded
@@ -28,9 +29,9 @@ function FileManagerApp() {
 
 const FileManagerAppWrapper = () => {
 	return (
-		<FileManagerProvider>
+		<FileManagerAppProvider>
 			<FileManagerApp />
-		</FileManagerProvider>
+		</FileManagerAppProvider>
 	);
 };
 

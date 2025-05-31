@@ -23,8 +23,9 @@ import CalendarAppSidebar from './components/CalendarAppSidebar';
 import CalendarAppEventContent from './components/CalendarAppEventContent';
 import { useEvents } from './api/hooks/events/useEvents';
 import { useUpdateEvent } from './api/hooks/events/useUpdateEvent';
-import { CalendarAppProvider, useCalendarApp } from './contexts/CalendarAppContext';
+import { CalendarAppProvider } from './contexts/CalendarAppContext/CalendarAppProvider';
 import Paper from '@mui/material/Paper';
+import { useCalendarAppContext } from './contexts/CalendarAppContext/useCalendarAppContext';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .container': {
@@ -127,7 +128,7 @@ function CalendarApp() {
 	const [currentDate, setCurrentDate] = useState<DatesSetArg>();
 	const { data, isLoading } = useEvents();
 	const { mutate: updateEvent } = useUpdateEvent();
-	const { selectedLabels, openNewEventDialog, openEditEventDialog } = useCalendarApp();
+	const { selectedLabels, openNewEventDialog, openEditEventDialog } = useCalendarAppContext();
 
 	const events = useMemo(
 		() => data?.filter?.((item) => selectedLabels.includes(item?.extendedProps?.label as string)),

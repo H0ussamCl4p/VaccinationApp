@@ -7,7 +7,7 @@ import NoteLabel from '../NoteLabel';
 import NoteReminderLabel from '../NoteReminderLabel';
 import setDescriptionStyle from '../../utils/setDescriptionStyle';
 import { NotesNote } from '../../api/types';
-import { useNotesApp } from '../../contexts/NotesAppContext';
+import { useNotesAppContext } from '../../contexts/NotesAppContext/useNotesAppContext';
 
 type NoteListItemProps = {
 	note: NotesNote;
@@ -20,7 +20,7 @@ type NoteListItemProps = {
 function NoteListItem(props: NoteListItemProps) {
 	const { note, className } = props;
 
-	const { variateDesc, openNoteDialog } = useNotesApp();
+	const { variateDesc, openNoteDialog } = useNotesAppContext();
 
 	return (
 		<motion.div

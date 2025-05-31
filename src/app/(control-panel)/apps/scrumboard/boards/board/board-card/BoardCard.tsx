@@ -14,7 +14,7 @@ import BoardCardLabel from './BoardCardLabel';
 import BoardCardDueDate from './BoardCardDueDate';
 import BoardCardCheckItems from './BoardCardCheckItems';
 import { ScrumboardCard } from '../../../api/types';
-import { useScrumboardApp } from '../../../contexts/ScrumboardAppContext';
+import { useScrumboardAppContext } from '../../../contexts/ScrumboardAppContext/useScrumboardAppContext';
 import { useGetScrumboardBoard } from '../../../api/hooks/boards/useGetScrumboardBoard';
 import { useGetScrumboardBoardCards } from '../../../api/hooks/cards/useGetScrumboardBoardCards';
 import { useGetScrumboardMembers } from '../../../api/hooks/members/useGetScrumboardMembers';
@@ -38,7 +38,7 @@ type BoardCardProps = {
  */
 function BoardCard(props: BoardCardProps) {
 	const { cardId, index, boardId } = props;
-	const { openCardDialog } = useScrumboardApp();
+	const { openCardDialog } = useScrumboardAppContext();
 
 	const { data: board, isLoading: isBoardLoading } = useGetScrumboardBoard(boardId);
 	const { data: cards, isLoading: isCardsLoading } = useGetScrumboardBoardCards(boardId);

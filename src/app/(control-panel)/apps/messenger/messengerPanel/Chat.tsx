@@ -11,7 +11,7 @@ import { Message } from '../api/types';
 import { useChatMessages } from '../api/hooks/chats/useChatMessages';
 import { useProfile } from '../api/hooks/profile/useProfile';
 import { useSendMessage } from '../api/hooks/chats/useSendMessage';
-import { useMessengerPanel } from './contexts/MessengerPanelContext';
+import { useMessengerPanelContext } from './contexts/MessengerPanelContext/useMessengerPanelContext';
 
 const StyledMessageRow = styled('div')(({ theme }) => ({
 	'&.contact': {
@@ -63,7 +63,7 @@ type ChatProps = {
  */
 function Chat(props: ChatProps) {
 	const { className } = props;
-	const { selectedChatId } = useMessengerPanel();
+	const { selectedChatId } = useMessengerPanelContext();
 
 	const { data: chat } = useChatMessages(selectedChatId);
 	const { data: user } = useProfile();

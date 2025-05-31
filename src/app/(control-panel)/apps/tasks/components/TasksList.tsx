@@ -11,7 +11,7 @@ import { useReorderTasks } from '../api/hooks/tasks/useReorderTasks';
  * The tasks list.
  */
 function TasksList() {
-	const { tasks, reorder, isLoading } = useReorderTasks();
+	const { tasks, reorder, isLoading, isFiltered } = useReorderTasks();
 
 	if (isLoading && !tasks.length) {
 		return <FuseLoading />;
@@ -33,7 +33,7 @@ function TasksList() {
 	function onDragEnd(result: DropResult) {
 		const { source, destination } = result;
 
-		if (!destination || destination.index === source.index) {
+		if (isFiltered || !destination || destination.index === source.index) {
 			return;
 		}
 
@@ -61,6 +61,7 @@ function TasksList() {
 									if (item.type === 'task') {
 										return (
 											<TaskListItem
+												isFiltered={isFiltered}
 												key={item.id}
 												data={{ ...item, order: index } as Task}
 											/>
@@ -70,6 +71,7 @@ function TasksList() {
 									if (item.type === 'section') {
 										return (
 											<SectionListItem
+												isFiltered={isFiltered}
 												key={item.id}
 												data={{ ...item, order: index } as Task}
 											/>

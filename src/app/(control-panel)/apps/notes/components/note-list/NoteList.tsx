@@ -6,8 +6,8 @@ import { useParams } from 'react-router';
 import FuseLoading from '@fuse/core/FuseLoading';
 import NoteListItem from './NoteListItem';
 import { NotesNote, RouteParams } from '../../api/types';
-import { useNotesApp } from '../../contexts/NotesAppContext';
 import { useNotesList } from '../../api/hooks/notes/useNotesList';
+import { useNotesAppContext } from '../../contexts/NotesAppContext/useNotesAppContext';
 
 /**
  * The note list.
@@ -16,7 +16,7 @@ function NoteList() {
 	const routeParams = useParams<RouteParams>();
 	const { data: notes, isLoading } = useNotesList();
 
-	const { searchText } = useNotesApp();
+	const { searchText } = useNotesAppContext();
 
 	const [filteredData, setFilteredData] = useState<NotesNote[]>([]);
 

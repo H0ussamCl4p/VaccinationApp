@@ -8,7 +8,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseLoading from '@fuse/core/FuseLoading';
 import MailListItem from './MailListItem';
 import { MailboxMail } from '../api/types';
-import { useMailbox } from '../contexts/MailboxContext';
+import { useMailboxAppContext } from '../contexts/MailboxAppContext/useMailboxAppContext';
 import { useMailboxMails } from '../api/hooks/mails/useMailboxMails';
 
 /**
@@ -16,7 +16,7 @@ import { useMailboxMails } from '../api/hooks/mails/useMailboxMails';
  */
 function MailList() {
 	const { data: mails, isLoading } = useMailboxMails();
-	const { searchText } = useMailbox();
+	const { searchText } = useMailboxAppContext();
 
 	const [filteredData, setFilteredData] = useState<MailboxMail[]>([]);
 

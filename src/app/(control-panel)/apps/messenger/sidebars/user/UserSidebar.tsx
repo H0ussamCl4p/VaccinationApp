@@ -20,7 +20,7 @@ import UserAvatar from '../../components/UserAvatar';
 import { Profile } from '../../api/types';
 import { useProfile } from '../../api/hooks/profile/useProfile';
 import { useUpdateProfile } from '../../api/hooks/profile/useUpdateProfile';
-import { useMessengerAppContext } from '../../contexts/MessengerAppContext';
+import { useMessengerAppContext } from '../../contexts/MessengerAppContext/useMessengerAppContext';
 
 /**
  * The user sidebar.

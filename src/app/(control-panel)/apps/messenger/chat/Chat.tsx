@@ -18,7 +18,7 @@ import { useContact } from '../api/hooks/contacts/useContact';
 import { useProfile } from '../api/hooks/profile/useProfile';
 import { useSendMessage } from '../api/hooks/chats/useSendMessage';
 import UserAvatar from '../components/UserAvatar';
-import { useMessengerAppContext } from '../contexts/MessengerAppContext';
+import { useMessengerAppContext } from '../contexts/MessengerAppContext/useMessengerAppContext';
 import { Message } from '../api/types';
 
 const StyledMessageRow = styled('div')(({ theme }) => ({

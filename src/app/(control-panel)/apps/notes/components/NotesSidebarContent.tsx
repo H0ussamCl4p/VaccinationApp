@@ -7,8 +7,8 @@ import { motion } from 'motion/react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { NavLinkAdapterPropsType } from '@fuse/core/NavLinkAdapter/NavLinkAdapter';
 import { PartialDeep } from 'type-fest';
-import { useNotesApp } from '../contexts/NotesAppContext';
 import { useLabels } from '../api/hooks/labels/useLabels';
+import { useNotesAppContext } from '../contexts/NotesAppContext/useNotesAppContext';
 
 const StyledListItemButton = styled(ListItemButton)<ListItemButtonProps & PartialDeep<NavLinkAdapterPropsType>>(
 	({ theme }) => ({
@@ -41,7 +41,7 @@ const StyledListItemButton = styled(ListItemButton)<ListItemButtonProps & Partia
  * The notes sidebar content.
  */
 function NotesSidebarContent() {
-	const { openLabelsDialog } = useNotesApp();
+	const { openLabelsDialog } = useNotesAppContext();
 	const { data: labels, isLoading } = useLabels();
 
 	if (isLoading) {

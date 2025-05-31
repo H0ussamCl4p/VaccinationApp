@@ -11,7 +11,7 @@ import { WithRouterProps } from '@fuse/core/withRouter/withRouter';
 import { NavLinkAdapterPropsType } from '@fuse/core/NavLinkAdapter/NavLinkAdapter';
 import { useParams } from 'react-router';
 import { MailboxMail } from '../api/types';
-import { useMailbox } from '../contexts/MailboxContext';
+import { useMailboxAppContext } from '../contexts/MailboxAppContext/useMailboxAppContext';
 
 const StyledListItem = styled(ListItemButton)<ListItemButtonProps & NavLinkAdapterPropsType & { unread: number }>(
 	({ theme }) => ({
@@ -49,7 +49,7 @@ type MailListItemProps = WithRouterProps & {
  */
 function MailListItem(props: MailListItemProps) {
 	const { mail } = props;
-	const { selectedMailIds, toggleInSelectedMails } = useMailbox();
+	const { selectedMailIds, toggleInSelectedMails } = useMailboxAppContext();
 	const routerParams = useParams();
 	const { category, subCategory } = routerParams;
 	const checked = selectedMailIds.length > 0 && selectedMailIds.find((id) => id === mail.id) !== undefined;

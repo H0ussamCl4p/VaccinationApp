@@ -115,7 +115,6 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 							placement={variant === 'horizontal' ? 'bottom' : 'left'}
 						>
 							<IconButton
-								className="h-9 w-9 rounded-none p-0"
 								aria-haspopup="true"
 								onClick={addMenuClick}
 							>
@@ -227,6 +226,7 @@ function ShortcutMenuItem(props: {
 			<MenuItem
 				key={item.id}
 				disableGutters
+				dense
 			>
 				<ListItemIcon>
 					{item.icon ? (
@@ -237,6 +237,7 @@ function ShortcutMenuItem(props: {
 				</ListItemIcon>
 				<ListItemText primary={item.title} />
 				<IconButton
+					size="small"
 					onClick={(ev) => {
 						ev.preventDefault();
 						ev.stopPropagation();

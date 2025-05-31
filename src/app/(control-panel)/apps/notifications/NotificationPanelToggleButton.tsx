@@ -5,7 +5,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { motion, useAnimation } from 'motion/react';
 import { useTheme } from '@mui/material';
 import { useGetAllNotifications } from './api/hooks/useGetAllNotifications';
-import { useNotificationPanel } from './contexts/NotificationPanelContext';
+import { useNotificationPanelContext } from './contexts/NotificationPanelContext/useNotificationPanelContext';
 
 type NotificationPanelToggleButtonProps = {
 	className?: string;
@@ -18,7 +18,7 @@ type NotificationPanelToggleButtonProps = {
 
 function NotificationPanelToggleButton(props: NotificationPanelToggleButtonProps) {
 	const { className = '', children = <FuseSvgIcon>lucide:bell</FuseSvgIcon> } = props;
-	const { toggle } = useNotificationPanel();
+	const { toggle } = useNotificationPanelContext();
 
 	const { data: notifications } = useGetAllNotifications();
 	const [animate, setAnimate] = useState(false);

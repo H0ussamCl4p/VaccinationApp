@@ -1,6 +1,6 @@
 import IconButton from '@mui/material/IconButton';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useQuickPanel } from './QuickPanelContext';
+import { useQuickPanelContext } from './contexts/QuickPanelContext/useQuickPanelContext';
 
 type QuickPanelToggleButtonProps = {
 	className?: string;
@@ -12,7 +12,7 @@ type QuickPanelToggleButtonProps = {
  */
 function QuickPanelToggleButton(props: QuickPanelToggleButtonProps) {
 	const { className = '', children = <FuseSvgIcon>lucide:bookmark</FuseSvgIcon> } = props;
-	const { toggleQuickPanel } = useQuickPanel();
+	const { toggleQuickPanel } = useQuickPanelContext();
 
 	return (
 		<IconButton

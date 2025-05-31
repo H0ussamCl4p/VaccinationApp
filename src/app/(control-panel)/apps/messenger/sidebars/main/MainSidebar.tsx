@@ -14,7 +14,7 @@ import ChatListItem from './ChatListItem';
 import { useProfile } from '../../api/hooks/profile/useProfile';
 import { useContacts } from '../../api/hooks/contacts/useContacts';
 import { useChats } from '../../api/hooks/chats/useChats';
-import { useMessengerAppContext } from '../../contexts/MessengerAppContext';
+import { useMessengerAppContext } from '../../contexts/MessengerAppContext/useMessengerAppContext';
 
 /**
  * The main sidebar.
@@ -131,7 +131,7 @@ function MainSidebar() {
 									</motion.div>
 								)}
 
-								{filteredChatList.map((chat, index) => (
+								{filteredChatList.map((chat) => (
 									<motion.div
 										variants={item}
 										key={chat.id}
@@ -151,7 +151,7 @@ function MainSidebar() {
 									</motion.div>
 								)}
 
-								{filteredContacts.map((contact, index) => (
+								{filteredContacts.map((contact) => (
 									<motion.div
 										variants={item}
 										key={contact.id}

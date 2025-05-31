@@ -1,13 +1,13 @@
 import { OutlinedInput } from '@mui/material';
 import { motion } from 'motion/react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useNotesApp } from '../contexts/NotesAppContext';
+import { useNotesAppContext } from '../contexts/NotesAppContext/useNotesAppContext';
 
 /**
  * The notes search.
  */
 function NotesSearch() {
-	const { searchText, setSearchText } = useNotesApp();
+	const { searchText, setSearchText } = useNotesAppContext();
 
 	return (
 		<motion.div

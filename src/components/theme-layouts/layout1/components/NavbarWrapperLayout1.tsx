@@ -5,7 +5,7 @@ import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import NavbarToggleFabLayout1 from './NavbarToggleFabLayout1';
 import NavbarStyle1 from './navbar/style-1/NavbarStyle1';
 import NavbarStyle2 from './navbar/style-2/NavbarStyle2';
-import { useNavbar } from '../../components/navbar/contexts/NavbarContext';
+import { useNavbarContext } from '../../components/navbar/contexts/NavbarContext/useNavbarContext';
 import NavbarTheme from '@/contexts/NavbarTheme';
 
 /**
@@ -13,7 +13,7 @@ import NavbarTheme from '@/contexts/NavbarTheme';
  */
 function NavbarWrapperLayout1() {
 	const { config } = useFuseLayoutSettings();
-	const { closeMobileNavbar, isOpen: isNavbarOpen } = useNavbar();
+	const { closeMobileNavbar, isOpen: isNavbarOpen } = useNavbarContext();
 
 	const pathname = usePathname();
 
@@ -23,6 +23,7 @@ function NavbarWrapperLayout1() {
 		if (isMobile) {
 			closeMobileNavbar();
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [pathname, isMobile]);
 
 	return (

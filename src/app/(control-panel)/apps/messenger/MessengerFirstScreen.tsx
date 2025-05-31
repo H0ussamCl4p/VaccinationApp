@@ -1,7 +1,7 @@
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useMessengerAppContext } from '@/app/(control-panel)/apps/messenger/contexts/MessengerAppContext';
+import { useMessengerAppContext } from './contexts/MessengerAppContext/useMessengerAppContext';
 
 /**
  * The chat first screen.

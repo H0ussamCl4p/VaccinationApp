@@ -6,12 +6,15 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import _ from 'lodash';
 import PageBreadcrumb from 'src/components/PageBreadcrumb';
 import { useGetTasks } from '../api/hooks/tasks/useGetTasks';
+import { useTasksAppContext } from '../contexts/TasksAppContext/useTasksAppContext';
+import { OutlinedInput } from '@mui/material';
 
 /**
  * The tasks header.
  */
 function TasksHeader() {
 	const { data: tasks } = useGetTasks();
+	const { searchText, setSearchText } = useTasksAppContext();
 
 	const remainingTasks = _.filter(tasks, (item) => item.type === 'task' && !item.completed).length;
 
@@ -19,7 +22,7 @@ function TasksHeader() {
 		<div className="container flex w-full border-b">
 			<div className="flex flex-auto flex-col p-4 md:px-8">
 				<PageBreadcrumb className="mb-2" />
-				<div className="flex min-w-0 flex-auto items-center">
+				<div className="flex min-w-0 flex-auto flex-col gap-2 md:flex-row">
 					<div className="flex flex-auto flex-col">
 						<motion.span
 							initial={{ x: -20 }}
@@ -53,27 +56,39 @@ function TasksHeader() {
 						</motion.span>
 					</div>
 
-					<div className="flex items-center gap-2">
-						<Button
-							className="whitespace-nowrap"
-							component={NavLinkAdapter}
-							to="/apps/tasks/new/section"
-							color="primary"
-							variant="contained"
-							startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
-						>
-							Add Section
-						</Button>
-						<Button
-							className="whitespace-nowrap"
-							variant="contained"
-							color="secondary"
-							component={NavLinkAdapter}
-							to="/apps/tasks/new/task"
-							startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
-						>
-							Add Task
-						</Button>
+					<div className="flex flex-col items-start gap-2 md:flex-row md:items-center">
+						<OutlinedInput
+							placeholder="Search"
+							value={searchText}
+							slotProps={{
+								input: {
+									'aria-label': 'Search'
+								}
+							}}
+							onChange={(ev: React.ChangeEvent<HTMLInputElement>) => setSearchText(ev.target.value)}
+						/>
+						<div className="flex items-center gap-2">
+							<Button
+								className="whitespace-nowrap"
+								component={NavLinkAdapter}
+								to="/apps/tasks/new/section"
+								color="primary"
+								variant="contained"
+								startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
+							>
+								Add Section
+							</Button>
+							<Button
+								className="whitespace-nowrap"
+								variant="contained"
+								color="secondary"
+								component={NavLinkAdapter}
+								to="/apps/tasks/new/task"
+								startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
+							>
+								Add Task
+							</Button>
+						</div>
 					</div>
 				</div>
 			</div>

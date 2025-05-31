@@ -24,9 +24,9 @@ function NavbarLayout3(props: NavbarLayout3Props) {
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
 	return (
-		<Root className={clsx('h-16 max-h-16 min-h-16 w-full shadow-md', className)}>
+		<Root className={clsx('h-16 max-h-16 min-h-16 w-full', className)}>
 			<div className="container flex h-full w-full flex-auto items-center px-4 lg:px-8">
-				<FuseScrollbars className="flex h-full flex-auto items-center">
+				<FuseScrollbars className="flex h-full w-full flex-auto items-center">
 					<Navigation
 						className="w-full"
 						layout="horizontal"

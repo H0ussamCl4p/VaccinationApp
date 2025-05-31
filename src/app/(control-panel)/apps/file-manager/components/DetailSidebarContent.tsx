@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import { useEffect } from 'react';
 import usePathname from '@fuse/hooks/usePathname';
 import useFileManagerData from '../hooks/useFileManagerData';
-import { useFileManager } from '../context/FileManagerContext';
+import { useFileManagerAppContext } from '../contexts/FileManagerAppContext/useFileManagerAppContext';
 import ItemIcon from './ItemIcon';
 
 /**
@@ -14,7 +14,7 @@ import ItemIcon from './ItemIcon';
  */
 function DetailSidebarContent() {
 	const { selectedItem } = useFileManagerData();
-	const { resetSelectedItemId } = useFileManager();
+	const { resetSelectedItemId } = useFileManagerAppContext();
 	const pathname = usePathname();
 
 	useEffect(() => {

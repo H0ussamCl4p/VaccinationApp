@@ -1,6 +1,6 @@
 import { Dialog, DialogTitle, DialogContent, Typography, Card, CardMedia, IconButton, Divider } from '@mui/material';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import useAiImageGenAppContext from '../../contexts/useAiImageGenAppContext';
+import useAiImageGenAppContext from '../../contexts/AiImageGenAppContext/useAiImageGenAppContext';
 
 function AiImageGenItemInfoDialog() {
 	const { setSelectedItem, selectedItem } = useAiImageGenAppContext();

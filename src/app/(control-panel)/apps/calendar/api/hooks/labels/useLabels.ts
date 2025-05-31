@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { calendarApi } from '../../calendarApi';
-import { useCalendarApp } from '../../../contexts/CalendarAppContext';
 import { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
+import { useCalendarAppContext } from '../../../contexts/CalendarAppContext/useCalendarAppContext';
 
 export const labelsQueryKey = ['calendar', 'labels'];
 
 export const useLabels = () => {
-	const { setSelectedLabels } = useCalendarApp();
+	const { setSelectedLabels } = useCalendarAppContext();
 	const { enqueueSnackbar } = useSnackbar();
 
 	const query = useQuery({

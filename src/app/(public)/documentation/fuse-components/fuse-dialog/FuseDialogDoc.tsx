@@ -5,14 +5,14 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Typography from '@mui/material/Typography';
-import { useFuseDialog } from '@fuse/core/FuseDialog/FuseDialogContext';
+import { useFuseDialogContext } from '@fuse/core/FuseDialog/contexts/FuseDialogContext/useFuseDialogContext';
 
 /**
  * FuseDialog Doc
  * This document provides information on how to use the FuseDialog.
  */
 function FuseDialogDoc() {
-	const { openDialog, closeDialog } = useFuseDialog();
+	const { openDialog } = useFuseDialogContext();
 
 	return (
 		<>

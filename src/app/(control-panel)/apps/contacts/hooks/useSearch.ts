@@ -1,7 +1,7 @@
-import { useContactsApp } from '../context/ContactsAppContext';
+import { useContactsAppContext } from '../contexts/ContactsAppContext/useContactsAppContext';
 
 export function useSearch() {
-	const { searchText, setSearchText, resetSearchText } = useContactsApp();
+	const { searchText, setSearchText, resetSearchText } = useContactsAppContext();
 
 	return {
 		searchText,

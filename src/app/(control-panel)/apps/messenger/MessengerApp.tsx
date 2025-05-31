@@ -6,7 +6,8 @@ import { Outlet } from 'react-router';
 import MainSidebar from './sidebars/main/MainSidebar';
 import ContactSidebar from './sidebars/contact/ContactSidebar';
 import UserSidebar from './sidebars/user/UserSidebar';
-import { MessengerAppContextProvider, useMessengerAppContext } from './contexts/MessengerAppContext';
+import { MessengerAppContextProvider } from './contexts/MessengerAppContext/MessengerAppContextProvider';
+import { useMessengerAppContext } from './contexts/MessengerAppContext/useMessengerAppContext';
 import Paper from '@mui/material/Paper';
 
 const drawerWidth = 400;

@@ -5,7 +5,7 @@ import useI18n from '@i18n/useI18n';
 import FuseUtils from '@fuse/utils';
 import FuseNavigationHelper from '@fuse/utils/FuseNavigationHelper';
 import { FuseNavItemType } from '@fuse/core/FuseNavigation/types/FuseNavItemType';
-import { useNavigation as useNavigationContext } from '../contexts/NavigationContext';
+import { useNavigationContext } from '../contexts/useNavigationContext';
 
 function useNavigationItems() {
 	const { navigationItems: navigationData } = useNavigationContext();

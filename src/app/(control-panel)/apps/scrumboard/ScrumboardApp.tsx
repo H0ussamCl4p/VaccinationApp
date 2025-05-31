@@ -1,14 +1,14 @@
 import { Outlet } from 'react-router';
-import { ScrumboardAppProvider } from './contexts/ScrumboardAppContext';
+import { ScrumboardAppContextProvider } from './contexts/ScrumboardAppContext/ScrumboardAppContextProvider';
 
 /**
  * The scrumboard app.
  */
 function ScrumboardApp() {
 	return (
-		<ScrumboardAppProvider>
+		<ScrumboardAppContextProvider>
 			<Outlet />
-		</ScrumboardAppProvider>
+		</ScrumboardAppContextProvider>
 	);
 }
 

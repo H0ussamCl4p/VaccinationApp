@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { useEffect, useState, useCallback } from 'react';
-import useAiImageGenAppContext from '../../contexts/useAiImageGenAppContext';
+import useAiImageGenAppContext from '../../contexts/AiImageGenAppContext/useAiImageGenAppContext';
 
 function AiImageGenConfigDialog() {
 	const { setConfigDialogOpen, configDialogOpen, apiKey, setApiKey } = useAiImageGenAppContext();

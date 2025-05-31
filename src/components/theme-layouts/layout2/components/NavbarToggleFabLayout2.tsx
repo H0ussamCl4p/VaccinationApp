@@ -1,6 +1,6 @@
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import NavbarToggleFab from 'src/components/theme-layouts/components/navbar/NavbarToggleFab';
-import { useNavbar } from '../../components/navbar/contexts/NavbarContext';
+import { useNavbarContext } from '../../components/navbar/contexts/NavbarContext/useNavbarContext';
 
 type NavbarToggleFabLayout2Props = {
 	className?: string;
@@ -12,7 +12,7 @@ type NavbarToggleFabLayout2Props = {
 function NavbarToggleFabLayout2(props: NavbarToggleFabLayout2Props) {
 	const { className } = props;
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
-	const { toggleMobileNavbar, toggleNavbar } = useNavbar();
+	const { toggleMobileNavbar, toggleNavbar } = useNavbarContext();
 
 	return (
 		<NavbarToggleFab

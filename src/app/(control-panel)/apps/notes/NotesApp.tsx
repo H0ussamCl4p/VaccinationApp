@@ -7,7 +7,7 @@ import NewNote from './components/NewNote';
 import NotesHeader from './components/NotesHeader';
 import NotesSidebarContent from './components/NotesSidebarContent';
 import NoteList from './components/note-list/NoteList';
-import { NotesAppProvider } from './contexts/NotesAppContext';
+import { NotesAppContextProvider } from './contexts/NotesAppContext/NotesAppContextProvider';
 import usePathname from '@fuse/hooks/usePathname';
 
 /**
@@ -29,30 +29,36 @@ function NotesApp() {
 	}, [pathname, isMobile]);
 
 	return (
-		<NotesAppProvider>
-			<FusePageCarded
-				header={<NotesHeader onSetSidebarOpen={setLeftSidebarOpen} />}
-				content={
-					<div className="flex w-full flex-col items-center p-4 md:p-6">
-						<div className="flex w-full justify-center pb-4">
-							<NewNote />
-						</div>
-						<NoteList />
-						<NoteDialog />
-						<LabelsDialog />
+		<FusePageCarded
+			header={<NotesHeader onSetSidebarOpen={setLeftSidebarOpen} />}
+			content={
+				<div className="flex w-full flex-col items-center p-4 md:p-6">
+					<div className="flex w-full justify-center pb-4">
+						<NewNote />
 					</div>
-				}
-				leftSidebarProps={{
-					open: leftSidebarOpen,
-					onClose: () => {
-						setLeftSidebarOpen(false);
-					},
-					content: <NotesSidebarContent />
-				}}
-				scroll={isMobile ? 'page' : 'content'}
-			/>
-		</NotesAppProvider>
+					<NoteList />
+					<NoteDialog />
+					<LabelsDialog />
+				</div>
+			}
+			leftSidebarProps={{
+				open: leftSidebarOpen,
+				onClose: () => {
+					setLeftSidebarOpen(false);
+				},
+				content: <NotesSidebarContent />
+			}}
+			scroll={isMobile ? 'page' : 'content'}
+		/>
 	);
 }
 
-export default NotesApp;
+const NotesAppWrapper = () => {
+	return (
+		<NotesAppContextProvider>
+			<NotesApp />
+		</NotesAppContextProvider>
+	);
+};
+
+export default NotesAppWrapper;

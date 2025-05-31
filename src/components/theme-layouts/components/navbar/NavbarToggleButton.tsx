@@ -5,7 +5,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { IconButtonProps } from '@mui/material/IconButton';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import useFuseSettings from '@fuse/core/FuseSettings/hooks/useFuseSettings';
-import { useNavbar } from './contexts/NavbarContext';
+import { useNavbarContext } from './contexts/NavbarContext/useNavbarContext';
 
 export type NavbarToggleButtonProps = IconButtonProps;
 
@@ -19,7 +19,7 @@ function NavbarToggleButton(props: NavbarToggleButtonProps) {
 		...rest
 	} = props;
 
-	const { toggleMobileNavbar, toggleNavbar } = useNavbar();
+	const { toggleMobileNavbar, toggleNavbar } = useNavbarContext();
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 	const { config } = useFuseLayoutSettings();
 	const { setSettings } = useFuseSettings();

@@ -15,7 +15,8 @@ import ContactList from './ContactList';
 import { useContacts } from '../api/hooks/contacts/useContacts';
 import { useChats } from '../api/hooks/chats/useChats';
 import { useProfile } from '../api/hooks/profile/useProfile';
-import { MessengerPanelProvider, useMessengerPanel } from './contexts/MessengerPanelContext';
+import { MessengerPanelContextProvider } from './contexts/MessengerPanelContext/MessengerPanelContextProvider';
+import { useMessengerPanelContext } from './contexts/MessengerPanelContext/useMessengerPanelContext';
 
 const Root = styled('div')<{ opened: number }>(({ theme }) => ({
 	position: 'sticky',
@@ -118,7 +119,7 @@ function MessengerPanel() {
 	const theme = useTheme();
 	const ref = useRef<HTMLDivElement>(null);
 
-	const { selectedChatId, open, openChatPanel, closeChatPanel } = useMessengerPanel();
+	const { selectedChatId, open, openChatPanel, closeChatPanel } = useMessengerPanelContext();
 	const { data: contacts } = useContacts();
 	const { data: chatList } = useChats();
 	const { data: user } = useProfile();
@@ -270,9 +271,9 @@ function MessengerPanel() {
 
 const MessengerPanelWrapper = () => {
 	return (
-		<MessengerPanelProvider>
+		<MessengerPanelContextProvider>
 			<MessengerPanel />
-		</MessengerPanelProvider>
+		</MessengerPanelContextProvider>
 	);
 };
 

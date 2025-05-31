@@ -3,14 +3,14 @@ import _ from 'lodash';
 import { useMemo } from 'react';
 import { FileManagerItem, FileManagerPath } from '../api/types';
 import { useFolderItems } from '../api/hooks/folders/useFolderItems';
-import { useFileManager } from '../context/FileManagerContext';
+import { useFileManagerAppContext } from '../contexts/FileManagerAppContext/useFileManagerAppContext';
 
 function useFileManagerData() {
 	const routeParams = useParams();
 	const { folderId } = routeParams;
 
 	const _folderId = folderId ?? 'root';
-	const { selectedItemId } = useFileManager();
+	const { selectedItemId } = useFileManagerAppContext();
 	const { data: folderItems, isLoading } = useFolderItems(_folderId);
 	const folders = useMemo(() => _.filter(folderItems, { type: 'folder' }), [folderItems]);
 	const files = useMemo(() => _.reject(folderItems, { type: 'folder' }), [folderItems]);

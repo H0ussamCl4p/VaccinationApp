@@ -12,13 +12,14 @@ import { useUpdateTask } from '../api/hooks/tasks/useUpdateTask';
 
 type TaskListItemProps = {
 	data: Task;
+	isFiltered: boolean;
 };
 
 /**
  * The task list item.
  */
 function TaskListItem(props: TaskListItemProps) {
-	const { data } = props;
+	const { data, isFiltered } = props;
 	const { mutate: updateTask } = useUpdateTask();
 	const navigate = useNavigate();
 
@@ -39,7 +40,10 @@ function TaskListItem(props: TaskListItemProps) {
 						}}
 					>
 						<div
-							className="absolute inset-y-0 left-0 flex w-8 cursor-move items-center justify-center md:hidden md:group-hover:flex"
+							className={clsx(
+								'absolute inset-y-0 left-0 flex w-8 cursor-move items-center justify-center md:hidden md:group-hover:flex',
+								isFiltered && '!hidden'
+							)}
 							{...provided.dragHandleProps}
 						>
 							<FuseSvgIcon

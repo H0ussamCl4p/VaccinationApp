@@ -6,6 +6,7 @@ import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import TasksSidebarContent from './components/TasksSidebarContent';
 import TasksHeader from './components/TasksHeader';
 import TasksList from './components/TasksList';
+import { TasksAppContextProvider } from './contexts/TasksAppContext/TasksAppContextProvider';
 
 const Root = styled(FusePageSimple)(() => ({
 	'& .container': {
@@ -46,4 +47,12 @@ function TasksApp() {
 	);
 }
 
-export default TasksApp;
+const TasksAppWrapper = () => {
+	return (
+		<TasksAppContextProvider>
+			<TasksApp />
+		</TasksAppContextProvider>
+	);
+};
+
+export default TasksAppWrapper;

@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import useThemeMediaQuery from '@fuse/hooks/useThemeMediaQuery';
 import { FuseNavigationProps } from '@fuse/core/FuseNavigation/FuseNavigation';
 import useNavigationItems from './hooks/useNavigationItems';
-import { useNavbar } from '../navbar/contexts/NavbarContext';
+import { useNavbarContext } from '../navbar/contexts/NavbarContext/useNavbarContext';
 /**
  * Navigation
  */
@@ -14,7 +14,7 @@ type NavigationProps = Partial<FuseNavigationProps>;
 function Navigation(props: NavigationProps) {
 	const { className = '', layout = 'vertical', dense, active } = props;
 	const { data: navigation } = useNavigationItems();
-	const { closeMobileNavbar } = useNavbar();
+	const { closeMobileNavbar } = useNavbarContext();
 
 	const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
 
@@ -36,6 +36,7 @@ function Navigation(props: NavigationProps) {
 				checkPermission
 			/>
 		);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isMobile, navigation, active, className, dense, layout]);
 }
 

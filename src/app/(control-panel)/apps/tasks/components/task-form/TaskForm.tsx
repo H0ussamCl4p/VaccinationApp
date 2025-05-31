@@ -1,6 +1,6 @@
 import Button from '@mui/material/Button';
 import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useMemo } from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
 import _, { debounce } from 'lodash';
 import { Controller, useForm } from 'react-hook-form';
@@ -108,10 +108,7 @@ function TaskForm() {
 	);
 
 	// Create the debounced function
-	const debouncedAutoSave = useCallback(
-		debounce(handleAutoSave, 1000), // Debounce by 1 second
-		[handleAutoSave] // Recreate debounce if handleAutoSave changes
-	);
+	const debouncedAutoSave = useMemo(() => debounce(handleAutoSave, 1000), [handleAutoSave]);
 
 	/**
 	 * Trigger Auto Save on Form Change

@@ -1,11 +1,18 @@
 import type { Task } from '../../types';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import _ from 'lodash';
 import { useUpdateTasks } from './useUpdateTasks';
 import { useGetTasks } from './useGetTasks';
+import { useTasksAppContext } from '../../../contexts/TasksAppContext/useTasksAppContext';
 
 export function useReorderTasks() {
 	const { data: tasks = [], isLoading } = useGetTasks();
+	const { searchText } = useTasksAppContext();
+	const isFiltered = useMemo(() => searchText.length > 0, [searchText]);
+	const filteredTasks = useMemo(() => {
+		return tasks.filter((task) => task.title.toLowerCase().includes(searchText.toLowerCase()));
+	}, [tasks, searchText]);
+
 	const { mutate: updateTasks } = useUpdateTasks();
 
 	const [currentTasks, setCurrentTasks] = useState<Partial<Task>[]>([]);
@@ -39,7 +46,8 @@ export function useReorderTasks() {
 	);
 
 	return {
-		tasks: currentTasks,
+		tasks: isFiltered ? filteredTasks : currentTasks,
+		isFiltered,
 		reorder,
 		isLoading
 	};
