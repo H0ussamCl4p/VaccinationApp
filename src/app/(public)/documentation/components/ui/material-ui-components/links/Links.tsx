@@ -21,13 +21,13 @@ export default function Links() {
 				href="#"
 				color="inherit"
 			>
-				{'color="inherit"'}
+				color="inherit"
 			</Link>
 			<Link
 				href="#"
 				variant="body2"
 			>
-				{'variant="body2"'}
+				variant="body2"
 			</Link>
 		</Box>
 	);

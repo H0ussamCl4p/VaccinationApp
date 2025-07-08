@@ -23,19 +23,19 @@ export default function UnderlineLink() {
 				href="#"
 				underline="none"
 			>
-				{'underline="none"'}
+				underline="none"
 			</Link>
 			<Link
 				href="#"
 				underline="hover"
 			>
-				{'underline="hover"'}
+				underline="hover"
 			</Link>
 			<Link
 				href="#"
 				underline="always"
 			>
-				{'underline="always"'}
+				underline="always"
 			</Link>
 		</Box>
 	);
