@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { notificationsApi } from '../notificationsApi';
+import { notificationsApiService } from '../services/notificationsApiService';
 
 export const notificationQueryKey = (id: string) => ['notifications', 'detail', id] as const;
 
 export const useGetNotification = (id: string) => {
 	return useQuery({
-		queryFn: () => notificationsApi.getById(id),
+		queryFn: () => notificationsApiService.getById(id),
 		queryKey: notificationQueryKey(id),
 		enabled: !!id
 	});

@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMailboxFolders } from '../folders/useMailboxFolders';
 import { useMailboxLabels } from '../labels/useMailboxLabels';
-import { useParams } from 'react-router';
+import useParams from '@fuse/hooks/useParams';
 import _ from 'lodash';
-import { mailboxApi } from '../../mailboxApi';
+import { mailboxApi } from '../../services/mailboxApiService';
 
 export const mailboxMailsQueryKey = (params: Record<string, string>) => ['mailbox', 'mails', params];
 

@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { academyApi } from '../../academyApi';
+import { academyApi } from '../../services/academyApiService';
 import { coursesQueryKey } from './useAcademyCourses';
 
 export const useDeleteCourse = () => {

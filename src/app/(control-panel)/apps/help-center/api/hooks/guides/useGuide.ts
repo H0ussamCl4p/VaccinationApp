@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { helpCenterApi } from '../../helpCenterApi';
+import { helpCenterApi } from '../../services/helpCenterApiServices';
 
 export const guideQueryKey = (guideId: string) => ['help-center', 'guide', guideId];
 

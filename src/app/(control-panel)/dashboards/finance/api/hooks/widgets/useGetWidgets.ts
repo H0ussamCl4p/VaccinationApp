@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { financeApi } from '../../financeApi';
+import { financeApiService } from '../../services/financeApiService';
 
 export const widgetsQueryKey = ['financeDashboardApp', 'widgets'];
 
 export const useGetWidgets = () => {
 	return useQuery({
-		queryFn: financeApi.getWidgets,
+		queryFn: financeApiService.getWidgets,
 		queryKey: widgetsQueryKey
 	});
 };

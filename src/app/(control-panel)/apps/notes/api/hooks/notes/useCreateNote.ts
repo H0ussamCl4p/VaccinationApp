@@ -1,14 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { notesApi } from '../../notesApi';
+import { notesApiService } from '../../services/notesApiService';
 import { notesListQueryKey } from './useNotesList';
-import { useParams } from 'react-router';
+import useParams from '@fuse/hooks/useParams';
 
 export function useCreateNote() {
 	const queryClient = useQueryClient();
 	const routeParams = useParams();
 
 	return useMutation({
-		mutationFn: notesApi.createNote,
+		mutationFn: notesApiService.createNote,
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: notesListQueryKey(routeParams) });
 		}

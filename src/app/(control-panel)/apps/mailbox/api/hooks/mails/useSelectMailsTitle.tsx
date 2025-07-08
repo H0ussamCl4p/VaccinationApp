@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import _ from 'lodash';
-import { useParams } from 'react-router';
+import useParams from '@fuse/hooks/useParams';
 import { useMailboxFilters } from '../filters/useMailboxFilters';
 import { useMailboxFolders } from '../folders/useMailboxFolders';
 import { useMailboxLabels } from '../labels/useMailboxLabels';

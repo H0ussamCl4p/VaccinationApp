@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { fileManagerApi } from '../../fileManagerApi';
+import { fileManagerApi } from '../../services/fileManagerApiService';
 import { itemsQueryKey } from './useItems';
 
 export const useDeleteItems = () => {

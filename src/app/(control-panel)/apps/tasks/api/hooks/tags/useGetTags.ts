@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { tasksApi } from '../../tasksApi';
+import { tasksApiService } from '../../services/tasksApiService';
 
 export const tagsQueryKey = ['tasksApp', 'tags'];
 
 export function useGetTags() {
 	return useQuery({
-		queryFn: tasksApi.getTags,
+		queryFn: tasksApiService.getTags,
 		queryKey: tagsQueryKey
 	});
 }

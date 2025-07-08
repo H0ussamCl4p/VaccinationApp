@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { aiImageGenApi } from '../../aiImageGenApi';
+import { aiImageGenApi } from '../../services/aiImageGenApiService';
 import { itemsQueryKey } from './useItems';
 
 export const useDeleteItem = () => {

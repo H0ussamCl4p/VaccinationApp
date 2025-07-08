@@ -6,10 +6,9 @@ import { useContactsList } from '../api/hooks/contacts/useContactsList';
 
 export function useFilteredContacts() {
 	const { searchText } = useSearch();
-	const { data: contacts } = useContactsList();
-
-	return useMemo(() => {
-		if (!contacts) {
+	const { data: contacts, isLoading } = useContactsList();
+	const filteredContacts = useMemo(() => {
+		if (!contacts || isLoading) {
 			return [];
 		}
 
@@ -17,6 +16,12 @@ export function useFilteredContacts() {
 			return contacts;
 		}
 
+		if (searchText.length === 0) {
+			return contacts;
+		}
+
 		return FuseUtils.filterArrayByString<Contact>(contacts, searchText);
-	}, [contacts, searchText]);
+	}, [contacts, searchText, isLoading]);
+
+	return { data: filteredContacts, isLoading };
 }

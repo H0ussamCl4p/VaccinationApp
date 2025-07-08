@@ -1,16 +1,21 @@
-import { useParams } from 'react-router';
+'use client';
+
+import useParams from '@fuse/hooks/useParams';
 import _ from 'lodash';
 import { useMemo } from 'react';
 import { FileManagerItem, FileManagerPath } from '../api/types';
 import { useFolderItems } from '../api/hooks/folders/useFolderItems';
 import { useFileManagerAppContext } from '../contexts/FileManagerAppContext/useFileManagerAppContext';
+import { useAllFolderItems } from '../api/hooks/folders/useAllFolderItems';
 
 function useFileManagerData() {
 	const routeParams = useParams();
 	const { folderId } = routeParams;
-
 	const _folderId = folderId ?? 'root';
 	const { selectedItemId } = useFileManagerAppContext();
+
+	const { data: allFolderItems } = useAllFolderItems();
+
 	const { data: folderItems, isLoading } = useFolderItems(_folderId);
 	const folders = useMemo(() => _.filter(folderItems, { type: 'folder' }), [folderItems]);
 	const files = useMemo(() => _.reject(folderItems, { type: 'folder' }), [folderItems]);
@@ -21,7 +26,7 @@ function useFileManagerData() {
 		let currentFolder: FileManagerItem | null = null;
 
 		if (_folderId) {
-			currentFolder = _.find(folderItems, { id: _folderId });
+			currentFolder = _.find(allFolderItems, { id: _folderId });
 
 			if (currentFolder) {
 				path.push(currentFolder);
@@ -29,7 +34,7 @@ function useFileManagerData() {
 		}
 
 		while (currentFolder?.folderId) {
-			currentFolder = folderItems.find((item) => item.id === currentFolder?.folderId);
+			currentFolder = allFolderItems.find((item) => item.id === currentFolder?.folderId);
 
 			if (currentFolder) {
 				path.unshift(currentFolder);

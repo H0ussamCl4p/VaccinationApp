@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { mailboxApi } from '../../mailboxApi';
-import { useParams } from 'react-router';
+import { mailboxApi } from '../../services/mailboxApiService';
+import useParams from '@fuse/hooks/useParams';
 
 export const mailboxMailQueryKey = (mailId: string) => ['mailbox', 'mail', mailId];
 

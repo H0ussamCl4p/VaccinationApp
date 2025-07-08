@@ -1,3 +1,4 @@
+'use client';
 import { styled, useTheme } from '@mui/material/styles';
 import Button from '@mui/material/Button';
 import { red } from '@mui/material/colors';

@@ -1,3 +1,4 @@
+'use client';
 import { useMemo } from 'react';
 import { FuseNavItemComponentProps } from '../../FuseNavItem';
 import FuseNavVerticalItemBase from '../shared/FuseNavVerticalItemBase';

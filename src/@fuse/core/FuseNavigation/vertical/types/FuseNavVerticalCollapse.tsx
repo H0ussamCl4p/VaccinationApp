@@ -1,3 +1,4 @@
+'use client';
 import Collapse from '@mui/material/Collapse';
 import clsx from 'clsx';
 import { useMemo, useState } from 'react';

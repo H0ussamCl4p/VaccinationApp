@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { calendarApi } from '../../calendarApi';
+import { calendarApi } from '../../services/calendarApiService';
 import { labelsQueryKey } from './useLabels';
 import { useSnackbar } from 'notistack';
 

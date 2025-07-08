@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { aiImageGenApi } from '../../aiImageGenApi';
+import { aiImageGenApi } from '../../services/aiImageGenApiService';
 
 export const itemsQueryKey = ['aiImageGen', 'items'];
 

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { mailboxApi } from '../../mailboxApi';
+import { mailboxApi } from '../../services/mailboxApiService';
 
 export const mailboxLabelsQueryKey = ['mailbox', 'labels'];
 

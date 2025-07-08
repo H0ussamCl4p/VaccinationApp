@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ecommerceApi } from '../../ecommerceApi';
+import { ecommerceApi } from '../../services/ecommerceApiService';
 import { productQueryKey } from './useProduct';
 import { productsQueryKey } from './useProducts';
 

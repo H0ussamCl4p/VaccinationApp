@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { notesApi } from '../../notesApi';
+import { notesApiService } from '../../services/notesApiService';
 import type { RouteParams } from '../../types';
-import { useParams } from 'react-router';
+import useParams from '@fuse/hooks/useParams';
 
 export const notesListQueryKey = (params?: RouteParams) =>
 	['notes', 'list', ...(params?.filter ? [params.filter] : []), ...(params?.id ? [params.id] : [])] as const;
@@ -9,7 +9,7 @@ export const notesListQueryKey = (params?: RouteParams) =>
 export const useNotesList = () => {
 	const routeParams = useParams();
 	return useQuery({
-		queryFn: () => notesApi.getNotesList(routeParams),
+		queryFn: () => notesApiService.getNotesList(routeParams),
 		queryKey: notesListQueryKey(routeParams),
 		staleTime: 0
 	});

@@ -18,7 +18,9 @@ export function useReorderTasks() {
 	const [currentTasks, setCurrentTasks] = useState<Partial<Task>[]>([]);
 
 	const handleUpdateTasks = useCallback((_tasks: Partial<Task>[]) => {
-		setCurrentTasks(_tasks.sort((a, b) => a.order - b.order));
+		if (!Array.isArray(_tasks)) return;
+
+		setCurrentTasks([..._tasks].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)));
 	}, []);
 
 	useEffect(() => {

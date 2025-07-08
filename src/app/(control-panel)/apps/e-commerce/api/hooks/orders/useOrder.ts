@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ecommerceApi } from '../../ecommerceApi';
+import { ecommerceApi } from '../../services/ecommerceApiService';
 import { Order } from '../../types';
 
 export const orderQueryKey = (orderId: string) => ['ecommerce', 'order', orderId];

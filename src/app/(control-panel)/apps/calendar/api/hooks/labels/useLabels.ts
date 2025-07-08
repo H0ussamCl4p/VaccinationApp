@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { calendarApi } from '../../calendarApi';
+import { calendarApi } from '../../services/calendarApiService';
 import { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import { useCalendarAppContext } from '../../../contexts/CalendarAppContext/useCalendarAppContext';

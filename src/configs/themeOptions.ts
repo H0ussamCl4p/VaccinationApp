@@ -38,6 +38,24 @@ const themeOptions = [
 		}
 	},
 	{
+		id: 'Navy Teal',
+		section: {
+			main: themesConfig.navyTealPalette,
+			navbar: themesConfig.navyTealPalette,
+			toolbar: themesConfig.navyTealPalette,
+			footer: themesConfig.navyTealPalette
+		}
+	},
+	{
+		id: 'Indigo Amber',
+		section: {
+			main: themesConfig.indigoAmberPalette,
+			navbar: themesConfig.indigoAmberPalette,
+			toolbar: themesConfig.indigoAmberPalette,
+			footer: themesConfig.indigoAmberPalette
+		}
+	},
+	{
 		id: 'Charcoal Teal',
 		section: {
 			main: themesConfig.charcoalTeal,

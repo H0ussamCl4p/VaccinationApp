@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { settingsApi } from '../../settingsApi';
+import { settingsApiService } from '../../services/settingsApiService';
 import { planBillingSettingsQueryKey } from './usePlanBillingSettings';
 
 export function useUpdatePlanBillingSettings() {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: settingsApi.updatePlanBillingSettings,
+		mutationFn: settingsApiService.updatePlanBillingSettings,
 		onSuccess: (data) => {
 			queryClient.setQueryData(planBillingSettingsQueryKey, data);
 		}

@@ -3,9 +3,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import _ from 'lodash';
 import { getScrumboardBoardQueryKey } from '../boards/useGetScrumboardBoard';
 import { OrderResult, ScrumboardBoard } from '../../types';
-import { scrumboardApi } from '../../scrumboardApi';
-import reorder from '../../../utils/reorder';
-import { reorderQuoteMap } from '../../../utils/reorder';
+import { scrumboardApiService } from '../../services/scrumboardApiService';
+import reorder from '../../../lib/utils/reorder';
+import { reorderQuoteMap } from '../../../lib/utils/reorder';
 import { useGetScrumboardBoard } from '../boards/useGetScrumboardBoard';
 export function useScrumboardReorder(boardId: string) {
 	const queryClient = useQueryClient();
@@ -39,7 +39,7 @@ export function useScrumboardReorder(boardId: string) {
 
 			updateBoard(newBoard);
 
-			scrumboardApi
+			scrumboardApiService
 				.updateScrumboardBoardListOrder({
 					orderResult,
 					board
@@ -69,7 +69,7 @@ export function useScrumboardReorder(boardId: string) {
 
 			updateBoard(newBoard);
 
-			scrumboardApi
+			scrumboardApiService
 				.updateScrumboardBoardCardOrder({
 					orderResult,
 					board

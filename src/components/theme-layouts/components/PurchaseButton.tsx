@@ -10,18 +10,7 @@ type PurchaseButtonProps = ButtonProps & {
  * The purchase button.
  */
 function PurchaseButton(props: PurchaseButtonProps) {
-	const {
-		className = '',
-		children = (
-			<>
-				<span>Purchase</span>
-				<span className="flex items-center gap-1">
-					<span>FUSE React</span>
-				</span>
-			</>
-		),
-		...rest
-	} = props;
+	const { className = '', children = 'Purchase FUSE React', ...rest } = props;
 
 	return (
 		<Button

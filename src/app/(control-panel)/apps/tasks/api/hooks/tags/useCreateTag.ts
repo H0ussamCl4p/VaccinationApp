@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { tasksApi } from '../../tasksApi';
+import { tasksApiService } from '../../services/tasksApiService';
 import { tagsQueryKey } from './useGetTags';
 
 export function useCreateTag() {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: tasksApi.createTag,
+		mutationFn: tasksApiService.createTag,
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: tagsQueryKey });
 		}

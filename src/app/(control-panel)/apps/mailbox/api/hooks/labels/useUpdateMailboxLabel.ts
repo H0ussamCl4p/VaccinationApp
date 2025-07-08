@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { mailboxApi } from '../../mailboxApi';
+import { mailboxApi } from '../../services/mailboxApiService';
 import type { MailboxLabel } from '../../types';
 import { mailboxLabelsQueryKey } from './useMailboxLabels';
 

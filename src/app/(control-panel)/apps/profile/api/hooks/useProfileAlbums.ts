@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { profileApi } from '../profileApi';
+import { profileApiService } from '../services/profileApiService';
 
 export const profileAlbumsQueryKey = ['profile', 'albums'];
 
 export const useProfileAlbums = () => {
 	return useQuery({
-		queryFn: profileApi.getAlbums,
+		queryFn: profileApiService.getAlbums,
 		queryKey: profileAlbumsQueryKey
 	});
 };

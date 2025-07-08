@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { projectApi } from '../../projectApi';
+import { projectApiService } from '../../services/projectApiService';
 
 export const widgetsQueryKey = ['projectDashboardApp', 'widgets'];
 
 export const useGetWidgets = () => {
 	return useQuery({
-		queryFn: projectApi.getWidgets,
+		queryFn: projectApiService.getWidgets,
 		queryKey: widgetsQueryKey
 	});
 };

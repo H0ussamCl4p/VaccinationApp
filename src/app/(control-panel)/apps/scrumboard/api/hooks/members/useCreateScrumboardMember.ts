@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { scrumboardApi } from '../../scrumboardApi';
+import { scrumboardApiService } from '../../services/scrumboardApiService';
 import { scrumboardMembersQueryKey } from './useGetScrumboardMembers';
 
 export function useCreateScrumboardMember() {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: scrumboardApi.createScrumboardMember,
+		mutationFn: scrumboardApiService.createScrumboardMember,
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: scrumboardMembersQueryKey });
 		}

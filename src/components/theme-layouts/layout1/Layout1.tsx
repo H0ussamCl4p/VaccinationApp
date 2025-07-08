@@ -1,3 +1,4 @@
+'use client';
 import { styled } from '@mui/material/styles';
 import { memo, ReactNode } from 'react';
 import { Outlet } from 'react-router';

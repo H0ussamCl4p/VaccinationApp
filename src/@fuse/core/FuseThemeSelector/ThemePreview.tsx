@@ -36,8 +36,8 @@ function ThemePreview(props: ThemePreviewProps) {
 					}
 				)}
 				style={{
-					backgroundColor: main.palette.background.default,
-					color: main.palette.text.primary
+					backgroundColor: main?.palette.background.default,
+					color: main?.palette.text.primary
 				}}
 				onClick={() => {
 					onSelect(theme);
@@ -48,9 +48,9 @@ function ThemePreview(props: ThemePreviewProps) {
 					className="flex min-h-full w-1/3 flex-col p-1"
 					sx={{
 						borderRight: '1px solid',
-						borderColor: navbar.palette.divider,
-						backgroundColor: navbar.palette.background.default,
-						color: navbar.palette.text.primary
+						borderColor: navbar?.palette.divider,
+						backgroundColor: navbar?.palette.background.default,
+						color: navbar?.palette.text.primary
 					}}
 				>
 					<span className="text-sm">Navbar</span>
@@ -73,8 +73,8 @@ function ThemePreview(props: ThemePreviewProps) {
 						<div
 							className="relative h-11 w-full px-1"
 							style={{
-								backgroundColor: main.palette.primary.main,
-								color: main.palette.primary.contrastText
+								backgroundColor: main?.palette.primary.main,
+								color: main?.palette.primary.contrastText
 							}}
 						>
 							<span className="text-sm">Header</span>
@@ -82,8 +82,8 @@ function ThemePreview(props: ThemePreviewProps) {
 							<Box
 								className="shadow-1 absolute right-0 bottom-0 z-10 mr-2 mb-2.5 flex h-6 w-6 items-center justify-center rounded-full text-xs"
 								sx={{
-									backgroundColor: main.palette.secondary.main,
-									color: main.palette.secondary.contrastText
+									backgroundColor: main?.palette.secondary.main,
+									color: main?.palette.secondary.contrastText
 								}}
 							>
 								<span className="">S</span>
@@ -94,8 +94,8 @@ function ThemePreview(props: ThemePreviewProps) {
 							<div
 								className="shadow-1 relative h-full w-full rounded-sm p-1"
 								style={{
-									backgroundColor: main.palette.background.paper,
-									color: main.palette.text.primary
+									backgroundColor: main?.palette.background.paper,
+									color: main?.palette.text.primary
 								}}
 							>
 								<span className="text-sm">Paper</span>
@@ -111,9 +111,9 @@ function ThemePreview(props: ThemePreviewProps) {
 						className="w-full px-2 py-1"
 						sx={{
 							borderTop: '1px solid',
-							borderColor: footer.palette.divider,
-							backgroundColor: footer.palette.background.default,
-							color: footer.palette.text.primary
+							borderColor: footer?.palette.divider,
+							backgroundColor: footer?.palette.background.default,
+							color: footer?.palette.text.primary
 						}}
 					>
 						<span className="text-sm">Footer</span>

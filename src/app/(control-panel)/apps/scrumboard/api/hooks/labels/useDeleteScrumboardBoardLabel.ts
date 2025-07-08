@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { scrumboardApi } from '../../scrumboardApi';
+import { scrumboardApiService } from '../../services/scrumboardApiService';
 import { getScrumboardBoardLabelsQueryKey } from './useGetScrumboardBoardLabels';
 
 export function useDeleteScrumboardBoardLabel(boardId?: string) {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: scrumboardApi.deleteScrumboardBoardLabel,
+		mutationFn: scrumboardApiService.deleteScrumboardBoardLabel,
 		onSuccess: () => {
 			if (boardId) {
 				queryClient.invalidateQueries({ queryKey: getScrumboardBoardLabelsQueryKey(boardId) });

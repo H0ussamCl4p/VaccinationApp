@@ -9,6 +9,11 @@ type MailboxContextType = {
 	deselectAllMails: () => void;
 	toggleInSelectedMails: (mailId: string) => void;
 	setSearchText: (event: React.ChangeEvent<HTMLInputElement>) => void;
+	leftSidebarOpen: boolean;
+	setLeftSidebarOpen: (open: boolean) => void;
+	toggleLeftSidebarOpen: () => void;
+	rightSidebarOpen: boolean;
+	setRightSidebarOpen: (open: boolean) => void;
 };
 
 export const MailboxAppContext = createContext<MailboxContextType | undefined>(undefined);

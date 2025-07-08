@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { contactsApi } from '../../contactsApi';
+import { contactsApi } from '../../services/contactsApiService';
 import { Contact } from '../../types';
 
 export const contactQueryKey = (contactId: string) => ['contacts', 'item', contactId];

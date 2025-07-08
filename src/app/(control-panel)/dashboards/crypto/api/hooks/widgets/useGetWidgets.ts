@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { cryptoApi } from '../../cryptoApi';
+import { cryptoApiService } from '../../services/cryptoApiService';
 
 export const widgetsQueryKey = ['cryptoDashboardApp', 'widgets'];
 
 export const useGetWidgets = () => {
 	return useQuery({
-		queryFn: cryptoApi.getWidgets,
+		queryFn: cryptoApiService.getWidgets,
 		queryKey: widgetsQueryKey
 	});
 };

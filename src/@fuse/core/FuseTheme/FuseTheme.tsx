@@ -96,6 +96,8 @@ function FuseTheme(props: FuseThemeProps) {
 				sx={{
 					...(root
 						? {
+								display: 'flex',
+								flexDirection: 'column',
 								width: '100%',
 								minHeight: '100vh'
 							}

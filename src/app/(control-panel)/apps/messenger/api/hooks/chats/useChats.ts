@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { messengerApi } from '../../messengerApi';
+import { messengerApiService } from '../../services/messengerApiService';
 
 export const chatsQueryKey = ['messenger', 'chats'] as const;
 
 export function useChats() {
 	return useQuery({
-		queryFn: messengerApi.chats.getAll,
+		queryFn: messengerApiService.chats.getAll,
 		queryKey: chatsQueryKey
 	});
 }

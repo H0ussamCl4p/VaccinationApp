@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { profileApi } from '../profileApi';
+import { profileApiService } from '../services/profileApiService';
 
 export const profileAboutQueryKey = ['profile', 'about'];
 
 export const useProfileAbout = () => {
 	return useQuery({
-		queryFn: profileApi.getAbout,
+		queryFn: profileApiService.getAbout,
 		queryKey: profileAboutQueryKey
 	});
 };

@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { profileApi } from '../profileApi';
+import { profileApiService } from '../services/profileApiService';
 
 export const profileMediaItemsQueryKey = ['profile', 'media-items'];
 
 export const useProfileMediaItems = () => {
 	return useQuery({
-		queryFn: profileApi.getMediaItems,
+		queryFn: profileApiService.getMediaItems,
 		queryKey: profileMediaItemsQueryKey
 	});
 };

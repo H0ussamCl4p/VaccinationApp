@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { contactsApi } from '../../contactsApi';
+import { contactsApi } from '../../services/contactsApiService';
 import { tagsQueryKey, tagQueryKey } from './useTags';
 
 export const useUpdateTag = () => {

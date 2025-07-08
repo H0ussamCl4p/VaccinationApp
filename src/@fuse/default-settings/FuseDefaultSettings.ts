@@ -1,3 +1,4 @@
+'use client';
 import { createTheme, ThemeOptions } from '@mui/material/styles';
 import qs from 'qs';
 import { FuseSettingsConfigType } from '@fuse/core/FuseSettings/FuseSettings';
@@ -207,6 +208,9 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			}
 		},
 		MuiChip: {
+			defaultProps: {
+				size: 'small'
+			},
 			styleOverrides: {
 				root: {
 					borderRadius: spacing(6),
@@ -241,6 +245,9 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 				root: {
 					'& .MuiOutlinedInput-root .MuiAutocomplete-input': {
 						padding: `${spacing(4)} ${spacing(12)}` // 4px 12px
+					},
+					'& .MuiOutlinedInput-root': {
+						paddingLeft: spacing(4)
 					}
 				},
 				tag: {
@@ -745,8 +752,7 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			styleOverrides: {
 				root: {
 					padding: `${spacing(12)} ${spacing(16)}`, // 12px 16px
-					borderRadius: spacing(8),
-					backgroundColor: 'transparent'
+					borderRadius: spacing(8)
 				},
 				icon: {
 					padding: `${spacing(2)} 0`, // 2px 0

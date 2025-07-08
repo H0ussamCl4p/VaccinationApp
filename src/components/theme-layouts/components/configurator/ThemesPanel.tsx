@@ -17,7 +17,7 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
 	'& .MuiDialog-paper': {
 		position: 'fixed',
 		width: '100%',
-		maxWidth: '50%',
+		maxWidth: '40%',
 		[theme.breakpoints.down('md')]: {
 			maxWidth: '90%'
 		},

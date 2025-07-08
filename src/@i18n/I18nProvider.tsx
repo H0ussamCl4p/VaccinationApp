@@ -1,3 +1,4 @@
+'use client';
 import React, { useState, useEffect, useMemo } from 'react';
 import _ from 'lodash';
 import useFuseSettings from '@fuse/core/FuseSettings/hooks/useFuseSettings';

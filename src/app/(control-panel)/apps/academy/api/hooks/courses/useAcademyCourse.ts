@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { academyApi } from '../../academyApi';
+import { academyApi } from '../../services/academyApiService';
 
 export const courseQueryKey = (courseId: string) => ['academy', 'course', courseId];
 

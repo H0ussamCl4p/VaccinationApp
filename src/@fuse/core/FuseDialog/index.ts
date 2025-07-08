@@ -1,1 +1,1 @@
-export { FuseDialogContextProvider as FuseDialogProvider } from './contexts/FuseDialogContext/FuseDialogContext';
+export { FuseDialogContextProvider } from './contexts/FuseDialogContext/FuseDialogContextProvider';

@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { mailboxApi } from '../../mailboxApi';
+import { mailboxApi } from '../../services/mailboxApiService';
 import { mailboxMailsQueryKey } from './useMailboxMails';
 import { mailboxMailQueryKey } from './useMailboxMail';
-import { useParams } from 'react-router';
+import useParams from '@fuse/hooks/useParams';
 
 export const useUpdateMailboxMails = () => {
 	const queryClient = useQueryClient();

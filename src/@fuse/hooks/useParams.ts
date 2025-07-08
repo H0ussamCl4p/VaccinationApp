@@ -1,7 +1,3 @@
-import { useParams as _useParams } from 'react-router';
-
-function useParams() {
-	return _useParams();
-}
+import { useParams } from 'react-router';
 
 export default useParams;

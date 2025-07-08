@@ -3,10 +3,9 @@ import { GroupedContacts, AccumulatorType } from '../api/types';
 import { useFilteredContacts } from './useFilteredContacts';
 
 export function useGroupedContacts() {
-	const filteredContacts = useFilteredContacts();
-
-	return useMemo(() => {
-		if (!filteredContacts) {
+	const { data: filteredContacts, isLoading } = useFilteredContacts();
+	const groupedContacts = useMemo(() => {
+		if (!filteredContacts || isLoading) {
 			return [];
 		}
 
@@ -27,5 +26,7 @@ export function useGroupedContacts() {
 		}, {});
 
 		return groupedObject;
-	}, [filteredContacts]);
+	}, [filteredContacts, isLoading]);
+
+	return { data: groupedContacts, isLoading };
 }

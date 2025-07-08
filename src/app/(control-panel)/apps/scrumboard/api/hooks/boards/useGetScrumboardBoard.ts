@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { scrumboardApi } from '../../scrumboardApi';
+import { scrumboardApiService } from '../../services/scrumboardApiService';
 
 export const getScrumboardBoardQueryKey = (boardId: string) => ['scrumboard', 'board', boardId];
 
 export function useGetScrumboardBoard(boardId: string) {
 	return useQuery({
-		queryFn: () => scrumboardApi.getScrumboardBoard(boardId),
+		queryFn: () => scrumboardApiService.getScrumboardBoard(boardId),
 		queryKey: getScrumboardBoardQueryKey(boardId),
 		enabled: !!boardId
 	});

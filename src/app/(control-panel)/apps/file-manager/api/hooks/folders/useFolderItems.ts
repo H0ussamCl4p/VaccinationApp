@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { fileManagerApi } from '../../fileManagerApi';
+import { fileManagerApi } from '../../services/fileManagerApiService';
 import { FolderItem } from '../../types';
 
 export const useFolderItems = (folderId: string) => {

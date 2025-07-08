@@ -1,3 +1,5 @@
+'use client';
+
 import { Tooltip, Typography } from '@mui/material';
 import Link from '@fuse/core/Link';
 import usePathname from '@fuse/hooks/usePathname';

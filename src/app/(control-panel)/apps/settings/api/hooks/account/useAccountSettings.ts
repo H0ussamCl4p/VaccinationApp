@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { settingsApi } from '../../settingsApi';
+import { settingsApiService } from '../../services/settingsApiService';
 
 export const accountSettingsQueryKey = ['settings', 'account'] as const;
 
 export function useAccountSettings() {
 	return useQuery({
-		queryFn: settingsApi.getAccountSettings,
+		queryFn: settingsApiService.getAccountSettings,
 		queryKey: accountSettingsQueryKey
 	});
 }

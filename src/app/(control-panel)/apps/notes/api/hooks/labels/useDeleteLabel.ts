@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { notesApi } from '../../notesApi';
+import { notesApiService } from '../../services/notesApiService';
 import { labelsQueryKey } from './useLabels';
 import { labelQueryKey } from './useLabel';
 
@@ -7,7 +7,7 @@ export function useDeleteLabel() {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: notesApi.deleteLabel,
+		mutationFn: notesApiService.deleteLabel,
 		onSuccess: (_, labelId) => {
 			queryClient.invalidateQueries({ queryKey: labelsQueryKey });
 			queryClient.removeQueries({ queryKey: labelQueryKey(labelId) });
