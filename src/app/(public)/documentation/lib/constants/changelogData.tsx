@@ -20,7 +20,6 @@ export type ChangelogItemType = {
  * The changelog data.
  */
 const changelogData: ChangelogItemType[] = [
-
 	{
 		version: '16.0.0',
 		date: '2025-07-09',
