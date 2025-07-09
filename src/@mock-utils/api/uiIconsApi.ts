@@ -3,6 +3,15 @@ import mockApi from '../mockApi';
 
 const uiIconsApi = [
 	/**
+	 * GET api/mock/ui-icons/lucide
+	 */
+	http.get('/api/mock/ui-icons/lucide', async ({ request }) => {
+		const api = mockApi('ui_icons_lucide');
+		const queryParams = Object.fromEntries(new URL(request.url).searchParams);
+		const items = await api.findAll(queryParams);
+		return HttpResponse.json(items);
+	}),
+	/**
 	 * GET api/mock/ui-icons/feather
 	 */
 	http.get('/api/mock/ui-icons/feather', async ({ request }) => {

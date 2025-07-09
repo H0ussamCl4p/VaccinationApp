@@ -5,8 +5,8 @@ import { JwtSignInPayload, JwtSignUpPayload } from '@auth/services/jwt/JwtAuthPr
 
 export type JwtAuthContextType = FuseAuthProviderState<User> & {
 	updateUser: (U: User) => Promise<Response>;
-	signIn?: (credentials: JwtSignInPayload) => Promise<Response>;
-	signUp?: (U: JwtSignUpPayload) => Promise<Response>;
+	signIn?: (credentials: JwtSignInPayload) => Promise<{ user: User; access_token: string } | null>;
+	signUp?: (U: JwtSignUpPayload) => Promise<{ user: User; access_token: string } | null>;
 	signOut?: () => void;
 	refreshToken?: () => Promise<string | Response>;
 };

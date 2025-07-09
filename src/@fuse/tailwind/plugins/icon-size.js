@@ -8,7 +8,7 @@ import plugin from 'tailwindcss/plugin';
 const iconSize = plugin(
 	({ addUtilities, theme, matchUtilities }) => {
 		const spacingScale = theme('spacing');
-		
+
 		const createIconStyles = (value) => ({
 			width: value,
 			height: value,

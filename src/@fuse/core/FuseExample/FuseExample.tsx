@@ -1,18 +1,18 @@
 import FuseHighlight from '@fuse/core/FuseHighlight';
 import Card from '@mui/material/Card';
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
 import clsx from 'clsx';
 import { ElementType, ReactNode, useState } from 'react';
-import { darken } from '@mui/material/styles';
-import Box from '@mui/material/Box';
 import DemoFrame from './DemoFrame';
 import FuseSvgIcon from '../FuseSvgIcon';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import { darken } from '@mui/material/styles';
+import Tooltip from '@mui/material/Tooltip';
 
 type FuseExampleProps = {
 	name?: string;
 	raw?: string;
-	currentTabIndex?: number;
+	showCode?: boolean;
 	component: ElementType;
 	iframe?: ReactNode;
 	className: string;
@@ -23,72 +23,80 @@ type FuseExampleProps = {
  * It consists of two tabs, a visual tab and code tab.
  */
 function FuseExample(props: FuseExampleProps) {
-	const { component: Component, raw, iframe, className, name = '', currentTabIndex = 0 } = props;
+	const { component: Component, raw, iframe, className, name = '', showCode: defaultShowCode = false } = props;
+	const [open, setOpen] = useState(false);
 
-	const [currentTab, setCurrentTab] = useState(currentTabIndex);
+	const [showCode, setShowCode] = useState(defaultShowCode);
 
-	function handleChange(event: React.SyntheticEvent, value: number) {
-		setCurrentTab(value);
+	function toggleShowCode() {
+		setShowCode(!showCode);
+	}
+
+	function handleCopy() {
+		navigator.clipboard.writeText(raw);
+		setOpen(true);
+		setTimeout(() => {
+			setOpen(false);
+		}, 800);
 	}
 
 	return (
-		<Card className={clsx(className, 'shadow-sm not-prose')}>
+		<Card className={clsx(className, 'not-prose border-divider rounded-md border shadow-xs')}>
+			{Component && (
+				<Box className="relative flex max-w-full justify-center p-4">
+					{iframe ? (
+						<DemoFrame name={name}>
+							<Component />
+						</DemoFrame>
+					) : (
+						<Component />
+					)}
+				</Box>
+			)}
 			<Box
+				className="flex items-center justify-end gap-3 border-t p-2"
 				sx={{
 					backgroundColor: (theme) =>
 						darken(theme.palette.background.paper, theme.palette.mode === 'light' ? 0.02 : 0.2)
 				}}
 			>
-				<Tabs
-					classes={{
-						root: 'border-b-1',
-						flexContainer: 'justify-end'
-					}}
-					value={currentTab}
-					onChange={handleChange}
-					textColor="secondary"
-					indicatorColor="secondary"
+				<Tooltip
+					title="Copied!"
+					open={open}
+					slotProps={{ popper: { placement: 'top' } }}
+					arrow
 				>
-					{Component && (
-						<Tab
-							classes={{ root: 'min-w-16' }}
-							icon={<FuseSvgIcon>heroicons-outline:eye</FuseSvgIcon>}
-						/>
-					)}
-					{raw && (
-						<Tab
-							classes={{ root: 'min-w-16' }}
-							icon={<FuseSvgIcon>heroicons-outline:code-bracket</FuseSvgIcon>}
-						/>
-					)}
-				</Tabs>
+					<Button
+						variant="text"
+						onClick={handleCopy}
+						size="small"
+						className=""
+						startIcon={<FuseSvgIcon>lucide:copy</FuseSvgIcon>}
+					>
+						Copy
+					</Button>
+				</Tooltip>
+				<Button
+					className="min-w-30"
+					onClick={toggleShowCode}
+					variant="outlined"
+					size="small"
+					startIcon={<FuseSvgIcon>lucide:code-xml</FuseSvgIcon>}
+				>
+					{showCode ? 'Hide Code' : 'Show Code'}
+				</Button>
 			</Box>
-			<div className="relative flex max-w-full justify-center">
-				<div className={currentTab === 0 ? 'flex max-w-full flex-1' : 'hidden'}>
-					{Component &&
-						(iframe ? (
-							<DemoFrame name={name}>
-								<Component />
-							</DemoFrame>
-						) : (
-							<div className="flex max-w-full flex-1 justify-center p-6">
-								<Component />
-							</div>
-						))}
+			{showCode && (
+				<div className="flex flex-1 flex-col">
+					<FuseHighlight
+						component="pre"
+						className="language-javascript w-full"
+						copy={false}
+					>
+						{raw}
+					</FuseHighlight>
 				</div>
-				<div className={currentTab === 1 ? 'flex flex-1' : 'hidden'}>
-					{raw && (
-						<div className="flex flex-1">
-							<FuseHighlight
-								component="pre"
-								className="language-javascript w-full"
-							>
-								{raw}
-							</FuseHighlight>
-						</div>
-					)}
-				</div>
-			</div>
+			)}
 		</Card>
 	);
 }

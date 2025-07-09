@@ -49,7 +49,7 @@ function AWSAuthProviderContent(props: FuseAuthProviderComponentProps) {
 			try {
 				// Fetch user data from db
 				const userResponse = await authGetDbUserByEmail(userAttributes.email);
-				userDbData = (await userResponse.json()) as User;
+				userDbData = userResponse as User;
 			} catch (error) {
 				console.error(error);
 
@@ -60,7 +60,7 @@ function AWSAuthProviderContent(props: FuseAuthProviderComponentProps) {
 					displayName: userAttributes.displayName,
 					photoURL: userAttributes.photoURL
 				});
-				userDbData = (await newUserResponse.json()) as User;
+				userDbData = (await newUserResponse) as User;
 			}
 
 			return userDbData;

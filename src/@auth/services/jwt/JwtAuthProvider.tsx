@@ -3,10 +3,11 @@ import { FuseAuthProviderComponentProps, FuseAuthProviderState } from '@fuse/cor
 import useLocalStorage from '@fuse/hooks/useLocalStorage';
 import { authRefreshToken, authSignIn, authSignInWithToken, authSignUp, authUpdateDbUser } from '@auth/authApi';
 import { User } from '../../user';
-import { removeGlobalHeaders, setGlobalHeaders } from '@/utils/apiFetch';
+import { removeGlobalHeaders, setGlobalHeaders } from '@/utils/api';
 import { isTokenValid } from './utils/jwtUtils';
 import JwtAuthContext from '@auth/services/jwt/JwtAuthContext';
 import { JwtAuthContextType } from '@auth/services/jwt/JwtAuthContext';
+import { HTTPError } from 'ky';
 
 export type JwtSignInPayload = {
 	email: string;
@@ -56,19 +57,14 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 
 			if (isTokenValid(accessToken)) {
 				try {
-					/**
-					 * Sign in with the token
-					 */
 					const response = await authSignInWithToken(accessToken);
-
-					if (!response.ok) {
-						throw new Error(`HTTP error! status: ${response.status}`);
+					const userData = (await response.json()) as User;
+					return userData;
+				} catch (error) {
+					if (error instanceof HTTPError) {
+						console.error('Auto login failed:', error.response.status);
 					}
 
-					const userData = (await response.json()) as User;
-
-					return userData;
-				} catch {
 					return false;
 				}
 			}
@@ -103,11 +99,8 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 	 */
 	const signIn: JwtAuthContextType['signIn'] = useCallback(
 		async (credentials) => {
-			const response = await authSignIn(credentials);
-
-			const session = (await response.json()) as { user: User; access_token: string };
-
-			if (session) {
+			try {
+				const session = await authSignIn(credentials);
 				setAuthState({
 					authStatus: 'authenticated',
 					isAuthenticated: true,
@@ -115,9 +108,14 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 				});
 				setTokenStorageValue(session.access_token);
 				setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
-			}
+				return session;
+			} catch (error) {
+				if (error instanceof HTTPError) {
+					console.error('Sign in failed:', error.response.status);
+				}
 
-			return response;
+				throw error;
+			}
 		},
 		[setTokenStorageValue]
 	);
@@ -127,11 +125,8 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 	 */
 	const signUp: JwtAuthContextType['signUp'] = useCallback(
 		async (data) => {
-			const response = await authSignUp(data);
-
-			const session = (await response.json()) as { user: User; access_token: string };
-
-			if (session) {
+			try {
+				const session = await authSignUp(data);
 				setAuthState({
 					authStatus: 'authenticated',
 					isAuthenticated: true,
@@ -139,9 +134,14 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 				});
 				setTokenStorageValue(session.access_token);
 				setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
-			}
+				return session;
+			} catch (error) {
+				if (error instanceof HTTPError) {
+					console.error('Sign up failed:', error.response.status);
+				}
 
-			return response;
+				throw error;
+			}
 		},
 		[setTokenStorageValue]
 	);
@@ -164,10 +164,14 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 	 */
 	const updateUser: JwtAuthContextType['updateUser'] = useCallback(async (_user) => {
 		try {
-			return await authUpdateDbUser(_user);
+			const response = await authUpdateDbUser(_user);
+			return response;
 		} catch (error) {
-			console.error('Error updating user:', error);
-			return Promise.reject(error);
+			if (error instanceof HTTPError) {
+				console.error('Update user failed:', error.response.status);
+			}
+
+			throw error;
 		}
 	}, []);
 
@@ -175,11 +179,16 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 	 * Refresh access token
 	 */
 	const refreshToken: JwtAuthContextType['refreshToken'] = useCallback(async () => {
-		const response = await authRefreshToken();
+		try {
+			const response = await authRefreshToken();
+			return response;
+		} catch (error) {
+			if (error instanceof HTTPError) {
+				console.error('Token refresh failed:', error.response.status);
+			}
 
-		if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
-		return response;
+			throw error;
+		}
 	}, []);
 
 	/**
@@ -214,21 +223,29 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 
 		window.fetch = async (...args) => {
 			const [resource, config] = args;
-			const response = await originalFetch(resource, config);
-			const newAccessToken = response.headers.get('New-Access-Token');
+			try {
+				const response = await originalFetch(resource, config);
+				const newAccessToken = response.headers.get('New-Access-Token');
 
-			if (newAccessToken) {
-				setGlobalHeaders({ Authorization: `Bearer ${newAccessToken}` });
-				setTokenStorageValue(newAccessToken);
+				if (newAccessToken) {
+					setGlobalHeaders({ Authorization: `Bearer ${newAccessToken}` });
+					setTokenStorageValue(newAccessToken);
+				}
+
+				if (response.status === 401) {
+					signOut();
+					console.error('Unauthorized request. User was signed out.');
+				}
+
+				return response;
+			} catch (error) {
+				if (error instanceof HTTPError && error.response.status === 401) {
+					signOut();
+					console.error('Unauthorized request. User was signed out.');
+				}
+
+				throw error;
 			}
-
-			if (response.status === 401) {
-				signOut();
-
-				console.error('Unauthorized request. User was signed out.');
-			}
-
-			return response;
 		};
 	}, [setTokenStorageValue, signOut]);
 

@@ -8,7 +8,6 @@ import Button from '@mui/material/Button';
 import _ from 'lodash';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { FetchApiError } from '@/utils/apiFetch';
 import useJwtAuth from '../useJwtAuth';
 
 /**
@@ -61,8 +60,8 @@ function JwtSignUpForm() {
 			.then(() => {
 				// No need to do anything, registered user data will be set at app/auth/AuthRouteProvider
 			})
-			.catch((error: FetchApiError) => {
-				const errorData = error.data as {
+			.catch((error) => {
+				const errorData = error?.data as {
 					type: 'email' | 'password' | `root.${string}` | 'root';
 					message: string;
 				}[];
@@ -77,7 +76,7 @@ function JwtSignUpForm() {
 		<form
 			name="registerForm"
 			noValidate
-			className="mt-8 flex w-full flex-col justify-center"
+			className="flex w-full flex-col justify-center"
 			onSubmit={handleSubmit(onSubmit)}
 		>
 			<Controller

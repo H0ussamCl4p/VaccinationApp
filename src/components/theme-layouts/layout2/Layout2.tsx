@@ -1,8 +1,6 @@
-import FuseDialog from '@fuse/core/FuseDialog';
 import { styled } from '@mui/material/styles';
-import FuseMessage from '@fuse/core/FuseMessage';
 import clsx from 'clsx';
-import { ReactNode, memo, Suspense } from 'react';
+import { ReactNode, memo } from 'react';
 import { Layout2ConfigDefaultsType } from 'src/components/theme-layouts/layout2/Layout2Config';
 import useFuseLayoutSettings from '@fuse/core/FuseLayout/useFuseLayoutSettings';
 import FuseSuspense from '@fuse/core/FuseSuspense';
@@ -55,7 +53,7 @@ function Layout2(props: Layout2Props) {
 	return (
 		<Root
 			id="fuse-layout"
-			className="flex flex-auto w-full"
+			className="flex w-full flex-auto"
 			config={config}
 		>
 			{config.leftSidePanel.display && <LeftSideLayout2 />}
@@ -63,7 +61,7 @@ function Layout2(props: Layout2Props) {
 			<div className="flex min-w-0 flex-auto flex-col">
 				<main
 					id="fuse-main"
-					className="relative flex min-h-full min-w-0 flex-auto flex-col"
+					className="relative flex min-h-svh min-w-0 flex-auto flex-col"
 				>
 					{config.navbar.display && (
 						<NavbarWrapperLayout2
@@ -85,9 +83,6 @@ function Layout2(props: Layout2Props) {
 					</div>
 
 					<div className="relative z-10 flex min-h-0 flex-auto flex-col">
-						<Suspense>
-							<FuseDialog />
-						</Suspense>
 						<FuseSuspense>
 							<Outlet />
 						</FuseSuspense>
@@ -101,7 +96,6 @@ function Layout2(props: Layout2Props) {
 			</div>
 
 			{config.rightSidePanel.display && <RightSideLayout2 />}
-			<FuseMessage />
 		</Root>
 	);
 }
