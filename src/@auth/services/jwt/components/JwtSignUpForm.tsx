@@ -1,189 +1,329 @@
-import { Controller, useForm } from 'react-hook-form';
-import TextField from '@mui/material/TextField';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
-import FormHelperText from '@mui/material/FormHelperText';
-import Button from '@mui/material/Button';
-import _ from 'lodash';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import useJwtAuth from '../useJwtAuth';
+import { Controller, useForm } from "react-hook-form";
+import TextField from "@mui/material/TextField";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Checkbox from "@mui/material/Checkbox";
+import FormHelperText from "@mui/material/FormHelperText";
+import Button from "@mui/material/Button";
+import MenuItem from "@mui/material/MenuItem";
+import _ from "lodash";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import useJwtAuth from "../useJwtAuth";
+import { DatePicker } from "@mui/x-date-pickers";
 
 /**
  * Form Validation Schema
  */
 const schema = z
-	.object({
-		displayName: z.string().nonempty('You must enter your name'),
-		email: z.string().email('You must enter a valid email').nonempty('You must enter an email'),
-		password: z
-			.string()
-			.nonempty('Please enter your password.')
-			.min(8, 'Password is too short - should be 8 chars minimum.'),
-		passwordConfirm: z.string().nonempty('Password confirmation is required'),
-		acceptTermsConditions: z.boolean().refine((val) => val === true, 'The terms and conditions must be accepted.')
-	})
-	.refine((data) => data.password === data.passwordConfirm, {
-		message: 'Passwords must match',
-		path: ['passwordConfirm']
-	});
-
-type FormType = z.infer<typeof schema>;
+  .object({
+    name: z.string().nonempty("You must enter your name"),
+    lastName: z.string().nonempty("You must enter your last name"),
+    phoneNumber: z
+      .string()
+      .regex(/^\+?[1-9]\d{1,14}$/, "You must enter a valid phone number")
+      .nonempty("You must enter your phone number"),
+    region: z.string().nonempty("You must select a region"),
+    department: z.string().nonempty("You must enter your department"),
+    dateOfBirth: z.date({
+      required_error: "You must enter your date of birth",
+      invalid_type_error: "Invalid date format",
+    }),
+    email: z
+      .string()
+      .email("You must enter a valid email")
+      .nonempty("You must enter an email"),
+    password: z
+      .string()
+      .nonempty("Please enter your password.")
+      .min(8, "Password is too short - should be 8 chars minimum."),
+    passwordConfirm: z.string().nonempty("Password confirmation is required"),
+    acceptTermsConditions: z
+      .boolean()
+      .refine(
+        (val) => val === true,
+        "The terms and conditions must be accepted."
+      ),
+  })
+  .refine((data) => data.password === data.passwordConfirm, {
+    message: "Passwords do not match",
+    path: ["passwordConfirm"],
+  });
 
 const defaultValues = {
-	displayName: '',
-	email: '',
-	password: '',
-	passwordConfirm: '',
-	acceptTermsConditions: false
+  name: "",
+  lastName: "",
+  phoneNumber: "",
+  region: "",
+  department: "",
+  dateOfBirth: null as Date | null,
+  email: "",
+  password: "",
+  passwordConfirm: "",
+  acceptTermsConditions: false,
 };
 
 function JwtSignUpForm() {
-	const { signUp } = useJwtAuth();
+  const { signUp } = useJwtAuth();
 
-	const { control, formState, handleSubmit, setError } = useForm<FormType>({
-		mode: 'onChange',
-		defaultValues,
-		resolver: zodResolver(schema)
-	});
+  const { control, formState, handleSubmit, setError } = useForm({
+    mode: "onChange",
+    defaultValues,
+    resolver: zodResolver(schema),
+  });
 
-	const { isValid, dirtyFields, errors } = formState;
+  const { isValid, dirtyFields, errors } = formState;
 
-	function onSubmit(formData: FormType) {
-		const { displayName, email, password } = formData;
-		signUp({
-			displayName,
-			password,
-			email
-		})
-			.then(() => {
-				// No need to do anything, registered user data will be set at app/auth/AuthRouteProvider
-			})
-			.catch((error) => {
-				const errorData = error?.data as {
-					type: 'email' | 'password' | `root.${string}` | 'root';
-					message: string;
-				}[];
+  function onSubmit(formData) {
+    const { name, lastName, phoneNumber, region, department, email, password } =
+      formData;
+    signUp({
+      name,
+      lastName,
+      phoneNumber,
+      region,
+      department,
+      email,
+      password,
+    })
+      .then(() => {
+        // No need to do anything, registered user data will be set at app/auth/AuthRouteProvider
+      })
+      .catch((error) => {
+        const errorData = error?.data;
 
-				errorData?.forEach?.(({ message, type }) => {
-					setError(type, { type: 'manual', message });
-				});
-			});
-	}
+        errorData?.forEach?.(({ message, type }) => {
+          setError(type, { type: "manual", message });
+        });
+      });
+  }
 
-	return (
-		<form
-			name="registerForm"
-			noValidate
-			className="flex w-full flex-col justify-center"
-			onSubmit={handleSubmit(onSubmit)}
-		>
-			<Controller
-				name="displayName"
-				control={control}
-				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mb-6"
-						label="Display name"
-						autoFocus
-						type="name"
-						error={!!errors.displayName}
-						helperText={errors?.displayName?.message}
-						variant="outlined"
-						required
-						fullWidth
-					/>
-				)}
-			/>
+  return (
+    <form
+      name="registerForm"
+      noValidate
+      className="flex w-full flex-col justify-center"
+      onSubmit={handleSubmit(onSubmit)}
+    >
+      <Controller
+        name="name"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            className="mb-6"
+            label="Name"
+            autoFocus
+            type="text"
+            error={!!errors.name}
+            helperText={errors?.name?.message}
+            variant="outlined"
+            required
+            fullWidth
+          />
+        )}
+      />
 
-			<Controller
-				name="email"
-				control={control}
-				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mb-6"
-						label="Email"
-						type="email"
-						error={!!errors.email}
-						helperText={errors?.email?.message}
-						variant="outlined"
-						required
-						fullWidth
-					/>
-				)}
-			/>
+      <Controller
+        name="lastName"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            className="mb-6"
+            label="Last name"
+            type="text"
+            error={!!errors.lastName}
+            helperText={errors?.lastName?.message}
+            variant="outlined"
+            required
+            fullWidth
+          />
+        )}
+      />
 
-			<Controller
-				name="password"
-				control={control}
-				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mb-6"
-						label="Password"
-						type="password"
-						error={!!errors.password}
-						helperText={errors?.password?.message}
-						variant="outlined"
-						required
-						fullWidth
-					/>
-				)}
-			/>
+      <Controller
+        name="phoneNumber"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            className="mb-6"
+            label="Phone Number"
+            type="tel"
+            error={!!errors.phoneNumber}
+            helperText={errors?.phoneNumber?.message}
+            variant="outlined"
+            required
+            fullWidth
+          />
+        )}
+      />
 
-			<Controller
-				name="passwordConfirm"
-				control={control}
-				render={({ field }) => (
-					<TextField
-						{...field}
-						className="mb-6"
-						label="Password (Confirm)"
-						type="password"
-						error={!!errors.passwordConfirm}
-						helperText={errors?.passwordConfirm?.message}
-						variant="outlined"
-						required
-						fullWidth
-					/>
-				)}
-			/>
+      <Controller
+        name="region"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            select
+            className="mb-6"
+            label="Region"
+            error={!!errors.region}
+            helperText={errors?.region?.message}
+            variant="outlined"
+            required
+            fullWidth
+          >
+            {[
+              "Casablanca-Settat",
+              "Rabat-Salé-Kénitra",
+              "Fès-Meknès",
+              "Marrakech-Safi",
+              "Tanger-Tétouan-Al Hoceïma",
+              "Souss-Massa",
+              "Béni Mellal-Khénifra",
+              "L'Oriental",
+              "Drâa-Tafilalet",
+              "Guelmim-Oued Noun",
+              "Laâyoune-Sakia El Hamra",
+              "Dakhla-Oued Ed-Dahab",
+            ].map((region) => (
+              <MenuItem key={region} value={region}>
+                {region}
+              </MenuItem>
+            ))}
+          </TextField>
+        )}
+      />
 
-			<Controller
-				name="acceptTermsConditions"
-				control={control}
-				render={({ field }) => (
-					<FormControl error={!!errors.acceptTermsConditions}>
-						<FormControlLabel
-							label="I agree with Terms and Privacy Policy"
-							control={
-								<Checkbox
-									size="small"
-									{...field}
-								/>
-							}
-						/>
-						<FormHelperText>{errors?.acceptTermsConditions?.message}</FormHelperText>
-					</FormControl>
-				)}
-			/>
+      <Controller
+        name="department"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            className="mb-6"
+            label="Department"
+            type="text"
+            error={!!errors.department}
+            helperText={errors?.department?.message}
+            variant="outlined"
+            required
+            fullWidth
+          />
+        )}
+      />
 
-			<Button
-				variant="contained"
-				color="secondary"
-				className="mt-6 w-full"
-				aria-label="Register"
-				disabled={_.isEmpty(dirtyFields) || !isValid}
-				type="submit"
-				size="large"
-			>
-				Create your free account
-			</Button>
-		</form>
-	);
+      <Controller
+        name="dateOfBirth"
+        control={control}
+        render={({ field }) => (
+          <DatePicker
+            {...field}
+            value={field.value}
+            onChange={(date) => field.onChange(date)}
+            label="Date of Birth"
+            disableFuture
+            openTo="year"
+            views={["year", "month", "day"]}
+            slotProps={{
+              textField: {
+                className: "mb-6",
+                error: !!errors.dateOfBirth,
+                helperText: errors?.dateOfBirth?.message,
+                variant: "outlined",
+                required: true,
+                fullWidth: true,
+              },
+            }}
+          />
+        )}
+      />
+
+      <Controller
+        name="email"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            className="mb-6"
+            label="Email"
+            type="email"
+            error={!!errors.email}
+            helperText={errors?.email?.message}
+            variant="outlined"
+            required
+            fullWidth
+          />
+        )}
+      />
+
+      <Controller
+        name="password"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            className="mb-6"
+            label="Password"
+            type="password"
+            error={!!errors.password}
+            helperText={errors?.password?.message}
+            variant="outlined"
+            required
+            fullWidth
+          />
+        )}
+      />
+
+      <Controller
+        name="passwordConfirm"
+        control={control}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            className="mb-6"
+            label="Password (Confirm)"
+            type="password"
+            error={!!errors.passwordConfirm}
+            helperText={errors?.passwordConfirm?.message}
+            variant="outlined"
+            required
+            fullWidth
+          />
+        )}
+      />
+
+      <Controller
+        name="acceptTermsConditions"
+        control={control}
+        render={({ field }) => (
+          <FormControl error={!!errors.acceptTermsConditions}>
+            <FormControlLabel
+              label="I agree with Terms and Privacy Policy"
+              control={<Checkbox size="small" {...field} />}
+            />
+            <FormHelperText>
+              {errors?.acceptTermsConditions?.message}
+            </FormHelperText>
+          </FormControl>
+        )}
+      />
+
+      <Button
+        variant="contained"
+        color="secondary"
+        className="mt-6 w-full"
+        aria-label="Register"
+        disabled={_.isEmpty(dirtyFields) || !isValid}
+        type="submit"
+        size="large"
+      >
+        Create your free account
+      </Button>
+    </form>
+  );
 }
 
 export default JwtSignUpForm;

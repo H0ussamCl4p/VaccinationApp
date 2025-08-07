@@ -11,16 +11,6 @@ export type SettingsAccount = {
 	language?: string;
 };
 
-export type SettingsNotifications = {
-	id: string;
-	communication?: boolean;
-	security?: boolean;
-	meetups?: boolean;
-	comments?: boolean;
-	mention?: boolean;
-	follow?: boolean;
-	inquiry?: boolean;
-};
 
 export type SettingsSecurity = {
 	id: string;
@@ -30,21 +20,5 @@ export type SettingsSecurity = {
 	askPasswordChange?: boolean;
 };
 
-export type SettingsPlanBilling = {
-	id: string;
-	plan?: string;
-	cardHolder?: string;
-	cardNumber?: string;
-	cardExpiration?: string;
-	cardCVC?: string;
-	country?: string;
-	zip?: string;
-};
 
-export type SettingsTeamMember = {
-	id: string;
-	avatar?: string;
-	name?: string;
-	email?: string;
-	role?: string;
-};
+
