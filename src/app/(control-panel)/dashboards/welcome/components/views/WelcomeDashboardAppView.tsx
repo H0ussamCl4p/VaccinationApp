@@ -66,25 +66,32 @@ function WelcomeDashboardAppView() {
   return (
     <FusePageSimple
       header={
-        <div className="flex flex-col gap-4 py-8 px-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex flex-col gap-2">
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
-            >
-              Welcome, {user.firstName} {user.lastName}
-            </motion.h1>
-            <p className="max-w-prose text-sm text-textSecondary">
-              Here's an overview of your vaccination center performance and
-              quick links to common tasks.
-            </p>
+        <div className="relative isolate overflow-hidden border-b border-divider/60 bg-gradient-to-br from-primary/5 via-primary/0 to-transparent px-4 py-10 shadow-[inset_0_-1px_0_0_rgba(0,0,0,0.04)] dark:from-primary/15 dark:via-primary/5 dark:to-transparent sm:px-8">
+          {/* decorative patterns */}
+          <div className="pointer-events-none absolute inset-0 -z-10 opacity-50 [mask-image:radial-gradient(circle_at_top_left,black,transparent_70%)] dark:opacity-40">
+            <div className="absolute -left-10 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
+            <div className="absolute right-0 top-1/3 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />
           </div>
-          <div className="flex flex-wrap gap-3">
-            <QuickAction icon="lucide:user-plus" label="New Patient" />
-            <QuickAction icon="lucide:calendar-plus" label="Schedule" />
-            <QuickAction icon="lucide:file-text" label="Report" />
+          <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3">
+              <motion.h1
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
+              >
+                Welcome, {user.firstName} {user.lastName}
+              </motion.h1>
+              <p className="max-w-prose text-sm text-textSecondary">
+                Here's an overview of your vaccination center performance and
+                quick links to common tasks.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 sm:justify-end">
+              <QuickAction icon="lucide:user-plus" label="New Patient" />
+              <QuickAction icon="lucide:calendar-plus" label="Schedule" />
+              <QuickAction icon="lucide:file-text" label="Report" />
+            </div>
           </div>
         </div>
       }
