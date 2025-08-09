@@ -14,6 +14,8 @@ import Avatar from "@mui/material/Avatar";
 import Tooltip from "@mui/material/Tooltip";
 import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
+import Button from "@mui/material/Button";
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 
 export default function PatientsAppView() {
   const { patients, addPatient, updatePatient, assignVaccine } = usePatients();
@@ -25,86 +27,162 @@ export default function PatientsAppView() {
     setSelected(p);
   }
 
+  function handleAddPatientClick() {
+    setTab(0);
+    setTimeout(() => {
+      const el = document.getElementById("patient-registration-form");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  }
+
   return (
     <FusePageSimple
       header={
         <Paper
           elevation={0}
-          className="w-full relative overflow-hidden"
-          sx={{
+          className="relative w-full overflow-hidden"
+          sx={(theme) => ({
             borderRadius: 0,
-            background: (theme) =>
-              `linear-gradient(120deg, ${theme.vars.palette.primary.dark} 0%, ${theme.vars.palette.primary.main} 35%, ${theme.vars.palette.secondary.main} 90%)`,
-            color: "primary.contrastText",
+            color: theme.vars.palette.primary.contrastText,
+            background: `linear-gradient(110deg, ${theme.vars.palette.primary.dark} 0%, ${theme.vars.palette.primary.main} 55%, ${theme.vars.palette.secondary.main} 120%)`,
+            position: "relative",
             "&:before": {
               content: '""',
               position: "absolute",
               inset: 0,
-              backgroundImage:
-                "radial-gradient(circle at 15% 20%, rgba(255,255,255,0.18) 0, rgba(255,255,255,0) 60%), radial-gradient(circle at 85% 70%, rgba(255,255,255,0.15) 0, rgba(255,255,255,0) 55%), repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 2px, rgba(255,255,255,0) 2px, rgba(255,255,255,0) 6px)",
+              background: `repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px), radial-gradient(circle at 18% 25%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 60%), radial-gradient(circle at 82% 70%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%)`,
+              mixBlendMode: "overlay",
               pointerEvents: "none",
             },
-            borderBottom: (theme) => `1px solid ${theme.vars.palette.divider}`,
-          }}
+            "&:after": {
+              content: '""',
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.1) 40%, rgba(0,0,0,0) 70%)",
+              pointerEvents: "none",
+            },
+            borderBottom: `1px solid ${theme.vars.palette.divider}`,
+            boxShadow:
+              "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 8px 24px -12px rgba(0,0,0,0.45)",
+          })}
         >
-          {/* Decorative floating shapes */}
-          <div className="pointer-events-none absolute -top-10 -right-10 opacity-30 blur-xl w-48 h-48 rounded-full bg-white/20" />
-          <div className="pointer-events-none absolute bottom-0 left-0 translate-y-1/2 opacity-20 w-64 h-64 rounded-full bg-white/10" />
-          <div className="flex flex-col gap-12 px-20 py-20 sm:flex-row sm:items-center sm:justify-between relative z-10">
-            <div className="flex items-start gap-12">
+          {/* Soft glow elements */}
+          <div className="pointer-events-none absolute -left-32 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
+          <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 translate-x-1/3 -translate-y-1/3 rounded-full bg-white/20 blur-2xl" />
+
+          <div className="relative z-10 mx-auto flex w-full max-w-screen-2xl flex-col gap-8 px-6 py-12 sm:px-10 md:flex-row md:items-center md:justify-between md:gap-14 lg:px-16 lg:py-16">
+            <div className="flex items-start gap-6 md:gap-10">
               <Avatar
                 sx={{
                   bgcolor: "rgba(255,255,255,0.18)",
-                  width: 56,
-                  height: 56,
+                  width: { xs: 52, sm: 60 },
+                  height: { xs: 52, sm: 60 },
                   backdropFilter: "blur(6px)",
+                  boxShadow: "0 4px 12px -4px rgba(0,0,0,0.35)",
                 }}
               >
                 <Icon>health_and_safety</Icon>
               </Avatar>
-              <div className="flex flex-col">
-                <Typography className="text-3xl font-bold tracking-tight">
-                  Patient Registry
-                </Typography>
-                <Typography
-                  variant="body2"
-                  className="opacity-90 mt-4"
-                >{`Manage demographic data & vaccination planning`}</Typography>
+              <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-1.5">
+                  <Typography className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+                    Patient Registry
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    className="max-w-prose text-sm font-medium opacity-90"
+                  >
+                    Manage demographic data & vaccination planning
+                  </Typography>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 md:hidden">
+                  <Chip
+                    size="small"
+                    variant="filled"
+                    sx={{
+                      bgcolor: "rgba(255,255,255,0.16)",
+                      color: "inherit",
+                      fontWeight: 500,
+                    }}
+                    label={`Patients: ${patients.length}`}
+                  />
+                  {selected && (
+                    <Chip
+                      size="small"
+                      variant="outlined"
+                      sx={{
+                        borderColor: "rgba(255,255,255,0.4)",
+                        color: "inherit",
+                      }}
+                      label={`${selected.firstName} ${selected.lastName}`}
+                      avatar={
+                        <Avatar
+                          sx={{ bgcolor: "rgba(255,255,255,0.32)" }}
+                        >{`${selected.firstName?.[0] || ""}${selected.lastName?.[0] || ""}`}</Avatar>
+                      }
+                    />
+                  )}
+                </div>
               </div>
             </div>
-            <div className="flex items-center flex-wrap gap-8">
-              <Chip
-                size="small"
-                color="default"
-                variant="filled"
-                sx={{
-                  bgcolor: "rgba(255,255,255,0.18)",
-                  color: "inherit",
-                }}
-                label={`Patients: ${patients.length}`}
-              />
-              {selected && (
+            <div className="hidden flex-col items-end gap-5 md:flex">
+              <div className="flex flex-wrap justify-end gap-3">
                 <Chip
                   size="small"
-                  variant="outlined"
+                  variant="filled"
                   sx={{
-                    borderColor: "rgba(255,255,255,0.4)",
+                    bgcolor: "rgba(255,255,255,0.15)",
                     color: "inherit",
+                    fontWeight: 500,
                   }}
-                  label={`${selected.firstName} ${selected.lastName}`}
-                  avatar={
-                    <Avatar
-                      sx={{ bgcolor: "rgba(255,255,255,0.3)" }}
-                    >{`${selected.firstName?.[0] || ""}${selected.lastName?.[0] || ""}`}</Avatar>
-                  }
+                  label={`Patients: ${patients.length}`}
                 />
-              )}
+                {selected && (
+                  <Chip
+                    size="small"
+                    variant="outlined"
+                    sx={{
+                      borderColor: "rgba(255,255,255,0.35)",
+                      color: "inherit",
+                    }}
+                    label={`${selected.firstName} ${selected.lastName}`}
+                    avatar={
+                      <Avatar
+                        sx={{ bgcolor: "rgba(255,255,255,0.28)" }}
+                      >{`${selected.firstName?.[0] || ""}${selected.lastName?.[0] || ""}`}</Avatar>
+                    }
+                  />
+                )}
+              </div>
+              <div className="flex gap-3">
+                <Button
+                  variant="contained"
+                  size="small"
+                  color="secondary"
+                  onClick={handleAddPatientClick}
+                  startIcon={
+                    <FuseSvgIcon size={18}>lucide:user-plus</FuseSvgIcon>
+                  }
+                  sx={{
+                    backdropFilter: "blur(4px)",
+                    backgroundColor: "rgba(255,255,255,0.18)",
+                    color: "primary.contrastText",
+                    textTransform: "none",
+                    fontWeight: 600,
+                    boxShadow: "0 2px 6px -2px rgba(0,0,0,0.4)",
+                    "&:hover": { backgroundColor: "rgba(255,255,255,0.28)" },
+                  }}
+                >
+                  Add Patient
+                </Button>
+              </div>
             </div>
           </div>
         </Paper>
       }
       content={
-        <div className="p-16 sm:p-24 space-y-24 sm:space-y-32">
+        <div className="space-y-24 p-14 pt-20 sm:space-y-32 sm:p-20 lg:p-24">
           <Tabs
             value={tab}
             onChange={(_, v) => setTab(v)}
@@ -115,7 +193,11 @@ export default function PatientsAppView() {
             <Tab label="Register" />
             <Tab label="Registered" />
           </Tabs>
-          {tab === 0 && <PatientRegistrationForm onSubmit={handleAdd} />}
+          {tab === 0 && (
+            <div id="patient-registration-form">
+              <PatientRegistrationForm onSubmit={handleAdd} />
+            </div>
+          )}
           {tab === 1 && (
             <RegisteredPatientsTable
               patients={patients}
