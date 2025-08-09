@@ -2,9 +2,9 @@ import PoweredByLinks from "./PoweredByLinks";
 import DocumentationButton from "./DocumentationButton";
 
 /**
- * The demo layout footer content.
+ * Global default footer content.
  */
-function DemoLayoutFooterContent() {
+function DefaultFooter() {
   return (
     <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-sm">
       {/* Left (always first) */}
@@ -27,4 +27,4 @@ function DemoLayoutFooterContent() {
   );
 }
 
-export default DemoLayoutFooterContent;
+export default DefaultFooter;
