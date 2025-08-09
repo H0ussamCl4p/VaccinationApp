@@ -36,6 +36,7 @@ const navigationConfig: FuseNavItemType[] = [
 		icon: 'lucide:box',
 		translate: 'APPLICATIONS',
 		children: [
+			// 1. Calendar
 			{
 				id: 'apps.calendar',
 				title: 'Calendar',
@@ -45,40 +46,7 @@ const navigationConfig: FuseNavItemType[] = [
 				url: '/apps/calendar',
 				translate: 'CALENDAR'
 			},
-			{
-				id: 'apps.help-center',
-				title: 'Help Center',
-				type: 'collapse',
-				icon: 'lucide:info',
-				url: '/apps/help-center',
-				children: [
-					{
-						id: 'apps.help-center.home',
-						title: 'Home',
-						type: 'item',
-						url: '/apps/help-center',
-						end: true
-					},
-					{
-						id: 'apps.help-center.faqs',
-						title: 'FAQs',
-						type: 'item',
-						url: '/apps/help-center/faqs'
-					},
-					{
-						id: 'apps.help-center.guides',
-						title: 'Guides',
-						type: 'item',
-						url: '/apps/help-center/guides'
-					},
-					{
-						id: 'apps.help-center.support',
-						title: 'Support',
-						type: 'item',
-						url: '/apps/help-center/support'
-					}
-				]
-			},
+			// 2. Patients
 			{
 				id: 'apps.patients',
 				title: 'Patients',
@@ -86,12 +54,33 @@ const navigationConfig: FuseNavItemType[] = [
 				icon: 'lucide:users',
 				url: '/apps/patients'
 			},
+			// 3. Help Center (collapse)
+			{
+				id: 'apps.help-center',
+				title: 'Help Center',
+				type: 'collapse',
+				icon: 'lucide:info',
+				url: '/apps/help-center',
+				children: [
+					{ id: 'apps.help-center.home', title: 'Home', type: 'item', url: '/apps/help-center', end: true },
+					{ id: 'apps.help-center.faqs', title: 'FAQs', type: 'item', url: '/apps/help-center/faqs' },
+					{ id: 'apps.help-center.guides', title: 'Guides', type: 'item', url: '/apps/help-center/guides' },
+					{ id: 'apps.help-center.support', title: 'Support', type: 'item', url: '/apps/help-center/support' }
+				]
+			},
+			// 4. Users
+			{
+				id: 'apps.users',
+				title: 'Users',
+				type: 'item',
+				icon: 'lucide:user-cog',
+				url: '/apps/users'
+			},
+			// 5. Settings
 			{
 				...SettingsAppNavigation,
 				type: 'item',
-				badge: {
-					title: 'NEW'
-				}
+				badge: { title: 'NEW' }
 			}
 		]
 	}
