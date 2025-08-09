@@ -4,7 +4,7 @@ export type SettingsAccount = {
 	username?: string;
 	title?: string;
 	company?: string;
-	about?: string;
+	role?: string;
 	email?: string;
 	phone?: string;
 	country?: string;
