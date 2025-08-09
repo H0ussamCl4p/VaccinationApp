@@ -80,6 +80,13 @@ const navigationConfig: FuseNavItemType[] = [
 				]
 			},
 			{
+				id: 'apps.patients',
+				title: 'Patients',
+				type: 'item',
+				icon: 'lucide:users',
+				url: '/apps/patients'
+			},
+			{
 				...SettingsAppNavigation,
 				type: 'item',
 				badge: {
