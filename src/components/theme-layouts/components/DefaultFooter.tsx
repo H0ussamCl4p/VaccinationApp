@@ -13,9 +13,7 @@ function DefaultFooter() {
       </div>
 
       {/* Right on mobile (order-2), stays right on larger by pushing with ml-auto */}
-      <div className="order-2 ml-auto flex items-center sm:order-3">
-        <PoweredByLinks />
-      </div>
+      <div className="order-2 ml-auto flex items-center sm:order-3"></div>
 
       {/* Centered copyright: full row on xs, centered flex item on sm+ */}
       <div className="order-3 w-full text-center text-textSecondary dark:text-textSecondary sm:order-2 sm:w-auto sm:flex-1 sm:text-center">
