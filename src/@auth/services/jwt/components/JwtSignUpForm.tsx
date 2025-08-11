@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import TextField from "@mui/material/TextField";
 import FormControl from "@mui/material/FormControl";
@@ -5,6 +6,12 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import FormHelperText from "@mui/material/FormHelperText";
 import Button from "@mui/material/Button";
+import InputAdornment from "@mui/material/InputAdornment";
+import IconButton from "@mui/material/IconButton";
+import Icon from "@mui/material/Icon";
+import LinearProgress from "@mui/material/LinearProgress";
+import Typography from "@mui/material/Typography";
+import zxcvbn from "zxcvbn";
 import MenuItem from "@mui/material/MenuItem";
 import _ from "lodash";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -65,6 +72,8 @@ const defaultValues = {
 
 function JwtSignUpForm() {
   const { signUp } = useJwtAuth();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const { control, formState, handleSubmit, setError } = useForm({
     mode: "onChange",
@@ -262,19 +271,75 @@ function JwtSignUpForm() {
       <Controller
         name="password"
         control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            className="mb-6"
-            label="Password"
-            type="password"
-            error={!!errors.password}
-            helperText={errors?.password?.message}
-            variant="outlined"
-            required
-            fullWidth
-          />
-        )}
+        render={({ field }) => {
+          const value = field.value || "";
+          const analysis = value ? zxcvbn(value) : null;
+          const labels = ["Very weak", "Weak", "Fair", "Good", "Strong"];
+          const colors = ["error", "error", "warning", "info", "success"];
+          const label = analysis ? labels[analysis.score] : "";
+          const color = analysis ? colors[analysis.score] : "inherit";
+          return (
+            <div className="mb-4 space-y-1">
+              <TextField
+                {...field}
+                className="mb-1"
+                label="Password"
+                type={showPassword ? "text" : "password"}
+                error={!!errors.password}
+                helperText={errors?.password?.message || label}
+                variant="outlined"
+                required
+                fullWidth
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label={
+                          showPassword ? "Hide password" : "Show password"
+                        }
+                        onClick={() => setShowPassword((p) => !p)}
+                        edge="end"
+                      >
+                        <Icon>
+                          {showPassword ? "visibility_off" : "visibility"}
+                        </Icon>
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              {analysis && value && (
+                <div className="flex items-center gap-2">
+                  <LinearProgress
+                    variant="determinate"
+                    value={(analysis.score / 4) * 100}
+                    className="flex-1"
+                    color={color as any}
+                  />
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    className="w-16 text-right"
+                  >
+                    {label}
+                  </Typography>
+                </div>
+              )}
+              {analysis?.feedback &&
+              (analysis.feedback.warning ||
+                analysis.feedback.suggestions.length) ? (
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  className="block"
+                >
+                  {analysis.feedback.warning ||
+                    analysis.feedback.suggestions.join(" ")}
+                </Typography>
+              ) : null}
+            </div>
+          );
+        }}
       />
 
       <Controller
@@ -285,12 +350,25 @@ function JwtSignUpForm() {
             {...field}
             className="mb-6"
             label="Password (Confirm)"
-            type="password"
+            type={showConfirm ? "text" : "password"}
             error={!!errors.passwordConfirm}
             helperText={errors?.passwordConfirm?.message}
             variant="outlined"
             required
             fullWidth
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    aria-label={showConfirm ? "Hide password" : "Show password"}
+                    onClick={() => setShowConfirm((p) => !p)}
+                    edge="end"
+                  >
+                    <Icon>{showConfirm ? "visibility_off" : "visibility"}</Icon>
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
           />
         )}
       />

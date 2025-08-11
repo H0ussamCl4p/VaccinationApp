@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
@@ -13,32 +13,27 @@ import InputAdornment from "@mui/material/InputAdornment";
 import IconButton from "@mui/material/IconButton";
 import LinearProgress from "@mui/material/LinearProgress";
 import { useSearchParams, useNavigate } from "react-router";
+import zxcvbn from "zxcvbn";
 
-// Simple password strength scoring (0-4)
-function passwordStrengthScore(pw: string): number {
-  let score = 0;
-  if (!pw) return 0;
-  if (pw.length >= 8) score++;
-  if (/[A-Z]/.test(pw)) score++;
-  if (/[a-z]/.test(pw)) score++;
-  if (/\d/.test(pw)) score++;
-  if (/[^A-Za-z0-9]/.test(pw)) score++; // allow 5 but cap at 4 for bar
-  return Math.min(score, 4);
-}
-
-function strengthLabel(score: number): { label: string; color: string } {
-  switch (score) {
-    case 0:
-    case 1:
-      return { label: "Weak", color: "error" };
-    case 2:
-      return { label: "Fair", color: "warning" };
-    case 3:
-      return { label: "Good", color: "info" };
-    case 4:
-    default:
-      return { label: "Strong", color: "success" };
-  }
+// zxcvbn strength helper
+function analyzePassword(pw: string) {
+  if (!pw)
+    return {
+      score: 0,
+      label: "Enter password",
+      color: "inherit",
+      feedback: "",
+    };
+  const result = zxcvbn(pw);
+  const labels = ["Very weak", "Weak", "Fair", "Good", "Strong"];
+  const colors = ["error", "error", "warning", "info", "success"];
+  return {
+    score: result.score,
+    label: labels[result.score] || "Weak",
+    color: colors[result.score] || "error",
+    feedback:
+      result.feedback.warning || result.feedback.suggestions.join(" ") || "",
+  };
 }
 
 const schema = z
@@ -175,8 +170,7 @@ function ResetPasswordPageView() {
               control={control}
               render={({ field }) => {
                 const value = field.value || "";
-                const strengthScore = passwordStrengthScore(value);
-                const strengthMeta = strengthLabel(strengthScore);
+                const strengthMeta = analyzePassword(value);
                 return (
                   <div className="space-y-1">
                     <TextField
@@ -211,7 +205,7 @@ function ResetPasswordPageView() {
                       <div className="flex items-center gap-2">
                         <LinearProgress
                           variant="determinate"
-                          value={(strengthScore / 4) * 100}
+                          value={(strengthMeta.score / 4) * 100}
                           className="flex-1"
                           color={strengthMeta.color as any}
                         />
@@ -223,6 +217,15 @@ function ResetPasswordPageView() {
                           {strengthMeta.label}
                         </Typography>
                       </div>
+                    )}
+                    {value && strengthMeta.feedback && (
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        className="block"
+                      >
+                        {strengthMeta.feedback}
+                      </Typography>
                     )}
                   </div>
                 );
