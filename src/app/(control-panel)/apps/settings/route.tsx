@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { Navigate, Outlet } from "react-router";
 import { FuseRouteItemType } from "@fuse/utils/FuseUtils";
+import authRoles from "@auth/authRoles";
 
 const SettingsAppView = lazy(
   () => import("./components/views/SettingsAppView")
@@ -15,6 +16,7 @@ const SecurityTabView = lazy(
  */
 const Route: FuseRouteItemType = {
   path: "apps/settings",
+  auth: authRoles.user,
   element: (
     <SettingsAppView>
       <Outlet />
