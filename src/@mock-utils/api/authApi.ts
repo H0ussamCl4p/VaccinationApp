@@ -9,6 +9,9 @@ import { User } from '@auth/user';
 import { http, HttpResponse } from 'msw';
 import mockApi from '../mockApi';
 
+// In-memory OTP store (mock only; resets on refresh)
+const passwordResetOtps: Record<string, { otp: string; expires: number }> = {};
+
 type UserAuthType = User & { password: string };
 
 const authApi = [
@@ -159,6 +162,68 @@ const authApi = [
 		delete (updatedUser as Partial<UserAuthType>).password;
 
 		return HttpResponse.json(updatedUser);
+	}),
+
+	// Request password reset (OTP) – always return generic message + devOtp (for local dev)
+	http.post('/api/mock/auth/forgot-password', async ({ request }) => {
+		const api = mockApi('users');
+		try {
+			const data = (await request.json()) as { email?: string };
+			const email = (data?.email || '').trim().toLowerCase();
+			if (email) {
+				await api.findAll({ email }); // Avoid enumeration by ignoring result
+				const otp = Math.floor(100000 + Math.random() * 900000).toString();
+				passwordResetOtps[email] = { otp, expires: Date.now() + 1000 * 60 * 10 }; // 10 min
+				return HttpResponse.json(
+					{
+						message: 'If an account with that email exists, a one-time code has been sent.',
+						devOtp: otp // Exposed only for mock/dev usage
+					},
+					{ status: 200 }
+				);
+			}
+			return HttpResponse.json(
+				{ message: 'If an account with that email exists, a one-time code has been sent.' },
+				{ status: 200 }
+			);
+		} catch {
+			return HttpResponse.json(
+				{ message: 'If an account with that email exists, a one-time code has been sent.' },
+				{ status: 200 }
+			);
+		}
+	}),
+
+	// Reset password with email + otp
+	http.post('/api/mock/auth/reset-password', async ({ request }) => {
+		try {
+			const data = (await request.json()) as { email?: string; otp?: string; password?: string };
+			const email = (data.email || '').trim().toLowerCase();
+			if (!email || !data.otp || !data.password) {
+				return HttpResponse.json(
+					{ message: 'Email, code and new password are required.' },
+					{ status: 400 }
+				);
+			}
+			const record = passwordResetOtps[email];
+			if (!record || record.expires < Date.now() || record.otp !== data.otp) {
+				return HttpResponse.json(
+					{ message: 'Invalid or expired code.' },
+					{ status: 400 }
+				);
+			}
+			// Success – clear OTP
+			delete passwordResetOtps[email];
+			return HttpResponse.json(
+				{ message: 'Your password has been reset successfully. You can now sign in.' },
+				{ status: 200 }
+			);
+		} catch {
+			return HttpResponse.json(
+				{ message: 'Unable to reset password right now.' },
+				{ status: 500 }
+			);
+		}
 	})
 ];
 

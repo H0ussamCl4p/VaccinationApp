@@ -53,6 +53,32 @@ export async function authSignUp(data: {
 }
 
 /**
+ * Forgot password request (mock). Always resolves with generic success message.
+ */
+export async function authForgotPassword(email: string): Promise<{ message: string; devOtp?: string }> {
+	return api
+		.post('mock/auth/forgot-password', {
+			json: { email }
+		})
+		.json();
+}
+
+/**
+ * Reset password (mock). Always succeeds if token & password provided.
+ */
+export async function authResetPassword(data: {
+	email: string;
+	otp: string;
+	password: string;
+}): Promise<{ message: string }> {
+	return api
+		.post('mock/auth/reset-password', {
+			json: data
+		})
+		.json();
+}
+
+/**
  * Get user by id
  */
 export async function authGetDbUser(userId: string): Promise<User> {
