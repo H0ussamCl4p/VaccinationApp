@@ -20,6 +20,7 @@ import {
 import { User } from "../../user";
 import { removeGlobalHeaders, setGlobalHeaders } from "@/utils/api";
 import { isTokenValid } from "./utils/jwtUtils";
+import { useNavigate } from "react-router";
 import JwtAuthContext from "@auth/services/jwt/JwtAuthContext";
 import { JwtAuthContextType } from "@auth/services/jwt/JwtAuthContext";
 import { HTTPError } from "ky";
@@ -41,6 +42,7 @@ export type JwtSignUpPayload = {
 
 function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
   const { ref, children, onAuthStateChanged } = props;
+  const navigate = useNavigate();
 
   const {
     value: tokenStorageValue,
@@ -127,6 +129,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         });
         setTokenStorageValue(session.access_token);
         setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
+        navigate("/dashboards/welcome", { replace: true });
         return session;
       } catch (error) {
         if (error instanceof HTTPError) {
@@ -158,6 +161,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         });
         setTokenStorageValue(session.access_token);
         setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
+        navigate("/dashboards/welcome", { replace: true });
         return session;
       } catch (error) {
         if (error instanceof HTTPError) {

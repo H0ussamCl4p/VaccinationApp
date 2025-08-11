@@ -81,7 +81,13 @@ export const themesConfig: FuseThemesType = {
 	default: {
 		palette: {
 			mode: 'light',
-			primary: { main: '#1F232B', light: '#363B44', dark: '#0F1115', contrastText: '#FFFFFF' },
+			/** Primary switched to Midnight Sky Blue (static hex to satisfy MUI color parser) */
+			primary: {
+				main: '#00296B',
+				light: '#1d4d95', // approx lighter tint
+				dark: '#001e52',
+				contrastText: '#FFFFFF'
+			},
 			secondary: { main: '#1565C0', light: '#3C83D6', dark: '#0E4B90', contrastText: '#FFFFFF' },
 			...neutralsLightTheme,
 			text: { primary: '#1F232B', secondary: '#4B5563', disabled: '#9CA3AF' },
@@ -101,9 +107,9 @@ export const themesConfig: FuseThemesType = {
 		palette: {
 			mode: 'dark',
 			primary: {
-				main: '#2B2F38',
-				light: '#414652',
-				dark: '#16191E',
+				main: '#00296B',
+				light: '#1d4d95',
+				dark: '#001e52',
 				contrastText: '#FFFFFF'
 			},
 			secondary: {

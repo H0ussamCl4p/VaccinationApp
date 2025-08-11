@@ -1,0 +1,280 @@
+/* Landing page specific styles extracted from LandingPageView.tsx to keep component lean.
+   Uses existing CSS variable --color-midnight-sky-blue if defined (fallback provided).
+*/
+:root {
+  /* Fallback variable if not already declared */
+  --color-midnight-sky-blue: #00296b;
+}
+
+/* Root container light mode base */
+.landing-root {
+  background: #ffffff;
+  color: #0e2a47;
+  color-scheme: light;
+}
+
+/* Dark mode root container */
+.dark.landing-root {
+  background: #0b1220; /* near-black navy */
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
+/* Generic link adjustments */
+.landing-root a { color: var(--color-midnight-sky-blue); }
+.dark.landing-root a { color: #93c5fd; }
+.landing-root a:hover, .dark.landing-root a:hover { text-decoration: underline; }
+
+/* Overall subtle layered gradient background */
+.landing-gradient-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -10;
+  background: #ffffff; /* Plain white in light mode */
+}
+
+/* Central blurred faint orb */
+.landing-frost-orb {
+  display: none; /* Hidden in light mode */
+}
+
+/* Feature icon container background */
+.landing-feature-icon {
+  background: color-mix(in srgb, var(--color-midnight-sky-blue) 18%, transparent);
+  color: var(--color-midnight-sky-blue);
+}
+.dark .landing-feature-icon {
+  background: color-mix(in srgb, var(--color-midnight-sky-blue) 55%, transparent);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+/* Feature cards (light + dark refinements) */
+.feature-card {
+  background: rgba(255,255,255,0.70);
+  border: 1px solid rgba(0,0,0,0.06);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+}
+.feature-card:hover, .feature-card:focus-within {
+  box-shadow: 0 6px 18px -6px rgba(0,41,107,0.25), 0 0 0 1px rgba(0,41,107,0.06);
+}
+.dark .feature-card {
+  background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 4px 18px -6px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.02);
+}
+.dark .feature-card:hover, .dark .feature-card:focus-within {
+  background: linear-gradient(155deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+  border-color: rgba(255,255,255,0.18);
+  box-shadow: 0 6px 22px -6px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.04);
+}
+.feature-card .MuiTypography-h6 { color: #0e2a47; }
+.feature-card .MuiTypography-body2 { color: #415467; }
+.dark .feature-card .MuiTypography-h6 { color: #e7f0f9; }
+.dark .feature-card .MuiTypography-body2 { color: #c2d3e2; }
+
+/* --------------------------------------------------
+   Stats band + stat cards (improved dark mode contrast)
+--------------------------------------------------- */
+.landing-stats-band {
+  position: relative;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255,255,255,0.65), rgba(255,255,255,0.35) 40%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05));
+}
+.dark .landing-stats-band {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255,255,255,0.08), transparent 60%),
+    radial-gradient(circle at 85% 80%, rgba(255,255,255,0.06), transparent 65%),
+    linear-gradient(140deg, #161f2c, #1f2a38 45%, #121923 80%, #0d141d);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.70);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: .85rem;
+  padding: 1rem 1.1rem .9rem;
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  transition: box-shadow .35s, transform .25s, background .35s, border-color .35s;
+}
+.stat-card:hover, .stat-card:focus-within { box-shadow: 0 6px 14px -6px rgba(0,41,107,0.25), 0 0 0 1px rgba(0,41,107,0.10); }
+.stat-value { font-weight: 700; letter-spacing: -.3px; color: #0e2a47; }
+.stat-label { font-size: 11px; font-weight: 600; color: #48596b; }
+
+.dark .stat-card {
+  background: linear-gradient(150deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 4px 16px -6px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.02);
+}
+.dark .stat-card:hover, .dark .stat-card:focus-within {
+  background: linear-gradient(150deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08) 55%, rgba(255,255,255,0.06));
+  border-color: rgba(255,255,255,0.18);
+  box-shadow: 0 6px 20px -6px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.04);
+}
+.dark .stat-value { color: #f5f9ff; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+.dark .stat-label { color: #c2d3e2; opacity: .9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card:hover, .dark .stat-card:hover { transform: none; }
+}
+
+/* Footer all-white text override (requested) */
+.footer-all-white,
+.footer-all-white :where(p,span,a,li,div,button,h2,h3,h4,small,strong,em){
+  color:#ffffff !important;
+}
+.footer-all-white a { text-decoration:none; }
+.footer-all-white a:hover, .footer-all-white a:focus-visible { text-decoration:underline; }
+.footer-all-white svg, .footer-all-white svg path { fill:#ffffff; stroke:currentColor; }
+
+/* Government footer background motif */
+.gov-footer-bg {
+  background-color: var(--color-midnight-sky-blue, #00296B);
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,0.10), transparent 60%),
+    radial-gradient(circle at 15% 75%, rgba(255,255,255,0.07), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 12px, rgba(255,255,255,0) 12px 24px),
+    linear-gradient(to bottom, rgba(255,255,255,0.12), rgba(255,255,255,0.05) 35%, rgba(0,0,0,0) 70%);
+}
+
+.dark .landing-gradient-bg {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,41,107,0.25), transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(0,41,107,0.22), transparent 60%),
+    linear-gradient(135deg, #0f172a, #1e293b);
+}
+.dark .landing-frost-orb {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50rem;
+  height: 50rem;
+  transform: translate(-50%, -50%);
+  z-index: -10;
+  border-radius: 9999px;
+  filter: blur(64px);
+  background: color-mix(in srgb, var(--color-midnight-sky-blue) 20%, transparent);
+}
+
+/* Hero typography adaptive (light: dark text, dark: light text) */
+.landing-hero-heading {
+  color: #0e2a47; /* deep navy for light mode */
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+.landing-hero-sub {
+  color: #415467; /* secondary readable on white */
+}
+.landing-hero-meta {
+  color: #5b6b7c; /* muted meta */
+}
+.landing-hero-caret {
+  background: var(--color-midnight-sky-blue) !important;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+
+/* Dark mode overrides */
+.dark .landing-hero-heading { color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+.dark .landing-hero-sub { color: #d3ddea; }
+.dark .landing-hero-meta { color: #b3c2d2; }
+.dark .landing-hero-caret { background: #ffffff !important; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+
+/* --------------------------------------------------
+   Pill Button Styles (matches provided design chip)
+   Usage: add class "pill-primary" to a contained action
+          add class "pill-outline" to an outlined action
+   Works with MUI Button or native <button>. Keeps accessibility
+   focus ring and high contrast in dark mode.
+--------------------------------------------------- */
+.pill-primary.MuiButton-root, .pill-primary {
+  --pill-top: #0a3e86; /* lighter top tint */
+  --pill-mid: #002f73; /* mid */
+  --pill-bottom: #001e52; /* deepest */
+  --pill-glow: 0 2px 4px rgba(0,32,80,0.35), 0 0 0 1px #001e52;
+  position: relative;
+  border: none;
+  background: linear-gradient(var(--pill-top), var(--pill-mid) 55%, var(--pill-bottom));
+  color: #ffffff;
+  padding: 0.65rem 1.55rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .15px;
+  border-radius: 9999px;
+  box-shadow: var(--pill-glow), inset 0 1px 0 0 rgba(255,255,255,0.25);
+  text-transform: none;
+  transition: background .35s, transform .25s, box-shadow .35s;
+  backdrop-filter: saturate(140%);
+}
+.pill-primary:hover {
+  --pill-top: #0d4c9c;
+  --pill-mid: #003a88;
+  --pill-bottom: #00245d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px -2px rgba(0,32,80,0.55), 0 0 0 1px #001e52, inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.pill-primary:active {
+  transform: translateY(0);
+  --pill-top: #0a3e86;
+  --pill-mid: #002f73;
+  --pill-bottom: #001e52;
+  box-shadow: 0 2px 5px rgba(0,32,80,0.4), 0 0 0 1px #001e52;
+}
+.pill-primary:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+.dark .pill-primary.MuiButton-root, .dark .pill-primary {
+  --pill-top: #1d4d95;
+  --pill-mid: #003478;
+  --pill-bottom: #001f4e;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.6), 0 0 0 1px #00224e, inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.dark .pill-primary:hover {
+  --pill-top: #2761b4;
+  --pill-mid: #004389;
+  --pill-bottom: #002c63;
+}
+
+/* Outline variant with gradient border */
+.pill-outline.MuiButton-root, .pill-outline {
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  padding: 0.63rem 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .15px;
+  background: linear-gradient(#ffffff,#ffffff) padding-box,
+             linear-gradient(90deg,#0a3e86,#002f73,#001e52) border-box;
+  color: var(--color-midnight-sky-blue);
+  text-transform: none;
+  transition: background .35s, color .35s, transform .25s;
+}
+.pill-outline:hover {
+  background: linear-gradient(#f5f9ff,#f5f9ff) padding-box,
+             linear-gradient(90deg,#0d4c9c,#003a88,#00245d) border-box;
+  transform: translateY(-2px);
+}
+.pill-outline:active { transform: translateY(0); }
+.pill-outline:focus-visible { outline: 3px solid #002f73; outline-offset: 2px; }
+.dark .pill-outline.MuiButton-root, .dark .pill-outline {
+  background: linear-gradient(#0b1220,#0b1220) padding-box,
+             linear-gradient(90deg,#2761b4,#004389,#002c63) border-box;
+  color: #e2ecf7;
+}
+.dark .pill-outline:hover {
+  background: linear-gradient(#101b30,#101b30) padding-box,
+             linear-gradient(90deg,#3275d3,#00519e,#003673) border-box;
+}
+.dark .pill-outline:focus-visible { outline: 3px solid #3c85e9; outline-offset: 2px; }
+
+/* Reduce motion preference adjustments */
+@media (prefers-reduced-motion: reduce) {
+  .pill-primary:hover, .pill-outline:hover { transform: none; }
+  .pill-primary, .pill-outline { transition: background .35s, box-shadow .35s; }
+}

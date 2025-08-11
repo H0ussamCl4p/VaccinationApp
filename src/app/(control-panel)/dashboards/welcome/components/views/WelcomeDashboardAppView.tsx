@@ -4,9 +4,7 @@ import React from "react";
 import { motion } from "motion/react";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import WelcomeSelector from "../ui/WelcomeSelector";
-
-// TODO: replace with real user hook (e.g., useUser())
-const mockUser = { firstName: "John", lastName: "Doe", role: "admin" };
+import useUser from "@auth/useUser";
 
 function StatCard({
   icon,
@@ -61,7 +59,22 @@ function QuickAction({
 }
 
 function WelcomeDashboardAppView() {
-  const user = mockUser;
+  const { data, isGuest } = useUser();
+  const user = data;
+
+  if (isGuest || !user) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-4 p-32 text-center">
+        <p className="text-lg font-medium">You are not signed in.</p>
+        <a
+          href="/sign-in"
+          className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast shadow hover:opacity-90"
+        >
+          Go to Sign In
+        </a>
+      </div>
+    );
+  }
 
   return (
     <FusePageSimple
@@ -80,7 +93,8 @@ function WelcomeDashboardAppView() {
                 transition={{ duration: 0.4 }}
                 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
               >
-                Welcome, {user.firstName} {user.lastName}
+                Welcome,{" "}
+                {user.firstName || (user as any).displayName || user.email}
               </motion.h1>
               <p className="max-w-prose text-sm text-textSecondary">
                 Here's an overview of your vaccination center performance and

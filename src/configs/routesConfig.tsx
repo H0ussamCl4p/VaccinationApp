@@ -6,6 +6,7 @@ import ErrorBoundary from "@fuse/utils/ErrorBoundary";
 import { layoutConfigOnlyMain } from "./layoutConfigTemplates";
 import settingsConfig from "./settingsConfig";
 import App from "@/app/App";
+// Landing should always be the first page (index) regardless of auth state.
 
 const namedRouteConfigModules: Record<string, unknown> = import.meta.glob(
   "/src/app/**/*Route.tsx",
@@ -38,12 +39,12 @@ const routes: FuseRoutesType = [
   {
     path: "/",
     element: <App />,
-    auth: settingsConfig.defaultAuth,
     errorElement: <ErrorBoundary />,
     children: [
       {
         path: "/",
-        element: <Navigate to="/dashboards/welcome" />,
+        element: <Navigate to="/landing" replace />,
+        auth: null, // Make root redirect public so '/' always goes to landing
       },
       ...mainRoutes,
       {

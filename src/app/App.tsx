@@ -8,6 +8,7 @@ import { enUS } from "date-fns/locale/en-US";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import ErrorBoundary from "@fuse/utils/ErrorBoundary";
 import Authentication from "@auth/Authentication";
+import { useLocation, Navigate } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MainThemeProvider from "../contexts/MainThemeProvider";
 import routes from "@/configs/routesConfig";
@@ -34,6 +35,13 @@ function App() {
   const AppContextValue = {
     routes,
   };
+
+  const location = useLocation();
+
+  // Hard early redirect: render nothing from the app layout before landing.
+  if (location.pathname === "/") {
+    return <Navigate to="/landing" replace />;
+  }
 
   return (
     <ErrorBoundary>
