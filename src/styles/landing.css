@@ -141,6 +141,31 @@
     linear-gradient(to bottom, rgba(255,255,255,0.12), rgba(255,255,255,0.05) 35%, rgba(0,0,0,0) 70%);
 }
 
+/* Overlay variant for ultra-compact footer (adds faint top highlight and noise) */
+.footer-compact-overlay {
+  position: relative;
+}
+.footer-compact-overlay:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(255,255,255,0) 120px),
+    radial-gradient(circle at 25% 15%, rgba(255,255,255,0.12), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.09), transparent 60%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  opacity: .65;
+}
+.footer-compact-overlay:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.15), rgba(0,0,0,0));
+  opacity: .35;
+  pointer-events: none;
+}
+
 .dark .landing-gradient-bg {
   background:
     radial-gradient(circle at 20% 20%, rgba(0,41,107,0.25), transparent 60%),

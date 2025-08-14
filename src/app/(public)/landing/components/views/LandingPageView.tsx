@@ -137,13 +137,10 @@ const VaccineDose3D = () => (
       </linearGradient>
     </defs>
 
-    {/* Subtle backdrop shield */}
     <path
       d="M130 10c36 0 70 14 90 28-4 40-14 63-32 86-16 20-37 32-58 42-21-10-42-22-58-42-18-23-28-46-32-86 20-14 54-28 90-28z"
       fill="url(#shieldGrad)"
     />
-
-    {/* Vial shadow ellipse */}
     <ellipse
       cx="130"
       cy="148"
@@ -152,10 +149,7 @@ const VaccineDose3D = () => (
       fill="var(--color-midnight-sky-blue)"
       fillOpacity="0.12"
     />
-
-    {/* Vial group */}
     <g filter="url(#soft)">
-      {/* Cap */}
       <rect
         x="98"
         y="26"
@@ -175,7 +169,6 @@ const VaccineDose3D = () => (
         fill="var(--color-midnight-sky-blue)"
         fillOpacity="0.18"
       />
-      {/* Neck */}
       <rect
         x="108"
         y="54"
@@ -185,7 +178,6 @@ const VaccineDose3D = () => (
         fill="var(--color-midnight-sky-blue)"
         fillOpacity="0.10"
       />
-      {/* Body */}
       <rect
         x="90"
         y="66"
@@ -196,7 +188,6 @@ const VaccineDose3D = () => (
         stroke="var(--color-midnight-sky-blue)"
         strokeOpacity="0.25"
       />
-      {/* Liquid level */}
       <rect
         x="94"
         y="106"
@@ -206,7 +197,6 @@ const VaccineDose3D = () => (
         fill="var(--color-midnight-sky-blue)"
         fillOpacity="0.25"
       />
-      {/* Label */}
       <rect
         x="96"
         y="78"
@@ -237,8 +227,6 @@ const VaccineDose3D = () => (
         0.5 mL
       </text>
     </g>
-
-    {/* Decorative floating particles */}
     <g fill="var(--color-midnight-sky-blue)" fillOpacity="0.35">
       <circle cx="60" cy="54" r="4" />
       <circle cx="200" cy="70" r="3" />
