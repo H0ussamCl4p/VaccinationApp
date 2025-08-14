@@ -405,25 +405,6 @@ function LandingPageView() {
 
   // Footer link structure (placeholder URLs)
   const footerLinks = {
-    ministere: [
-      { label: "La Ministre", href: "#" },
-      { label: "Missions", href: "#" },
-      { label: "Organigramme du Ministère", href: "#" },
-      { label: "Budget annuel", href: "#" },
-      { label: "Projets de performances", href: "#" },
-      { label: "Aperçu historique", href: "#" },
-    ],
-    metiers: [
-      { label: "Transition Numérique", href: "#" },
-      { label: "Réforme de l'administration", href: "#" },
-      { label: "Fonction publique", href: "#" },
-      { label: "Développement de l'utilisation de l’Amazighe", href: "#" },
-    ],
-    utiles: [
-      { label: "Contact", href: "#" },
-      { label: "Appels d'offres", href: "#" },
-      { label: "Suggestions", href: "#" },
-    ],
     legal: [
       { label: "Politique de confidentialité", href: "#" },
       { label: "Mentions légales", href: "#" },
@@ -868,44 +849,79 @@ function LandingPageView() {
         className="footer-all-white mt-auto w-full text-[13px] text-white"
         aria-labelledby="footer-heading"
       >
-        <div className="relative border-t border-white/10 gov-footer-bg">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-12">
-            {/* Brand / Address */}
-            <div className="flex flex-col gap-4 lg:col-span-4">
-              <div className="flex items-start gap-4">
-                <img
-                  src="/material-ui-static/brand.png"
-                  alt="Emblème du Ministère"
-                  className="h-14 w-auto object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <p className="text-[12.5px] font-medium leading-tight">
-                  <span className="block text-[12px] font-semibold tracking-wide opacity-90">
-                    Royaume du Maroc
-                    <br />
-                    Chef du Gouvernement
-                  </span>
-                  Ministère de la Transition Numérique et de la Réforme de
-                  l’Administration
+        <div className="relative border-t border-white/10 gov-footer-bg after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(to_bottom,rgba(255,255,255,0.04),transparent_35%)] after:content-['']">
+          <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12">
+            <div className="grid gap-8 lg:grid-cols-12">
+              {/* Brand / Address (condensed) */}
+              <div className="flex flex-col gap-4 lg:col-span-4">
+                <div className="flex items-start gap-3">
+                  <img
+                    src="/logos/Logo-Royaume.png"
+                    alt="Emblème du Ministère"
+                    className="h-14 w-auto object-contain drop-shadow-sm"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <p className="text-[12px] leading-snug">
+                    <span className="block font-semibold tracking-wide opacity-90">
+                      Royaume du Maroc
+                    </span>
+                    <span className="block text-[11px] opacity-85">
+                      Ministère de la Santé & Protection Sociale
+                    </span>
+                  </p>
+                </div>
+                <p className="text-[11px] text-white/70">
+                  Plateforme officielle d'information et de gestion des
+                  vaccinations nationales.
+                </p>
+                {/* No collapsible sections remaining */}
+              </div>
+
+              {/* No additional columns; minimal footer */}
+              <div className="hidden lg:col-span-8 sm:block">
+                <p className="mt-1 text-[11px] leading-snug text-white/55 max-w-sm">
+                  Système officiel d'enregistrement des doses. Utilisation
+                  surveillée et journalisée.
                 </p>
               </div>
-              <p className="text-[11.5px] leading-relaxed opacity-85">
-                B.P : 1076, Rue Ahmed Cherkaoui, quartier administratif, Agdal,
-                Rabat
-              </p>
+            </div>
+
+            {/* Bottom bar condensed */}
+            <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px]">
+                {footerLinks.legal.map((l, idx) => (
+                  <React.Fragment key={l.label}>
+                    {idx > 0 && (
+                      <span
+                        className="hidden h-3.5 w-px bg-white/25 sm:inline"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <a
+                      href={l.href}
+                      className="hover:underline decoration-white/50 underline-offset-2 text-white/70 hover:text-white"
+                    >
+                      {l.label}
+                    </a>
+                  </React.Fragment>
+                ))}
+                <span
+                  className="hidden h-3.5 w-px bg-white/25 sm:inline"
+                  aria-hidden="true"
+                />
+                <span className="text-white/60">
+                  © {new Date().getFullYear()} Tous droits réservés
+                </span>
+              </div>
               <div
-                className="flex items-center gap-4 pt-1"
+                className="flex items-center gap-2"
                 aria-label="Réseaux sociaux"
               >
                 {[
                   {
                     label: "Facebook",
                     icon: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z",
-                  },
-                  {
-                    label: "YouTube",
-                    icon: "M10 15.5 16 12 10 8.5v7ZM21.8 8s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16.7 5 12 5 12 5h0s-4.7 0-6.9.1c-.4 0-1.3.1-2.1.9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.6c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.9.7 2.4.8 1.8.2 7.6.3 7.6.3s4.7 0 6.9-.1c.4 0 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.6C22 9.6 21.8 8 21.8 8Z",
                   },
                   {
                     label: "X",
@@ -920,188 +936,18 @@ function LandingPageView() {
                     key={s.label}
                     href="#"
                     aria-label={s.label}
-                    className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:bg-white/20"
+                    className="group inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:bg-white/20"
                   >
                     <svg
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="h-4 w-4 text-white opacity-80 transition group-hover:opacity-100"
+                      className="h-3.5 w-3.5 text-white/80 transition group-hover:text-white"
                       aria-hidden="true"
                     >
                       <path d={s.icon} />
                     </svg>
                   </a>
                 ))}
-              </div>
-            </div>
-
-            {/* Column Links */}
-            <div className="hidden sm:grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8 lg:col-span-8 lg:grid-cols-3">
-              <nav
-                aria-labelledby="footer-ministere-heading"
-                className="flex flex-col gap-4"
-              >
-                <h3
-                  id="footer-ministere-heading"
-                  className="text-[13px] font-semibold tracking-wide"
-                >
-                  Le Ministère
-                </h3>
-                <ul className="space-y-1.5">
-                  {footerLinks.ministere.map((l) => (
-                    <li key={l.label}>
-                      <a
-                        href={l.href}
-                        className="hover:underline focus-visible:underline underline-offset-2"
-                      >
-                        {l.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <nav
-                aria-labelledby="footer-metiers-heading"
-                className="flex flex-col gap-4"
-              >
-                <h3
-                  id="footer-metiers-heading"
-                  className="text-[13px] font-semibold tracking-wide"
-                >
-                  Nos Métiers
-                </h3>
-                <ul className="space-y-1.5">
-                  {footerLinks.metiers.map((l) => (
-                    <li key={l.label}>
-                      <a
-                        href={l.href}
-                        className="hover:underline focus-visible:underline underline-offset-2"
-                      >
-                        {l.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <nav
-                aria-labelledby="footer-utiles-heading"
-                className="flex flex-col gap-4"
-              >
-                <div className="flex items-center justify-between">
-                  <h3
-                    id="footer-utiles-heading"
-                    className="text-[13px] font-semibold tracking-wide"
-                  >
-                    Liens utiles
-                  </h3>
-                  <button
-                    type="button"
-                    aria-label="Partager"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:bg-white/20"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5 text-white"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="18" cy="5" r="3" />
-                      <circle cx="6" cy="12" r="3" />
-                      <circle cx="18" cy="19" r="3" />
-                      <path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5" />
-                    </svg>
-                  </button>
-                </div>
-                <ul className="space-y-1.5">
-                  {footerLinks.utiles.map((l) => (
-                    <li key={l.label}>
-                      <a
-                        href={l.href}
-                        className="hover:underline focus-visible:underline underline-offset-2"
-                      >
-                        {l.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 space-y-1.5 text-[10.5px] opacity-80 leading-snug">
-                  <p>
-                    Système officiel d'enregistrement des doses. Utilisation
-                    surveillée et journalisée.
-                  </p>
-                  <p>
-                    Conformité sécurité & protection des données de santé
-                    nationales.
-                  </p>
-                </div>
-              </nav>
-            </div>
-            {/* Mobile collapsible sections */}
-            <div className="sm:hidden flex flex-col divide-y divide-white/10 rounded-md border border-white/10 bg-white/5 backdrop-blur px-3 py-2">
-              {[
-                {
-                  id: "m",
-                  label: "Le Ministère",
-                  items: footerLinks.ministere,
-                },
-                { id: "s", label: "Nos Métiers", items: footerLinks.metiers },
-                { id: "u", label: "Liens utiles", items: footerLinks.utiles },
-              ].map((sect) => (
-                <details key={sect.id} className="group py-2" role="group">
-                  <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold tracking-wide marker:hidden">
-                    <span>{sect.label}</span>
-                    <span className="ml-3 inline-block h-5 w-5 rounded-full bg-white/10 text-center text-[11px] leading-[20px] transition group-open:rotate-90">
-                      ›
-                    </span>
-                  </summary>
-                  <ul className="mt-2 space-y-1.5 pl-1 text-[12px]">
-                    {sect.items.map((l) => (
-                      <li key={l.label}>
-                        <a
-                          href={l.href}
-                          className="hover:underline underline-offset-2"
-                        >
-                          {l.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ))}
-            </div>
-          </div>
-          {/* Bottom bar */}
-          <div className="border-t border-white/10">
-            <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-[11px] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-                {footerLinks.legal.map((l, idx) => (
-                  <React.Fragment key={l.label}>
-                    {idx > 0 && (
-                      <span
-                        className="hidden h-4 w-px bg-white/30 sm:inline"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <a
-                      href={l.href}
-                      className="hover:underline decoration-white/60 underline-offset-2"
-                    >
-                      {l.label}
-                    </a>
-                  </React.Fragment>
-                ))}
-              </div>
-              <div className="flex flex-col items-start gap-0.5 text-white/75 sm:items-end">
-                <p className="leading-tight">
-                  MIM Portal © {new Date().getFullYear()} Tous droits réservés
-                </p>
-                <p className="text-white/50 leading-tight text-[10px]">
-                  Données indicatives. Soumises à validation officielle.
-                </p>
               </div>
             </div>
           </div>
