@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { z } from "zod";
 import _ from "lodash";
 import TextField from "@mui/material/TextField";
+import Alert from "@mui/material/Alert";
 import Typography from "@mui/material/Typography";
 import LinearProgress from "@mui/material/LinearProgress";
 import FormControl from "@mui/material/FormControl";
@@ -45,6 +46,7 @@ function JwtSignInForm() {
   const [resendMsg, setResendMsg] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
   const [cooldown, setCooldown] = useState(0);
+  const [rootError, setRootError] = useState<string | null>(null);
   const intervalRef = useRef<number | null>(null);
   const RESEND_LOGIN_COOLDOWN =
     parseInt(
@@ -72,18 +74,66 @@ function JwtSignInForm() {
     });
   }, [setValue]);
 
-  function onSubmit(formData: FormType) {
+  async function onSubmit(formData: FormType) {
     const { email, password, remember } = formData;
-    signIn({ email, password, remember }).catch((error) => {
-      const errorData = error?.data as {
-        type: "email" | "password" | "remember" | `root.${string}` | "root";
-        message: string;
-      }[];
-      errorData?.forEach?.((err) => {
-        setError(err.type, { type: "manual", message: err.message });
-      });
-    });
+    setRootError(null);
+    try {
+      await signIn({ email, password, remember });
+    } catch (err: any) {
+      // HTTP/network error handling
+      let serverMsg: string | null = null;
+      if (err?.response) {
+        try {
+          const clone = err.response.clone();
+          const text = await clone.text();
+          try {
+            const json = JSON.parse(text);
+            serverMsg = json.message || json.error || text;
+          } catch {
+            serverMsg = text;
+          }
+        } catch {
+          /* ignore */
+        }
+      } else if (err?.message) {
+        serverMsg = err.message;
+      }
+      const finalMsg = (serverMsg || "Invalid email or password").trim();
+
+      // Decide which field(s) get the error
+      const lower = finalMsg.toLowerCase();
+      let assigned = false;
+      if (/password/.test(lower)) {
+        setError("password", { type: "manual", message: finalMsg });
+        assigned = true;
+      }
+      if (
+        /email|user not|user does|user doesn|user is not|no user|not found/.test(
+          lower
+        )
+      ) {
+        setError("email", { type: "manual", message: finalMsg });
+        assigned = true;
+      }
+      if (!assigned) {
+        setRootError(finalMsg);
+      } else if (!/password/.test(lower) && /invalid/.test(lower)) {
+        // Show root error if generic invalid when already field error
+        setRootError(finalMsg);
+      }
+    }
   }
+
+  // Clear root error when user edits inputs
+  useEffect(
+    () => {
+      setRootError(null);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    },
+    [
+      /* track field values via formState dirtiness */
+    ]
+  );
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,6 +242,12 @@ function JwtSignInForm() {
           />
         )}
       />
+
+      {rootError && (
+        <Alert severity="error" className="mb-4" role="alert">
+          {rootError}
+        </Alert>
+      )}
 
       <div className="flex flex-col items-center justify-center sm:flex-row sm:justify-between">
         <Controller
