@@ -28,7 +28,7 @@ const roles: UserRole[] = ["admin", "staff", "nurse", "doctor", "viewer"];
 const statuses: UserStatus[] = ["active", "inactive", "suspended"];
 
 export default function UsersAppView() {
-  const { users, addUser, updateUser, removeUser } = useUsers();
+  const { users, addUser, updateUser, removeUser, isLoading } = useUsers();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<NewAppUser>({
     firstName: "",
@@ -71,9 +71,9 @@ export default function UsersAppView() {
     setForm((f) => ({ ...f, [name]: value }));
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     if (!form.firstName || !form.lastName || !form.email) return;
-    addUser(form);
+    await addUser(form);
     setOpen(false);
     setForm({
       firstName: "",
@@ -328,13 +328,23 @@ export default function UsersAppView() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {filteredUsers.length === 0 && (
+                {filteredUsers.length === 0 && !isLoading && (
                   <TableRow>
                     <TableCell
                       colSpan={6}
                       className="py-12 text-center text-textSecondary"
                     >
                       No users match the current filters.
+                    </TableCell>
+                  </TableRow>
+                )}
+                {isLoading && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={6}
+                      className="py-8 text-center text-textSecondary"
+                    >
+                      Loading users...
                     </TableCell>
                   </TableRow>
                 )}

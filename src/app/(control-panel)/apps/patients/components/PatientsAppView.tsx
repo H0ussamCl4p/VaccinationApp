@@ -19,12 +19,21 @@ import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 
 export default function PatientsAppView() {
   const { patients, addPatient, updatePatient, assignVaccine } = usePatients();
+  const [isLoading, setIsLoading] = useState(false);
   const [selected, setSelected] = useState<Patient | null>(null);
   const [tab, setTab] = useState(0);
 
-  function handleAdd(data: NewPatient) {
-    const p = addPatient(data);
-    setSelected(p);
+  async function handleAdd(data: NewPatient) {
+    try {
+      setIsLoading(true);
+      const p = await addPatient(data);
+      setSelected(p as Patient);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error("Failed to add patient", e);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   function handleAddPatientClick() {
@@ -199,11 +208,18 @@ export default function PatientsAppView() {
             </div>
           )}
           {tab === 1 && (
-            <RegisteredPatientsTable
-              patients={patients}
-              updatePatient={updatePatient}
-              assignVaccine={assignVaccine}
-            />
+            <div className="space-y-6">
+              {isLoading && (
+                <div className="text-sm text-textSecondary">
+                  Loading patients...
+                </div>
+              )}
+              <RegisteredPatientsTable
+                patients={patients}
+                updatePatient={updatePatient}
+                assignVaccine={assignVaccine}
+              />
+            </div>
           )}
         </div>
       }

@@ -1,30 +1,33 @@
-import { useCallback, useState } from 'react';
-import { v4 as uuid } from 'uuid';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { AppUser, NewAppUser } from '../types/User';
+import { usersApiService } from './usersApiService';
 
 export function useUsers() {
-  const [users, setUsers] = useState<AppUser[]>(() => {
-    const now = new Date().toISOString();
-    return [
-      { id: uuid(), firstName: 'Admin', lastName: 'User', email: 'admin@example.com', role: 'admin', status: 'active', department: 'Operations', createdAt: now, updatedAt: now },
-      { id: uuid(), firstName: 'Jane', lastName: 'Nurse', email: 'jane.nurse@example.com', role: 'nurse', status: 'active', department: 'Immunization', createdAt: now, updatedAt: now },
-    ];
+  const qc = useQueryClient();
+  const { data: users = [], isLoading, error } = useQuery<AppUser[]>({
+    queryKey: ['users'],
+    queryFn: () => usersApiService.list()
   });
 
-  const addUser = useCallback((data: NewAppUser) => {
-    const now = new Date().toISOString();
-    const newUser: AppUser = { id: uuid(), createdAt: now, updatedAt: now, ...data };
-    setUsers(prev => [newUser, ...prev]);
-    return newUser;
-  }, []);
+  const addMutation = useMutation({
+    mutationFn: (data: NewAppUser) => usersApiService.create(data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] })
+  });
+  const updateMutation = useMutation({
+    mutationFn: (vars: { id: string; patch: Partial<AppUser> }) => usersApiService.update(vars.id, vars.patch),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] })
+  });
+  const removeMutation = useMutation({
+    mutationFn: (id: string) => usersApiService.remove(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] })
+  });
 
-  const updateUser = useCallback((id: string, patch: Partial<AppUser>) => {
-    setUsers(prev => prev.map(u => u.id === id ? { ...u, ...patch, updatedAt: new Date().toISOString() } : u));
-  }, []);
-
-  const removeUser = useCallback((id: string) => {
-    setUsers(prev => prev.filter(u => u.id !== id));
-  }, []);
-
-  return { users, addUser, updateUser, removeUser };
+  return {
+    users,
+    isLoading,
+    error,
+    addUser: (data: NewAppUser) => addMutation.mutateAsync(data),
+    updateUser: (id: string, patch: Partial<AppUser>) => updateMutation.mutateAsync({ id, patch }),
+    removeUser: (id: string) => removeMutation.mutateAsync(id)
+  };
 }

@@ -2,112 +2,105 @@ import { User } from '@auth/user';
 import UserModel from '@auth/user/models/UserModel';
 import { PartialDeep } from 'type-fest';
 import api from '@/utils/api';
+import { apiPath, REGISTER_ENDPOINT } from '@/config/runtimeConfig';
 
-type AuthResponse = {
+export type AuthResponse = {
 	user: User;
 	access_token: string;
+};
+
+export type RegistrationResponse = {
+	message: string;
+	user?: User;
+	access_token?: string;
 };
 
 /**
  * Refreshes the access token
  */
 export async function authRefreshToken(): Promise<Response> {
-	return api.post('mock/auth/refresh', {
-		retry: 0 // Don't retry refresh token requests
-	});
+	return api.post(apiPath('auth/refresh'), { retry: 0 });
 }
 
 /**
  * Sign in with token
  */
 export async function authSignInWithToken(accessToken: string): Promise<Response> {
-	return api.get('mock/auth/sign-in-with-token', {
-		headers: { Authorization: `Bearer ${accessToken}` }
-	});
+	return api.get(apiPath('auth/me'), { headers: { Authorization: `Bearer ${accessToken}` } });
 }
 
 /**
  * Sign in
  */
 export async function authSignIn(credentials: { email: string; password: string }): Promise<AuthResponse> {
-	return api
-		.post('mock/auth/sign-in', {
-			json: credentials
-		})
-		.json();
+	return api.post(apiPath('auth/login'), { json: credentials }).json();
 }
 
 /**
  * Sign up
  */
-export async function authSignUp(data: {
-	displayName: string;
+export interface RegisterPayload {
+	username: string; // backend expects 'username'
 	email: string;
 	password: string;
-}): Promise<AuthResponse> {
-	return api
-		.post('mock/auth/sign-up', {
-			json: data
-		})
-		.json();
+	phoneNumber?: string;
+	firstName?: string; // optional mapping
+	lastName?: string;
+	region?: string;
+	department?: string;
+	dateOfBirth?: string; // ISO date string
+	displayName?: string; // keep for compatibility if backend ignores
+}
+
+export async function authSignUp(data: RegisterPayload): Promise<RegistrationResponse> {
+	// Backend returns 201 with { message: string } (and no token) for OTP flow
+	const response = await api.post(apiPath(REGISTER_ENDPOINT), { json: data });
+	// Try parse JSON body even if 201
+	try {
+		return await response.json();
+	} catch {
+		return { message: 'Registration submitted.' };
+	}
 }
 
 /**
  * Forgot password request (mock). Always resolves with generic success message.
  */
 export async function authForgotPassword(email: string): Promise<{ message: string; devOtp?: string }> {
-	return api
-		.post('mock/auth/forgot-password', {
-			json: { email }
-		})
-		.json();
+	return api.post(apiPath('auth/forgot-password'), { json: { email } }).json();
 }
 
 /**
  * Reset password (mock). Always succeeds if token & password provided.
  */
-export async function authResetPassword(data: {
-	email: string;
-	otp: string;
-	password: string;
-}): Promise<{ message: string }> {
-	return api
-		.post('mock/auth/reset-password', {
-			json: data
-		})
-		.json();
+export async function authResetPassword(data: { email: string; otp: string; password: string; }): Promise<{ message: string }> {
+	return api.post(apiPath('auth/reset-password'), { json: data }).json();
 }
 
 /**
  * Get user by id
  */
 export async function authGetDbUser(userId: string): Promise<User> {
-	return api.get(`mock/auth/user/${userId}`).json();
+	return api.get(apiPath(`auth/user/${userId}`)).json();
 }
 
 /**
  * Get user by email
  */
 export async function authGetDbUserByEmail(email: string): Promise<User> {
-	return api.get(`mock/auth/user-by-email/${email}`).json();
+	return api.get(apiPath(`auth/user-by-email/${email}`)).json();
 }
 
 /**
  * Update user
  */
 export function authUpdateDbUser(user: PartialDeep<User>): Promise<Response> {
-	return api.put(`mock/auth/user/${user.id}`, {
-		json: UserModel(user)
-	});
+	return api.put(apiPath(`users/${user.id}`), { json: UserModel(user) });
 }
 
 /**
  * Create user
  */
 export async function authCreateDbUser(user: PartialDeep<User>): Promise<User> {
-	return api
-		.post('mock/users', {
-			json: UserModel(user)
-		})
-		.json();
+	return api.post(apiPath('users'), { json: UserModel(user) }).json();
 }

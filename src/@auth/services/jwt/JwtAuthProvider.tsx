@@ -16,6 +16,7 @@ import {
   authSignInWithToken,
   authSignUp,
   authUpdateDbUser,
+  RegistrationResponse,
 } from "@auth/authApi";
 import { User } from "../../user";
 import { removeGlobalHeaders, setGlobalHeaders } from "@/utils/api";
@@ -24,6 +25,7 @@ import { useNavigate } from "react-router";
 import JwtAuthContext from "@auth/services/jwt/JwtAuthContext";
 import { JwtAuthContextType } from "@auth/services/jwt/JwtAuthContext";
 import { HTTPError } from "ky";
+import { format, parse } from "date-fns";
 
 export type JwtSignInPayload = {
   email: string;
@@ -38,6 +40,7 @@ export type JwtSignUpPayload = {
   department: string;
   email: string;
   password: string;
+  dateOfBirth?: string | Date | null;
 };
 
 function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
@@ -148,21 +151,67 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
   const signUp: JwtAuthContextType["signUp"] = useCallback(
     async (data) => {
       try {
+        // Normalize dateOfBirth to dd-MM-yyyy (day-month-year) for backend expectation
+        let formattedDob: string | undefined;
+        if (data.dateOfBirth) {
+          if (data.dateOfBirth instanceof Date) {
+            formattedDob = format(data.dateOfBirth, "dd-MM-yyyy");
+          } else if (typeof data.dateOfBirth === "string") {
+            // Try parsing assuming already dd-MM-yyyy or ISO
+            const str = data.dateOfBirth as string;
+            let parsed: Date | null = null;
+            // Attempt dd-MM-yyyy first
+            try {
+              parsed = parse(str, "dd-MM-yyyy", new Date());
+              if (isNaN(parsed.getTime())) parsed = null;
+            } catch {
+              parsed = null;
+            }
+            // Fallback: Date constructor (handles ISO)
+            if (!parsed) {
+              const temp = new Date(str);
+              if (!isNaN(temp.getTime())) parsed = temp;
+            }
+            if (parsed) {
+              formattedDob = format(parsed, "dd-MM-yyyy");
+            }
+          }
+        }
+
         const signUpPayload = {
-          displayName: `${data.name} ${data.lastName}`,
+          username: data.email.split("@")[0] || data.name || data.lastName,
           email: data.email,
           password: data.password,
+          phoneNumber: (data.phoneNumber || "").replace(/[^0-9]/g, ""),
+          firstName: data.name,
+          lastName: data.lastName,
+          region: data.region,
+          department: data.department,
+          dateOfBirth: formattedDob,
+          displayName: `${data.name} ${data.lastName}`.trim(),
         };
-        const session = await authSignUp(signUpPayload);
-        setAuthState({
-          authStatus: "authenticated",
-          isAuthenticated: true,
-          user: session.user,
-        });
-        setTokenStorageValue(session.access_token);
-        setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
-        navigate("/dashboards/welcome", { replace: true });
-        return session;
+        const result = (await authSignUp(
+          signUpPayload as any
+        )) as RegistrationResponse;
+        if (result.access_token && result.user) {
+          // Immediate session (non-OTP flow fallback)
+          setAuthState({
+            authStatus: "authenticated",
+            isAuthenticated: true,
+            user: result.user,
+          });
+          setTokenStorageValue(result.access_token);
+          setGlobalHeaders({ Authorization: `Bearer ${result.access_token}` });
+          navigate("/dashboards/welcome", { replace: true });
+        } else {
+          // OTP / verification pending: mark unauthenticated but store transient info in state message
+          setAuthState({
+            authStatus: "unauthenticated",
+            isAuthenticated: false,
+            user: null,
+          });
+        }
+        return result;
       } catch (error) {
         if (error instanceof HTTPError) {
           console.error("Sign up failed:", error.response.status);

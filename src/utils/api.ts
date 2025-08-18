@@ -1,4 +1,5 @@
 import ky, { KyInstance } from 'ky';
+import { USE_COOKIES, CSRF_COOKIE_NAME, CSRF_HEADER_NAME } from '@/config/runtimeConfig';
 
 // Raw value from env (may point to API origin). If not provided we will prefer window.location.origin (runtime host)
 // instead of hard-coding localhost so that mobile devices (accessing via LAN IP) work correctly.
@@ -42,8 +43,12 @@ const devApiBaseUrl = (import.meta.env.DEV && typeof window !== 'undefined' && d
 	? window.location.origin
 	: `${apiUrl.protocol}//${devApiBaseHost}:${PORT}`;
 
-// In production, if user supplied a full origin (with or without /api) we use normalizedProvided.
-export const API_BASE_URL = import.meta.env.DEV ? devApiBaseUrl : normalizedProvided || '/';
+// Resolve final API base URL:
+// If a custom base was explicitly provided, always use it (preserve its port) in all environments.
+// Otherwise, in dev fallback to adaptive devApiBaseUrl logic; in prod use normalizedProvided or '/'.
+export const API_BASE_URL = hasCustomEnvBase
+	? normalizedProvided
+	: (import.meta.env.DEV ? devApiBaseUrl : normalizedProvided || '/');
 
 if (import.meta.env.DEV) {
 	// Lightweight debug aid to surface misconfiguration early.
@@ -55,12 +60,25 @@ let globalHeaders: Record<string, string> = {};
 
 export const api: KyInstance = ky.create({
 	prefixUrl: `${API_BASE_URL.replace(/\/$/, '')}/api`,
+	credentials: USE_COOKIES ? 'include' : undefined,
 	hooks: {
 		beforeRequest: [
 			(request) => {
 				Object.entries(globalHeaders).forEach(([key, value]) => {
 					request.headers.set(key, value);
 				});
+				if (USE_COOKIES) {
+					// CSRF: attach token from cookie on state-changing requests
+					const method = request.method?.toUpperCase();
+					if (method && !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
+						const csrfMatch = document?.cookie?.match(new RegExp(`(?:^|; )${CSRF_COOKIE_NAME}=([^;]*)`));
+						const csrfToken = csrfMatch ? decodeURIComponent(csrfMatch[1]) : null;
+						if (csrfToken && !request.headers.has(CSRF_HEADER_NAME)) {
+							request.headers.set(CSRF_HEADER_NAME, csrfToken);
+						}
+					}
+					// If backend uses cookies exclusively you might remove bearer header here after migration.
+				}
 				if (import.meta.env.DEV) {
 					// eslint-disable-next-line no-console
 					console.debug('[api] →', request.method, request.url, Object.fromEntries(request.headers.entries()));

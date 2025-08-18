@@ -18,6 +18,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import useJwtAuth from "../useJwtAuth";
 import { DatePicker } from "@mui/x-date-pickers";
+import Alert from "@mui/material/Alert";
+import Collapse from "@mui/material/Collapse";
 
 /**
  * Form Validation Schema
@@ -26,10 +28,13 @@ const schema = z
   .object({
     name: z.string().nonempty("You must enter your name"),
     lastName: z.string().nonempty("You must enter your last name"),
-    phoneNumber: z
-      .string()
-      .regex(/^\+?[1-9]\d{1,14}$/, "You must enter a valid phone number")
-      .nonempty("You must enter your phone number"),
+    phoneNumber: z.preprocess(
+      (val) => (typeof val === "string" ? val.replace(/[^0-9]/g, "") : val),
+      z
+        .string()
+        .nonempty("You must enter your phone number")
+        .regex(/^\d{9,15}$/, "Enter 9-15 digits")
+    ),
     region: z.string().nonempty("You must select a region"),
     department: z.string().nonempty("You must enter your department"),
     dateOfBirth: z.date({
@@ -74,6 +79,8 @@ function JwtSignUpForm() {
   const { signUp } = useJwtAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { control, formState, handleSubmit, setError } = useForm({
     mode: "onChange",
@@ -83,28 +90,73 @@ function JwtSignUpForm() {
 
   const { isValid, dirtyFields, errors } = formState;
 
-  function onSubmit(formData) {
-    const { name, lastName, phoneNumber, region, department, email, password } =
-      formData;
-    signUp({
+  async function onSubmit(formData) {
+    const {
       name,
       lastName,
       phoneNumber,
       region,
       department,
+      dateOfBirth,
       email,
       password,
-    })
-      .then(() => {
-        // No need to do anything, registered user data will be set at app/auth/AuthRouteProvider
-      })
-      .catch((error) => {
-        const errorData = error?.data;
-
-        errorData?.forEach?.(({ message, type }) => {
-          setError(type, { type: "manual", message });
-        });
+    } = formData;
+    try {
+      setSubmitting(true);
+      const result: any = await signUp({
+        name,
+        lastName,
+        phoneNumber,
+        region,
+        department,
+        dateOfBirth,
+        email,
+        password,
       });
+      if (result?.message && !result?.access_token) {
+        setSuccessMessage(result.message);
+      }
+    } catch (error: any) {
+      const httpResponse = error?.response;
+      if (httpResponse) {
+        try {
+          const body = await httpResponse.clone().json();
+          const messages: Array<{ field?: string; message: string }> = [];
+          if (Array.isArray(body)) {
+            body.forEach((e: any) =>
+              messages.push({
+                field: e.field || e.type,
+                message: e.message || String(e),
+              })
+            );
+          } else if (body?.errors && typeof body.errors === "object") {
+            Object.entries(body.errors).forEach(([field, msgs]: any) => {
+              (Array.isArray(msgs) ? msgs : [msgs]).forEach((m: any) =>
+                messages.push({ field, message: String(m) })
+              );
+            });
+          } else if (body?.message) {
+            messages.push({ message: body.message });
+          }
+          if (messages.length) {
+            messages.forEach(({ field, message }) => {
+              setError((field as any) || "email", { type: "manual", message });
+            });
+          } else {
+            setError("email", {
+              type: "manual",
+              message: "Registration failed",
+            });
+          }
+        } catch {
+          setError("email", { type: "manual", message: "Registration failed" });
+        }
+      } else {
+        setError("email", { type: "manual", message: "Network error" });
+      }
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -114,6 +166,18 @@ function JwtSignUpForm() {
       className="flex w-full flex-col justify-center"
       onSubmit={handleSubmit(onSubmit)}
     >
+      {successMessage && (
+        <Collapse in={!!successMessage}>
+          <Alert
+            severity="success"
+            className="mb-6"
+            onClose={() => setSuccessMessage(null)}
+          >
+            {successMessage} Please check your email to verify your account.
+          </Alert>
+        </Collapse>
+      )}
+
       <Controller
         name="name"
         control={control}
@@ -233,6 +297,7 @@ function JwtSignUpForm() {
             value={field.value}
             onChange={(date) => field.onChange(date)}
             label="Date of Birth"
+            format="dd-MM-yyyy" // display as day-month-year
             disableFuture
             openTo="year"
             views={["year", "month", "day"]}
@@ -244,6 +309,7 @@ function JwtSignUpForm() {
                 variant: "outlined",
                 required: true,
                 fullWidth: true,
+                placeholder: "dd-mm-yyyy",
               },
             }}
           />
@@ -394,11 +460,11 @@ function JwtSignUpForm() {
         color="secondary"
         className="mt-6 w-full"
         aria-label="Register"
-        disabled={_.isEmpty(dirtyFields) || !isValid}
+        disabled={submitting || _.isEmpty(dirtyFields) || !isValid}
         type="submit"
         size="large"
       >
-        Create your free account
+        {submitting ? "Creating account..." : "Create your free account"}
       </Button>
     </form>
   );
