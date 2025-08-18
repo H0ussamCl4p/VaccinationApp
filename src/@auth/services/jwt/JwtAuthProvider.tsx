@@ -210,6 +210,17 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             isAuthenticated: false,
             user: null,
           });
+          // Redirect user to verification page with their email pre-filled
+          if (data.email) {
+            navigate(
+              `/verify-account?email=${encodeURIComponent(data.email)}`,
+              {
+                replace: true,
+              }
+            );
+          } else {
+            navigate("/verify-account", { replace: true });
+          }
         }
         return result;
       } catch (error) {
@@ -220,7 +231,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         throw error;
       }
     },
-    [setTokenStorageValue]
+    [setTokenStorageValue, navigate]
   );
 
   /**

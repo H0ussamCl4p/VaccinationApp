@@ -23,3 +23,10 @@ export const REGISTER_ENDPOINT = (import.meta.env.VITE_REGISTER_ENDPOINT || 'aut
 export const USE_COOKIES = (import.meta.env.VITE_USE_COOKIES || 'false').toLowerCase() === 'true';
 export const CSRF_COOKIE_NAME = import.meta.env.VITE_CSRF_COOKIE_NAME || 'XSRF-TOKEN';
 export const CSRF_HEADER_NAME = import.meta.env.VITE_CSRF_HEADER_NAME || 'X-XSRF-TOKEN';
+
+// OTP resend cooldown (seconds)
+export const RESEND_OTP_COOLDOWN_SECONDS = (() => {
+  const raw = (import.meta.env.VITE_RESEND_OTP_COOLDOWN_SECONDS as string) || '';
+  const parsed = parseInt(raw, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 10; // default 10s
+})();

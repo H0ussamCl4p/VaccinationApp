@@ -5,6 +5,7 @@ import SignUpPageView from "./components/views/SignUpPageView";
 import SignOutPageView from "./components/views/SignOutPageView";
 import ForgotPasswordPageView from "./components/views/ForgotPasswordPageView";
 import ResetPasswordPageView from "./components/views/ResetPasswordPageView";
+import VerifyRegistrationOtpPageView from "./components/views/VerifyRegistrationOtpPageView";
 
 const route: FuseRouteItemType = {
   children: [
@@ -91,6 +92,22 @@ const route: FuseRouteItemType = {
         },
       },
       auth: null, // Public access for sign-up
+    },
+    {
+      path: "verify-account",
+      element: <VerifyRegistrationOtpPageView />,
+      settings: {
+        layout: {
+          config: {
+            navbar: { display: false },
+            toolbar: { display: false },
+            footer: { display: false },
+            leftSidePanel: { display: false },
+            rightSidePanel: { display: false },
+          },
+        },
+      },
+      auth: null,
     },
     {
       path: "sign-out",

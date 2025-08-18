@@ -15,6 +15,12 @@ export type RegistrationResponse = {
 	access_token?: string;
 };
 
+export interface VerifyOtpPayload { email: string; otp: string; }
+export interface VerifyOtpResponse { message: string; }
+
+export interface ResendOtpPayload { email: string; }
+export interface ResendOtpResponse { message?: string; error?: string; }
+
 /**
  * Refreshes the access token
  */
@@ -61,6 +67,14 @@ export async function authSignUp(data: RegisterPayload): Promise<RegistrationRes
 	} catch {
 		return { message: 'Registration submitted.' };
 	}
+}
+
+export async function authVerifyRegistrationOtp(payload: VerifyOtpPayload): Promise<VerifyOtpResponse> {
+	return api.post(apiPath('auth/verify'), { json: payload }).json();
+}
+
+export async function authResendRegistrationOtp(payload: ResendOtpPayload): Promise<ResendOtpResponse> {
+	return api.post(apiPath('auth/resend-otp'), { json: payload }).json();
 }
 
 /**
