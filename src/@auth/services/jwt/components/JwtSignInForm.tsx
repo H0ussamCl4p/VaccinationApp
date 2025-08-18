@@ -73,8 +73,8 @@ function JwtSignInForm() {
   }, [setValue]);
 
   function onSubmit(formData: FormType) {
-    const { email, password } = formData;
-    signIn({ email, password }).catch((error) => {
+    const { email, password, remember } = formData;
+    signIn({ email, password, remember }).catch((error) => {
       const errorData = error?.data as {
         type: "email" | "password" | "remember" | `root.${string}` | "root";
         message: string;

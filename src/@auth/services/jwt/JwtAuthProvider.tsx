@@ -73,6 +73,7 @@ function normalizeUserRole<T extends { role?: any }>(user: T | null): T | null {
 export type JwtSignInPayload = {
   email: string;
   password: string;
+  remember?: boolean; // if false, do not persist token in localStorage
 };
 
 export type JwtSignUpPayload = {
@@ -128,6 +129,10 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
       const accessToken = tokenStorageValue;
 
       if (isTokenValid(accessToken)) {
+        // Ensure global header so other API calls include it
+        if (accessToken) {
+          setGlobalHeaders({ Authorization: `Bearer ${accessToken}` });
+        }
         try {
           const response = await authSignInWithToken(accessToken);
           const rawUser = (await response.json()) as User;
@@ -137,7 +142,30 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
           if (error instanceof HTTPError) {
             console.error("Auto login failed:", error.response.status);
           }
-
+          // Fallback: decode JWT to synthesize minimal user (mirrors signIn path resilience)
+          try {
+            if (accessToken) {
+              const [, payload] = accessToken.split(".");
+              const decoded = JSON.parse(
+                atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
+              );
+              const inferredEmail = decoded.email || decoded.sub;
+              if (inferredEmail) {
+                const fallbackUser = normalizeUserRole({
+                  id: decoded.userId || decoded.id || inferredEmail,
+                  role: decoded.role || decoded.roles || "user",
+                  displayName: decoded.name || inferredEmail.split("@")[0],
+                  email: inferredEmail,
+                } as any);
+                console.warn(
+                  "[auth] auto-login constructed minimal user from token claims due to /auth/me failure"
+                );
+                return fallbackUser as User;
+              }
+            }
+          } catch (e) {
+            console.error("[auth] auto-login JWT decode fallback failed", e);
+          }
           return false;
         }
       }
@@ -297,8 +325,18 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
           isAuthenticated: true,
           user: normalized,
         });
-        setTokenStorageValue(access_token);
+        // Conditionally persist token
         setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
+        if (credentials.remember !== false) {
+          setTokenStorageValue(access_token);
+          console.debug("[auth] token persisted (remember=true)");
+        } else {
+          // If user chose not to remember, ensure any previous stored token is cleared
+          removeTokenStorageValue();
+          console.debug(
+            "[auth] token kept in-memory only (remember=false) — will not survive reload"
+          );
+        }
         console.debug("[auth] signIn success -> navigating", {
           from: location.pathname,
           to: loginRedirect,
@@ -318,7 +356,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         throw error;
       }
     },
-    [setTokenStorageValue, navigate]
+    [setTokenStorageValue, removeTokenStorageValue, navigate]
   );
 
   const verifyOtp = useCallback<JwtAuthContextType["verifyOtp"]>(
