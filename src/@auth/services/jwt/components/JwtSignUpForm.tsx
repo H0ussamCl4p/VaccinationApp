@@ -188,6 +188,7 @@ function JwtSignUpForm() {
             label="Name"
             autoFocus
             type="text"
+            autoComplete="given-name"
             error={!!errors.name}
             helperText={errors?.name?.message}
             variant="outlined"
@@ -206,6 +207,7 @@ function JwtSignUpForm() {
             className="mb-6"
             label="Last name"
             type="text"
+            autoComplete="family-name"
             error={!!errors.lastName}
             helperText={errors?.lastName?.message}
             variant="outlined"
@@ -224,6 +226,7 @@ function JwtSignUpForm() {
             className="mb-6"
             label="Phone Number"
             type="tel"
+            autoComplete="tel"
             error={!!errors.phoneNumber}
             helperText={errors?.phoneNumber?.message}
             variant="outlined"
@@ -242,6 +245,7 @@ function JwtSignUpForm() {
             select
             className="mb-6"
             label="Region"
+            autoComplete="address-level1"
             error={!!errors.region}
             helperText={errors?.region?.message}
             variant="outlined"
@@ -279,6 +283,7 @@ function JwtSignUpForm() {
             className="mb-6"
             label="Department"
             type="text"
+            autoComplete="organization"
             error={!!errors.department}
             helperText={errors?.department?.message}
             variant="outlined"
@@ -325,6 +330,7 @@ function JwtSignUpForm() {
             className="mb-6"
             label="Email"
             type="email"
+            autoComplete="email"
             error={!!errors.email}
             helperText={errors?.email?.message}
             variant="outlined"
@@ -351,6 +357,7 @@ function JwtSignUpForm() {
                 className="mb-1"
                 label="Password"
                 type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
                 error={!!errors.password}
                 helperText={errors?.password?.message || label}
                 variant="outlined"
@@ -417,6 +424,7 @@ function JwtSignUpForm() {
             className="mb-6"
             label="Password (Confirm)"
             type={showConfirm ? "text" : "password"}
+            autoComplete="new-password"
             error={!!errors.passwordConfirm}
             helperText={errors?.passwordConfirm?.message}
             variant="outlined"

@@ -16,16 +16,59 @@ import {
   authSignInWithToken,
   authSignUp,
   authUpdateDbUser,
+  authVerifyLoginOtp,
   RegistrationResponse,
 } from "@auth/authApi";
 import { User } from "../../user";
 import { removeGlobalHeaders, setGlobalHeaders } from "@/utils/api";
 import { isTokenValid } from "./utils/jwtUtils";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 import JwtAuthContext from "@auth/services/jwt/JwtAuthContext";
 import { JwtAuthContextType } from "@auth/services/jwt/JwtAuthContext";
 import { HTTPError } from "ky";
 import { format, parse } from "date-fns";
+import settingsConfig from "@/configs/settingsConfig";
+
+// Fallback: ensure user has at least 'user' role so role-protected routes allow access
+function normalizeUserRole<T extends { role?: any }>(user: T | null): T | null {
+  if (!user) return user;
+  let r = (user as any).role;
+
+  const mapRole = (val: any) => {
+    if (!val || (typeof val === "string" && val.trim() === "")) return "user";
+    if (typeof val === "string") {
+      // Convert backend style ROLE_ADMIN/ROLE_USER to admin/user
+      if (/^ROLE_/i.test(val)) {
+        const simple = val.replace(/^ROLE_/i, "").toLowerCase();
+        if (["admin", "staff", "user"].includes(simple)) return simple;
+        return "user";
+      }
+      return val.toLowerCase();
+    }
+    return val;
+  };
+
+  if (Array.isArray(r)) {
+    const mapped = r.map(mapRole).filter(Boolean);
+    if (mapped.length === 0) r = "user";
+    else if (mapped.length === 1) r = mapped[0];
+    else r = mapped;
+  } else {
+    r = mapRole(r);
+  }
+
+  if (
+    r === null ||
+    r === undefined ||
+    (Array.isArray(r) && r.length === 0) ||
+    (typeof r === "string" && r.trim() === "")
+  ) {
+    r = "user";
+  }
+
+  const normalized = { ...user, role: r } as T;
+  return normalized;
+}
 
 export type JwtSignInPayload = {
   email: string;
@@ -46,6 +89,9 @@ export type JwtSignUpPayload = {
 function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
   const { ref, children, onAuthStateChanged } = props;
   const navigate = useNavigate();
+  const location = useLocation();
+  const loginRedirect =
+    settingsConfig.loginRedirectUrl || "/dashboards/welcome";
 
   const {
     value: tokenStorageValue,
@@ -61,6 +107,8 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
     isAuthenticated: false,
     user: null,
   });
+  // Email awaiting OTP during 2FA login flow
+  const [pendingOtpEmail, setPendingOtpEmail] = useState<string | null>(null);
 
   /**
    * Watch for changes in the auth state
@@ -82,7 +130,8 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
       if (isTokenValid(accessToken)) {
         try {
           const response = await authSignInWithToken(accessToken);
-          const userData = (await response.json()) as User;
+          const rawUser = (await response.json()) as User;
+          const userData = normalizeUserRole(rawUser);
           return userData;
         } catch (error) {
           if (error instanceof HTTPError) {
@@ -104,6 +153,15 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             isAuthenticated: true,
             user: userData,
           });
+          console.debug("[auth] auto-login success", { role: userData?.role });
+          if (
+            location.pathname.startsWith("/sign-") ||
+            location.pathname === "/" ||
+            location.pathname === "/landing"
+          ) {
+            console.debug("[auth] auto-login redirect to", loginRedirect);
+            setTimeout(() => navigate(loginRedirect, { replace: true }), 0);
+          }
         } else {
           removeTokenStorageValue();
           removeGlobalHeaders(["Authorization"]);
@@ -124,25 +182,178 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
   const signIn: JwtAuthContextType["signIn"] = useCallback(
     async (credentials) => {
       try {
-        const session = await authSignIn(credentials);
+        const result = await authSignIn(credentials);
+        console.debug("[auth] raw login result", result);
+        if (result.otpRequired) {
+          // 2FA required: do not authenticate yet
+          setPendingOtpEmail(result.email || credentials.email);
+          setAuthState({
+            authStatus: "unauthenticated",
+            isAuthenticated: false,
+            user: null,
+          });
+          return null; // indicate awaiting OTP
+        }
+        // Heuristic: some backends may not send explicit otpRequired flag but return a message referencing OTP
+        if (!result.access_token && !result.user) {
+          const msg = (result as any).message || "";
+          if (/otp/i.test(msg)) {
+            console.warn(
+              "[auth] inferring OTP requirement from message (missing otpRequired flag)",
+              msg
+            );
+            setPendingOtpEmail((result as any).email || credentials.email);
+            setAuthState({
+              authStatus: "unauthenticated",
+              isAuthenticated: false,
+              user: null,
+            });
+            return null;
+          }
+        }
+        // Normal path (no 2FA) – some backends might omit the user object on the /login response
+        let { user, access_token } = result as any;
+        // Support alternative token field names
+        if (!access_token) {
+          access_token =
+            (result as any).accessToken ||
+            (result as any).token ||
+            (result as any).jwt ||
+            (result as any).id_token ||
+            (result as any).idToken;
+          if (access_token) {
+            console.debug("[auth] remapped token field to access_token");
+          }
+        }
+        // Support alternative user field names / nesting
+        if (!user) {
+          user =
+            (result as any).userDto ||
+            (result as any).userDetails ||
+            (result as any).userInfo ||
+            (result as any)?.data?.user ||
+            (result as any)?.data?.userDto;
+          if (user) {
+            console.debug("[auth] remapped user field to user");
+          }
+        }
+        if (access_token && !user) {
+          console.warn(
+            "[auth] login returned access_token but no user field; fetching /auth/me"
+          );
+          try {
+            const meResp = await authSignInWithToken(access_token);
+            user = await meResp.json();
+            console.debug("[auth] fetched user via /auth/me", user);
+          } catch (e) {
+            console.error(
+              "[auth] failed to fetch current user after login token acquisition",
+              e
+            );
+            // As a resilience fallback, attempt to decode basic claims from JWT (sub/email) to build minimal user
+            try {
+              const [, payload] = access_token.split(".");
+              const decoded = JSON.parse(
+                atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
+              );
+              const inferredEmail =
+                decoded.email || decoded.sub || credentials.email;
+              if (inferredEmail) {
+                user = {
+                  id: decoded.userId || decoded.id || inferredEmail,
+                  role: decoded.role || decoded.roles || "user",
+                  displayName: decoded.name || inferredEmail.split("@")[0],
+                  email: inferredEmail,
+                } as any;
+                console.warn(
+                  "[auth] constructed minimal user from token claims due to /auth/me failure",
+                  user
+                );
+              }
+            } catch (decodeErr) {
+              console.error(
+                "[auth] failed to decode JWT for fallback user",
+                decodeErr
+              );
+            }
+          }
+        }
+
+        if (!access_token) {
+          console.error("[auth] login response missing access token");
+          throw new Error("Login failed: missing access token.");
+        }
+        if (!user) {
+          console.error(
+            "[auth] login response still missing user after fallbacks"
+          );
+          throw new Error("Login failed: user unavailable.");
+        }
+
+        const normalized = normalizeUserRole(user);
+        console.debug("[auth] raw login user", user, "normalized", normalized);
         setAuthState({
           authStatus: "authenticated",
           isAuthenticated: true,
-          user: session.user,
+          user: normalized,
         });
-        setTokenStorageValue(session.access_token);
-        setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
-        navigate("/dashboards/welcome", { replace: true });
-        return session;
+        setTokenStorageValue(access_token);
+        setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
+        console.debug("[auth] signIn success -> navigating", {
+          from: location.pathname,
+          to: loginRedirect,
+        });
+        setTimeout(() => navigate(loginRedirect, { replace: true }), 0);
+        return { ...result, user };
       } catch (error) {
         if (error instanceof HTTPError) {
-          console.error("Sign in failed:", error.response.status);
+          let bodySnippet = "";
+          try {
+            bodySnippet = (await error.response.clone().text()).slice(0, 500);
+          } catch {
+            /* ignore */
+          }
+          console.error("Sign in failed:", error.response.status, bodySnippet);
         }
-
         throw error;
       }
     },
-    [setTokenStorageValue]
+    [setTokenStorageValue, navigate]
+  );
+
+  const verifyOtp = useCallback<JwtAuthContextType["verifyOtp"]>(
+    async ({ email, otp }) => {
+      try {
+        const session = await authVerifyLoginOtp({ email, otp });
+        const normalized = normalizeUserRole(session.user);
+        console.debug(
+          "[auth] raw otp user",
+          session.user,
+          "normalized",
+          normalized
+        );
+        setAuthState({
+          authStatus: "authenticated",
+          isAuthenticated: true,
+          user: normalized,
+        });
+        setTokenStorageValue(session.access_token);
+        setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
+        setPendingOtpEmail(null);
+        console.debug("[auth] verifyOtp success -> navigating", {
+          from: location.pathname,
+          to: loginRedirect,
+        });
+        setTimeout(() => navigate(loginRedirect, { replace: true }), 0);
+        return session;
+      } catch (error) {
+        if (error instanceof HTTPError) {
+          console.error("OTP verification failed:", error.response.status);
+        }
+        throw error;
+      }
+    },
+    [setTokenStorageValue, navigate]
   );
 
   /**
@@ -195,14 +406,25 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         )) as RegistrationResponse;
         if (result.access_token && result.user) {
           // Immediate session (non-OTP flow fallback)
+          const normalized = normalizeUserRole(result.user);
+          console.debug(
+            "[auth] raw signup user",
+            result.user,
+            "normalized",
+            normalized
+          );
           setAuthState({
             authStatus: "authenticated",
             isAuthenticated: true,
-            user: result.user,
+            user: normalized,
           });
           setTokenStorageValue(result.access_token);
           setGlobalHeaders({ Authorization: `Bearer ${result.access_token}` });
-          navigate("/dashboards/welcome", { replace: true });
+          console.debug("[auth] signUp immediate session -> navigating", {
+            from: location.pathname,
+            to: loginRedirect,
+          });
+          setTimeout(() => navigate(loginRedirect, { replace: true }), 0);
         } else {
           // OTP / verification pending: mark unauthenticated but store transient info in state message
           setAuthState({
@@ -295,8 +517,19 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         signOut,
         updateUser,
         refreshToken,
+        pendingOtpEmail,
+        verifyOtp,
       }) as JwtAuthContextType,
-    [authState, signIn, signUp, signOut, updateUser, refreshToken]
+    [
+      authState,
+      signIn,
+      signUp,
+      signOut,
+      updateUser,
+      refreshToken,
+      pendingOtpEmail,
+      verifyOtp,
+    ]
   );
 
   /**

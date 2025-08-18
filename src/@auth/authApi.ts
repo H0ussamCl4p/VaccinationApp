@@ -38,8 +38,14 @@ export async function authSignInWithToken(accessToken: string): Promise<Response
 /**
  * Sign in
  */
-export async function authSignIn(credentials: { email: string; password: string }): Promise<AuthResponse> {
+// 2FA-aware login: may return OTP requirement instead of tokens
+export async function authSignIn(credentials: { email: string; password: string }): Promise<AuthResponse & { otpRequired?: boolean; message?: string; email?: string; }> {
 	return api.post(apiPath('auth/login'), { json: credentials }).json();
+}
+
+// Verify OTP for 2FA login path
+export async function authVerifyLoginOtp(payload: { email: string; otp: string }): Promise<AuthResponse> {
+	return api.post(apiPath('auth/verify-otp'), { json: payload }).json();
 }
 
 /**
@@ -74,6 +80,11 @@ export async function authVerifyRegistrationOtp(payload: VerifyOtpPayload): Prom
 }
 
 export async function authResendRegistrationOtp(payload: ResendOtpPayload): Promise<ResendOtpResponse> {
+	return api.post(apiPath('auth/resend-otp'), { json: payload }).json();
+}
+
+// Alias for login 2FA resend (same endpoint unless backend differentiates later)
+export async function authResendLoginOtp(payload: ResendOtpPayload): Promise<ResendOtpResponse> {
 	return api.post(apiPath('auth/resend-otp'), { json: payload }).json();
 }
 

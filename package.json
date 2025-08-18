@@ -155,7 +155,8 @@
     "build-docs": "npx tsx  \"./src/app/(public)/documentation/lib/utils/build-mui-docs.ts\"",
     "postinstall": "node src/utils/node-scripts/fuse-react-message.js",
     "poststart": "node src/utils/node-scripts/fuse-react-message.js",
-    "audit": "npm audit --production"
+    "audit": "npm audit --production",
+    "scan:eval": "node scripts/scan-eval.mjs"
   },
   "engines": {
     "node": ">=22.12.0",

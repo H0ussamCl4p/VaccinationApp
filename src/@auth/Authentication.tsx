@@ -26,6 +26,15 @@ function Authentication(props: AuthenticationProps) {
     <FuseAuthProvider providers={authProviders}>
       {(authState) => {
         const userRole = authState?.user?.role as User["role"];
+        // Debug: log current auth status & role transitions
+        if (process.env.NODE_ENV !== "production") {
+          // eslint-disable-next-line no-console
+          console.debug("[auth] render auth wrapper", {
+            status: authState?.authStatus,
+            isAuthenticated: authState?.isAuthenticated,
+            role: userRole,
+          });
+        }
         return (
           <FuseAuthorization userRole={userRole}>{children}</FuseAuthorization>
         );

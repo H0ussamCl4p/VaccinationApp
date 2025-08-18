@@ -51,7 +51,9 @@ const settingsConfig: FuseSettingsConfigType = {
 	 * To make the whole app accessible without authorization by default set defaultAuth: null
 	 * The individual route configs which have auth option won't be overridden.
 	 */
-	defaultAuth: ['admin'],
+	// Broaden defaultAuth so non-admin users (staff/user) aren't blocked from routes that rely on defaultAuth.
+	// If you prefer explicit per-route auth only, set this to null instead.
+	defaultAuth: ['admin','staff','user'],
 
 	/**
 	 * The loginRedirectUrl property defines the default redirect URL for the logged-in user.

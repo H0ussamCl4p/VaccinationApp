@@ -14,4 +14,6 @@ export type User = FuseAuthUser & {
 	shortcuts?: string[];
 	settings?: PartialDeep<FuseSettingsConfigType>;
 	loginRedirectUrl?: string; // The URL to redirect to after login.
+	/** Optional 2FA flag when fetched from backend profile */
+	twoFactorEnabled?: boolean;
 };

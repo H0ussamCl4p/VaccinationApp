@@ -15,6 +15,13 @@ export type JwtAuthContextType = FuseAuthProviderState<User> & {
   signUp?: (U: JwtSignUpPayload) => Promise<RegistrationResponse | null>;
   signOut?: () => void;
   refreshToken?: () => Promise<string | Response>;
+  /** Email awaiting OTP verification after a 2FA-required login attempt */
+  pendingOtpEmail?: string | null;
+  /** Verify OTP for 2FA login path; resolves with session tokens */
+  verifyOtp?: (data: {
+    email: string;
+    otp: string;
+  }) => Promise<{ user: User; access_token: string } | null>;
 };
 
 const defaultAuthContext: JwtAuthContextType = {
@@ -26,6 +33,8 @@ const defaultAuthContext: JwtAuthContextType = {
   signUp: null,
   signOut: null,
   refreshToken: null,
+  pendingOtpEmail: null,
+  verifyOtp: null,
 };
 
 const JwtAuthContext = createContext<JwtAuthContextType>(defaultAuthContext);
