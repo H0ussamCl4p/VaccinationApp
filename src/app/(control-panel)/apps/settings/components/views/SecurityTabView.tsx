@@ -9,47 +9,34 @@ import Switch from "@mui/material/Switch";
 import FormHelperText from "@mui/material/FormHelperText";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import Chip from "@mui/material/Chip";
 import _ from "lodash";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useSecuritySettings } from "../../api/hooks/security/useSecuritySettings";
-import { useUpdateSecuritySettings } from "../../api/hooks/security/useUpdateSecuritySettings";
 import { useChangePassword } from "../../api/hooks/security/useChangePassword";
+import { settingsApiService } from "../../api/services/settingsApiService";
 import Alert from "@mui/material/Alert";
 import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
 
-const defaultValues: FormType = {
-  id: "",
-  currentPassword: "",
-  newPassword: "",
+// Form handling only for 2FA toggle now
+const defaultValues: TwoFaFormType = {
   twoStepVerification: false,
-  askPasswordChange: false,
 };
 
 /**
  * Form Validation Schema
  */
-const schema = z.object({
-  id: z.string(),
-  currentPassword: z.string(),
-  newPassword: z
-    .string()
-    .min(6, "Password must be at least 6 characters")
-    .or(z.literal(""))
-    .optional(),
+const twoFaSchema = z.object({
   twoStepVerification: z.boolean(),
-  askPasswordChange: z.boolean(),
 });
 
-type FormType = z.infer<typeof schema>;
+type TwoFaFormType = z.infer<typeof twoFaSchema>;
 
 function SecurityTabView() {
   const { data: securitySettings } = useSecuritySettings();
-  const {
-    mutate: updateSecuritySettings,
-    isSuccess,
-    error: updateError,
-  } = useUpdateSecuritySettings();
+  // Removed generic security settings update (only 2FA remains)
   const {
     mutate: changePassword,
     isPending: changingPw,
@@ -61,66 +48,115 @@ function SecurityTabView() {
     ? "Current password is incorrect"
     : (pwError as any)?.message;
 
-  const { control, setError, reset, handleSubmit, formState, watch } =
-    useForm<FormType>({
-      defaultValues,
-      mode: "all",
-      resolver: zodResolver(schema),
-    });
+  const {
+    control,
+    reset: reset2fa,
+    handleSubmit: handleSubmit2fa,
+    formState: { errors: twoFaErrors },
+    watch: watch2fa,
+  } = useForm<TwoFaFormType>({
+    defaultValues,
+    mode: "all",
+    resolver: zodResolver(twoFaSchema),
+  });
 
-  const { isValid, dirtyFields, errors } = formState;
+  // Separate small form for password change
+  const passwordSchema = z.object({
+    currentPassword: z.string().min(1, "Required"),
+    newPassword: z.string().min(6, "Min 6 chars"),
+  });
+  type PasswordForm = z.infer<typeof passwordSchema>;
+  const {
+    register: registerPw,
+    handleSubmit: handleSubmitPw,
+    reset: resetPwForm,
+    watch: watchPw,
+    formState: { errors: pwFormErrors, isSubmitting: pwFormSubmitting },
+  } = useForm<PasswordForm>({
+    defaultValues: { currentPassword: "", newPassword: "" },
+    mode: "onChange",
+    resolver: zodResolver(passwordSchema),
+  });
 
   useEffect(() => {
-    reset(securitySettings);
-  }, [securitySettings, reset]);
+    reset2fa(securitySettings);
+  }, [securitySettings, reset2fa]);
 
-  useEffect(() => {
-    reset({ ...securitySettings, currentPassword: "", newPassword: "" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSuccess]);
-
-  useEffect(() => {
-    if (updateError) {
-      setError("root", { type: "manual", message: updateError.message });
-    }
-  }, [updateError, setError]);
+  // Removed success & error side-effects tied to generic update
 
   /**
    * Form Submit
    */
-  function onSubmit(formData: FormType) {
-    // Only update non-password preferences here
-    updateSecuritySettings({
-      ...formData,
-      id: formData.id,
-      currentPassword: "",
-      newPassword: "",
-    });
+  // Track original 2FA state to know if changed
+  const initialTwoFaRef = useRef<boolean | null>(false); // baseline
+  const [twoFaStatusMsg, setTwoFaStatusMsg] = useState<string | null>(null);
+  const [twoFaError, setTwoFaError] = useState<string | null>(null);
+  const [updating2fa, setUpdating2fa] = useState(false);
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (securitySettings) {
+      initialTwoFaRef.current = securitySettings.twoStepVerification ?? false;
+    }
+  }, [securitySettings]);
+
+  async function applyTwoFactorIfNeeded(newValue: boolean) {
+    if (newValue === initialTwoFaRef.current) return; // no change
+    setTwoFaStatusMsg(null);
+    setTwoFaError(null);
+    setUpdating2fa(true);
+    try {
+      const res = await settingsApiService.setTwoFactor(newValue);
+      setTwoFaStatusMsg(
+        res?.message ||
+          (newValue
+            ? "Two-factor authentication enabled."
+            : "Two-factor authentication disabled.")
+      );
+      initialTwoFaRef.current = newValue; // persist new baseline
+      // Update cached security settings so UI reflects new state without refetch
+      queryClient.setQueryData(["settings", "security"], (prev: any) => ({
+        ...(prev || {}),
+        twoStepVerification:
+          res?.enabled ?? res?.twoFactorEnabled ?? newValue ?? false,
+      }));
+    } catch (e: any) {
+      setTwoFaError(
+        e?.response
+          ? `Update failed (${e.response.status})`
+          : e?.message || "Update failed"
+      );
+      // rollback toggle visually
+      reset2fa({
+        twoStepVerification: initialTwoFaRef.current || false,
+      });
+    } finally {
+      setUpdating2fa(false);
+    }
   }
 
-  const currentPasswordVal = watch("currentPassword");
-  const newPasswordVal = watch("newPassword");
-  const canChangePassword = Boolean(
-    currentPasswordVal && newPasswordVal && newPasswordVal.length >= 6
-  );
+  async function onSubmit2fa(formData: TwoFaFormType) {
+    await applyTwoFactorIfNeeded(formData.twoStepVerification);
+  }
 
-  function handleChangePassword() {
-    if (!canChangePassword) return;
+  const currentPasswordVal = watchPw("currentPassword");
+  const newPasswordVal = watchPw("newPassword");
+  const canChangePassword = Boolean(currentPasswordVal && newPasswordVal);
+
+  const submitPassword = handleSubmitPw((vals) => {
     changePassword(
-      { currentPassword: currentPasswordVal, newPassword: newPasswordVal },
+      { currentPassword: vals.currentPassword, newPassword: vals.newPassword },
       {
         onSuccess: () => {
-          // Clear password fields after success
-          reset({ ...securitySettings, currentPassword: "", newPassword: "" });
+          resetPwForm({ currentPassword: "", newPassword: "" });
         },
       }
     );
-  }
+  });
 
   // Determine if any non-password fields are dirty for Save Preferences button
-  const nonPasswordDirty = Object.keys(dirtyFields).some(
-    (k) => !["currentPassword", "newPassword"].includes(k)
-  );
+  const currentTwoFa = watch2fa("twoStepVerification");
+  const hasPendingTwoFaChange = currentTwoFa !== initialTwoFaRef.current;
 
   return (
     <div className="w-full max-w-5xl">
@@ -134,92 +170,74 @@ function SecurityTabView() {
           {pwErrorMessage || "Password change failed"}
         </Alert>
       )}
-      {errors.root && (
-        <Alert severity="error" className="mb-4">
-          {errors.root.message}
+      {/* Root-level errors removed (no generic update call) */}
+      {twoFaStatusMsg && (
+        <Alert severity="success" className="mb-4">
+          {twoFaStatusMsg}
         </Alert>
       )}
+      {twoFaError && (
+        <Alert severity="error" className="mb-4">
+          {twoFaError}
+        </Alert>
+      )}
+      {/* Password change small form */}
       <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex w-full flex-col gap-12"
+        onSubmit={submitPassword}
+        className="mb-12 flex w-full flex-col gap-4 rounded border border-divider p-6"
       >
-        <div className="flex flex-col gap-4">
-          <div className="w-full">
-            <Typography className="text-xl font-medium">
-              Change your password
-            </Typography>
-            <Typography color="text.secondary">
-              You can only change your password twice within 24 hours!
-            </Typography>
-          </div>
-          <div className="grid w-full gap-4 sm:grid-cols-4">
-            <div className="sm:col-span-4">
-              <Controller
-                name="currentPassword"
-                control={control}
-                render={({ field }) => (
-                  <FormControl className="w-full">
-                    <FormLabel htmlFor="currentPassword">
-                      Current password (default:changeme)
-                    </FormLabel>
-                    <TextField
-                      {...field}
-                      id="currentPassword"
-                      type="password"
-                      error={!!errors.currentPassword}
-                      helperText={errors?.currentPassword?.message}
-                      variant="outlined"
-                      fullWidth
-                      slotProps={{
-                        input: {
-                          startAdornment: (
-                            <FuseSvgIcon color="action">lucide:key</FuseSvgIcon>
-                          ),
-                        },
-                      }}
-                    />
-                  </FormControl>
-                )}
-              />
-            </div>
-            <div className="sm:col-span-4">
-              <Controller
-                name="newPassword"
-                control={control}
-                render={({ field }) => (
-                  <FormControl className="w-full">
-                    <FormLabel htmlFor="newPassword">New password</FormLabel>
-                    <TextField
-                      {...field}
-                      id="newPassword"
-                      type="password"
-                      error={!!errors.newPassword}
-                      variant="outlined"
-                      fullWidth
-                      slotProps={{
-                        input: {
-                          startAdornment: (
-                            <FuseSvgIcon color="action">lucide:key</FuseSvgIcon>
-                          ),
-                        },
-                      }}
-                      helperText={errors?.newPassword?.message}
-                    />
-                  </FormControl>
-                )}
-              />
-            </div>
-            <div className="sm:col-span-4 flex justify-end">
-              <Button
-                variant="outlined"
-                onClick={handleChangePassword}
-                disabled={!canChangePassword || changingPw}
-              >
-                {changingPw ? "Changing..." : "Change Password"}
-              </Button>
-            </div>
-          </div>
+        <Typography className="text-lg font-medium">
+          Change your password
+        </Typography>
+        <TextField
+          label="Current password"
+          type="password"
+          {...registerPw("currentPassword")}
+          error={!!pwFormErrors.currentPassword}
+          helperText={pwFormErrors.currentPassword?.message}
+          size="small"
+        />
+        <TextField
+          label="New password"
+          type="password"
+          {...registerPw("newPassword")}
+          error={!!pwFormErrors.newPassword}
+          helperText={pwFormErrors.newPassword?.message}
+          size="small"
+        />
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outlined"
+            size="small"
+            onClick={() =>
+              resetPwForm({ currentPassword: "", newPassword: "" })
+            }
+            disabled={pwFormSubmitting}
+            type="button"
+          >
+            Reset
+          </Button>
+          <Button
+            variant="contained"
+            size="small"
+            disabled={!canChangePassword || changingPw || pwFormSubmitting}
+            type="submit"
+          >
+            {changingPw ? "Changing..." : "Change Password"}
+          </Button>
         </div>
+        {pwSuccess && (
+          <FormHelperText className="text-green-600">
+            Password changed successfully.
+          </FormHelperText>
+        )}
+      </form>
+
+      {/* 2FA form */}
+      <form
+        onSubmit={handleSubmit2fa(onSubmit2fa)}
+        className="flex w-full flex-col gap-10"
+      >
         <div className="flex flex-col gap-4">
           <div className="w-full">
             <Typography className="text-xl font-medium">
@@ -239,14 +257,26 @@ function SecurityTabView() {
                     <FormControlLabel
                       classes={{ root: "m-0", label: "flex flex-1" }}
                       labelPlacement="start"
-                      label="Enable 2-step authentication"
+                      label={
+                        <div className="flex items-center gap-2">
+                          <span>Enable 2-step authentication</span>
+                          <Chip
+                            size="small"
+                            label={value ? "Enabled" : "Disabled"}
+                            color={value ? "success" : "default"}
+                            variant={value ? "filled" : "outlined"}
+                          />
+                        </div>
+                      }
                       control={
                         <Switch
                           onChange={(ev) => {
-                            onChange(ev.target.checked);
+                            const next = ev.target.checked;
+                            onChange(next);
                           }}
                           checked={value || false}
                           name="twoStepVerification"
+                          disabled={updating2fa}
                         />
                       }
                     />
@@ -254,59 +284,29 @@ function SecurityTabView() {
                       Protects you against password theft by requesting an
                       authentication code via SMS on every login.
                     </FormHelperText>
-                  </div>
-                )}
-              />
-            </div>
-            <div className="flex items-center justify-between sm:col-span-4">
-              <Controller
-                name="askPasswordChange"
-                control={control}
-                render={({ field: { onChange, value } }) => (
-                  <div className="flex w-full flex-col">
-                    <FormControlLabel
-                      classes={{
-                        root: "m-0",
-                        label: "flex flex-1",
-                      }}
-                      labelPlacement="start"
-                      label="Ask to change password on every 6 months"
-                      control={
-                        <Switch
-                          onChange={(ev) => {
-                            onChange(ev.target.checked);
-                          }}
-                          checked={value || false}
-                          name="askPasswordChange"
-                        />
-                      }
-                    />
-                    <FormHelperText>
-                      A simple but an effective way to be protected against data
-                      leaks and password theft.
-                    </FormHelperText>
+                    {updating2fa && (
+                      <FormHelperText>
+                        Saving two-factor setting...
+                      </FormHelperText>
+                    )}
                   </div>
                 )}
               />
             </div>
           </div>
         </div>
-
-        <div className="flex items-center justify-end gap-2">
-          <Button
-            variant="outlined"
-            disabled={_.isEmpty(dirtyFields)}
-            onClick={() => reset(securitySettings)}
-          >
-            Cancel
-          </Button>
+        <div className="flex items-center justify-end">
           <Button
             variant="contained"
             color="secondary"
-            disabled={!nonPasswordDirty || !isValid}
+            disabled={updating2fa || !hasPendingTwoFaChange}
             type="submit"
           >
-            Save Preferences
+            {updating2fa
+              ? "Saving..."
+              : hasPendingTwoFaChange
+                ? "Save 2FA"
+                : "Saved"}
           </Button>
         </div>
       </form>

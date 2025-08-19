@@ -40,9 +40,32 @@ export const settingsApiService = {
 	updateAccountSettings: (data: SettingsAccount) => api.put(`mock/app-account-settings/0`, { json: data }).json(),
 
 	
-	getSecuritySettings: () => api.get(`mock/app-security-settings/0`).json<SettingsSecurity>(),
+	// Real security settings: currently only two-factor flag lives on /me
+	getSecuritySettings: async (): Promise<SettingsSecurity> => {
+		try {
+			const me = await api.get('me').json<any>();
+			return {
+				id: me.id || me.username || me.email || 'me',
+				twoStepVerification: Boolean(me.twoFactorEnabled)
+			};
+		} catch (e) {
+			// Fallback to mock for dev without backend
+			try {
+				return await api.get('mock/app-security-settings/0').json<SettingsSecurity>();
+			} catch {
+				return { id: 'me', twoStepVerification: false } as SettingsSecurity;
+			}
+		}
+	},
 
+	// Deprecated generic update (left for compatibility if needed)
 	updateSecuritySettings: (data: SettingsSecurity) => api.put(`mock/app-security-settings/0`, { json: data }).json(),
+
+	// Real 2FA enable/disable endpoint (requires bearer token set globally) - backend expects PUT
+	setTwoFactor: (enabled: boolean) =>
+		api
+			.put('auth/me/two-factor', { json: { enabled } })
+			.json<{ enabled?: boolean; twoFactorEnabled?: boolean; message?: string; timestamp?: string }>(),
 
 	changePassword: (payload: { currentPassword: string; newPassword: string }) =>
 		api.put('auth/change-password', { json: payload }).json<{ message: string; timestamp?: string }>(),
