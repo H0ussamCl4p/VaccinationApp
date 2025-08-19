@@ -29,6 +29,10 @@ import { HTTPError } from "ky";
 import { format, parse } from "date-fns";
 import settingsConfig from "@/configs/settingsConfig";
 
+// After a credential validation 401 (e.g., wrong current password) we suppress global sign-out
+// for a short window to allow UI to display inline error without redirect churn.
+let suppress401Until = 0;
+
 // Fallback: ensure user has at least 'user' role so role-protected routes allow access
 function normalizeUserRole<T extends { role?: any }>(user: T | null): T | null {
   if (!user) return user;
@@ -596,15 +600,75 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         }
 
         if (response.status === 401) {
-          signOut();
-          console.error("Unauthorized request. User was signed out.");
+          const url = response.url || "";
+          let bodyText = "";
+          try {
+            bodyText = await response.clone().text();
+          } catch {
+            /* ignore */
+          }
+          const lowerBody = bodyText.toLowerCase();
+          const isCredentialEndpoint = /\/auth\/(login|change-password)/i.test(
+            url
+          );
+          const isCredentialMessage =
+            /current password is incorrect|bad credentials|invalid password|wrong password/.test(
+              lowerBody
+            );
+          const now = Date.now();
+          const withinSuppression = now < suppress401Until;
+          if (isCredentialEndpoint || isCredentialMessage) {
+            suppress401Until = now + 2500; // suppress other immediate cascading 401 sign-outs
+            console.warn(
+              "[auth] 401 credential validation (no global sign-out):",
+              { url, snippet: bodyText.slice(0, 160) }
+            );
+          } else if (!withinSuppression) {
+            signOut();
+            console.error("Unauthorized request. User was signed out.");
+          } else {
+            console.warn(
+              "[auth] 401 suppressed due to recent credential failure (no sign-out):",
+              url
+            );
+          }
         }
 
         return response;
       } catch (error) {
         if (error instanceof HTTPError && error.response.status === 401) {
-          signOut();
-          console.error("Unauthorized request. User was signed out.");
+          const url = error.response.url || "";
+          let bodyText = "";
+          try {
+            bodyText = await error.response.clone().text();
+          } catch {
+            /* ignore */
+          }
+          const lowerBody = bodyText.toLowerCase();
+          const isCredentialEndpoint = /\/auth\/(login|change-password)/i.test(
+            url
+          );
+          const isCredentialMessage =
+            /current password is incorrect|bad credentials|invalid password|wrong password/.test(
+              lowerBody
+            );
+          const now = Date.now();
+          const withinSuppression = now < suppress401Until;
+          if (isCredentialEndpoint || isCredentialMessage) {
+            suppress401Until = now + 2500;
+            console.warn(
+              "[auth] 401 (error) credential validation (no global sign-out):",
+              { url, snippet: bodyText.slice(0, 160) }
+            );
+          } else if (!withinSuppression) {
+            signOut();
+            console.error("Unauthorized request. User was signed out.");
+          } else {
+            console.warn(
+              "[auth] 401 (error) suppressed due to recent credential failure (no sign-out):",
+              url
+            );
+          }
         }
 
         throw error;

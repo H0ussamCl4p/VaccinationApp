@@ -43,5 +43,8 @@ export const settingsApiService = {
 	getSecuritySettings: () => api.get(`mock/app-security-settings/0`).json<SettingsSecurity>(),
 
 	updateSecuritySettings: (data: SettingsSecurity) => api.put(`mock/app-security-settings/0`, { json: data }).json(),
+
+	changePassword: (payload: { currentPassword: string; newPassword: string }) =>
+		api.put('auth/change-password', { json: payload }).json<{ message: string; timestamp?: string }>(),
 	
 };

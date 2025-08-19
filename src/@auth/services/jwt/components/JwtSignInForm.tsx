@@ -14,6 +14,7 @@ import Link from "@fuse/core/Link";
 import Button from "@mui/material/Button";
 import useJwtAuth from "../useJwtAuth";
 import { authResendLoginOtp } from "@auth/authApi";
+import { HTTPError } from "ky";
 
 /**
  * Form Validation Schema
@@ -80,7 +81,14 @@ function JwtSignInForm() {
     try {
       await signIn({ email, password, remember });
     } catch (err: any) {
-      // HTTP/network error handling
+      // Explicit classification for wrong credentials (common 401 path)
+      if (err instanceof HTTPError && err.response?.status === 401) {
+        const generic = "Incorrect email or password";
+        setError("password", { type: "manual", message: generic });
+        // If backend later differentiates which one, we can parse; for now keep user on page.
+        return;
+      }
+      // HTTP/network error handling (fallback)
       let serverMsg: string | null = null;
       if (err?.response) {
         try {
