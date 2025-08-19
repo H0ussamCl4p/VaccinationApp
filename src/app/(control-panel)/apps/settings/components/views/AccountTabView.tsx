@@ -24,7 +24,6 @@ const defaultValues: FormType = {
   email: "",
   phone: "",
   country: "",
-  language: "",
 };
 
 /**
@@ -40,7 +39,6 @@ const schema = z.object({
   email: z.string().email("Invalid email").min(1, "Email is required"),
   phone: z.string().min(1, "Phone is required"),
   country: z.string().min(1, "Country is required"),
-  language: z.string().min(1, "Language is required"),
 });
 
 type FormType = z.infer<typeof schema>;
@@ -264,6 +262,8 @@ function AccountTabView() {
                       fullWidth
                       error={!!errors.email}
                       helperText={errors?.email?.message}
+                      InputProps={{ readOnly: true }}
+                      disabled
                       slotProps={{
                         input: {
                           startAdornment: (
@@ -293,6 +293,8 @@ function AccountTabView() {
                       fullWidth
                       error={!!errors.phone}
                       helperText={errors?.phone?.message}
+                      InputProps={{ readOnly: true }}
+                      disabled
                       slotProps={{
                         input: {
                           startAdornment: (
@@ -339,30 +341,8 @@ function AccountTabView() {
             <div className="sm:col-span-2">
               <Controller
                 control={control}
-                name="language"
-                render={({ field }) => (
-                  <FormControl className="w-full">
-                    <FormLabel htmlFor="language">Language</FormLabel>
-                    <TextField
-                      {...field}
-                      id="language"
-                      placeholder="Language"
-                      variant="outlined"
-                      fullWidth
-                      error={!!errors.language}
-                      helperText={errors?.language?.message}
-                      slotProps={{
-                        input: {
-                          startAdornment: (
-                            <FuseSvgIcon color="action">
-                              lucide:globe
-                            </FuseSvgIcon>
-                          ),
-                        },
-                      }}
-                    />
-                  </FormControl>
-                )}
+                name="country" // placeholder to keep grid alignment (already rendered earlier)
+                render={() => <div />}
               />
             </div>
           </div>
