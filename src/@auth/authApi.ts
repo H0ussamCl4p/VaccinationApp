@@ -15,11 +15,17 @@ export type RegistrationResponse = {
 	access_token?: string;
 };
 
+export enum OtpPurpose {
+	EMAIL_VERIFICATION = 'EMAIL_VERIFICATION',
+	LOGIN_2FA = 'LOGIN_2FA',
+	PASSWORD_RESET = 'PASSWORD_RESET'
+}
+
 export interface VerifyOtpPayload { email: string; otp: string; }
 export interface VerifyOtpResponse { message: string; }
 
-export interface ResendOtpPayload { email: string; }
-export interface ResendOtpResponse { message?: string; error?: string; }
+export interface ResendOtpPayload { email: string; purpose?: OtpPurpose; }
+export interface ResendOtpResponse { message?: string; error?: string; timestamp?: string; }
 
 /**
  * Refreshes the access token
@@ -76,16 +82,17 @@ export async function authSignUp(data: RegisterPayload): Promise<RegistrationRes
 }
 
 export async function authVerifyRegistrationOtp(payload: VerifyOtpPayload): Promise<VerifyOtpResponse> {
+	// Email verification purpose implicitly handled by backend verify endpoint
 	return api.post(apiPath('auth/verify'), { json: payload }).json();
 }
 
 export async function authResendRegistrationOtp(payload: ResendOtpPayload): Promise<ResendOtpResponse> {
-	return api.post(apiPath('auth/resend-otp'), { json: payload }).json();
+	return api.post(apiPath('auth/resend-otp'), { json: { ...payload, purpose: OtpPurpose.EMAIL_VERIFICATION } }).json();
 }
 
-// Alias for login 2FA resend (same endpoint unless backend differentiates later)
+// Alias for login 2FA resend (forces LOGIN_2FA purpose)
 export async function authResendLoginOtp(payload: ResendOtpPayload): Promise<ResendOtpResponse> {
-	return api.post(apiPath('auth/resend-otp'), { json: payload }).json();
+	return api.post(apiPath('auth/resend-otp'), { json: { ...payload, purpose: OtpPurpose.LOGIN_2FA } }).json();
 }
 
 /**

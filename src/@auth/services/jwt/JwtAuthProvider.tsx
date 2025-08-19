@@ -20,7 +20,11 @@ import {
   RegistrationResponse,
 } from "@auth/authApi";
 import { User } from "../../user";
-import { removeGlobalHeaders, setGlobalHeaders } from "@/utils/api";
+import {
+  removeGlobalHeaders,
+  setGlobalHeaders,
+  getGlobalHeaders,
+} from "@/utils/api";
 import { isTokenValid } from "./utils/jwtUtils";
 import { useNavigate, useLocation } from "react-router";
 import JwtAuthContext from "@auth/services/jwt/JwtAuthContext";
@@ -367,27 +371,99 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
     async ({ email, otp }) => {
       try {
         const session = await authVerifyLoginOtp({ email, otp });
-        const normalized = normalizeUserRole(session.user);
-        console.debug(
-          "[auth] raw otp user",
-          session.user,
-          "normalized",
-          normalized
-        );
+        let { user } = session as any;
+        // Remap possible token field names
+        let access_token =
+          (session as any).access_token ||
+          (session as any).accessToken ||
+          (session as any).token ||
+          (session as any).jwt ||
+          (session as any).id_token ||
+          (session as any).idToken;
+        // If still missing, try newly set localStorage value (interceptFetch may have processed New-Access-Token header)
+        if (!access_token) {
+          try {
+            const gh = getGlobalHeaders();
+            const authHeader = gh?.Authorization || gh?.authorization;
+            if (authHeader?.startsWith("Bearer ")) {
+              access_token = authHeader.replace(/^Bearer /i, "");
+            }
+          } catch {
+            /* ignore */
+          }
+        }
+        // Final fallback: token might already be persisted from header by intercept (async), so peek at latest localStorage
+        if (!access_token) {
+          try {
+            const stored = localStorage.getItem("jwt_access_token");
+            if (stored) access_token = stored;
+          } catch {
+            /* ignore */
+          }
+        }
+        // Fallback: fetch /auth/me if user missing but token present
+        if (!user && access_token) {
+          console.warn(
+            "[auth] OTP verification returned token without user; fetching /auth/me"
+          );
+          try {
+            const meResp = await authSignInWithToken(access_token);
+            user = await meResp.json();
+          } catch (e) {
+            console.error(
+              "[auth] failed to fetch user after OTP token acquisition, attempting JWT decode fallback",
+              e
+            );
+            try {
+              const [, payload] = access_token.split(".");
+              const decoded = JSON.parse(
+                atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
+              );
+              const inferredEmail = decoded.email || decoded.sub || email;
+              if (inferredEmail) {
+                user = {
+                  id: decoded.userId || decoded.id || inferredEmail,
+                  role: decoded.role || decoded.roles || "user",
+                  displayName: decoded.name || inferredEmail.split("@")[0],
+                  email: inferredEmail,
+                } as any;
+                console.warn(
+                  "[auth] constructed minimal user from token claims after OTP fallback",
+                  user
+                );
+              }
+            } catch (decodeErr) {
+              console.error(
+                "[auth] OTP JWT decode fallback failed (user still undefined)",
+                decodeErr
+              );
+            }
+          }
+        }
+        if (!access_token) {
+          throw new Error(
+            "OTP verification failed: missing access token (server did not provide one)."
+          );
+        }
+        if (!user) {
+          throw new Error("OTP verification failed: user unavailable");
+        }
+        const normalized = normalizeUserRole(user);
+        console.debug("[auth] raw otp user", user, "normalized", normalized);
+        setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
+        setTokenStorageValue(access_token);
         setAuthState({
           authStatus: "authenticated",
           isAuthenticated: true,
           user: normalized,
         });
-        setTokenStorageValue(session.access_token);
-        setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
         setPendingOtpEmail(null);
         console.debug("[auth] verifyOtp success -> navigating", {
           from: location.pathname,
           to: loginRedirect,
         });
         setTimeout(() => navigate(loginRedirect, { replace: true }), 0);
-        return session;
+        return { ...session, user: normalized };
       } catch (error) {
         if (error instanceof HTTPError) {
           console.error("OTP verification failed:", error.response.status);

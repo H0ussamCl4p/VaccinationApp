@@ -91,10 +91,35 @@ export default function OtpVerificationBlock(props: OtpVerificationBlockProps) {
     setResending(true);
     try {
       const result: any = await onResend(email);
-      if (result?.error) setOtpError(result.error);
-      else if (result?.message) setResendMsg(result.message);
-      else setResendMsg("OTP resent");
-      setCooldown(resendCooldownSeconds);
+      if (result?.error) {
+        setOtpError(result.error);
+      } else {
+        // Build success message including timestamp if provided
+        const ts = result?.timestamp;
+        let formattedTs: string | undefined;
+        if (ts) {
+          try {
+            const d = new Date(ts);
+            if (!isNaN(d.getTime())) {
+              formattedTs = d.toLocaleString();
+            }
+          } catch {
+            /* ignore */
+          }
+        }
+        const baseMsg = result?.message || "OTP resent";
+        setResendMsg(formattedTs ? `${baseMsg} • ${formattedTs}` : baseMsg);
+      }
+      // Dynamic cooldown: server may send cooldown / cooldownSeconds / retryAfterSeconds
+      let nextCooldown =
+        result?.cooldown ??
+        result?.cooldownSeconds ??
+        result?.retryAfterSeconds;
+      if (typeof nextCooldown !== "number" || nextCooldown <= 0) {
+        // Fallback to configured prop
+        nextCooldown = resendCooldownSeconds;
+      }
+      setCooldown(nextCooldown);
       if (intervalRef.current) window.clearInterval(intervalRef.current);
       intervalRef.current = window.setInterval(() => {
         setCooldown((c) => {
@@ -125,7 +150,7 @@ export default function OtpVerificationBlock(props: OtpVerificationBlockProps) {
       className="flex w-full flex-col justify-center"
     >
       <Stack spacing={2}>
-        {resendMsg && <Alert severity="info">{resendMsg}</Alert>}
+        {resendMsg && <Alert severity="success">{resendMsg}</Alert>}
         {otpError && <Alert severity="error">{otpError}</Alert>}
         <TextField
           label={emailLabel}
