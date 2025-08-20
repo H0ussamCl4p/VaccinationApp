@@ -58,14 +58,25 @@ export default function UsersAppView() {
       : [String(authUser.role)];
   }, [authUser?.role]);
   const [isRoot, setIsRoot] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const me: any = await api.get("me").json();
         const blob = JSON.stringify(me).toLowerCase();
-        const detected = blob.includes("role_root") || /"root"/.test(blob);
-        if (!cancelled) setIsRoot(detected);
+        const hasRoot =
+          /role_root/i.test(blob) ||
+          /"ROLE_ROOT"/i.test(blob) ||
+          /"root"/i.test(blob);
+        const hasAdmin =
+          /role_admin/i.test(blob) ||
+          /"ROLE_ADMIN"/i.test(blob) ||
+          /"admin"/i.test(blob);
+        if (!cancelled) {
+          setIsRoot(hasRoot);
+          if (!hasRoot && hasAdmin) setIsAdmin(true);
+        }
       } catch {
         /* ignore */
       }
@@ -79,14 +90,18 @@ export default function UsersAppView() {
     total,
     addUser,
     addRootUser,
+    addAdminUser,
     removeUserByEmail,
     updateUserRole,
     updateUserRoleLoading,
     refetchUsers,
     isLoading,
     isRoot: rootMode,
+    isAdmin: adminMode,
     rawUsers,
-  } = useUsers({ isRoot });
+  } = useUsers({ isRoot, isAdmin });
+
+  const elevatedMode = rootMode || adminMode; // listing all users via elevated endpoint
 
   // Removed raw detail dialog; keeping profile & role dialogs only
   const [profileUserIdx, setProfileUserIdx] = useState<number | null>(null);
@@ -219,12 +234,18 @@ export default function UsersAppView() {
               <div className="flex flex-col gap-4">
                 <div>
                   <Typography className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
-                    {rootMode ? "All Users (Root)" : "User Management"}
+                    {rootMode
+                      ? "All Users (Root)"
+                      : adminMode
+                        ? "All Users (Admin)"
+                        : "User Management"}
                   </Typography>
                   <Typography className="mt-2 max-w-xl text-sm leading-relaxed opacity-90">
                     {rootMode
                       ? "Root view of all platform users."
-                      : "Manage application user accounts, roles, status, and departmental access."}
+                      : adminMode
+                        ? "Admin view of platform users."
+                        : "Manage application user accounts, roles, status, and departmental access."}
                   </Typography>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -245,7 +266,15 @@ export default function UsersAppView() {
                       />
                       <Chip
                         size="small"
-                        label={`rootMode:${rootMode}`}
+                        label={`isAdmin:${isAdmin}`}
+                        sx={{
+                          bgcolor: "rgba(255,255,255,0.15)",
+                          color: "inherit",
+                        }}
+                      />
+                      <Chip
+                        size="small"
+                        label={`mode:${rootMode ? "root" : adminMode ? "admin" : "standard"}`}
                         sx={{
                           bgcolor: "rgba(255,255,255,0.15)",
                           color: "inherit",
@@ -261,7 +290,7 @@ export default function UsersAppView() {
                   {/* Inactive and Suspended chips removed */}
                 </div>
               </div>
-              {!rootMode && (
+              {!elevatedMode && (
                 <div className="flex items-center gap-3 self-start md:self-auto">
                   <Button
                     variant="contained"
@@ -284,6 +313,24 @@ export default function UsersAppView() {
                     className="backdrop-blur font-semibold"
                   >
                     Create User (Root)
+                  </Button>
+                </div>
+              )}
+              {adminMode && !rootMode && isAdmin && (
+                <div className="flex items-center gap-3 self-start md:self-auto">
+                  {/* Optional: Admin create user (using admin endpoint) */}
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    startIcon={<FuseSvgIcon>lucide:user-plus</FuseSvgIcon>}
+                    onClick={() => {
+                      // Force role to user for admin-created accounts
+                      setRootCreate((c) => ({ ...c, role: "user" }));
+                      setRootCreateOpen(true);
+                    }}
+                    className="backdrop-blur font-semibold"
+                  >
+                    Create User (Admin)
                   </Button>
                 </div>
               )}
@@ -371,11 +418,11 @@ export default function UsersAppView() {
                     <TableCell>Name</TableCell>
                     <TableCell>Email</TableCell>
                     <TableCell>Role</TableCell>
-                    {!rootMode && <TableCell>Status</TableCell>}
+                    {!elevatedMode && <TableCell>Status</TableCell>}
                     <TableCell>Department</TableCell>
-                    {rootMode && <TableCell>Region</TableCell>}
+                    {elevatedMode && <TableCell>Region</TableCell>}
                     <TableCell align="right">
-                      {rootMode ? "Details" : "Actions"}
+                      {elevatedMode ? "Details" : "Actions"}
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -394,7 +441,7 @@ export default function UsersAppView() {
                             className="capitalize"
                           />
                         </TableCell>
-                        {!rootMode && (
+                        {!elevatedMode && (
                           <TableCell>
                             <Chip
                               size="small"
@@ -411,7 +458,9 @@ export default function UsersAppView() {
                           </TableCell>
                         )}
                         <TableCell>{u.department || "-"}</TableCell>
-                        {rootMode && <TableCell>{u.region || "-"}</TableCell>}
+                        {elevatedMode && (
+                          <TableCell>{u.region || "-"}</TableCell>
+                        )}
                         <TableCell
                           align="right"
                           className="whitespace-nowrap space-x-2"
@@ -695,14 +744,16 @@ export default function UsersAppView() {
           <Button onClick={() => setProfileUserIdx(null)}>Close</Button>
         </DialogActions>
       </Dialog>
-      {/* Root create user dialog */}
+      {/* Root/Admin create user dialog (reuses root endpoint when root; admin endpoint when admin) */}
       <Dialog
         open={rootCreateOpen}
         onClose={() => setRootCreateOpen(false)}
         fullWidth
         maxWidth="sm"
       >
-        <DialogTitle>Create User (Root)</DialogTitle>
+        <DialogTitle>
+          Create User ({rootMode ? "Root" : adminMode ? "Admin" : ""})
+        </DialogTitle>
         <DialogContent dividers>
           <Stack spacing={2}>
             <TextField
@@ -816,8 +867,9 @@ export default function UsersAppView() {
                       role: e.target.value as UserRole,
                     }))
                   }
+                  disabled={adminMode && !rootMode} // admin cannot change role
                 >
-                  {roles.map((r) => (
+                  {(rootMode ? roles : ["user"]).map((r) => (
                     <MenuItem key={r} value={r}>
                       {r}
                     </MenuItem>
@@ -841,7 +893,13 @@ export default function UsersAppView() {
                   : "ROLE_USER",
               } as any;
               try {
-                await addRootUser(payload);
+                if (rootMode) {
+                  await addRootUser(payload);
+                } else if (adminMode) {
+                  // Force role to ROLE_USER regardless of selection (selection disabled anyway)
+                  payload.role = "ROLE_USER";
+                  await addAdminUser(payload);
+                }
                 showSnack("User created", "success");
                 setRootCreateOpen(false);
                 setRootCreate({
@@ -854,7 +912,7 @@ export default function UsersAppView() {
                   region: "",
                   department: "",
                   dateOfBirth: "",
-                  role: "admin",
+                  role: rootMode ? "admin" : "user",
                 });
                 refetchUsers();
               } catch (e) {
