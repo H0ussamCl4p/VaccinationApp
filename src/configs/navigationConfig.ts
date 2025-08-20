@@ -74,7 +74,9 @@ const navigationConfig: FuseNavItemType[] = [
 				title: 'Users',
 				type: 'item',
 				icon: 'lucide:user-cog',
-				url: '/apps/users'
+				url: '/apps/users',
+				// Only show to admin or root
+				auth: ['admin', 'root']
 			},
 			// 5. Settings
 			{
