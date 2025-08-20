@@ -16,7 +16,7 @@ const SecurityTabView = lazy(
  */
 const Route: FuseRouteItemType = {
   path: "apps/settings",
-  auth: authRoles.user,
+  auth: [...authRoles.allAuthenticated],
   element: (
     <SettingsAppView>
       <Outlet />

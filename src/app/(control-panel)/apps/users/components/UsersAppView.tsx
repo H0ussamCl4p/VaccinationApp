@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
+import api from "@/utils/api";
 import FusePageSimple from "@fuse/core/FusePageSimple";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
@@ -13,6 +14,8 @@ import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
+import Snackbar from "@mui/material/Snackbar";
+import Alert from "@mui/material/Alert";
 import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -21,26 +24,88 @@ import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import IconButton from "@mui/material/IconButton";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
+import Divider from "@mui/material/Divider";
+import useUser from "@auth/useUser";
 import { useUsers } from "../api/useUsers";
-import { NewAppUser, UserRole, UserStatus } from "../types/User";
+import { AppUser, NewAppUser, UserRole, UserStatus } from "../types/User";
 
-const roles: UserRole[] = ["admin", "staff", "nurse", "doctor", "viewer"];
+const roles: UserRole[] = ["user", "moderator", "admin", "root"];
 const statuses: UserStatus[] = ["active", "inactive", "suspended"];
 
 export default function UsersAppView() {
-  const { users, addUser, updateUser, removeUser, isLoading } = useUsers();
+  const { data: authUser } = useUser();
+  const roleValues = useMemo<string[]>(() => {
+    if (!authUser?.role) return [];
+    return Array.isArray(authUser.role)
+      ? authUser.role.map(String)
+      : [String(authUser.role)];
+  }, [authUser?.role]);
+  const [isRoot, setIsRoot] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const me: any = await api.get("me").json();
+        const blob = JSON.stringify(me).toLowerCase();
+        const detected = blob.includes("role_root") || /"root"/.test(blob);
+        if (!cancelled) setIsRoot(detected);
+      } catch {
+        /* ignore */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const {
+    users,
+    total,
+    addUser,
+    removeUserByEmail,
+    updateUserRole,
+    updateUserRoleLoading,
+    refetchUsers,
+    isLoading,
+    isRoot: rootMode,
+    rawUsers,
+  } = useUsers({ isRoot });
+
+  // Removed raw detail dialog; keeping profile & role dialogs only
+  const [profileUserIdx, setProfileUserIdx] = useState<number | null>(null);
+  const [profileRoleValue, setProfileRoleValue] = useState<UserRole>("user");
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<NewAppUser>({
     firstName: "",
     lastName: "",
     email: "",
-    role: "viewer",
+    role: "user",
     status: "active",
     department: "",
   });
   const [search, setSearch] = useState("");
+  const [roleDialogUser, setRoleDialogUser] = useState<AppUser | null>(null);
+  const [roleDialogValue, setRoleDialogValue] = useState<UserRole>("user");
   const [roleFilter, setRoleFilter] = useState<UserRole | "">("");
   const [statusFilter, setStatusFilter] = useState<UserStatus | "">("");
+  const [snackbar, setSnackbar] = useState<{
+    open: boolean;
+    message: string;
+    severity: "success" | "error" | "info" | "warning";
+  }>({ open: false, message: "", severity: "success" });
+  const showSnack = (
+    message: string,
+    severity: "success" | "error" | "info" | "warning" = "success"
+  ) => setSnackbar({ open: true, message, severity });
+
+  // Sync profile role selection when opening profile dialog
+  useEffect(() => {
+    if (profileUserIdx !== null) {
+      const u = users[profileUserIdx];
+      if (u) setProfileRoleValue(u.role as UserRole);
+    }
+  }, [profileUserIdx, users]);
 
   const counts = useMemo(
     () => ({
@@ -52,18 +117,21 @@ export default function UsersAppView() {
     [users]
   );
 
+  // Build filtered list with original index to safely map to rawUsers even when filters reduce the list
   const filteredUsers = useMemo(() => {
-    return users.filter((u) => {
-      if (roleFilter && u.role !== roleFilter) return false;
-      if (statusFilter && u.status !== statusFilter) return false;
-      if (search) {
-        const q = search.toLowerCase();
-        const composite =
-          `${u.firstName} ${u.lastName} ${u.lastName} ${u.email} ${u.department || ""}`.toLowerCase();
-        if (!composite.includes(q)) return false;
-      }
-      return true;
-    });
+    return users
+      .map((u, originalIndex) => ({ u, originalIndex }))
+      .filter(({ u }) => {
+        if (roleFilter && u.role !== roleFilter) return false;
+        if (statusFilter && u.status !== statusFilter) return false;
+        if (search) {
+          const q = search.toLowerCase();
+          const composite =
+            `${u.firstName} ${u.lastName} ${u.email} ${u.department || ""}`.toLowerCase();
+          if (!composite.includes(q)) return false;
+        }
+        return true;
+      });
   }, [users, roleFilter, statusFilter, search]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -79,280 +147,631 @@ export default function UsersAppView() {
       firstName: "",
       lastName: "",
       email: "",
-      role: "viewer",
+      role: "user",
       status: "active",
       department: "",
     });
   }
 
   return (
-    <FusePageSimple
-      header={
-        <Paper
-          square
-          elevation={0}
-          className="relative isolate overflow-hidden rounded-none"
-          sx={(theme) => ({
-            borderRadius: 0,
-            color: theme.vars.palette.primary.contrastText,
-            background: `linear-gradient(115deg, ${theme.vars.palette.primary.dark} 0%, ${theme.vars.palette.primary.main} 55%, ${theme.vars.palette.secondary.main} 120%)`,
-            position: "relative",
-            "&:before": {
-              content: '""',
-              position: "absolute",
-              inset: 0,
-              background:
-                "repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 6px)",
-              mixBlendMode: "overlay",
-              pointerEvents: "none",
-            },
-            "&:after": {
-              content: '""',
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.15) 40%, rgba(0,0,0,0) 70%)",
-              pointerEvents: "none",
-            },
-            boxShadow:
-              "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 8px 24px -12px rgba(0,0,0,0.45)",
-            borderBottom: `1px solid ${theme.vars.palette.divider}`,
-          })}
-        >
-          <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between md:gap-12 lg:px-16 lg:py-16">
-            <div className="flex flex-col gap-4">
-              <div>
-                <Typography className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
-                  User Management
-                </Typography>
-                <Typography className="mt-2 max-w-xl text-sm leading-relaxed opacity-90">
-                  Manage application user accounts, roles, status, and
-                  departmental access.
-                </Typography>
+    <>
+      <FusePageSimple
+        header={
+          <Paper
+            square
+            elevation={0}
+            className="relative isolate overflow-hidden rounded-none"
+            sx={(theme) => ({
+              borderRadius: 0,
+              color: theme.vars.palette.primary.contrastText,
+              background: `linear-gradient(115deg, ${theme.vars.palette.primary.dark} 0%, ${theme.vars.palette.primary.main} 55%, ${theme.vars.palette.secondary.main} 120%)`,
+              position: "relative",
+              "&:before": {
+                content: '""',
+                position: "absolute",
+                inset: 0,
+                background:
+                  "repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 6px)",
+                mixBlendMode: "overlay",
+                pointerEvents: "none",
+              },
+              "&:after": {
+                content: '""',
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.15) 40%, rgba(0,0,0,0) 70%)",
+                pointerEvents: "none",
+              },
+              boxShadow:
+                "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 8px 24px -12px rgba(0,0,0,0.45)",
+              borderBottom: `1px solid ${theme.vars.palette.divider}`,
+            })}
+          >
+            <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between md:gap-12 lg:px-16 lg:py-16">
+              <div className="flex flex-col gap-4">
+                <div>
+                  <Typography className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+                    {rootMode ? "All Users (Root)" : "User Management"}
+                  </Typography>
+                  <Typography className="mt-2 max-w-xl text-sm leading-relaxed opacity-90">
+                    {rootMode
+                      ? "Root view of all platform users."
+                      : "Manage application user accounts, roles, status, and departmental access."}
+                  </Typography>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Chip
+                    size="small"
+                    label={`Total: ${rootMode ? total : counts.total}`}
+                    sx={{ bgcolor: "rgba(255,255,255,0.15)", color: "inherit" }}
+                  />
+                  {process.env.NODE_ENV !== "production" && (
+                    <>
+                      <Chip
+                        size="small"
+                        label={`isRoot:${isRoot}`}
+                        sx={{
+                          bgcolor: "rgba(255,255,255,0.15)",
+                          color: "inherit",
+                        }}
+                      />
+                      <Chip
+                        size="small"
+                        label={`rootMode:${rootMode}`}
+                        sx={{
+                          bgcolor: "rgba(255,255,255,0.15)",
+                          color: "inherit",
+                        }}
+                      />
+                    </>
+                  )}
+                  <Chip
+                    size="small"
+                    label={`Active: ${counts.active}`}
+                    sx={{ bgcolor: "rgba(16,185,129,0.35)", color: "inherit" }}
+                  />
+                  <Chip
+                    size="small"
+                    label={`Inactive: ${counts.inactive}`}
+                    sx={{ bgcolor: "rgba(255,255,255,0.2)", color: "inherit" }}
+                  />
+                  <Chip
+                    size="small"
+                    label={`Suspended: ${counts.suspended}`}
+                    sx={{ bgcolor: "rgba(251,191,36,0.35)", color: "inherit" }}
+                  />
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <Chip
+              {!rootMode && (
+                <div className="flex items-center gap-3 self-start md:self-auto">
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    startIcon={<FuseSvgIcon>lucide:user-plus</FuseSvgIcon>}
+                    onClick={() => setOpen(true)}
+                    className="backdrop-blur font-semibold"
+                  >
+                    Add User
+                  </Button>
+                </div>
+              )}
+            </div>
+          </Paper>
+        }
+        content={
+          <div className="space-y-20 p-8 pt-16 sm:space-y-28 sm:p-16 lg:p-20">
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-wrap items-end gap-4">
+                <TextField
+                  label="Search"
+                  placeholder="Name, email, department"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
                   size="small"
-                  label={`Total: ${counts.total}`}
-                  sx={{ bgcolor: "rgba(255,255,255,0.15)", color: "inherit" }}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <FuseSvgIcon size={18} className="text-textSecondary">
+                          lucide:search
+                        </FuseSvgIcon>
+                      </InputAdornment>
+                    ),
+                    endAdornment: search ? (
+                      <InputAdornment position="end">
+                        <IconButton
+                          size="small"
+                          aria-label="Clear search"
+                          onClick={() => setSearch("")}
+                        >
+                          <FuseSvgIcon size={16}>lucide:x</FuseSvgIcon>
+                        </IconButton>
+                      </InputAdornment>
+                    ) : undefined,
+                  }}
+                  className="min-w-[220px]"
                 />
-                <Chip
-                  size="small"
-                  label={`Active: ${counts.active}`}
-                  sx={{ bgcolor: "rgba(16,185,129,0.35)", color: "inherit" }}
-                />
-                <Chip
-                  size="small"
-                  label={`Inactive: ${counts.inactive}`}
-                  sx={{ bgcolor: "rgba(255,255,255,0.2)", color: "inherit" }}
-                />
-                <Chip
-                  size="small"
-                  label={`Suspended: ${counts.suspended}`}
-                  sx={{ bgcolor: "rgba(251,191,36,0.35)", color: "inherit" }}
-                />
+                <FormControl size="small" className="min-w-[160px]">
+                  <InputLabel id="role-filter-label">Role</InputLabel>
+                  <Select
+                    labelId="role-filter-label"
+                    label="Role"
+                    value={roleFilter}
+                    onChange={(e) =>
+                      setRoleFilter(e.target.value as UserRole | "")
+                    }
+                  >
+                    <MenuItem value="">
+                      <em>All Roles</em>
+                    </MenuItem>
+                    {roles.map((r) => (
+                      <MenuItem key={r} value={r}>
+                        {r}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl size="small" className="min-w-[170px]">
+                  <InputLabel id="status-filter-label">Status</InputLabel>
+                  <Select
+                    labelId="status-filter-label"
+                    label="Status"
+                    value={statusFilter}
+                    onChange={(e) =>
+                      setStatusFilter(e.target.value as UserStatus | "")
+                    }
+                  >
+                    <MenuItem value="">
+                      <em>All Statuses</em>
+                    </MenuItem>
+                    {statuses.map((s) => (
+                      <MenuItem key={s} value={s}>
+                        {s}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                {(search || roleFilter || statusFilter) && (
+                  <Button
+                    size="small"
+                    variant="text"
+                    onClick={() => {
+                      setSearch("");
+                      setRoleFilter("");
+                      setStatusFilter("");
+                    }}
+                  >
+                    Reset Filters
+                  </Button>
+                )}
+                <div className="ms-auto flex items-center gap-2 text-sm text-textSecondary">
+                  <span>{filteredUsers.length} shown</span>
+                  {(search || roleFilter || statusFilter) && (
+                    <span className="opacity-60">/ {counts.total} total</span>
+                  )}
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 self-start md:self-auto">
-              <Button
-                variant="contained"
-                color="secondary"
-                startIcon={<FuseSvgIcon>lucide:user-plus</FuseSvgIcon>}
-                onClick={() => setOpen(true)}
-                className="backdrop-blur font-semibold"
-              >
-                Add User
-              </Button>
+            <div className="overflow-x-auto rounded border border-divider">
+              <Table size="small" stickyHeader>
+                <TableHead>
+                  <TableRow className="bg-gray-50 dark:bg-white/5">
+                    <TableCell>Name</TableCell>
+                    <TableCell>Email</TableCell>
+                    <TableCell>Role</TableCell>
+                    {!rootMode && <TableCell>Status</TableCell>}
+                    <TableCell>Department</TableCell>
+                    {rootMode && <TableCell>Region</TableCell>}
+                    <TableCell align="right">
+                      {rootMode ? "Details" : "Actions"}
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {filteredUsers.map(({ u, originalIndex }, rowIdx) => {
+                    return (
+                      <TableRow key={u.id} hover>
+                        <TableCell className="whitespace-nowrap">
+                          {u.lastName}, {u.firstName}
+                        </TableCell>
+                        <TableCell>{u.email}</TableCell>
+                        <TableCell>
+                          <Chip
+                            size="small"
+                            label={u.role}
+                            className="capitalize"
+                          />
+                        </TableCell>
+                        {!rootMode && (
+                          <TableCell>
+                            <Chip
+                              size="small"
+                              color={
+                                u.status === "active"
+                                  ? "success"
+                                  : u.status === "inactive"
+                                    ? "default"
+                                    : "warning"
+                              }
+                              label={u.status}
+                              className="capitalize"
+                            />
+                          </TableCell>
+                        )}
+                        <TableCell>{u.department || "-"}</TableCell>
+                        {rootMode && <TableCell>{u.region || "-"}</TableCell>}
+                        <TableCell
+                          align="right"
+                          className="whitespace-nowrap space-x-2"
+                        >
+                          <Button
+                            size="small"
+                            variant="text"
+                            onClick={() => setProfileUserIdx(originalIndex)}
+                          >
+                            Profile
+                          </Button>
+                          {isRoot && (
+                            <>
+                              <Button
+                                size="small"
+                                variant="text"
+                                disabled={authUser?.email === u.email}
+                                onClick={() => {
+                                  setRoleDialogUser(u);
+                                  setRoleDialogValue(u.role as UserRole);
+                                }}
+                              >
+                                Update Role
+                              </Button>
+                            </>
+                          )}
+                          <Button
+                            size="small"
+                            variant="text"
+                            color="error"
+                            onClick={() => removeUserByEmail(u.email)}
+                          >
+                            Delete
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                  {filteredUsers.length === 0 && !isLoading && (
+                    <TableRow>
+                      <TableCell
+                        colSpan={6}
+                        className="py-12 text-center text-textSecondary"
+                      >
+                        No users match the current filters.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                  {isLoading && (
+                    <TableRow>
+                      <TableCell
+                        colSpan={6}
+                        className="py-8 text-center text-textSecondary"
+                      >
+                        Loading users...
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
             </div>
           </div>
-        </Paper>
-      }
-      content={
-        <div className="space-y-20 p-8 pt-16 sm:space-y-28 sm:p-16 lg:p-20">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-wrap items-end gap-4">
-              <TextField
-                label="Search"
-                placeholder="Name, email, department"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                size="small"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <FuseSvgIcon size={18} className="text-textSecondary">
-                        lucide:search
-                      </FuseSvgIcon>
-                    </InputAdornment>
-                  ),
-                  endAdornment: search ? (
-                    <InputAdornment position="end">
-                      <IconButton
-                        size="small"
-                        aria-label="Clear search"
-                        onClick={() => setSearch("")}
-                      >
-                        <FuseSvgIcon size={16}>lucide:x</FuseSvgIcon>
-                      </IconButton>
-                    </InputAdornment>
-                  ) : undefined,
-                }}
-                className="min-w-[220px]"
-              />
-              <FormControl size="small" className="min-w-[160px]">
-                <InputLabel id="role-filter-label">Role</InputLabel>
+        }
+      />
+      <Dialog
+        open={profileUserIdx !== null}
+        onClose={() => setProfileUserIdx(null)}
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle>User Profile</DialogTitle>
+        <DialogContent dividers>
+          {profileUserIdx !== null &&
+            (() => {
+              // profileUserIdx now refers to original index in users/rawUsers
+              const originalIndex = profileUserIdx;
+              const u = users[originalIndex];
+              if (!u) return null;
+              const raw = rootMode ? (rawUsers as any)[originalIndex] : null;
+              const username = raw?.username || u.email.split("@")[0];
+              const backendRole =
+                raw?.role || u.backendRole || `ROLE_${u.role.toUpperCase()}`;
+              const simpleRole = backendRole
+                .replace(/^ROLE_/, "")
+                .toLowerCase();
+              function Field({ label, value }: { label: string; value: any }) {
+                return (
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-xs font-medium uppercase tracking-wide opacity-70">
+                      {label}
+                    </span>
+                    <span className="text-sm font-medium break-all">
+                      {value ?? "—"}
+                    </span>
+                  </div>
+                );
+              }
+              return (
+                <Stack spacing={3} className="text-sm">
+                  <Box>
+                    <Typography variant="subtitle2" gutterBottom>
+                      Identity
+                      {isRoot && (
+                        <span className="ms-2 text-[11px] font-normal tracking-wide text-textSecondary">
+                          (Root can modify role below)
+                        </span>
+                      )}
+                    </Typography>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field label="Username" value={username} />
+                      <Field label="Email" value={raw?.email || u.email} />
+                      <Field
+                        label="First Name"
+                        value={raw?.firstName || u.firstName}
+                      />
+                      <Field
+                        label="Last Name"
+                        value={raw?.lastName || u.lastName}
+                      />
+                      <div className="flex flex-col gap-1 sm:col-span-2">
+                        <span className="text-xs font-medium uppercase tracking-wide opacity-70">
+                          Role
+                        </span>
+                        {isRoot ? (
+                          <div className="flex flex-wrap items-center gap-3">
+                            <FormControl size="small" className="min-w-[160px]">
+                              <InputLabel id="profile-role-select-label">
+                                Role
+                              </InputLabel>
+                              <Select
+                                labelId="profile-role-select-label"
+                                label="Role"
+                                value={profileRoleValue}
+                                onChange={(e) =>
+                                  setProfileRoleValue(
+                                    e.target.value as UserRole
+                                  )
+                                }
+                                disabled={
+                                  authUser?.email === u.email &&
+                                  u.role === "root"
+                                }
+                              >
+                                {roles.map((r) => (
+                                  <MenuItem
+                                    key={r}
+                                    value={r}
+                                    disabled={
+                                      authUser?.email === u.email &&
+                                      u.role === "root" &&
+                                      r !== "root"
+                                    }
+                                  >
+                                    {r}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                            <Chip
+                              size="small"
+                              variant="outlined"
+                              label={backendRole}
+                              className="uppercase"
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex flex-wrap gap-4">
+                            <Chip
+                              size="small"
+                              label={simpleRole}
+                              className="uppercase"
+                            />
+                            {backendRole && (
+                              <Chip
+                                size="small"
+                                variant="outlined"
+                                label={backendRole}
+                                className="uppercase"
+                              />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </Box>
+                  <Divider flexItem />
+                  <Box>
+                    <Typography variant="subtitle2" gutterBottom>
+                      Contact & Location
+                    </Typography>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field
+                        label="Phone"
+                        value={raw?.phoneNumber || u.phone}
+                      />
+                      <Field label="Region" value={raw?.region || u.region} />
+                      <Field
+                        label="Department"
+                        value={raw?.department || u.department}
+                      />
+                    </div>
+                  </Box>
+                  <Divider flexItem />
+                  <Box>
+                    <Typography variant="subtitle2" gutterBottom>
+                      Additional
+                    </Typography>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field
+                        label="Date of Birth"
+                        value={raw?.dateOfBirth || u.dateOfBirth}
+                      />
+                      <div className="flex flex-col gap-0.5">
+                        <span className="text-xs font-medium uppercase tracking-wide opacity-70">
+                          Two Factor
+                        </span>
+                        <Chip
+                          size="small"
+                          label={
+                            (raw?.twoFactorEnabled ?? u.twoFactorEnabled)
+                              ? "Enabled"
+                              : "Disabled"
+                          }
+                          color={
+                            (raw?.twoFactorEnabled ?? u.twoFactorEnabled)
+                              ? "success"
+                              : "default"
+                          }
+                        />
+                      </div>
+                    </div>
+                  </Box>
+                  <Divider flexItem />
+                  <Box>
+                    <Typography variant="subtitle2" gutterBottom>
+                      Timestamps
+                    </Typography>
+                    <Stack spacing={0.75} className="opacity-70 text-xs">
+                      <div>
+                        <strong>Created:</strong>{" "}
+                        {new Date(u.createdAt).toLocaleString()}
+                      </div>
+                      <div>
+                        <strong>Updated:</strong>{" "}
+                        {new Date(u.updatedAt).toLocaleString()}
+                      </div>
+                    </Stack>
+                  </Box>
+                </Stack>
+              );
+            })()}
+        </DialogContent>
+        <DialogActions>
+          {profileUserIdx !== null &&
+            isRoot &&
+            (() => {
+              const u = users[profileUserIdx];
+              if (!u) return null;
+              const changed = profileRoleValue !== u.role;
+              return (
+                <Button
+                  onClick={async () => {
+                    try {
+                      await updateUserRole(u.email, profileRoleValue);
+                      showSnack("Role updated", "success");
+                      refetchUsers();
+                    } catch (e: any) {
+                      showSnack("Failed to update role", "error");
+                    } finally {
+                      setProfileUserIdx(null);
+                    }
+                  }}
+                  disabled={!changed || updateUserRoleLoading}
+                  variant="contained"
+                  color="primary"
+                >
+                  Save Role
+                </Button>
+              );
+            })()}
+          <Button onClick={() => setProfileUserIdx(null)}>Close</Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog
+        open={!!roleDialogUser}
+        onClose={() => setRoleDialogUser(null)}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle>Update Role</DialogTitle>
+        <DialogContent dividers>
+          {roleDialogUser && (
+            <Stack spacing={2}>
+              <Typography variant="body2" className="opacity-70">
+                Update role for <strong>{roleDialogUser.email}</strong>
+              </Typography>
+              <FormControl fullWidth size="small">
+                <InputLabel id="change-role-select-label">Role</InputLabel>
                 <Select
-                  labelId="role-filter-label"
+                  labelId="change-role-select-label"
                   label="Role"
-                  value={roleFilter}
+                  value={roleDialogValue}
                   onChange={(e) =>
-                    setRoleFilter(e.target.value as UserRole | "")
+                    setRoleDialogValue(e.target.value as UserRole)
+                  }
+                  disabled={
+                    roleDialogUser?.email === authUser?.email &&
+                    roleDialogUser.role === "root"
                   }
                 >
-                  <MenuItem value="">
-                    <em>All Roles</em>
-                  </MenuItem>
                   {roles.map((r) => (
-                    <MenuItem key={r} value={r}>
+                    <MenuItem
+                      key={r}
+                      value={r}
+                      disabled={
+                        roleDialogUser?.email === authUser?.email &&
+                        roleDialogUser.role === "root" &&
+                        r !== "root"
+                      }
+                    >
                       {r}
                     </MenuItem>
                   ))}
                 </Select>
               </FormControl>
-              <FormControl size="small" className="min-w-[170px]">
-                <InputLabel id="status-filter-label">Status</InputLabel>
-                <Select
-                  labelId="status-filter-label"
-                  label="Status"
-                  value={statusFilter}
-                  onChange={(e) =>
-                    setStatusFilter(e.target.value as UserStatus | "")
-                  }
-                >
-                  <MenuItem value="">
-                    <em>All Statuses</em>
-                  </MenuItem>
-                  {statuses.map((s) => (
-                    <MenuItem key={s} value={s}>
-                      {s}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-              {(search || roleFilter || statusFilter) && (
-                <Button
-                  size="small"
-                  variant="text"
-                  onClick={() => {
-                    setSearch("");
-                    setRoleFilter("");
-                    setStatusFilter("");
-                  }}
-                >
-                  Reset Filters
-                </Button>
-              )}
-              <div className="ms-auto flex items-center gap-2 text-sm text-textSecondary">
-                <span>{filteredUsers.length} shown</span>
-                {(search || roleFilter || statusFilter) && (
-                  <span className="opacity-60">/ {counts.total} total</span>
-                )}
-              </div>
-            </div>
-          </div>
-          <div className="overflow-x-auto rounded border border-divider">
-            <Table size="small" stickyHeader>
-              <TableHead>
-                <TableRow className="bg-gray-50 dark:bg-white/5">
-                  <TableCell>Name</TableCell>
-                  <TableCell>Email</TableCell>
-                  <TableCell>Role</TableCell>
-                  <TableCell>Status</TableCell>
-                  <TableCell>Department</TableCell>
-                  <TableCell align="right">Actions</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {filteredUsers.map((u) => (
-                  <TableRow key={u.id} hover>
-                    <TableCell className="whitespace-nowrap">
-                      {u.lastName}, {u.firstName}
-                    </TableCell>
-                    <TableCell>{u.email}</TableCell>
-                    <TableCell>
-                      <Chip
-                        size="small"
-                        label={u.role}
-                        className="capitalize"
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Chip
-                        size="small"
-                        color={
-                          u.status === "active"
-                            ? "success"
-                            : u.status === "inactive"
-                              ? "default"
-                              : "warning"
-                        }
-                        label={u.status}
-                        className="capitalize"
-                      />
-                    </TableCell>
-                    <TableCell>{u.department || "-"}</TableCell>
-                    <TableCell
-                      align="right"
-                      className="space-x-1 whitespace-nowrap"
-                    >
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={() =>
-                          updateUser(u.id, {
-                            status:
-                              u.status === "active" ? "inactive" : "active",
-                          })
-                        }
-                      >
-                        {u.status === "active" ? "Deactivate" : "Activate"}
-                      </Button>
-                      <Button
-                        size="small"
-                        variant="text"
-                        color="error"
-                        onClick={() => removeUser(u.id)}
-                      >
-                        Delete
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-                {filteredUsers.length === 0 && !isLoading && (
-                  <TableRow>
-                    <TableCell
-                      colSpan={6}
-                      className="py-12 text-center text-textSecondary"
-                    >
-                      No users match the current filters.
-                    </TableCell>
-                  </TableRow>
-                )}
-                {isLoading && (
-                  <TableRow>
-                    <TableCell
-                      colSpan={6}
-                      className="py-8 text-center text-textSecondary"
-                    >
-                      Loading users...
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </div>
-        </div>
-      }
-    />
+            </Stack>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setRoleDialogUser(null)}>Cancel</Button>
+          <Button
+            variant="contained"
+            disabled={
+              !roleDialogUser ||
+              roleDialogValue === roleDialogUser.role ||
+              updateUserRoleLoading
+            }
+            onClick={async () => {
+              const target = roleDialogUser;
+              const newRole = roleDialogValue;
+              setRoleDialogUser(null); // close immediately
+              if (target && newRole !== target.role) {
+                try {
+                  await updateUserRole(target.email, newRole);
+                  showSnack("Role updated", "success");
+                  refetchUsers();
+                } catch {
+                  showSnack("Failed to update role", "error");
+                }
+              }
+            }}
+          >
+            Save
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={3000}
+        onClose={() => setSnackbar((s) => ({ ...s, open: false }))}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+        sx={{ mt: { xs: 8, sm: 10 } }}
+      >
+        <Alert
+          severity={snackbar.severity}
+          variant="filled"
+          onClose={() => setSnackbar((s) => ({ ...s, open: false }))}
+          sx={{ width: "100%" }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
+    </>
   );
 }

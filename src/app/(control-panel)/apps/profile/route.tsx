@@ -9,7 +9,7 @@ const ProfileAppView = lazy(() => import("./components/view/ProfileAppView"));
  */
 const Route: FuseRouteItemType = {
   path: "apps/profile",
-  auth: authRoles.user,
+  auth: [...authRoles.allAuthenticated],
   element: <ProfileAppView />,
 };
 

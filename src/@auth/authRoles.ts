@@ -1,26 +1,26 @@
 /**
  * The authRoles object defines the authorization roles for the Fuse application.
  */
+// Normalized role keys (lowercase, without ROLE_ prefix) should be produced by auth layer.
+// Backend provides roles like ROLE_USER, ROLE_ADMIN, ROLE_ROOT, ROLE_MODERATOR.
+
 const authRoles = {
-	/**
-	 * The admin role grants access to users with the 'admin' role.
-	 */
+	/** Single-role groups */
 	admin: ['admin'],
+	root: ['root'],
+	moderator: ['moderator'],
 
-	/**
-	 * The staff role grants access to users with the 'admin' or 'staff' role.
-	 */
-	staff: ['admin', 'staff'],
+	/** Staff = admin + staff (legacy) + moderator + root */
+	staff: ['admin', 'staff', 'moderator', 'root'],
 
-	/**
-	 * The user role grants access to users with the 'admin', 'staff', or 'user' role.
-	 */
-	user: ['admin', 'staff', 'user'],
+	/** User = any logged-in functional role (user + staff + admin + moderator + root) */
+	user: ['user', 'staff', 'admin', 'moderator', 'root'],
 
-	/**
-	 * The onlyGuest role grants access to unauthenticated users.
-	 */
+	/** All authenticated (alias) */
+	allAuthenticated: ['user', 'staff', 'admin', 'moderator', 'root'],
+
+	/** Public only */
 	onlyGuest: []
-};
+} as const;
 
 export default authRoles;

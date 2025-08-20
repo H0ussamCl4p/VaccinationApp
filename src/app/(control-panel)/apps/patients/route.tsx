@@ -6,7 +6,7 @@ const PatientsAppView = lazy(() => import("./components/PatientsAppView"));
 
 const route: FuseRouteItemType = {
   path: "apps/patients",
-  auth: authRoles.user,
+  auth: [...authRoles.allAuthenticated],
   element: <PatientsAppView />,
 };
 

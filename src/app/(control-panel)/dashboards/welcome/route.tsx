@@ -12,7 +12,7 @@ const WelcomeDashboardAppView = lazy(
 const route: FuseRouteItemType = {
   path: "dashboards/welcome",
   element: <WelcomeDashboardAppView />,
-  auth: authRoles.user, // requires at least 'user' (admin/staff/user)
+  auth: [...authRoles.allAuthenticated], // any authenticated role
 };
 
 export default route;

@@ -13,7 +13,7 @@ import { Outlet } from "react-router";
  */
 const Route: FuseRouteItemType = {
   path: "apps/help-center",
-  auth: authRoles.user,
+  auth: [...authRoles.allAuthenticated],
   element: <Outlet />,
   children: [
     {
