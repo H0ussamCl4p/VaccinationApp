@@ -45,16 +45,14 @@ function normalizeUserRole<T extends { role?: any }>(user: T | null): T | null {
   const mapRole = (val: any) => {
     if (!val || (typeof val === "string" && val.trim() === "")) return "user";
     if (typeof val === "string") {
-      // Convert backend style ROLE_ADMIN / ROLE_USER / ROLE_ROOT / ROLE_MODERATOR
+      // Convert backend style ROLE_ADMIN / ROLE_USER / ROLE_ROOT
       if (/^ROLE_/i.test(val)) {
         const simple = val.replace(/^ROLE_/i, "").toLowerCase();
-        if (["admin", "staff", "user", "root", "moderator"].includes(simple))
-          return simple;
+        if (["admin", "staff", "user", "root"].includes(simple)) return simple;
         return "user"; // fallback for unknown role
       }
       const lowered = val.toLowerCase();
-      if (["admin", "staff", "user", "root", "moderator"].includes(lowered))
-        return lowered;
+      if (["admin", "staff", "user", "root"].includes(lowered)) return lowered;
       return "user";
     }
     return val;

@@ -14,6 +14,25 @@ export const usersApiService = {
   async create(data: NewAppUser): Promise<AppUser> {
   return api.post(apiPath('users'), { json: toPayload(data) }).json();
   },
+  async createRoot(payload: {
+    username: string;
+    email: string;
+    password: string;
+    phoneNumber?: string;
+    firstName: string;
+    lastName: string;
+    region?: string;
+    department?: string;
+    dateOfBirth?: string; // dd-MM-yyyy
+    role: string; // ROLE_*
+  }): Promise<any> {
+    const body = { ...payload, role: payload.role.startsWith('ROLE_') ? payload.role : `ROLE_${payload.role.toUpperCase()}` };
+    return api.post(`root/users`, { json: body }).json().catch(async (e) => {
+      // Support empty body 201
+      if (e instanceof SyntaxError) return body;
+      throw e;
+    });
+  },
   async update(id: string, patch: Partial<AppUser>): Promise<AppUser> {
   return api.put(apiPath(`users/${id}`), { json: patch }).json();
   },

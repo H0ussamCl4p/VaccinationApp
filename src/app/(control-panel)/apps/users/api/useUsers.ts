@@ -66,6 +66,21 @@ export function useUsers(opts: UseUsersOptions = {}) {
     mutationFn: (data: NewAppUser) => usersApiService.create(data),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] })
   });
+  const addRootMutation = useMutation({
+    mutationFn: (payload: {
+      username: string;
+      email: string;
+      password: string;
+      phoneNumber?: string;
+      firstName: string;
+      lastName: string;
+      region?: string;
+      department?: string;
+      dateOfBirth?: string;
+      role: string;
+    }) => usersApiService.createRoot(payload),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] })
+  });
   const updateMutation = useMutation({
     mutationFn: (vars: { id: string; patch: Partial<AppUser> }) => usersApiService.update(vars.id, vars.patch),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] })
@@ -92,6 +107,9 @@ export function useUsers(opts: UseUsersOptions = {}) {
   isRoot: !!explicitIsRoot,
     refetchUsers: () => qc.invalidateQueries({ queryKey: ['users'] }),
     addUser: (data: NewAppUser) => addMutation.mutateAsync(data),
+  addRootUser: (payload: {
+    username: string; email: string; password: string; phoneNumber?: string; firstName: string; lastName: string; region?: string; department?: string; dateOfBirth?: string; role: string;
+  }) => addRootMutation.mutateAsync(payload),
     updateUser: (id: string, patch: Partial<AppUser>) => updateMutation.mutateAsync({ id, patch }),
   removeUser: (id: string) => removeMutation.mutateAsync(id),
   removeUserByEmail: (email: string) => removeByEmailMutation.mutateAsync(email),

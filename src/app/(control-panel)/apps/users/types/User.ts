@@ -1,5 +1,5 @@
 // Supported application roles (mapped from backend ROLE_*)
-export type UserRole = 'user' | 'moderator' | 'admin' | 'root';
+export type UserRole = 'user' | 'admin' | 'root';
 export type UserStatus = 'active' | 'inactive' | 'suspended';
 
 export interface AppUser {
@@ -39,7 +39,7 @@ export interface BackendUser {
 export function mapBackendUser(u: BackendUser, nowIso: string): AppUser {
   // Normalize role to lowercase without ROLE_
   const normRole = (u.role || '').replace(/^ROLE_/i, '').toLowerCase();
-  const allowed: UserRole[] = ['user', 'moderator', 'admin', 'root'];
+  const allowed: UserRole[] = ['user', 'admin', 'root'];
   const role: UserRole = (allowed as readonly string[]).includes(normRole)
     ? (normRole as UserRole)
     : 'user';

@@ -31,8 +31,23 @@ import useUser from "@auth/useUser";
 import { useUsers } from "../api/useUsers";
 import { AppUser, NewAppUser, UserRole, UserStatus } from "../types/User";
 
-const roles: UserRole[] = ["user", "moderator", "admin", "root"];
-const statuses: UserStatus[] = ["active", "inactive", "suspended"];
+const roles: UserRole[] = ["user", "admin", "root"];
+// Moroccan administrative regions (12)
+const regions = [
+  "Tanger-Tetouan-Al Hoceima",
+  "Oriental",
+  "Fès-Meknès",
+  "Rabat-Salé-Kénitra",
+  "Béni Mellal-Khénifra",
+  "Casablanca-Settat",
+  "Marrakech-Safi",
+  "Drâa-Tafilalet",
+  "Souss-Massa",
+  "Guelmim-Oued Noun",
+  "Laâyoune-Sakia El Hamra",
+  "Dakhla-Oued Ed-Dahab",
+];
+// Status filter removed per request (statuses retained in data model but no UI filter)
 
 export default function UsersAppView() {
   const { data: authUser } = useUser();
@@ -63,6 +78,7 @@ export default function UsersAppView() {
     users,
     total,
     addUser,
+    addRootUser,
     removeUserByEmail,
     updateUserRole,
     updateUserRoleLoading,
@@ -76,6 +92,19 @@ export default function UsersAppView() {
   const [profileUserIdx, setProfileUserIdx] = useState<number | null>(null);
   const [profileRoleValue, setProfileRoleValue] = useState<UserRole>("user");
   const [open, setOpen] = useState(false);
+  const [rootCreateOpen, setRootCreateOpen] = useState(false);
+  const [rootCreate, setRootCreate] = useState({
+    username: "",
+    email: "",
+    password: "",
+    phoneNumber: "",
+    firstName: "",
+    lastName: "",
+    region: "",
+    department: "",
+    dateOfBirth: "", // dd-MM-yyyy
+    role: "admin" as UserRole,
+  });
   const [form, setForm] = useState<NewAppUser>({
     firstName: "",
     lastName: "",
@@ -88,7 +117,7 @@ export default function UsersAppView() {
   const [roleDialogUser, setRoleDialogUser] = useState<AppUser | null>(null);
   const [roleDialogValue, setRoleDialogValue] = useState<UserRole>("user");
   const [roleFilter, setRoleFilter] = useState<UserRole | "">("");
-  const [statusFilter, setStatusFilter] = useState<UserStatus | "">("");
+  // Status filter removed
   const [snackbar, setSnackbar] = useState<{
     open: boolean;
     message: string;
@@ -111,8 +140,6 @@ export default function UsersAppView() {
     () => ({
       total: users.length,
       active: users.filter((u) => u.status === "active").length,
-      inactive: users.filter((u) => u.status === "inactive").length,
-      suspended: users.filter((u) => u.status === "suspended").length,
     }),
     [users]
   );
@@ -123,7 +150,7 @@ export default function UsersAppView() {
       .map((u, originalIndex) => ({ u, originalIndex }))
       .filter(({ u }) => {
         if (roleFilter && u.role !== roleFilter) return false;
-        if (statusFilter && u.status !== statusFilter) return false;
+        // status filter removed
         if (search) {
           const q = search.toLowerCase();
           const composite =
@@ -132,7 +159,7 @@ export default function UsersAppView() {
         }
         return true;
       });
-  }, [users, roleFilter, statusFilter, search]);
+  }, [users, roleFilter, search]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
@@ -231,16 +258,7 @@ export default function UsersAppView() {
                     label={`Active: ${counts.active}`}
                     sx={{ bgcolor: "rgba(16,185,129,0.35)", color: "inherit" }}
                   />
-                  <Chip
-                    size="small"
-                    label={`Inactive: ${counts.inactive}`}
-                    sx={{ bgcolor: "rgba(255,255,255,0.2)", color: "inherit" }}
-                  />
-                  <Chip
-                    size="small"
-                    label={`Suspended: ${counts.suspended}`}
-                    sx={{ bgcolor: "rgba(251,191,36,0.35)", color: "inherit" }}
-                  />
+                  {/* Inactive and Suspended chips removed */}
                 </div>
               </div>
               {!rootMode && (
@@ -253,6 +271,19 @@ export default function UsersAppView() {
                     className="backdrop-blur font-semibold"
                   >
                     Add User
+                  </Button>
+                </div>
+              )}
+              {rootMode && isRoot && (
+                <div className="flex items-center gap-3 self-start md:self-auto">
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    startIcon={<FuseSvgIcon>lucide:user-plus</FuseSvgIcon>}
+                    onClick={() => setRootCreateOpen(true)}
+                    className="backdrop-blur font-semibold"
+                  >
+                    Create User (Root)
                   </Button>
                 </div>
               )}
@@ -311,34 +342,15 @@ export default function UsersAppView() {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl size="small" className="min-w-[170px]">
-                  <InputLabel id="status-filter-label">Status</InputLabel>
-                  <Select
-                    labelId="status-filter-label"
-                    label="Status"
-                    value={statusFilter}
-                    onChange={(e) =>
-                      setStatusFilter(e.target.value as UserStatus | "")
-                    }
-                  >
-                    <MenuItem value="">
-                      <em>All Statuses</em>
-                    </MenuItem>
-                    {statuses.map((s) => (
-                      <MenuItem key={s} value={s}>
-                        {s}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-                {(search || roleFilter || statusFilter) && (
+                {/* Status filter removed */}
+                {(search || roleFilter) && (
                   <Button
                     size="small"
                     variant="text"
                     onClick={() => {
                       setSearch("");
                       setRoleFilter("");
-                      setStatusFilter("");
+                      // status filter removed
                     }}
                   >
                     Reset Filters
@@ -346,7 +358,7 @@ export default function UsersAppView() {
                 )}
                 <div className="ms-auto flex items-center gap-2 text-sm text-textSecondary">
                   <span>{filteredUsers.length} shown</span>
-                  {(search || roleFilter || statusFilter) && (
+                  {(search || roleFilter) && (
                     <span className="opacity-60">/ {counts.total} total</span>
                   )}
                 </div>
@@ -681,6 +693,185 @@ export default function UsersAppView() {
               );
             })()}
           <Button onClick={() => setProfileUserIdx(null)}>Close</Button>
+        </DialogActions>
+      </Dialog>
+      {/* Root create user dialog */}
+      <Dialog
+        open={rootCreateOpen}
+        onClose={() => setRootCreateOpen(false)}
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle>Create User (Root)</DialogTitle>
+        <DialogContent dividers>
+          <Stack spacing={2}>
+            <TextField
+              label="Username"
+              value={rootCreate.username}
+              onChange={(e) =>
+                setRootCreate((c) => ({ ...c, username: e.target.value }))
+              }
+              fullWidth
+              size="small"
+            />
+            <TextField
+              label="Email"
+              value={rootCreate.email}
+              type="email"
+              onChange={(e) =>
+                setRootCreate((c) => ({ ...c, email: e.target.value }))
+              }
+              fullWidth
+              size="small"
+            />
+            <TextField
+              label="Password"
+              value={rootCreate.password}
+              type="password"
+              onChange={(e) =>
+                setRootCreate((c) => ({ ...c, password: e.target.value }))
+              }
+              fullWidth
+              size="small"
+            />
+            <TextField
+              label="Phone"
+              value={rootCreate.phoneNumber}
+              onChange={(e) =>
+                setRootCreate((c) => ({
+                  ...c,
+                  phoneNumber: e.target.value.replace(/[^0-9]/g, ""),
+                }))
+              }
+              fullWidth
+              size="small"
+            />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField
+                label="First Name"
+                value={rootCreate.firstName}
+                onChange={(e) =>
+                  setRootCreate((c) => ({ ...c, firstName: e.target.value }))
+                }
+                fullWidth
+                size="small"
+              />
+              <TextField
+                label="Last Name"
+                value={rootCreate.lastName}
+                onChange={(e) =>
+                  setRootCreate((c) => ({ ...c, lastName: e.target.value }))
+                }
+                fullWidth
+                size="small"
+              />
+            </Stack>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <FormControl size="small" fullWidth>
+                <InputLabel id="root-region-label">Region</InputLabel>
+                <Select
+                  labelId="root-region-label"
+                  label="Region"
+                  value={rootCreate.region}
+                  onChange={(e) =>
+                    setRootCreate((c) => ({ ...c, region: e.target.value }))
+                  }
+                >
+                  {regions.map((r) => (
+                    <MenuItem key={r} value={r}>
+                      {r}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <TextField
+                label="Department"
+                value={rootCreate.department}
+                onChange={(e) =>
+                  setRootCreate((c) => ({ ...c, department: e.target.value }))
+                }
+                fullWidth
+                size="small"
+              />
+            </Stack>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField
+                label="Date of Birth (dd-MM-yyyy)"
+                value={rootCreate.dateOfBirth}
+                onChange={(e) =>
+                  setRootCreate((c) => ({ ...c, dateOfBirth: e.target.value }))
+                }
+                fullWidth
+                size="small"
+              />
+              <FormControl size="small" fullWidth>
+                <InputLabel id="root-role-label">Role</InputLabel>
+                <Select
+                  labelId="root-role-label"
+                  label="Role"
+                  value={rootCreate.role}
+                  onChange={(e) =>
+                    setRootCreate((c) => ({
+                      ...c,
+                      role: e.target.value as UserRole,
+                    }))
+                  }
+                >
+                  {roles.map((r) => (
+                    <MenuItem key={r} value={r}>
+                      {r}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Stack>
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setRootCreateOpen(false)}>Cancel</Button>
+          <Button
+            variant="contained"
+            onClick={async () => {
+              const payload = {
+                ...rootCreate,
+                role: rootCreate.role
+                  ? rootCreate.role.startsWith("ROLE_")
+                    ? rootCreate.role
+                    : `ROLE_${rootCreate.role.toUpperCase()}`
+                  : "ROLE_USER",
+              } as any;
+              try {
+                await addRootUser(payload);
+                showSnack("User created", "success");
+                setRootCreateOpen(false);
+                setRootCreate({
+                  username: "",
+                  email: "",
+                  password: "",
+                  phoneNumber: "",
+                  firstName: "",
+                  lastName: "",
+                  region: "",
+                  department: "",
+                  dateOfBirth: "",
+                  role: "admin",
+                });
+                refetchUsers();
+              } catch (e) {
+                showSnack("Failed to create user", "error");
+              }
+            }}
+            disabled={
+              !rootCreate.username ||
+              !rootCreate.email ||
+              !rootCreate.password ||
+              !rootCreate.firstName ||
+              !rootCreate.lastName ||
+              !rootCreate.region
+            }
+          >
+            Create
+          </Button>
         </DialogActions>
       </Dialog>
       <Dialog
