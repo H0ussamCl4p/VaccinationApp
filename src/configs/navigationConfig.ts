@@ -78,6 +78,24 @@ const navigationConfig: FuseNavItemType[] = [
 				// Only show to admin or root
 				auth: ['admin', 'root']
 			},
+			// 5. Vaccines (catalog)
+			{
+				id: 'apps.vaccines',
+				title: 'Vaccines',
+				type: 'item',
+				icon: 'lucide:syringe',
+				url: '/apps/vaccines',
+				auth: ['admin','root']
+			},
+			// 6. Centers (catalog)
+			{
+				id: 'apps.centers',
+				title: 'Centers',
+				type: 'item',
+				icon: 'lucide:map-pin',
+				url: '/apps/centers',
+				auth: ['admin','root']
+			},
 			// 5. Settings
 			{
 				...SettingsAppNavigation,

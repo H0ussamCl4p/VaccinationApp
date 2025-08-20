@@ -8,6 +8,8 @@ import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import { useState } from "react";
 import { VaccineAssignment } from "../types/Patient";
+import CircularProgress from "@mui/material/CircularProgress";
+import { useCatalog } from "../api/useCatalog";
 
 interface Props {
   open: boolean;
@@ -19,13 +21,7 @@ interface Props {
   ) => void;
 }
 
-const vaccineOptions = [
-  "COVID-19",
-  "Influenza",
-  "Hepatitis B",
-  "HPV",
-  "Tetanus",
-];
+// Removed static vaccine list; pulling from catalog API
 
 export default function AssignVaccineDialog({
   open,
@@ -37,7 +33,9 @@ export default function AssignVaccineDialog({
     scheduledDate: "",
     status: "pending",
     notes: "",
+    centerId: "",
   });
+  const { vaccines, centers, vaccinesLoading, centersLoading } = useCatalog();
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
@@ -45,18 +43,22 @@ export default function AssignVaccineDialog({
   }
 
   function handleSubmit() {
-    if (!form.vaccineName || !form.scheduledDate) return;
+    if (!form.vaccineName || !form.scheduledDate || !form.centerId) return;
+    const center = centers.find((c) => c.id === form.centerId);
     onAssign({
       vaccineName: form.vaccineName,
       scheduledDate: form.scheduledDate,
       notes: form.notes,
       status: form.status as VaccineAssignment["status"],
+      centerId: form.centerId,
+      centerName: center?.name,
     });
     setForm({
       vaccineName: "",
       scheduledDate: "",
       status: "pending",
       notes: "",
+      centerId: "",
     });
     onClose();
   }
@@ -73,10 +75,29 @@ export default function AssignVaccineDialog({
             name="vaccineName"
             value={form.vaccineName}
             onChange={handleChange}
+            helperText={vaccinesLoading ? "Loading vaccines..." : undefined}
+            disabled={vaccinesLoading}
           >
-            {vaccineOptions.map((v) => (
-              <MenuItem key={v} value={v}>
-                {v}
+            {vaccines.map((v) => (
+              <MenuItem key={v.id} value={v.name}>
+                {v.name}
+              </MenuItem>
+            ))}
+          </TextField>
+          <TextField
+            select
+            fullWidth
+            label="Center"
+            name="centerId"
+            value={form.centerId}
+            onChange={handleChange}
+            helperText={centersLoading ? "Loading centers..." : undefined}
+            disabled={centersLoading}
+          >
+            {centers.map((c) => (
+              <MenuItem key={c.id} value={c.id}>
+                {c.name}
+                {c.city ? ` – ${c.city}` : ""}
               </MenuItem>
             ))}
           </TextField>

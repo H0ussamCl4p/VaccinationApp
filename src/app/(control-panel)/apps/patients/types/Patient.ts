@@ -4,6 +4,8 @@ export interface VaccineAssignment {
   scheduledDate: string; // ISO
   status: 'pending' | 'completed' | 'missed';
   notes?: string;
+  centerId?: string;
+  centerName?: string;
 }
 
 export interface Patient {

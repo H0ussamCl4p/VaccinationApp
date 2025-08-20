@@ -38,7 +38,7 @@ export async function authRefreshToken(): Promise<Response> {
  * Sign in with token
  */
 export async function authSignInWithToken(accessToken: string): Promise<Response> {
-	return api.get(apiPath('auth/me'), { headers: { Authorization: `Bearer ${accessToken}` } });
+	return api.get(apiPath('me'), { headers: { Authorization: `Bearer ${accessToken}` } });
 }
 
 /**

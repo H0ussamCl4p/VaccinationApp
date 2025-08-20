@@ -20,7 +20,7 @@ import {
   RegistrationResponse,
 } from "@auth/authApi";
 import { User } from "../../user";
-import {
+import api, {
   removeGlobalHeaders,
   setGlobalHeaders,
   getGlobalHeaders,
@@ -132,6 +132,58 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
   }, [authState, onAuthStateChanged]);
 
   /**
+   * After authentication, fetch authoritative role via /api/me (backend may expose ROLE_ADMIN/ROLE_ROOT there)
+   * to ensure navigation shows protected apps (Users / Vaccines / Centers) for elevated roles.
+   */
+  useEffect(() => {
+    if (!authState.isAuthenticated || !authState.user) return;
+    const currentRole = authState.user.role;
+    // Skip if already elevated (admin/root present either as string or in array)
+    const hasElevated = (() => {
+      if (Array.isArray(currentRole))
+        return currentRole.some((r) => ["admin", "root"].includes(String(r)));
+      return ["admin", "root"].includes(String(currentRole));
+    })();
+    if (hasElevated) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const me: any = await api.get("me").json(); // prefixUrl adds /api
+        const rawRole = (me && (me.role || me.roles)) as any;
+        let resolved: any = rawRole;
+        if (Array.isArray(rawRole)) {
+          // Prefer root > admin > user
+          if (rawRole.includes("ROLE_ROOT") || rawRole.includes("root"))
+            resolved = "root";
+          else if (rawRole.includes("ROLE_ADMIN") || rawRole.includes("admin"))
+            resolved = "admin";
+          else if (rawRole.includes("ROLE_USER") || rawRole.includes("user"))
+            resolved = "user";
+        }
+        if (typeof resolved === "string") {
+          if (/^ROLE_/i.test(resolved)) {
+            resolved = resolved.replace(/^ROLE_/i, "").toLowerCase();
+          } else {
+            resolved = resolved.toLowerCase();
+          }
+        }
+        if (!cancelled && resolved && resolved !== currentRole) {
+          setAuthState((prev) =>
+            prev.user
+              ? { ...prev, user: { ...prev.user, role: resolved } }
+              : prev
+          );
+        }
+      } catch (e) {
+        // silent: absence of elevated role means default navigation remains
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [authState.isAuthenticated, authState.user]);
+
+  /**
    * Attempt to auto login with the stored token
    */
   useEffect(() => {
@@ -168,7 +220,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
                   email: inferredEmail,
                 } as any);
                 console.warn(
-                  "[auth] auto-login constructed minimal user from token claims due to /auth/me failure"
+                  "[auth] auto-login constructed minimal user from token claims due to /me failure"
                 );
                 return fallbackUser as User;
               }
@@ -277,12 +329,12 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         }
         if (access_token && !user) {
           console.warn(
-            "[auth] login returned access_token but no user field; fetching /auth/me"
+            "[auth] login returned access_token but no user field; fetching /me"
           );
           try {
             const meResp = await authSignInWithToken(access_token);
             user = await meResp.json();
-            console.debug("[auth] fetched user via /auth/me", user);
+            console.debug("[auth] fetched user via /me", user);
           } catch (e) {
             console.error(
               "[auth] failed to fetch current user after login token acquisition",
@@ -304,7 +356,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
                   email: inferredEmail,
                 } as any;
                 console.warn(
-                  "[auth] constructed minimal user from token claims due to /auth/me failure",
+                  "[auth] constructed minimal user from token claims due to /me failure",
                   user
                 );
               }
@@ -403,10 +455,10 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             /* ignore */
           }
         }
-        // Fallback: fetch /auth/me if user missing but token present
+        // Fallback: fetch /me if user missing but token present
         if (!user && access_token) {
           console.warn(
-            "[auth] OTP verification returned token without user; fetching /auth/me"
+            "[auth] OTP verification returned token without user; fetching /me"
           );
           try {
             const meResp = await authSignInWithToken(access_token);

@@ -18,7 +18,17 @@ import Button from "@mui/material/Button";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 
 export default function PatientsAppView() {
-  const { patients, addPatient, updatePatient, assignVaccine } = usePatients();
+  const [q, setQ] = useState<string | undefined>(undefined);
+  const [page, setPage] = useState(0);
+  const [size, setSize] = useState(20);
+  const {
+    patients,
+    addPatient,
+    updatePatient,
+    assignVaccine,
+    deletePatient,
+    total,
+  } = usePatients({ q, page, size });
   const [isLoading, setIsLoading] = useState(false);
   const [selected, setSelected] = useState<Patient | null>(null);
   const [tab, setTab] = useState(0);
@@ -218,6 +228,21 @@ export default function PatientsAppView() {
                 patients={patients}
                 updatePatient={updatePatient}
                 assignVaccine={assignVaccine}
+                deletePatient={deletePatient}
+                total={total}
+                page={page}
+                size={size}
+                onPageChange={(p) => setPage(p)}
+                onSizeChange={(s) => {
+                  setSize(s);
+                  setPage(0);
+                }}
+                isLoading={isLoading}
+                query={q || ""}
+                onQueryChange={(val) => {
+                  setQ(val || undefined);
+                  setPage(0);
+                }}
               />
             </div>
           )}
