@@ -1,16 +1,10 @@
 import { FuseRouteItemType } from "@fuse/utils/FuseUtils";
-import { lazy } from "react";
+import LandingPage from "./LandingPage";
 
-const LandingPageView = lazy(
-  () => import("./components/views/LandingPageView")
-);
-
-/**
- * Public landing page route.
- */
+// Concise landing page replacement (Option B)
 const route: FuseRouteItemType = {
   path: "landing",
-  element: <LandingPageView />,
+  element: <LandingPage />,
   auth: null,
   settings: {
     layout: {
