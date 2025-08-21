@@ -13,7 +13,7 @@ const EventModel = (data?: DeepPartial<CalendarEvent>): CalendarEvent =>
 		allDay: true,
 		start: formatISO(new Date()),
 		end: formatISO(new Date()),
-		extendedProps: { desc: '', label: '', Dictionary: '' }
+		extendedProps: { desc: '', Dictionary: '' }
 	});
 
 export default EventModel;

@@ -735,146 +735,6 @@
         }
       }
     },
-    "/calendar/labels": {
-      "get": {
-        "summary": "Get labels",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/calendar_label"
-                  }
-                },
-                "examples": {
-                  "example-1": {
-                    "$ref": "#/components/examples/calendar_labels"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "operationId": "getCalendarLabels",
-        "description": "Retrieve Calendar labels.",
-        "tags": [
-          "calendar_labels"
-        ]
-      },
-      "parameters": [],
-      "post": {
-        "summary": "Create label",
-        "operationId": "createCalendarLabel",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/calendar_label"
-                },
-                "examples": {
-                  "example-1": {
-                    "value": {
-                      "id": "string",
-                      "title": "string",
-                      "color": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "description": "Create Calendar label.",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/calendar_label"
-              }
-            }
-          }
-        },
-        "tags": [
-          "calendar_label",
-          "calendar_labels"
-        ]
-      }
-    },
-    "/calendar/labels/{id}": {
-      "put": {
-        "summary": "Update label",
-        "operationId": "updateCalendarLabel",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/calendar_label"
-                },
-                "examples": {
-                  "example-1": {
-                    "value": {
-                      "id": "string",
-                      "title": "string",
-                      "color": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/calendar_label"
-              }
-            }
-          }
-        },
-        "description": "Update Calendar label.",
-        "tags": [
-          "calendar_label"
-        ],
-        "x-stoplight": {
-          "id": "xg5yylmsu3f84"
-        }
-      },
-      "parameters": [
-        {
-          "schema": {
-            "type": "string"
-          },
-          "name": "id",
-          "in": "path",
-          "required": true
-        }
-      ],
-      "delete": {
-        "summary": "Delete label",
-        "operationId": "deleteCalendarLabel",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "description": "Delete Calendar label.",
-        "tags": [
-          "calendar_labels",
-          "calendar_events"
-        ],
-        "x-stoplight": {
-          "id": "29kwucyuz8dbg"
-        }
-      }
-    },
     "/mailbox/mails": {
       "get": {
         "summary": "Get mails",
@@ -8296,36 +8156,6 @@
             "title": "Inbox",
             "slug": "inbox",
             "icon": "heroicons-outline:inbox"
-          }
-        }
-      },
-      "calendar_label": {
-        "description": "",
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "title": {
-            "type": "string",
-            "minLength": 1
-          },
-          "color": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "color"
-        ],
-        "x-examples": {
-          "example-1": {
-            "id": "1a470c8e-40ed-4c2d-b590-a4f1f6ead6cc",
-            "title": "Personal",
-            "color": "bg-teal-500"
           }
         }
       },
@@ -27075,25 +26905,6 @@
           }
         ]
       },
-      "calendar_labels": {
-        "value": [
-          {
-            "id": "1a470c8e-40ed-4c2d-b590-a4f1f6ead6cc",
-            "title": "Personal",
-            "color": "#419388"
-          },
-          {
-            "id": "5dab5f7b-757a-4467-ace1-305fe07b11fe",
-            "title": "Work",
-            "color": "#4151B0"
-          },
-          {
-            "id": "09887870-f85a-40eb-8171-1b13d7a7f529",
-            "title": "Appointments",
-            "color": "#D63E63"
-          }
-        ]
-      },
       "calendar_events": {
         "value": [
           {
@@ -27102,10 +26913,7 @@
             "allDay": true,
             "start": "2022-04-01T00:00:00+03:00",
             "end": "2022-04-02T00:00:00+03:00",
-            "extendedProps": {
-              "desc": "Big conference for important people",
-              "label": "5dab5f7b-757a-4467-ace1-305fe07b11fe"
-            }
+            "extendedProps": { "desc": "Big conference for important people" }
           },
           {
             "id": "1",
@@ -27113,10 +26921,7 @@
             "allDay": false,
             "start": "2022-04-07T00:00:00+03:00",
             "end": "2022-04-10T00:00:00+03:00",
-            "extendedProps": {
-              "desc": "",
-              "label": "09887870-f85a-40eb-8171-1b13d7a7f529"
-            }
+            "extendedProps": { "desc": "" }
           },
           {
             "id": "2",
@@ -27124,10 +26929,7 @@
             "allDay": false,
             "start": "2022-03-13T00:00:00+03:00",
             "end": "2022-03-20T00:00:00+03:00",
-            "extendedProps": {
-              "desc": "",
-              "label": "1a470c8e-40ed-4c2d-b590-a4f1f6ead6cc"
-            }
+            "extendedProps": { "desc": "" }
           },
           {
             "id": "3",
@@ -27135,10 +26937,7 @@
             "allDay": false,
             "start": "2022-11-06T00:00:00+03:00",
             "end": "2022-11-13T00:00:00+03:00",
-            "extendedProps": {
-              "desc": "",
-              "label": "09887870-f85a-40eb-8171-1b13d7a7f529"
-            }
+            "extendedProps": { "desc": "" }
           },
           {
             "id": "4",

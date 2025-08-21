@@ -8,9 +8,4 @@ export type CalendarEvent = {
 	end?: string;
 	extendedProps?: Dictionary;
 };
-
-export type CalendarLabel = {
-	id: string;
-	title: string;
-	color: string;
-};
+// Label types removed

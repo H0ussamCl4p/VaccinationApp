@@ -5,7 +5,7 @@ export function useCalendarAppContext() {
 	const context = useContext(CalendarAppContext);
 
 	if (!context) {
-		throw new Error('useCalendarApp must be used within a CalendarAppProvider');
+		throw new Error('useCalendarAppContext must be used within a CalendarAppProvider');
 	}
 
 	return context;

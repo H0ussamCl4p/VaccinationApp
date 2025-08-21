@@ -29,6 +29,12 @@ import {
   NavbarMenu,
   NavbarMenuItem,
 } from "@heroui/react";
+import { landingCopy } from "../../content/landingCopy";
+import {
+  ROUTES,
+  FOOTER_RESOURCES,
+  LEGAL_LINKS,
+} from "../../content/landingLinks";
 
 // Icons
 const IconRecord = () => (
@@ -287,50 +293,6 @@ function useReveal(threshold = 0.2) {
   return { ref, visible } as const;
 }
 
-function useTypewriter(full: string, speedMs = 45) {
-  const [text, setText] = React.useState("");
-  React.useEffect(() => {
-    if (!full) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setText(full);
-      return;
-    }
-    let i = 0;
-    let cancelled = false;
-    function tick() {
-      if (cancelled) return;
-      i += 1;
-      setText(full.slice(0, i));
-      if (i < full.length) {
-        timeout = window.setTimeout(tick, speedMs + Math.random() * 60);
-      }
-    }
-    let timeout = window.setTimeout(tick, 300);
-    return () => {
-      cancelled = true;
-      clearTimeout(timeout);
-    };
-  }, [full, speedMs]);
-  return text;
-}
-
-function useBlinkCaret(active: boolean) {
-  const [visible, setVisible] = React.useState(true);
-  React.useEffect(() => {
-    if (!active) {
-      setVisible(true);
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(false);
-      return;
-    }
-    const id = window.setInterval(() => setVisible((v) => !v), 500);
-    return () => clearInterval(id);
-  }, [active]);
-  return visible;
-}
-
 function LandingPageView() {
   const { isGuest } = useUser();
   const isAuth = !isGuest;
@@ -365,289 +327,15 @@ function LandingPageView() {
     } catch {}
   }, [darkMode]);
 
-  // Translation + domain content (EN/FR) ------------------------------------
-  const copy = React.useMemo(
-    () =>
-      ({
-        EN: {
-          hero: {
-            badge: "Official Border Health Portal",
-            title: "Border Vaccination & Travel Clearance Portal",
-            sloganHighlight: "trusted",
-            sloganTrail:
-              "infrastructure for pre‑travel vaccination, certificate validation & cross‑border epidemiological vigilance.",
-            subtitle:
-              "Unify traveler immunization history, schedule required doses, verify digital certificates and monitor cold‑chain integrity in real time.",
-            below:
-              "Restricted to authorized health professionals (physicians, nurses, pharmacists). All events are fully audited.",
-            ctaPrimary: "Get Started →",
-            ctaSignIn: "Sign In",
-            ctaSecondaryCmd: "$ npx immuni-cli@latest init",
-          },
-          metrics: {
-            doses: "Doses Verified",
-            travelers: "Travelers Cleared",
-            uptime: "Service Uptime",
-            coverage: "Cold‑Chain Compliance",
-            secure: {
-              title: "Secure",
-              desc: "End‑to‑end encryption, RBAC, tamper‑evident logs.",
-            },
-            interoperable: {
-              title: "Interoperable",
-              desc: "FHIR / WHO DDCC, ICAO & EU DCC format support.",
-            },
-          },
-          compliance: {
-            heading1: "Compliance",
-            heading2: "& Safety by design.",
-            intro:
-              "Built to satisfy WHO guidelines, IHR (2005), GDPR principles and national data residency controls while remaining clinician‑friendly.",
-            pills: [
-              "WHO / IHR aligned",
-              "Role based access",
-              "Tamper evidence",
-              "Cold‑chain telemetry",
-              "Traceable batches",
-              "Audit exports",
-            ],
-            demoActions: [
-              { label: "Record dose", desc: "Capture traveler dose", kbd: "R" },
-              { label: "Verify cert.", desc: "Scan QR credential", kbd: "V" },
-              { label: "Report AEFI", desc: "Adverse event log", kbd: "E" },
-            ],
-            deleteLabel: "Revoke credential",
-            deleteDesc: "Invalidate compromised certificate",
-            learn: "Learn more",
-          },
-          highlights: {
-            section: "Platform Highlights",
-            title: "Optimised for border vaccination workflows",
-            blurb:
-              "From pre‑travel risk screening to certificate validation and pharmacovigilance—single cohesive stack with governance baked in.",
-            items: [
-              {
-                title: "Traveler Pre‑Screening",
-                desc: "Automated rules engine matches itinerary to country entry immunization requirements.",
-                tags: ["Rules", "Risk"],
-              },
-              {
-                title: "Dose Scheduling",
-                desc: "Clinical calendars auto‑resolve minimal intervals & catch‑up logic.",
-                tags: ["Intervals", "Reminders"],
-              },
-              {
-                title: "Cold Chain Monitoring",
-                desc: "Sensor ingestion & anomaly flags keep potency protected.",
-                tags: ["Telemetry", "Alerts"],
-              },
-              {
-                title: "Inventory Analytics",
-                desc: "Expiry, wastage & forecast dashboards reduce stockouts.",
-                tags: ["Forecast", "Wastage"],
-              },
-              {
-                title: "Certificate Validation",
-                desc: "Cryptographically signed QR credentials (DDCC / ICAO).",
-                tags: ["DDCC", "PKI"],
-              },
-              {
-                title: "AEFI Reporting",
-                desc: "Structured capture & escalation of adverse events.",
-                tags: ["Safety", "Escalation"],
-              },
-            ],
-          },
-          features: {
-            headingOver: "Why choose us",
-            heading: "Purpose‑built for clinicians at points of entry",
-            cards: [
-              {
-                icon: <IconRecord />,
-                title: "Unified Traveler Record",
-                desc: "Consolidated longitudinal immunization profile with provenance.",
-              },
-              {
-                icon: <IconReminder />,
-                title: "Smart Scheduling",
-                desc: "Automatic computation of required & booster doses pre‑departure.",
-              },
-              {
-                icon: <IconInsights />,
-                title: "Operational Intelligence",
-                desc: "Real‑time dashboards for throughput, coverage & cold‑chain deviations.",
-              },
-            ],
-          },
-          testimonials: {
-            over: "Field Impact",
-            title: "Validated in high‑volume corridors",
-          },
-          faq: {
-            over: "Questions fréquentes",
-            title: "FAQ & Support d'adoption",
-          },
-          cta: {
-            title: "Accelerate safe cross‑border movement",
-            subtitle:
-              "Launch a pilot or speak with our deployment team regarding certificate interoperability & analytics.",
-            primary: "Launch Pilot",
-            secondary: "Talk to Team",
-          },
-          footer: {
-            communityTitle: "Community",
-            communityDesc:
-              "Engage with product and public health teams. Feedback drives safer borders.",
-          },
-        },
-        FR: {
-          hero: {
-            badge: "Portail Officiel Santé Frontières",
-            title: "Portail Vaccination Frontalière & Autorisations de Voyage",
-            sloganHighlight: "fiable",
-            sloganTrail:
-              "pour la pré‑vaccination des voyageurs, la validation des certificats et la vigilance épidémiologique transfrontalière.",
-            subtitle:
-              "Unifie l'historique vaccinal du voyageur, planifie les doses requises, vérifie les certificats numériques et surveille la chaîne du froid en temps réel.",
-            below:
-              "Accès réservé aux professionnels de santé autorisés (médecins, infirmiers, pharmaciens). Tous les événements sont tracés.",
-            ctaPrimary: "Commencer →",
-            ctaSignIn: "Se connecter",
-            ctaSecondaryCmd: "$ npx immuni-cli@latest init",
-          },
-          metrics: {
-            doses: "Doses Vérifiées",
-            travelers: "Voyageurs Autorisés",
-            uptime: "Disponibilité Service",
-            coverage: "Conformité Chaîne Froid",
-            secure: {
-              title: "Sécurisé",
-              desc: "Chiffrement bout‑en‑bout, rôles, journaux infalsifiables.",
-            },
-            interoperable: {
-              title: "Interopérable",
-              desc: "Formats FHIR / WHO DDCC, ICAO & EU DCC pris en charge.",
-            },
-          },
-          compliance: {
-            heading1: "Conformité",
-            heading2: "& Sécurité intégrées.",
-            intro:
-              "Conforme aux directives OMS, RSI (2005), principes RGPD et exigences nationales de résidence des données tout en restant centré soignant.",
-            pills: [
-              "Aligné OMS / RSI",
-              "Accès par rôles",
-              "Traçabilité",
-              "Télémétrie chaîne froid",
-              "Lots traçables",
-              "Exports audit",
-            ],
-            demoActions: [
-              {
-                label: "Enregistrer dose",
-                desc: "Saisir dose voyageur",
-                kbd: "R",
-              },
-              {
-                label: "Vérif. cert.",
-                desc: "Scanner QR certificat",
-                kbd: "V",
-              },
-              { label: "Déclarer EMAI", desc: "Effet indésirable", kbd: "E" },
-            ],
-            deleteLabel: "Révoquer certificat",
-            deleteDesc: "Invalider certificat compromis",
-            learn: "En savoir plus",
-          },
-          highlights: {
-            section: "Atouts Plateforme",
-            title: "Optimisée pour les flux vaccinaux frontaliers",
-            blurb:
-              "De l'évaluation préalable du risque à la validation des certificats et la pharmacovigilance—pile unifiée avec gouvernance intégrée.",
-            items: [
-              {
-                title: "Pré‑dépistage Voyageur",
-                desc: "Moteur de règles associe itinéraire & exigences vaccinales pays.",
-                tags: ["Règles", "Risque"],
-              },
-              {
-                title: "Planification Doses",
-                desc: "Calendriers cliniques calculent intervalles & rattrapage.",
-                tags: ["Intervalles", "Rappels"],
-              },
-              {
-                title: "Surveillance Chaîne Froid",
-                desc: "Ingestion capteurs & alertes anomalies protègent la puissance vaccinale.",
-                tags: ["Télémétrie", "Alertes"],
-              },
-              {
-                title: "Analytique Stocks",
-                desc: "Péremption, gaspillage & prévisions réduisent ruptures.",
-                tags: ["Prévision", "Gaspillage"],
-              },
-              {
-                title: "Validation Certificats",
-                desc: "QR signés cryptographiquement (DDCC / ICAO).",
-                tags: ["DDCC", "PKI"],
-              },
-              {
-                title: "Déclaration EMAI",
-                desc: "Capture structurée & escalade des effets indésirables.",
-                tags: ["Sécurité", "Alerte"],
-              },
-            ],
-          },
-          features: {
-            headingOver: "Pourquoi nous",
-            heading: "Conçu pour les cliniciens aux points d'entrée",
-            cards: [
-              {
-                icon: <IconRecord />,
-                title: "Dossier Voyageur Unifié",
-                desc: "Profil vaccinal longitudinal consolidé avec provenance.",
-              },
-              {
-                icon: <IconReminder />,
-                title: "Planification Intelligente",
-                desc: "Calcul automatique des doses requises & rappels pré‑départ.",
-              },
-              {
-                icon: <IconInsights />,
-                title: "Intelligence Opérationnelle",
-                desc: "Tableaux temps réel: débit, couverture & anomalies chaîne froid.",
-              },
-            ],
-          },
-          testimonials: {
-            over: "Impact terrain",
-            title: "Validé sur corridors à fort volume",
-          },
-          faq: {
-            over: "Questions fréquentes",
-            title: "FAQ & Support d'adoption",
-          },
-          cta: {
-            title: "Accélérez des passages frontaliers sûrs",
-            subtitle:
-              "Lancez un pilote ou échangez avec notre équipe sur l'interopérabilité certificats & analytique.",
-            primary: "Lancer Pilote",
-            secondary: "Contacter Équipe",
-          },
-          footer: {
-            communityTitle: "Communauté",
-            communityDesc:
-              "Échangez avec les équipes produit & santé publique. Vos retours renforcent la sécurité.",
-          },
-        },
-      })[lang],
-    [lang]
-  );
+  // Externalized translation + domain content
+  const copy = landingCopy[lang];
 
-  const features = copy.features.cards as readonly {
-    icon: React.ReactNode;
-    title: string;
-    desc: string;
-  }[];
+  // Inject icons into imported feature cards data
+  const features = [
+    { icon: <IconRecord />, ...copy.features.cards[0] },
+    { icon: <IconReminder />, ...copy.features.cards[1] },
+    { icon: <IconInsights />, ...copy.features.cards[2] },
+  ] as const;
 
   // Enhanced stats config for animated count-up (valueNum + suffix/prefix)
   const stats = [
@@ -668,21 +356,32 @@ function LandingPageView() {
   // Floating hero illustration subtle animation
   const floatRef = React.useRef<HTMLDivElement | null>(null);
   React.useEffect(() => {
-    if (!floatRef.current) return;
+    const node = floatRef.current;
+    if (!node) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame: number;
+    let running = true;
     const start = performance.now();
     const animate = (t: number) => {
+      if (!running) return;
+      const el = floatRef.current;
+      if (!el) {
+        // stop scheduling further frames
+        running = false;
+        return;
+      }
       const elapsed = t - start;
-      // create a slow sinusoidal float & slight parallax based on scroll
       const y = Math.sin(elapsed / 2400) * 8; // px
       const rotate = Math.sin(elapsed / 5000) * 1.5; // deg
       const scrollFactor = window.scrollY * 0.02;
-      floatRef.current!.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${rotate.toFixed(2)}deg) translateY(${scrollFactor}px)`;
+      el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${rotate.toFixed(2)}deg) translateY(${scrollFactor}px)`;
       frame = requestAnimationFrame(animate);
     };
     frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      running = false;
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Count-up animation hook inline (scoped) for stats section
@@ -716,19 +415,10 @@ function LandingPageView() {
     return formatted;
   };
 
-  const fullHeroTitle = copy.hero.title;
-  const typedHeroTitle = useTypewriter(fullHeroTitle, 38);
-  const caretBlink = useBlinkCaret(
-    typedHeroTitle.length < fullHeroTitle.length + 1
-  );
+  const fullHeroTitle = copy.hero.title; // retained for aria-label
 
-  const footerLinks = {
-    legal: [
-      { label: "Politique de confidentialité", href: "#" },
-      { label: "Mentions légales", href: "#" },
-      { label: "Plan du site", href: "#" },
-    ],
-  } as const;
+  // (Optional) centralized legal links if needed later
+  // const legalLinks = LEGAL_LINKS.map((l) => ({ ...l, label: l.label[lang] }));
 
   // Cursor follower (soft spotlight) state
   const cursorRef = React.useRef<HTMLDivElement | null>(null);
@@ -839,7 +529,7 @@ function LandingPageView() {
             {isAuth ? (
               <HButton
                 as={Link}
-                to="/dashboards/welcome"
+                to={ROUTES.dashboard}
                 color="primary"
                 size="sm"
                 variant="solid"
@@ -850,7 +540,7 @@ function LandingPageView() {
               <div className="flex gap-2">
                 <HButton
                   as={Link}
-                  to="/sign-in"
+                  to={ROUTES.signIn}
                   color="primary"
                   size="sm"
                   variant="light"
@@ -859,7 +549,7 @@ function LandingPageView() {
                 </HButton>
                 <HButton
                   as={Link}
-                  to="/sign-up"
+                  to={ROUTES.signUp}
                   color="primary"
                   size="sm"
                   variant="solid"
@@ -907,7 +597,7 @@ function LandingPageView() {
               <>
                 <HButton
                   as={Link}
-                  to="/sign-in"
+                  to={ROUTES.signIn}
                   color="primary"
                   size="sm"
                   variant="light"
@@ -917,7 +607,7 @@ function LandingPageView() {
                 </HButton>
                 <HButton
                   as={Link}
-                  to="/sign-up"
+                  to={ROUTES.signUp}
                   color="primary"
                   size="sm"
                   variant="solid"
@@ -966,7 +656,7 @@ function LandingPageView() {
               {isAuth ? (
                 <Button
                   component={Link}
-                  to="/dashboards/welcome"
+                  to={ROUTES.dashboard}
                   variant="contained"
                   color="primary"
                   size="large"
@@ -978,7 +668,7 @@ function LandingPageView() {
                 <>
                   <Button
                     component={Link}
-                    to="/sign-up"
+                    to={ROUTES.signUp}
                     variant="contained"
                     color="primary"
                     size="large"
@@ -988,7 +678,7 @@ function LandingPageView() {
                   </Button>
                   <Button
                     component={Link}
-                    to="/sign-in"
+                    to={ROUTES.signIn}
                     variant="outlined"
                     color="primary"
                     size="large"
@@ -1890,50 +1580,7 @@ function LandingPageView() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8 lg:px-12">
-        <Card
-          shadow="none"
-          className="group relative overflow-hidden border border-transparent rounded-3xl p-[2px] bg-gradient-to-br from-primary-500/40 via-fuchsia-500/30 to-cyan-500/40 dark:from-primary-700/50 dark:via-fuchsia-600/30 dark:to-cyan-600/50 backdrop-blur-xl"
-        >
-          <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
-            <div className="absolute -top-20 -left-24 h-72 w-72 rounded-full bg-primary-500/25 blur-3xl animate-pulse" />
-            <div className="absolute -bottom-16 -right-28 h-80 w-80 rounded-full bg-fuchsia-500/25 blur-3xl animate-[pulse_9s_ease-in-out_infinite]" />
-            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/20 blur-3xl animate-[pulse_11s_ease-in-out_infinite]" />
-          </div>
-          <CardBody className="relative flex flex-col items-center gap-7 py-20 text-center rounded-[inherit] bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl [mask:linear-gradient(#fff,#fff)]">
-            <Typography
-              variant="h4"
-              className="font-semibold max-w-3xl tracking-tight text-slate-900 dark:text-white"
-            >
-              {copy.cta.title}
-            </Typography>
-            <Typography
-              variant="body1"
-              className="max-w-2xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-300"
-            >
-              {copy.cta.subtitle}
-            </Typography>
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <HButton
-                size="md"
-                variant="solid"
-                className="pill-primary px-7 py-3 text-[14px] font-semibold shadow-lg shadow-primary-600/25 hover:shadow-primary-600/40"
-              >
-                {copy.cta.primary}
-              </HButton>
-              <HButton
-                size="md"
-                variant="flat"
-                className="relative px-7 py-3 text-[14px] font-semibold rounded-full border-2 border-transparent bg-gradient-to-br from-white/90 to-white/70 dark:from-slate-800/80 dark:to-slate-800/60 text-primary-700 dark:text-primary-300 ring-1 ring-primary-500/30 hover:from-white hover:to-white dark:hover:from-slate-800 dark:hover:to-slate-800 before:absolute before:inset-0 before:rounded-full before:p-[2px] before:bg-gradient-to-br before:from-primary-500/40 before:via-fuchsia-500/40 before:to-cyan-500/40 before:[mask:linear-gradient(#fff,#fff)_content-box,linear-gradient(#fff,#fff)] before:[mask-composite:exclude]"
-              >
-                {copy.cta.secondary}
-              </HButton>
-            </div>
-            <div className="absolute inset-0 rounded-[inherit] opacity-0 group-hover:opacity-100 transition duration-700 mix-blend-overlay bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.6),transparent_60%),radial-gradient(circle_at_75%_65%,rgba(255,255,255,0.45),transparent_55%)]" />
-            <div className="pointer-events-none absolute -inset-px rounded-[inherit] ring-1 ring-white/50 dark:ring-white/10" />
-          </CardBody>
-        </Card>
-      </section>
+      {/* CTA section removed per request */}
 
       <footer
         id="footer"
@@ -1955,60 +1602,13 @@ function LandingPageView() {
             </p>
           </div>
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "X",
-                desc: "Announcements, quick tips and updates.",
-                icon: (
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-6 w-6"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M18.9 2h3.1l-6.8 7.7L24 22h-7.5l-4.8-6.3L5 22H1.9l7.3-8.3L0 2h7.6l4.3 5.7L18.9 2Zm-2.6 18h2.1L7.8 4H5.5l10.8 16Z" />
-                  </svg>
-                ),
-                href: "#",
-              },
-              {
-                title: "Discord",
-                desc: "Ask questions, share best practices, collaborate.",
-                icon: (
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-6 w-6"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 4a19.7 19.7 0 0 0-4.9-1.5l-.23.46c2.38.57 3.48 1.4 3.48 1.4A15.4 15.4 0 0 0 14.8 3c-.6 0-1.2.06-1.8.17A15.4 15.4 0 0 0 8 4.31S6.9 3.48 4.52 2.9L4.29 2.5A19.7 19.7 0 0 0 0 4c-1.27 9.22 1.58 15.3 1.58 15.3A11.2 11.2 0 0 0 6 21.5l.7-.94c-1.23-.42-2.27-1.18-2.27-1.18l.36-.26c1.64 1.2 3.3 1.51 4.9 1.51 1.6 0 3.26-.31 4.9-1.51l.36.26s-1.04.76-2.27 1.18l.7.94a11.2 11.2 0 0 0 4.42-2.2S21.27 13.22 20 4ZM8.85 15.3c-.94 0-1.7-.87-1.7-1.94 0-1.06.75-1.93 1.7-1.93.94 0 1.7.87 1.7 1.93 0 1.07-.76 1.94-1.7 1.94Zm6.3 0c-.94 0-1.7-.87-1.7-1.94 0-1.06.76-1.93 1.7-1.93.95 0 1.7.87 1.7 1.93 0 1.07-.75 1.94-1.7 1.94Z" />
-                  </svg>
-                ),
-                href: "#",
-              },
-              {
-                title: "GitHub",
-                desc: "Report issues, request features, contribute.",
-                icon: (
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-6 w-6"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58l-.02-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.1-.79.08-.77.08-.77 1.22.09 1.87 1.27 1.87 1.27 1.08 1.9 2.83 1.35 3.52 1.03.11-.8.42-1.35.76-1.66-2.67-.31-5.47-1.36-5.47-6.05 0-1.34.47-2.43 1.25-3.29-.13-.31-.54-1.56.12-3.25 0 0 1.01-.33 3.3 1.25a11.5 11.5 0 0 1 6 0c2.28-1.58 3.29-1.25 3.29-1.25.66 1.69.25 2.94.12 3.25.78.86 1.24 1.95 1.24 3.29 0 4.71-2.81 5.73-5.49 6.03.43.38.81 1.12.81 2.26l-.01 3.35c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                ),
-                href: "#",
-              },
-            ].map((c, i) => (
+            {FOOTER_RESOURCES.map((c, i) => (
               <a
-                key={c.title}
+                key={c.key}
                 href={c.href}
+                {...(c.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className="group relative flex flex-col justify-between rounded-2xl p-[2px] bg-gradient-to-br from-slate-200/80 via-white/30 to-white/10 dark:from-slate-700/50 dark:via-slate-800/30 dark:to-slate-900/20 backdrop-blur transition-all duration-500 hover:shadow-[0_8px_28px_-6px_rgba(0,0,0,0.25)] hover:-translate-y-1"
                 style={{ animation: `fadeIn .7s ${(i * 90) / 1000}s both` }}
               >
@@ -2018,7 +1618,7 @@ function LandingPageView() {
                       {c.icon}
                     </div>
                     <span className="text-[13.5px] font-semibold tracking-tight text-slate-800 dark:text-slate-100">
-                      {c.title}
+                      {c.label[lang]}
                     </span>
                     <svg
                       viewBox="0 0 24 24"
@@ -2032,7 +1632,7 @@ function LandingPageView() {
                     </svg>
                   </div>
                   <p className="mt-4 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
-                    {c.desc}
+                    {c.desc[lang]}
                   </p>
                   <span className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 group-hover:opacity-100 transition duration-700 mix-blend-overlay bg-[radial-gradient(circle_at_30%_30%,rgba(56,116,255,0.35),transparent_60%),radial-gradient(circle_at_75%_65%,rgba(217,70,239,0.35),transparent_55%)]" />
                   <span className="pointer-events-none absolute -inset-px rounded-[inherit] ring-1 ring-slate-200/70 dark:ring-white/10 group-hover:ring-primary-500/50" />

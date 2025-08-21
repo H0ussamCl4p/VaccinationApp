@@ -24,7 +24,7 @@ const routeConfigModules: Record<string, unknown> = import.meta.glob(
 
 const allConfigModules = { ...namedRouteConfigModules, ...routeConfigModules };
 
-const mainRoutes: FuseRouteConfigType[] = Object.keys(allConfigModules)
+let mainRoutes: FuseRouteConfigType[] = Object.keys(allConfigModules)
   .map((modulePath) => {
     const moduleConfigs = (
       allConfigModules[modulePath] as {
@@ -35,17 +35,29 @@ const mainRoutes: FuseRouteConfigType[] = Object.keys(allConfigModules)
   })
   .flat();
 
+// Ensure landing index route (path '' with element LandingPage) is first to claim '/'
+mainRoutes = [
+  ...mainRoutes.filter(
+    (r: any) =>
+      r?.path === "" &&
+      /LandingPage/i.test(String((r as any)?.element?.type?.name || ""))
+  ),
+  ...mainRoutes.filter(
+    (r: any) =>
+      !(
+        r?.path === "" &&
+        /LandingPage/i.test(String((r as any)?.element?.type?.name || ""))
+      )
+  ),
+];
+
 const routes: FuseRoutesType = [
   {
     path: "/",
     element: <App />,
     errorElement: <ErrorBoundary />,
     children: [
-      {
-        path: "/",
-        element: <Navigate to="/landing" replace />,
-        auth: null, // Make root redirect public so '/' always goes to landing
-      },
+      // Root now renders landing directly (landing route config should define its own path="" or "/")
       ...mainRoutes,
       {
         path: "loading",

@@ -26,6 +26,7 @@ import api, {
   getGlobalHeaders,
 } from "@/utils/api";
 import { isTokenValid } from "./utils/jwtUtils";
+import { authLogout } from "@auth/authApi";
 import { USE_COOKIES } from "@/config/runtimeConfig";
 import { useNavigate, useLocation } from "react-router";
 import JwtAuthContext from "@auth/services/jwt/JwtAuthContext";
@@ -48,56 +49,20 @@ function normalizeUserRole<T extends { role?: any }>(user: T | null): T | null {
     if (typeof val === "string") {
       // Convert backend style ROLE_ADMIN / ROLE_USER / ROLE_ROOT
       if (/^ROLE_/i.test(val)) {
-        const simple = val.replace(/^ROLE_/i, "").toLowerCase();
-        if (["admin", "staff", "user", "root"].includes(simple)) return simple;
-        return "user"; // fallback for unknown role
+        return val.replace(/^ROLE_/i, "").toLowerCase();
       }
-      const lowered = val.toLowerCase();
-      if (["admin", "staff", "user", "root"].includes(lowered)) return lowered;
-      return "user";
+      return val.toLowerCase();
+    }
+    if (Array.isArray(val)) {
+      const mapped = val.map(mapRole).filter(Boolean);
+      return mapped.length ? mapped : "user";
     }
     return val;
   };
-
-  if (Array.isArray(r)) {
-    const mapped = r.map(mapRole).filter(Boolean);
-    if (mapped.length === 0) r = "user";
-    else if (mapped.length === 1) r = mapped[0];
-    else r = mapped;
-  } else {
-    r = mapRole(r);
-  }
-
-  if (
-    r === null ||
-    r === undefined ||
-    (Array.isArray(r) && r.length === 0) ||
-    (typeof r === "string" && r.trim() === "")
-  ) {
-    r = "user";
-  }
-
-  const normalized = { ...user, role: r } as T;
-  return normalized;
+  r = mapRole(r);
+  (user as any).role = r;
+  return user;
 }
-
-export type JwtSignInPayload = {
-  email: string;
-  password: string;
-  remember?: boolean; // if false, do not persist token in localStorage
-};
-
-export type JwtSignUpPayload = {
-  name: string;
-  lastName: string;
-  phoneNumber: string;
-  region: string;
-  department: string;
-  email: string;
-  password: string;
-  dateOfBirth?: string | Date | null;
-};
-
 function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
   const { ref, children, onAuthStateChanged } = props;
   const navigate = useNavigate();
@@ -258,7 +223,17 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
    * Attempt to auto login with the stored token
    */
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const skipAuto =
+      params.get("skipAuto") === "1" || params.get("noAuto") === "1";
+    const isLanding = location.pathname === "/"; // legacy /landing removed
+    const suppressAuto = skipAuto && isLanding;
+
     const attemptAutoLogin = async () => {
+      if (suppressAuto) {
+        console.debug("[auth] auto-login suppressed on landing page via flag");
+        return false;
+      }
       // Cookie-based mode: simply try /api/me; if success authenticate.
       if (USE_COOKIES) {
         try {
@@ -330,13 +305,18 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
           const tok = localStorage.getItem("accessToken") || tokenStorageValue;
           scheduleProactiveRefresh(tok);
           console.debug("[auth] auto-login success", { role: userData?.role });
-          if (
-            location.pathname.startsWith("/sign-") ||
-            location.pathname === "/" ||
-            location.pathname === "/landing"
-          ) {
-            console.debug("[auth] auto-login redirect to", loginRedirect);
-            setTimeout(() => navigate(loginRedirect, { replace: true }), 0);
+          const params2 = new URLSearchParams(location.search);
+          const skipAuto2 =
+            params2.get("skipAuto") === "1" || params2.get("noAuto") === "1";
+          if (!skipAuto2) {
+            const onLanding = location.pathname === "/";
+            const isAuthPage = location.pathname.startsWith("/sign-");
+            const target = loginRedirect || "/";
+            const isLoop = location.pathname === target; // already at destination
+            if ((onLanding || isAuthPage) && !isLoop) {
+              console.debug("[auth] auto-login redirect to", target);
+              setTimeout(() => navigate(target, { replace: true }), 0);
+            }
           }
         } else {
           if (!USE_COOKIES) {
@@ -780,16 +760,43 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
    */
   const signOut: JwtAuthContextType["signOut"] = useCallback(() => {
     clearRefreshTimer();
+    // Capture refresh token before removal
+    let refreshToken: string | null = null;
+    try {
+      refreshToken = localStorage.getItem("refreshToken");
+    } catch {
+      /* ignore */
+    }
+    // Fire and forget server logout (does not block UI)
+    try {
+      authLogout(refreshToken || undefined).catch(() => {
+        /* ignore */
+      });
+    } catch {
+      /* ignore */
+    }
     if (!USE_COOKIES) {
       removeTokenStorageValue();
       removeGlobalHeaders(["Authorization"]);
+      try {
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+      } catch {
+        /* ignore */
+      }
     }
     setAuthState({
       authStatus: "unauthenticated",
       isAuthenticated: false,
       user: null,
     });
-  }, [removeTokenStorageValue]);
+    // Send user to landing root instead of sign-in (public marketing page)
+    try {
+      setTimeout(() => navigate("/", { replace: true }), 0);
+    } catch {
+      /* ignore */
+    }
+  }, [removeTokenStorageValue, navigate]);
 
   /**
    * Update user

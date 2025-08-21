@@ -1,4 +1,4 @@
-import { CalendarEvent, CalendarLabel } from '../types';
+import { CalendarEvent } from '../types';
 import { api } from '@/utils/api';
 
 export const calendarApi = {
@@ -26,27 +26,5 @@ export const calendarApi = {
 		await api.delete(`mock/calendar/events/${id}`);
 	},
 
-	getLabels: async (): Promise<CalendarLabel[]> => {
-		return api.get('mock/calendar/labels').json();
-	},
-
-	createLabel: async (label: CalendarLabel): Promise<CalendarLabel> => {
-		return api
-			.post('mock/calendar/labels', {
-				json: label
-			})
-			.json();
-	},
-
-	updateLabel: async (label: CalendarLabel): Promise<CalendarLabel> => {
-		return api
-			.put(`mock/calendar/labels/${label.id}`, {
-				json: label
-			})
-			.json();
-	},
-
-	deleteLabel: async (id: string): Promise<void> => {
-		await api.delete(`mock/calendar/labels/${id}`);
-	}
+	// Label endpoints removed
 };

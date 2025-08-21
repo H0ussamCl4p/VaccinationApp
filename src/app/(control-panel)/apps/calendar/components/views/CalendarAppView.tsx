@@ -26,7 +26,7 @@ import { useEvents } from "../../api/hooks/events/useEvents";
 import { useUpdateEvent } from "../../api/hooks/events/useUpdateEvent";
 import { CalendarAppProvider } from "../../contexts/CalendarAppContext/CalendarAppProvider";
 import Paper from "@mui/material/Paper";
-import { useCalendarAppContext } from "../../contexts/CalendarAppContext/useCalendarAppContext";
+import { useCalendarAppContext } from "../../contexts/CalendarAppContext/useCalendarAppContext"; // still used for dialogs
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   "& .container": {
@@ -129,16 +129,10 @@ function CalendarAppView({ currentDate }: { currentDate: Date }) {
   const [selectedDate, setSelectedDate] = useState<DatesSetArg>();
   const { data, isLoading } = useEvents();
   const { mutate: updateEvent } = useUpdateEvent();
-  const { selectedLabels, openNewEventDialog, openEditEventDialog } =
-    useCalendarAppContext();
+  const { openNewEventDialog, openEditEventDialog } = useCalendarAppContext();
 
-  const events = useMemo(
-    () =>
-      data?.filter?.((item) =>
-        selectedLabels.includes(item?.extendedProps?.label as string)
-      ),
-    [data, selectedLabels]
-  );
+  // Show all events (labels feature removed)
+  const events = useMemo(() => data, [data]);
   const calendarRef = useRef<FullCalendar>(null);
   const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down("lg"));
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(!isMobile);

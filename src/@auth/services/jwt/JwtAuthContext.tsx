@@ -1,18 +1,14 @@
 import { FuseAuthProviderState } from "@fuse/core/FuseAuthProvider/types/FuseAuthTypes";
 import { User } from "@auth/user";
 import { createContext } from "react";
-import {
-  JwtSignInPayload,
-  JwtSignUpPayload,
-} from "@auth/services/jwt/JwtAuthProvider";
 import { RegistrationResponse } from "@auth/authApi";
 
 export type JwtAuthContextType = FuseAuthProviderState<User> & {
   updateUser: (U: User) => Promise<Response>;
   signIn?: (
-    credentials: JwtSignInPayload
+    credentials: any
   ) => Promise<{ user: User; access_token: string } | null>;
-  signUp?: (U: JwtSignUpPayload) => Promise<RegistrationResponse | null>;
+  signUp?: (U: any) => Promise<RegistrationResponse | null>;
   signOut?: () => void;
   refreshToken?: () => Promise<string | Response>;
   /** Email awaiting OTP verification after a 2FA-required login attempt */

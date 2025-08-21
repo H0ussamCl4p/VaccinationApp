@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import WelcomeSelector from "../ui/WelcomeSelector";
 import useUser from "@auth/useUser";
+import { getWelcomeDashboardCopy } from "../../../content/dashboardContent";
 
 function StatCard({
   icon,
@@ -61,16 +62,17 @@ function QuickAction({
 function WelcomeDashboardAppView() {
   const { data, isGuest } = useUser();
   const user = data;
+  const copy = getWelcomeDashboardCopy();
 
   if (isGuest || !user) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-4 p-32 text-center">
-        <p className="text-lg font-medium">You are not signed in.</p>
+        <p className="text-lg font-medium">{copy.notSignedInMessage}</p>
         <a
           href="/sign-in"
           className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast shadow hover:opacity-90"
         >
-          Go to Sign In
+          {copy.goToSignIn}
         </a>
       </div>
     );
@@ -93,18 +95,17 @@ function WelcomeDashboardAppView() {
                 transition={{ duration: 0.4 }}
                 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
               >
-                Welcome,{" "}
+                {copy.greetingPrefix}{" "}
                 {user.firstName || (user as any).displayName || user.email}
               </motion.h1>
               <p className="max-w-prose text-sm text-textSecondary">
-                Here's an overview of your vaccination center performance and
-                quick links to common tasks.
+                {copy.overviewIntro}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 sm:justify-end">
-              <QuickAction icon="lucide:user-plus" label="New Patient" />
-              <QuickAction icon="lucide:calendar-plus" label="Schedule" />
-              <QuickAction icon="lucide:file-text" label="Report" />
+              {copy.quickActions.map((qa) => (
+                <QuickAction key={qa.key} icon={qa.icon} label={qa.label} />
+              ))}
             </div>
           </div>
         </div>
@@ -113,16 +114,42 @@ function WelcomeDashboardAppView() {
         <div className="flex flex-col gap-10 p-6">
           {/* Responsive Stats Grid */}
           <div className="grid gap-4 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
-            <StatCard icon="lucide:users" title="Patients Today" value="82" />
-            <StatCard icon="lucide:syringe" title="Doses Admin." value="150" />
-            <StatCard icon="lucide:calendar" title="Appointments" value="64" />
-            <StatCard
-              icon="lucide:shield-check"
-              title="Coverage %"
-              value="78%"
-            />
-            <StatCard icon="lucide:activity" title="Adverse Events" value="2" />
-            <StatCard icon="lucide:clock" title="Avg Wait (m)" value="12" />
+            {copy.stats.map((s) => (
+              <StatCard
+                key={s.key}
+                icon={
+                  s.key === "patientsToday"
+                    ? "lucide:users"
+                    : s.key === "dosesAdmin"
+                      ? "lucide:syringe"
+                      : s.key === "appointments"
+                        ? "lucide:calendar"
+                        : s.key === "coveragePercent"
+                          ? "lucide:shield-check"
+                          : s.key === "adverseEvents"
+                            ? "lucide:activity"
+                            : s.key === "avgWait"
+                              ? "lucide:clock"
+                              : "lucide:info"
+                }
+                title={s.title}
+                value={
+                  s.key === "coveragePercent"
+                    ? "78%"
+                    : s.key === "avgWait"
+                      ? "12"
+                      : s.key === "adverseEvents"
+                        ? "2"
+                        : s.key === "dosesAdmin"
+                          ? "150"
+                          : s.key === "appointments"
+                            ? "64"
+                            : s.key === "patientsToday"
+                              ? "82"
+                              : ""
+                }
+              />
+            ))}
           </div>
 
           {/* Main Responsive Layout */}
@@ -136,13 +163,10 @@ function WelcomeDashboardAppView() {
                 className="rounded-xl border border-divider/60 bg-card/70 p-6 shadow-sm backdrop-blur-sm dark:border-white/10"
               >
                 <h2 className="mb-3 text-lg font-semibold tracking-tight">
-                  About This Platform
+                  {copy.aboutHeading}
                 </h2>
                 <p className="text-sm leading-relaxed text-textSecondary">
-                  Manage vaccination operations with real‑time tracking of
-                  patients, doses, appointments and staff activities. Role‑based
-                  access ensures data security while analytics help improve
-                  coverage and efficiency.
+                  {copy.aboutBody}
                 </p>
               </motion.section>
 
@@ -153,27 +177,17 @@ function WelcomeDashboardAppView() {
                 className="rounded-xl border border-divider/60 bg-card/70 p-6 shadow-sm backdrop-blur-sm dark:border-white/10"
               >
                 <h2 className="mb-4 text-lg font-semibold tracking-tight">
-                  Next Steps
+                  {copy.nextStepsHeading}
                 </h2>
                 <ul className="grid gap-3 text-sm">
-                  <li className="flex items-start gap-2">
-                    <FuseSvgIcon size={16} className="mt-0.5 text-primary">
-                      lucide:check-circle
-                    </FuseSvgIcon>
-                    Verify today's appointment list
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FuseSvgIcon size={16} className="mt-0.5 text-primary">
-                      lucide:check-circle
-                    </FuseSvgIcon>
-                    Review low stock vaccine batches
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FuseSvgIcon size={16} className="mt-0.5 text-primary">
-                      lucide:check-circle
-                    </FuseSvgIcon>
-                    Export a coverage report
-                  </li>
+                  {copy.nextSteps.map((item) => (
+                    <li key={item.key} className="flex items-start gap-2">
+                      <FuseSvgIcon size={16} className="mt-0.5 text-primary">
+                        lucide:check-circle
+                      </FuseSvgIcon>
+                      {item.text}
+                    </li>
+                  ))}
                 </ul>
               </motion.section>
             </div>
@@ -195,38 +209,29 @@ function WelcomeDashboardAppView() {
                 className="rounded-xl border border-divider/60 bg-card/70 p-6 shadow-sm backdrop-blur-sm dark:border-white/10"
               >
                 <h2 className="mb-3 text-lg font-semibold tracking-tight">
-                  System Status
+                  {copy.systemStatusHeading}
                 </h2>
                 <div className="flex flex-col gap-3 text-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2">
-                      <FuseSvgIcon size={16} className="text-green-500">
-                        lucide:server
-                      </FuseSvgIcon>
-                      API
-                    </span>
-                    <span className="font-medium text-green-500">
-                      Operational
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2">
-                      <FuseSvgIcon size={16} className="text-green-500">
-                        lucide:database
-                      </FuseSvgIcon>
-                      DB
-                    </span>
-                    <span className="font-medium text-green-500">Healthy</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2">
-                      <FuseSvgIcon size={16} className="text-green-500">
-                        lucide:shield
-                      </FuseSvgIcon>
-                      Auth
-                    </span>
-                    <span className="font-medium text-green-500">OK</span>
-                  </div>
+                  {copy.systemStatusItems.map((s) => (
+                    <div
+                      key={s.key}
+                      className="flex items-center justify-between"
+                    >
+                      <span className="flex items-center gap-2">
+                        <FuseSvgIcon size={16} className="text-green-500">
+                          {s.key === "api"
+                            ? "lucide:server"
+                            : s.key === "db"
+                              ? "lucide:database"
+                              : "lucide:shield"}
+                        </FuseSvgIcon>
+                        {s.label}
+                      </span>
+                      <span className="font-medium text-green-500">
+                        {s.okText}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </motion.section>
             </div>

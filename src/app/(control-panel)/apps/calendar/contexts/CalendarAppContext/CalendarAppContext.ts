@@ -15,10 +15,7 @@ export type EventDialogType = {
 };
 
 type CalendarAppContextType = {
-	selectedLabels: string[];
 	eventDialog: EventDialogType;
-	setSelectedLabels: (labels: string[]) => void;
-	toggleSelectedLabels: (label: string) => void;
 	openNewEventDialog: (selectInfo: Partial<DateSelectArg>) => void;
 	openEditEventDialog: (clickInfo: EventClickArg) => void;
 	closeNewEventDialog: () => void;

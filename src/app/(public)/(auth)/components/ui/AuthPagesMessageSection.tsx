@@ -1,8 +1,12 @@
 import AvatarGroup from "@mui/material/AvatarGroup";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
+import { getAuthContent } from "../../content/authContent";
+import { useTranslation } from "react-i18next";
 
 function AuthPagesMessageSection() {
+  const { i18n } = useTranslation();
+  const { welcome } = getAuthContent(i18n.language);
   return (
     <Box
       className="relative hidden h-full flex-auto items-center justify-center overflow-hidden p-16 md:flex lg:px-28"
@@ -70,16 +74,12 @@ function AuthPagesMessageSection() {
 
       <div className="relative z-10 w-full max-w-4xl">
         <div className="text-7xl leading-none font-bold text-gray-100">
-          <div>Welcome to</div>
-          <div>Vaccination App</div>
+          {welcome.headingLines.map((line, i) => (
+            <div key={i}>{line}</div>
+          ))}
         </div>
         <div className="mt-6 text-lg leading-6 tracking-tight text-gray-400">
-          Vaccination App is a fullstack web application designed to support
-          vaccination centers in managing and monitoring vaccination operations
-          efficiently. This platform enables real-time tracking of patients,
-          vaccine doses, appointments, and personnel activities, while providing
-          role-based access for medical staff, center managers, and system
-          administrators.
+          {welcome.paragraph}
         </div>
       </div>
     </Box>

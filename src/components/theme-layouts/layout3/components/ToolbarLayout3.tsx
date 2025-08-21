@@ -6,7 +6,6 @@ import NavbarToggleButton from "src/components/theme-layouts/components/navbar/N
 import useFuseLayoutSettings from "@fuse/core/FuseLayout/useFuseLayoutSettings";
 import AdjustFontSize from "../../components/AdjustFontSize";
 import FullScreenToggle from "../../components/FullScreenToggle";
-import LanguageSwitcher from "../../components/LanguageSwitcher";
 import NavigationSearch from "../../components/navigation/NavigationSearch";
 import UserMenu from "../../components/UserMenu";
 import Logo from "../../components/Logo";
@@ -45,7 +44,6 @@ function ToolbarLayout3(props: ToolbarLayout3Props) {
 
           <div className="flex flex-auto items-center justify-end overflow-x-auto">
             {isMobile && <NavigationSearch />}
-            <LanguageSwitcher />
             <AdjustFontSize />
             <FullScreenToggle />
           </div>

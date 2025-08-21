@@ -5,12 +5,16 @@ import { lighten } from "@mui/material/styles";
 import JwtLoginTab from "../tabs/sign-in/JwtSignInTab";
 import SignInPageTitle from "../ui/SignInPageTitle";
 import AuthPagesMessageSection from "../ui/AuthPagesMessageSection";
+import { getAuthContent } from "../../content/authContent";
+import { useTranslation } from "react-i18next";
 
 /**
  * The sign in page.
  */
 function SignInPageView() {
   const [selectedTabId, setSelectedTabId] = useState("jwt");
+  const { i18n } = useTranslation();
+  const { signIn } = getAuthContent(i18n.language);
 
   return (
     <div className="flex min-w-0 flex-auto flex-col items-center sm:flex-row sm:justify-center md:items-start md:justify-start">
@@ -27,8 +31,7 @@ function SignInPageView() {
               color: "primary.dark",
             }}
           >
-            You are browsing <b>Vaccination App</b>. Click on the "Sign in"
-            button to access the app.
+            {signIn.browsingNotice}
           </Box>
         </div>
       </Paper>

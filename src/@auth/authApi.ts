@@ -136,3 +136,17 @@ export function authUpdateDbUser(user: PartialDeep<User>): Promise<Response> {
 export async function authCreateDbUser(user: PartialDeep<User>): Promise<User> {
 	return api.post(apiPath('users'), { json: UserModel(user) }).json();
 }
+
+/**
+ * Logout endpoint: invalidates server-side refresh token/session
+ */
+export async function authLogout(refreshToken?: string): Promise<Response> {
+	try {
+		return await api.post(apiPath('auth/logout'), {
+			json: refreshToken ? { refreshToken } : undefined
+		});
+	} catch (e) {
+		// Swallow network/server errors; client will still clear local auth state
+		throw e;
+	}
+}

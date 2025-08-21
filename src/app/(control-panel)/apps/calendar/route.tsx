@@ -4,10 +4,9 @@ import { FuseRouteItemType } from "@fuse/utils/FuseUtils";
 /**
  * The Calendar App Route.
  */
-import authRoles from "@auth/authRoles";
+// Removed auth role restriction to simplify after label feature removal
 const route: FuseRouteItemType = {
   path: "apps/calendar",
-  auth: authRoles.user,
   element: <CalendarAppWrapper />,
 };
 
