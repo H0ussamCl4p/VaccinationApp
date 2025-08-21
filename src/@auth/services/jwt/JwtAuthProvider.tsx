@@ -26,6 +26,7 @@ import api, {
   getGlobalHeaders,
 } from "@/utils/api";
 import { isTokenValid } from "./utils/jwtUtils";
+import { USE_COOKIES } from "@/config/runtimeConfig";
 import { useNavigate, useLocation } from "react-router";
 import JwtAuthContext from "@auth/services/jwt/JwtAuthContext";
 import { JwtAuthContextType } from "@auth/services/jwt/JwtAuthContext";
@@ -118,6 +119,76 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
     isAuthenticated: false,
     user: null,
   });
+  // Track scheduled proactive refresh timeout id
+  const [refreshTimerId, setRefreshTimerId] = useState<number | null>(null);
+
+  // Clear any existing proactive refresh timer
+  const clearRefreshTimer = useCallback(() => {
+    if (refreshTimerId) {
+      clearTimeout(refreshTimerId);
+      setRefreshTimerId(null);
+    }
+  }, [refreshTimerId]);
+
+  // Decode JWT exp (seconds) helper
+  const decodeExp = (token?: string | null): number | null => {
+    if (!token) return null;
+    try {
+      const parts = token.split(".");
+      if (parts.length < 2) return null;
+      const payload = JSON.parse(
+        atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"))
+      );
+      if (typeof payload.exp === "number") return payload.exp;
+      return null;
+    } catch {
+      return null;
+    }
+  };
+
+  // Schedule proactive refresh ~1 minute before expiry (min clamp 5s, max clamp 24h) for bearer mode only
+  const scheduleProactiveRefresh = useCallback(
+    (token?: string | null) => {
+      if (USE_COOKIES) return; // cookies mode: backend/session handles rotation
+      clearRefreshTimer();
+      const exp = decodeExp(token);
+      if (!exp) return; // no exp claim
+      const nowSec = Date.now() / 1000;
+      const secondsUntilExpiry = exp - nowSec;
+      if (secondsUntilExpiry <= 90) return; // too close or already expired; rely on on-demand refresh
+      const fireInMs = Math.max((secondsUntilExpiry - 60) * 1000, 5000); // fire 60s before, clamp >=5s
+      const id = window.setTimeout(async () => {
+        try {
+          // Only refresh if still authenticated & token unchanged
+          const current =
+            localStorage.getItem("accessToken") ||
+            localStorage.getItem("jwt_access_token");
+          if (!current) return;
+          const expNow = decodeExp(current);
+          if (!expNow) return;
+          const now = Date.now() / 1000;
+          if (expNow - now <= 75) {
+            // within 75s window
+            await authRefreshToken().catch(() => {
+              /* silent */
+            });
+            // Reschedule with possibly new token
+            const updated =
+              localStorage.getItem("accessToken") ||
+              localStorage.getItem("jwt_access_token");
+            scheduleProactiveRefresh(updated);
+          } else {
+            // If still far out (user may have obtained a newer longer token earlier), reschedule again
+            scheduleProactiveRefresh(current);
+          }
+        } catch {
+          /* silent */
+        }
+      }, fireInMs);
+      setRefreshTimerId(id);
+    },
+    [clearRefreshTimer]
+  );
   // Email awaiting OTP during 2FA login flow
   const [pendingOtpEmail, setPendingOtpEmail] = useState<string | null>(null);
 
@@ -188,11 +259,23 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
    */
   useEffect(() => {
     const attemptAutoLogin = async () => {
-      const accessToken = tokenStorageValue;
+      // Cookie-based mode: simply try /api/me; if success authenticate.
+      if (USE_COOKIES) {
+        try {
+          const me: any = await api.get("me").json();
+          const userData = normalizeUserRole(me as User);
+          return userData;
+        } catch {
+          return false;
+        }
+      }
+      // Support both legacy key and new minimal bearer key
+      const accessToken =
+        tokenStorageValue || localStorage.getItem("accessToken") || undefined;
 
       if (isTokenValid(accessToken)) {
         // Ensure global header so other API calls include it
-        if (accessToken) {
+        if (accessToken && !USE_COOKIES) {
           setGlobalHeaders({ Authorization: `Bearer ${accessToken}` });
         }
         try {
@@ -243,6 +326,9 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             isAuthenticated: true,
             user: userData,
           });
+          // Schedule proactive refresh for bearer mode
+          const tok = localStorage.getItem("accessToken") || tokenStorageValue;
+          scheduleProactiveRefresh(tok);
           console.debug("[auth] auto-login success", { role: userData?.role });
           if (
             location.pathname.startsWith("/sign-") ||
@@ -253,8 +339,10 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             setTimeout(() => navigate(loginRedirect, { replace: true }), 0);
           }
         } else {
-          removeTokenStorageValue();
-          removeGlobalHeaders(["Authorization"]);
+          if (!USE_COOKIES) {
+            removeTokenStorageValue();
+            removeGlobalHeaders(["Authorization"]);
+          }
           setAuthState({
             authStatus: "unauthenticated",
             isAuthenticated: false,
@@ -387,17 +475,36 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
           isAuthenticated: true,
           user: normalized,
         });
-        // Conditionally persist token
-        setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
-        if (credentials.remember !== false) {
-          setTokenStorageValue(access_token);
-          console.debug("[auth] token persisted (remember=true)");
-        } else {
-          // If user chose not to remember, ensure any previous stored token is cleared
-          removeTokenStorageValue();
-          console.debug(
-            "[auth] token kept in-memory only (remember=false) — will not survive reload"
-          );
+        scheduleProactiveRefresh(access_token);
+        // Token handling skipped in cookie mode
+        if (!USE_COOKIES) {
+          setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
+          if (credentials.remember !== false) {
+            setTokenStorageValue(access_token);
+            console.debug("[auth] token persisted (remember=true)");
+          } else {
+            removeTokenStorageValue();
+            console.debug(
+              "[auth] token kept in-memory only (remember=false) — will not survive reload"
+            );
+          }
+          // Mirror into unified keys used by bearer apiFetch wrapper
+          try {
+            localStorage.setItem("accessToken", access_token);
+            if ((result as any)?.refreshToken) {
+              localStorage.setItem(
+                "refreshToken",
+                (result as any).refreshToken
+              );
+            } else if ((result as any)?.refresh_token) {
+              localStorage.setItem(
+                "refreshToken",
+                (result as any).refresh_token
+              );
+            }
+          } catch {
+            /* ignore */
+          }
         }
         console.debug("[auth] signIn success -> navigating", {
           from: location.pathname,
@@ -504,14 +611,33 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         }
         const normalized = normalizeUserRole(user);
         console.debug("[auth] raw otp user", user, "normalized", normalized);
-        setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
-        setTokenStorageValue(access_token);
+        if (!USE_COOKIES) {
+          setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
+          setTokenStorageValue(access_token);
+          try {
+            localStorage.setItem("accessToken", access_token);
+            if ((session as any)?.refreshToken) {
+              localStorage.setItem(
+                "refreshToken",
+                (session as any).refreshToken
+              );
+            } else if ((session as any)?.refresh_token) {
+              localStorage.setItem(
+                "refreshToken",
+                (session as any).refresh_token
+              );
+            }
+          } catch {
+            /* ignore */
+          }
+        }
         setAuthState({
           authStatus: "authenticated",
           isAuthenticated: true,
           user: normalized,
         });
         setPendingOtpEmail(null);
+        scheduleProactiveRefresh(access_token);
         console.debug("[auth] verifyOtp success -> navigating", {
           from: location.pathname,
           to: loginRedirect,
@@ -590,8 +716,29 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             isAuthenticated: true,
             user: normalized,
           });
-          setTokenStorageValue(result.access_token);
-          setGlobalHeaders({ Authorization: `Bearer ${result.access_token}` });
+          scheduleProactiveRefresh(result.access_token);
+          if (!USE_COOKIES) {
+            setTokenStorageValue(result.access_token);
+            setGlobalHeaders({
+              Authorization: `Bearer ${result.access_token}`,
+            });
+            try {
+              localStorage.setItem("accessToken", result.access_token);
+              if ((result as any)?.refreshToken) {
+                localStorage.setItem(
+                  "refreshToken",
+                  (result as any).refreshToken
+                );
+              } else if ((result as any)?.refresh_token) {
+                localStorage.setItem(
+                  "refreshToken",
+                  (result as any).refresh_token
+                );
+              }
+            } catch {
+              /* ignore */
+            }
+          }
           console.debug("[auth] signUp immediate session -> navigating", {
             from: location.pathname,
             to: loginRedirect,
@@ -632,8 +779,11 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
    * Sign out
    */
   const signOut: JwtAuthContextType["signOut"] = useCallback(() => {
-    removeTokenStorageValue();
-    removeGlobalHeaders(["Authorization"]);
+    clearRefreshTimer();
+    if (!USE_COOKIES) {
+      removeTokenStorageValue();
+      removeGlobalHeaders(["Authorization"]);
+    }
     setAuthState({
       authStatus: "unauthenticated",
       isAuthenticated: false,
@@ -724,7 +874,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
         const response = await originalFetch(resource, config);
         const newAccessToken = response.headers.get("New-Access-Token");
 
-        if (newAccessToken) {
+        if (newAccessToken && !USE_COOKIES) {
           setGlobalHeaders({ Authorization: `Bearer ${newAccessToken}` });
           setTokenStorageValue(newAccessToken);
         }
@@ -747,15 +897,55 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             );
           const now = Date.now();
           const withinSuppression = now < suppress401Until;
+          const extractAuthHeader = (): string | null => {
+            const h = (config as any)?.headers;
+            try {
+              if (!h) return null;
+              if (h instanceof Headers) return h.get("Authorization");
+              if (Array.isArray(h)) {
+                const pair = h.find(
+                  (p) => p[0]?.toLowerCase?.() === "authorization"
+                );
+                return pair ? pair[1] : null;
+              }
+              if (typeof h === "object") {
+                const key = Object.keys(h).find(
+                  (k) => k.toLowerCase() === "authorization"
+                );
+                // @ts-ignore
+                return key ? h[key] : null;
+              }
+            } catch {
+              /* ignore */
+            }
+            return null;
+          };
+          const hadAuthHeader = extractAuthHeader();
+          if (import.meta.env.DEV) {
+            // eslint-disable-next-line no-console
+            console.debug("[auth] 401 fetch intercept", {
+              url,
+              hadAuthHeader,
+              withinSuppression,
+            });
+          }
           if (isCredentialEndpoint || isCredentialMessage) {
             suppress401Until = now + 2500; // suppress other immediate cascading 401 sign-outs
             console.warn(
               "[auth] 401 credential validation (no global sign-out):",
               { url, snippet: bodyText.slice(0, 160) }
             );
+          } else if (hadAuthHeader) {
+            // Defer sign-out: allow caller (apiFetch) to attempt refresh
+            console.warn(
+              "[auth] 401 with Authorization header (deferred sign-out):",
+              url
+            );
           } else if (!withinSuppression) {
-            signOut();
-            console.error("Unauthorized request. User was signed out.");
+            if (!USE_COOKIES) {
+              signOut();
+              console.error("Unauthorized request. User was signed out.");
+            }
           } else {
             console.warn(
               "[auth] 401 suppressed due to recent credential failure (no sign-out):",
@@ -784,15 +974,54 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
             );
           const now = Date.now();
           const withinSuppression = now < suppress401Until;
+          const extractAuthHeader = (): string | null => {
+            const h = (config as any)?.headers;
+            try {
+              if (!h) return null;
+              if (h instanceof Headers) return h.get("Authorization");
+              if (Array.isArray(h)) {
+                const pair = h.find(
+                  (p) => p[0]?.toLowerCase?.() === "authorization"
+                );
+                return pair ? pair[1] : null;
+              }
+              if (typeof h === "object") {
+                const key = Object.keys(h).find(
+                  (k) => k.toLowerCase() === "authorization"
+                );
+                // @ts-ignore
+                return key ? h[key] : null;
+              }
+            } catch {
+              /* ignore */
+            }
+            return null;
+          };
+          const hadAuthHeader = extractAuthHeader();
+          if (import.meta.env.DEV) {
+            // eslint-disable-next-line no-console
+            console.debug("[auth] 401 fetch intercept (error path)", {
+              url,
+              hadAuthHeader,
+              withinSuppression,
+            });
+          }
           if (isCredentialEndpoint || isCredentialMessage) {
             suppress401Until = now + 2500;
             console.warn(
               "[auth] 401 (error) credential validation (no global sign-out):",
               { url, snippet: bodyText.slice(0, 160) }
             );
+          } else if (hadAuthHeader) {
+            console.warn(
+              "[auth] 401 (error) with Authorization header (deferred sign-out):",
+              url
+            );
           } else if (!withinSuppression) {
-            signOut();
-            console.error("Unauthorized request. User was signed out.");
+            if (!USE_COOKIES) {
+              signOut();
+              console.error("Unauthorized request. User was signed out.");
+            }
           } else {
             console.warn(
               "[auth] 401 (error) suppressed due to recent credential failure (no sign-out):",

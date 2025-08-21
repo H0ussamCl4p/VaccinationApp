@@ -15,7 +15,6 @@ import Button from "@mui/material/Button";
 import Tooltip from "@mui/material/Tooltip";
 import Icon from "@mui/material/Icon";
 import EditPatientDialog from "./EditPatientDialog";
-import AssignVaccineDialog from "./AssignVaccineDialog";
 import { VaccineAssignment } from "../types/Patient";
 import TablePagination from "@mui/material/TablePagination";
 import Skeleton from "@mui/material/Skeleton";
@@ -28,12 +27,6 @@ import Collapse from "@mui/material/Collapse";
 interface Props {
   patients: Patient[];
   updatePatient?: (id: string, patch: Partial<Patient>) => void;
-  assignVaccine?: (
-    id: string,
-    assign: Omit<VaccineAssignment, "id" | "status"> & {
-      status?: VaccineAssignment["status"];
-    }
-  ) => void;
   deletePatient?: (id: string) => void;
   total?: number;
   page?: number;
@@ -48,7 +41,6 @@ interface Props {
 export default function RegisteredPatientsTable({
   patients,
   updatePatient,
-  assignVaccine,
   deletePatient,
   total,
   page = 0,
@@ -62,7 +54,6 @@ export default function RegisteredPatientsTable({
   const [selected, setSelected] = useState<Patient | null>(null);
   const [internalQuery, setInternalQuery] = useState("");
   const [editOpen, setEditOpen] = useState(false);
-  const [assignOpen, setAssignOpen] = useState(false);
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
@@ -108,13 +99,6 @@ export default function RegisteredPatientsTable({
   function onEdit(id: string, patch: Partial<Patient>) {
     if (updatePatient) updatePatient(id, patch);
   }
-  function onAssign(
-    assign: Omit<VaccineAssignment, "id" | "status"> & {
-      status?: VaccineAssignment["status"];
-    }
-  ) {
-    if (selected && assignVaccine) assignVaccine(selected.id, assign);
-  }
 
   return (
     <Paper className="p-16" elevation={2}>
@@ -153,19 +137,6 @@ export default function RegisteredPatientsTable({
                 onClick={() => setEditOpen(true)}
               >
                 Edit
-              </Button>
-            </span>
-          </Tooltip>
-          <Tooltip title="Assign Vaccine" disableHoverListener={!selected}>
-            <span>
-              <Button
-                size="small"
-                variant="contained"
-                startIcon={<Icon>vaccines</Icon>}
-                disabled={!selected}
-                onClick={() => setAssignOpen(true)}
-              >
-                Assign
               </Button>
             </span>
           </Tooltip>
@@ -342,15 +313,7 @@ export default function RegisteredPatientsTable({
                         >
                           <Icon fontSize="inherit">edit</Icon>
                         </IconButton>
-                        <IconButton
-                          size="small"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setAssignOpen(true);
-                          }}
-                        >
-                          <Icon fontSize="inherit">vaccines</Icon>
-                        </IconButton>
+                        {/* Assign icon button removed from mobile card */}
                         <IconButton
                           size="small"
                           color="error"
@@ -432,11 +395,7 @@ export default function RegisteredPatientsTable({
         onClose={() => setEditOpen(false)}
         onSave={onEdit}
       />
-      <AssignVaccineDialog
-        open={assignOpen}
-        onClose={() => setAssignOpen(false)}
-        onAssign={onAssign}
-      />
+      {/* AssignVaccineDialog removed */}
     </Paper>
   );
 }

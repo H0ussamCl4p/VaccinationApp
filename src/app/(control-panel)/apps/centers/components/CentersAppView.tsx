@@ -27,13 +27,23 @@ export default function CentersAppView() {
     name: "",
     address: "",
     city: "",
+    country: "",
     region: "",
     phone: "",
+    email: "",
   });
 
   function openCreate() {
     setEditing(null);
-    setForm({ name: "", address: "", city: "", region: "", phone: "" });
+    setForm({
+      name: "",
+      address: "",
+      city: "",
+      country: "",
+      region: "",
+      phone: "",
+      email: "",
+    });
     setDialogOpen(true);
   }
   function openEdit(c: CenterItem) {
@@ -42,8 +52,10 @@ export default function CentersAppView() {
       name: c.name || "",
       address: c.address || "",
       city: c.city || "",
+      country: c.country || "",
       region: c.region || "",
       phone: c.phone || "",
+      email: c.email || "",
     });
     setDialogOpen(true);
   }
@@ -55,95 +67,179 @@ export default function CentersAppView() {
   }
 
   return (
-    <FusePageSimple
-      header={
-        <Paper
-          elevation={0}
-          className="p-16 flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
-          sx={(t) => ({
-            background: t.palette.secondary.main,
-            color: t.palette.secondary.contrastText,
-          })}
-        >
-          <div>
-            <Typography className="text-2xl font-bold">
-              Centers Catalog
-            </Typography>
-            <Typography variant="body2" className="opacity-80">
-              Manage vaccination centers
-            </Typography>
+    <>
+      <FusePageSimple
+        header={
+          <Paper
+            elevation={0}
+            className="p-16 flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
+            sx={(t) => ({
+              background: t.palette.secondary.main,
+              color: t.palette.secondary.contrastText,
+            })}
+          >
+            <div>
+              <Typography className="text-2xl font-bold">
+                Centers Catalog
+              </Typography>
+              <Typography variant="body2" className="opacity-80">
+                Manage vaccination centers
+              </Typography>
+            </div>
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
+              onClick={openCreate}
+            >
+              Add Center
+            </Button>
+          </Paper>
+        }
+        content={
+          <div className="p-24 space-y-24">
+            <Paper className="p-16">
+              {isLoading ? (
+                <div>Loading...</div>
+              ) : (
+                <Table size="small" stickyHeader>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Name</TableCell>
+                      <TableCell>Address</TableCell>
+                      <TableCell>City</TableCell>
+                      <TableCell className="hidden sm:table-cell">
+                        Country
+                      </TableCell>
+                      <TableCell>Region</TableCell>
+                      <TableCell>Phone</TableCell>
+                      <TableCell className="hidden md:table-cell">
+                        Email
+                      </TableCell>
+                      <TableCell align="right">Actions</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {centers.map((c) => (
+                      <TableRow key={c.id} hover>
+                        <TableCell>{c.name}</TableCell>
+                        <TableCell>{c.address}</TableCell>
+                        <TableCell>{c.city}</TableCell>
+                        <TableCell className="hidden sm:table-cell">
+                          {c.country}
+                        </TableCell>
+                        <TableCell>{c.region}</TableCell>
+                        <TableCell>{c.phone}</TableCell>
+                        <TableCell className="hidden md:table-cell">
+                          {c.email}
+                        </TableCell>
+                        <TableCell
+                          align="right"
+                          className="space-x-8 whitespace-nowrap"
+                        >
+                          <Button size="small" onClick={() => openEdit(c)}>
+                            Edit
+                          </Button>
+                          <Button
+                            size="small"
+                            color="error"
+                            onClick={() => {
+                              if (window.confirm(`Delete center ${c.name}?`))
+                                deleteCenter(c.id);
+                            }}
+                          >
+                            Delete
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                    {centers.length === 0 && !isLoading && (
+                      <TableRow>
+                        <TableCell
+                          colSpan={8}
+                          className="text-center text-textSecondary"
+                        >
+                          No centers
+                        </TableCell>
+                      </TableRow>
+                    )}
+                  </TableBody>
+                </Table>
+              )}
+            </Paper>
           </div>
+        }
+      />
+      <Dialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle>{editing ? "Edit Center" : "Add Center"}</DialogTitle>
+        <DialogContent dividers className="space-y-16 pt-16">
+          <Stack spacing={2}>
+            <TextField
+              label="Name"
+              value={form.name}
+              required
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              autoFocus
+            />
+            <TextField
+              label="Address"
+              value={form.address}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, address: e.target.value }))
+              }
+            />
+            <TextField
+              label="City"
+              value={form.city}
+              onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}
+            />
+            <TextField
+              label="Country"
+              value={form.country}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, country: e.target.value }))
+              }
+            />
+            <TextField
+              label="Region"
+              value={form.region}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, region: e.target.value }))
+              }
+            />
+            <TextField
+              label="Phone"
+              value={form.phone}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, phone: e.target.value }))
+              }
+            />
+            <TextField
+              label="Email"
+              type="email"
+              value={form.email}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, email: e.target.value }))
+              }
+            />
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDialogOpen(false)}>Cancel</Button>
           <Button
             variant="contained"
-            color="primary"
-            startIcon={<FuseSvgIcon>lucide:plus</FuseSvgIcon>}
-            onClick={openCreate}
+            disabled={!form.name}
+            onClick={handleSave}
           >
-            Add Center
+            {editing ? "Save" : "Create"}
           </Button>
-        </Paper>
-      }
-      content={
-        <div className="p-24 space-y-24">
-          <Paper className="p-16">
-            {isLoading ? (
-              <div>Loading...</div>
-            ) : (
-              <Table size="small" stickyHeader>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Name</TableCell>
-                    <TableCell>Address</TableCell>
-                    <TableCell>City</TableCell>
-                    <TableCell>Region</TableCell>
-                    <TableCell>Phone</TableCell>
-                    <TableCell align="right">Actions</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {centers.map((c) => (
-                    <TableRow key={c.id} hover>
-                      <TableCell>{c.name}</TableCell>
-                      <TableCell>{c.address}</TableCell>
-                      <TableCell>{c.city}</TableCell>
-                      <TableCell>{c.region}</TableCell>
-                      <TableCell>{c.phone}</TableCell>
-                      <TableCell
-                        align="right"
-                        className="space-x-8 whitespace-nowrap"
-                      >
-                        <Button size="small" onClick={() => openEdit(c)}>
-                          Edit
-                        </Button>
-                        <Button
-                          size="small"
-                          color="error"
-                          onClick={() => {
-                            if (window.confirm(`Delete center ${c.name}?`))
-                              deleteCenter(c.id);
-                          }}
-                        >
-                          Delete
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                  {centers.length === 0 && !isLoading && (
-                    <TableRow>
-                      <TableCell
-                        colSpan={6}
-                        className="text-center text-textSecondary"
-                      >
-                        No centers
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            )}
-          </Paper>
-        </div>
-      }
-    />
+        </DialogActions>
+      </Dialog>
+    </>
   );
 }

@@ -227,7 +227,6 @@ export default function PatientsAppView() {
               <RegisteredPatientsTable
                 patients={patients}
                 updatePatient={updatePatient}
-                assignVaccine={assignVaccine}
                 deletePatient={deletePatient}
                 total={total}
                 page={page}

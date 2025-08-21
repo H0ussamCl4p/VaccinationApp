@@ -2,7 +2,14 @@ import { api } from '@/utils/api';
 import { apiPath } from '@/config/runtimeConfig';
 import { NewPatient, Patient, VaccineAssignment } from '../types/Patient';
 
-const toPayload = (p: NewPatient) => ({ ...p });
+const toPayload = (p: NewPatient) => ({
+  ...p,
+  gender: p.gender?.toUpperCase?.() || p.gender,
+  first_name_ar: p.firstNameAr,
+  last_name_ar: p.lastNameAr,
+  firstNameAr: undefined,
+  lastNameAr: undefined,
+});
 
 export const patientsApiService = {
   async list(params?: { q?: string; page?: number; size?: number }): Promise<{ content: Patient[]; totalElements: number; page: number; size: number } | Patient[]> {

@@ -6,7 +6,7 @@ export interface VaccineItem {
   name: string;
   code?: string;
   manufacturer?: string;
-  dosesRequired?: number;
+  requiredDoses?: number; // renamed from dosesRequired to match backend field name
   description?: string;
   createdAt?: string;
   updatedAt?: string;

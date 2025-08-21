@@ -78,7 +78,16 @@ const navigationConfig: FuseNavItemType[] = [
 				// Only show to admin or root
 				auth: ['admin', 'root']
 			},
-			// 5. Vaccines (catalog)
+			// 5. Vaccine Patient (assignment)
+			{
+				id: 'apps.vaccine-patient',
+				title: 'Vaccine Patient',
+				type: 'item',
+				icon: 'lucide:shield-plus',
+				url: '/apps/vaccine-patient',
+				// visible to all roles
+			},
+			// 6. Vaccines (catalog)
 			{
 				id: 'apps.vaccines',
 				title: 'Vaccines',

@@ -6,8 +6,10 @@ export interface CenterItem {
   name: string;
   address?: string;
   city?: string;
+  country?: string;
   region?: string;
   phone?: string;
+  email?: string;
   createdAt?: string;
   updatedAt?: string;
 }
